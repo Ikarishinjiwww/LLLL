@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 522" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">頭部CTでの出血の形（模式図）</title>
+  <desc id="d">頭部CTで見える出血の形を4つ並べた模式図で、実際のCT画像ではない。頭部CTでは、出血した血液は白く写り、髄液は黒く写る。急性硬膜外血腫は、頭部CTで凸レンズ（ラグビーボール）のような形に写る。急性硬膜下血腫は、頭部CTで三日月のような形に写る。くも膜下出血では、頭部CTで脳の底に星形の白い影がみられる。脳出血では、頭部CTで脳の中が白く写る。外側の白い輪は頭蓋骨、灰色の部分は脳を表す。慢性硬膜下血腫も、三日月のような形に写る。ただし、脳より暗く写ることが多い。</desc>
+  <style>
+    .pan{fill:#111111;stroke:currentColor;stroke-width:1}
+    .brn{fill:#8A8A8A}
+    .skl{fill:none;stroke:#F5F5F5;stroke-width:7}
+    .csf{fill:#141414}
+    .mid{fill:none;stroke:#C8C8C8;stroke-width:1.5}
+    .bl{fill:#F2F2F2;stroke:#111111;stroke-width:1}
+    .blr{fill:#F2F2F2;stroke:#F2F2F2;stroke-width:3;stroke-linejoin:round}
+    .lab{fill:currentColor;font-size:16px;font-weight:600}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <text class="sm" x="16" y="20">頭部CTの模式図（実際の画像ではない）</text>
+  <text class="sm" x="16" y="40">出血した血液は白く、髄液は黒く写る</text>
+
+  <!-- 1 急性硬膜外血腫 -->
+  <rect class="pan" x="16" y="50" width="180" height="140" rx="6"/>
+  <g transform="translate(106 120)">
+    <ellipse class="brn" rx="56.5" ry="58.5"/>
+    <path class="mid" d="M0 -58 L0 -26 M0 20 L0 58"/>
+    <path class="csf" d="M-4 -24 C-17 -22 -19 4 -11 18 C-9 6 -7 -8 -4 -24 Z M4 -24 C17 -22 19 4 11 18 C9 6 7 -8 4 -24 Z"/>
+    <path class="bl" d="M-44.5 -36 A56.5 58.5 0 0 0 -54.9 14 Q-18 -9 -44.5 -36 Z"/>
+    <ellipse class="skl" rx="60" ry="62"/>
+  </g>
+  <text class="lab" x="106" y="210" text-anchor="middle">急性硬膜外血腫</text>
+  <text class="sm" x="106" y="229" text-anchor="middle">凸レンズのような形</text>
+  <text class="sm" x="106" y="246" text-anchor="middle">（ラグビーボール）</text>
+
+  <!-- 2 急性硬膜下血腫 -->
+  <rect class="pan" x="204" y="50" width="180" height="140" rx="6"/>
+  <g transform="translate(294 120)">
+    <ellipse class="brn" rx="56.5" ry="58.5"/>
+    <path class="mid" d="M0 -58 L0 -26 M0 20 L0 58"/>
+    <path class="csf" d="M-4 -24 C-17 -22 -19 4 -11 18 C-9 6 -7 -8 -4 -24 Z M4 -24 C17 -22 19 4 11 18 C9 6 7 -8 4 -24 Z"/>
+    <path class="bl" d="M-32.3 -48 A56.5 58.5 0 0 0 -41.2 40 C-48 16 -49 -24 -32.3 -48 Z"/>
+    <ellipse class="skl" rx="60" ry="62"/>
+  </g>
+  <text class="lab" x="294" y="210" text-anchor="middle">急性硬膜下血腫</text>
+  <text class="sm" x="294" y="229" text-anchor="middle">三日月のような形</text>
+
+  <!-- 3 くも膜下出血 -->
+  <rect class="pan" x="16" y="258" width="180" height="140" rx="6"/>
+  <g transform="translate(106 328)">
+    <ellipse class="brn" rx="56.5" ry="58.5"/>
+    <path class="blr" d="M0 -20 L5.5 0.9 L38.6 -2.4 L8.6 10.6 L15.4 26.4 L0 17 L-15.4 26.4 L-8.6 10.6 L-38.6 -2.4 L-5.5 0.9 Z"/>
+    <ellipse class="skl" rx="60" ry="62"/>
+  </g>
+  <text class="lab" x="106" y="418" text-anchor="middle">くも膜下出血</text>
+  <text class="sm" x="106" y="437" text-anchor="middle">脳の底に星形の白い影</text>
+
+  <!-- 4 脳出血 -->
+  <rect class="pan" x="204" y="258" width="180" height="140" rx="6"/>
+  <g transform="translate(294 328)">
+    <ellipse class="brn" rx="56.5" ry="58.5"/>
+    <path class="mid" d="M0 -58 L0 -26 M0 20 L0 58"/>
+    <path class="csf" d="M-4 -24 C-17 -22 -19 4 -11 18 C-9 6 -7 -8 -4 -24 Z M4 -24 C17 -22 19 4 11 18 C9 6 7 -8 4 -24 Z"/>
+    <ellipse class="bl" cx="-32" cy="6" rx="12" ry="16" transform="rotate(-12 -32 6)"/>
+    <ellipse class="skl" rx="60" ry="62"/>
+  </g>
+  <text class="lab" x="294" y="418" text-anchor="middle">脳出血</text>
+  <text class="sm" x="294" y="437" text-anchor="middle">脳の中が白く写る</text>
+
+  <!-- 注 -->
+  <text class="sm" x="16" y="470">外側の白い輪：頭蓋骨　灰色：脳</text>
+  <text class="sm" x="16" y="492">慢性硬膜下血腫も、三日月のような形に写る。</text>
+  <text class="sm" x="16" y="514">ただし、脳より暗く写ることが多い。</text>
+</svg>

@@ -207,7 +207,7 @@ function rxVbSync(){ // 帯が視口の外（長い肢で下の方を押した�
   const bottom=hits(rt.top,rt.bottom) && !hits(rb.top,rb.bottom); if(!bottom){ fx.classList.remove('bottom'); fx.style.top=top+'px'; }
   const ok=opts&&opts.querySelector('.opt.ok'); const chip=fx.querySelector('.rx-ok-chip'); // 札：正解の肢が（固定の一行の下も含めて）視口に無いとき
   const okOut=!!ok && (function(){ const r=ok.getBoundingClientRect(); const y0=bottom?top:rt.bottom, y1=bottom?rb.top:innerHeight; return r.top<y0 || r.top+44>y1; })();
-  if(okOut && !chip){ const k=[].indexOf.call(opts.querySelectorAll('.opt'),ok); fx.insertBefore(el('span',{class:'rx-ok-chip',text:t('optAns')+'：'+('ABCDEF'[k]||'')}),fx.querySelector('.btn')); } else if(!okOut && chip) chip.remove();
+  if(okOut && !chip){ const k=[].indexOf.call(opts.querySelectorAll('.opt'),ok); fx.insertBefore(el('span',{class:'rx-ok-chip',text:t('optAns')+'：'+rxOptMk(k)}),fx.querySelector('.btn')); } else if(!okOut && chip) chip.remove();
 }
 let rxVbRaf=0;
 window.addEventListener('scroll',function(){ if(!App._rxVb || rxVbRaf) return; rxVbRaf=requestAnimationFrame(function(){ rxVbRaf=0; rxVbSync(); }); },{passive:true}); // 滚って帯が見えたら隠す・隠れたら出す
@@ -216,10 +216,10 @@ function rxBandInView(band){ const r=band.getBoundingClientRect(), tb=document.q
 function rxOkChip(body,foot){ // 正解の肢が視口に無いとき（長い選択肢で上か下に外れている）：判定の横に「正解：C」の札を出す。ページは動かさない
   const opts=body.querySelector('.opts'); const ok=opts&&opts.querySelector('.opt.ok'), band=body.querySelector('.rx-verdict-band:not(.rx-vb-empty)'), fv=foot&&foot.querySelector('.rx-verdict'); const v=(band&&rxBandInView(band))?band:(fv||band); if(!ok || !v) return; // 帳簿（A′）：札は見えている方の判定（帯が視口外なら吸底の控え）の、「次へ」の左（CR432-8）
   const r=ok.getBoundingClientRect(), tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0, bar=(foot&&getComputedStyle(foot).position==='sticky')?foot.getBoundingClientRect().height:0;
-  if(r.top<top || r.top+44>innerHeight-bar){ const k=[].indexOf.call(opts.querySelectorAll('.opt'),ok); const chip=el('span',{class:'rx-ok-chip',text:t('optAns')+'：'+('ABCDEF'[k]||'')}); const nb=v.querySelector('.btn'); if(nb) v.insertBefore(chip,nb); else v.appendChild(chip); }
+  if(r.top<top || r.top+44>innerHeight-bar){ const k=[].indexOf.call(opts.querySelectorAll('.opt'),ok); const chip=el('span',{class:'rx-ok-chip',text:t('optAns')+'：'+rxOptMk(k)}); const nb=v.querySelector('.btn'); if(nb) v.insertBefore(chip,nb); else v.appendChild(chip); }
 }
 function rxVerdictBand(it,q){ // 帳簿 阶段 3（A′・Q-055）：題文の直下の帯＝判定｜あなたの選択：A（複数は「、」）｜正解が視口外なら「正解：X」札（rxOkChip が足す）｜「次へ」（rxRunFoot が足す）。読み上げは role=status
-  const st=it.st, letters=st.picked.map(function(oi){ return 'ABCDEF'[st.order.indexOf(oi)]||''; }).filter(Boolean).join('、');
+  const st=it.st, letters=st.picked.map(function(oi){ return rxOptMk(st.order.indexOf(oi)); }).filter(Boolean).join('、');
   const kids=[ el('span',{class:'rx-vb-v '+(st.dontKnow?'dk':st.ok?'ok':'no'),text:st.dontKnow?t('rxDkVerdict'):st.ok?t('rxRight'):t('rxMissed')}) ];
   if(letters) kids.push(el('span',{class:'rx-vb-p',text:t('optPicked')+'：'+letters}));
   return el('div',{class:'rx-verdict-band',role:'status'},kids);
@@ -240,7 +240,7 @@ function rxAnswerAids(it,onDontKnow,extra){
     el('button',{class:'btn ghost sm jp rx-quit',text:t('rxQuitRun'),onclick:rxW(rxQuitRun)}) ]:[])); // 「ここでやめる」は新課の練習（App.rxRun）の中だけ：旧課の runner（answerFirst）もこの部品を使うが rxQuitRun は App.rxRun が無いと何もしない（4.3.0 補丁 F-02）。 途中でやめる出口（S8 persona 第二批：固定 20 題に途中の出口が無く、上の「戻る」しか無い）。各題は答えた時点で記録済み（rxRecord）なので確認は出さない
 }
 function rxQuitRun(){ if(!App.rxRun) return; rxRunEnd(); } // ここまでの分で結果へ（未回答は数えない）
-/* キーボード（臨床 runner と同じ流儀）：○=O/1 ×=X/2・選択肢 1〜6・わからない 0/D・自信なし U・訂正 ⌘Enter・次へ Enter/→。
+/* キーボード（臨床 runner と同じ流儀）：○=O/1 ×=X/2・選択肢 1〜9・わからない 0/D・自信なし U・訂正 ⌘Enter・次へ Enter/→。
  * 入力欄・変換中・浮層の上では奪わない。焦点の当たったボタンの Enter／Space はブラウザに任せる（二重に進まない）。 */
 function rxOnKey(e){
   if(!App.rxRun || !document.querySelector('.rx-run-b')) return;
@@ -431,6 +431,8 @@ function rxTFItem(p,v){
 }
 
 /* ---------- 選択（本番形・実力判定）・国試形 ---------- */
+// 選択肢の字母（表示順 k＝0 から A・B・…）。肢の数の上限は 9（数字キー 1〜9 と course_kit の数据规格が保証）。以前は 'ABCDEF' の表で、7 肢目からが空になっていた（精神第5回小テストが 8 肢）
+function rxOptMk(k){ return (k>=0 && k<26)?String.fromCharCode(65+k):''; }
 function rxQItem(q){
   const it={kind:'q',q:q,props:[],st:{order:RX.shuffledOrder(q.options.length,App.rng),picked:[]}};
   q.options.forEach(function(o){ if(o.prop && it.props.indexOf(o.prop)<0) it.props.push(o.prop); });
@@ -446,7 +448,7 @@ function rxQItem(q){
           const o=q.options[oi];
           const picked=st.picked.indexOf(oi)>=0;
           const btn=el('button',{class:'opt jp'+(picked?' on':''),'aria-pressed':String(picked),'data-oi':String(oi)},[
-            el('span',{class:'mk',text:'ABCDEF'[k]||''}), el('span',{text:o.text}) ]);
+            el('span',{class:'mk',text:rxOptMk(k)}), el('span',{text:o.text}) ]);
           if(st.done){
             btn.disabled=true;
             rxMarkOpt(btn,!!o.correct,picked);
@@ -474,7 +476,7 @@ function rxQItem(q){
       const f=RX.optionFeedback(ix,q,oi);
       const why=f.correct?((q.options[oi]||{}).why||null):null; // 正肢の理由＝正肢自身の options[].why（方案 4-4。S1 の RX.whyCorrect(q) ができたら差し替え）。無ければ場所も取らない
       const det=el('div',{class:'rx-opt-d '+(f.correct?'ok':'no'),'data-oi':String(oi)},[
-        multi?el('span',{class:'rx-opt-dk',text:'ABCDEF'[k]||''}):null, // 複選：どの肢の解説か（下にまとめるので字母を添える）
+        multi?el('span',{class:'rx-opt-dk',text:rxOptMk(k)}):null, // 複選：どの肢の解説か（下にまとめるので字母を添える）
         (!f.correct && f.wrong)?el('div',{class:'rx-opt-w jp'},[ rxMarkWrong(f.text,f.wrong) ]):null, // 誤りの箇所に印（行の本文は動かさない）
         why?el('div',{class:'rx-why jp',text:why}):null,
         rxWhyProps(ix,(q.options[oi]||{}).why_props), // 根拠になる命題（why_props）の短い参照（CX1-F04・4.3.3 #2）
@@ -544,7 +546,7 @@ function rxBlindRender(R,step){
       const wrap=el('div',{class:'opts'});
       st.order.forEach(function(oi,k){
         const on=st.picked.indexOf(oi)>=0;
-        const btn=el('button',{class:'opt jp'+(on?' on':''),'aria-pressed':String(on),'data-oi':String(oi)},[ el('span',{class:'mk',text:'ABCDEF'[k]||''}), el('span',{text:q.options[oi].text}) ]);
+        const btn=el('button',{class:'opt jp'+(on?' on':''),'aria-pressed':String(on),'data-oi':String(oi)},[ el('span',{class:'mk',text:rxOptMk(k)}), el('span',{text:q.options[oi].text}) ]);
         btn.addEventListener('click',rxW(function(){
           const lim=q.select||1;
           if(lim===1) st.picked=(st.picked[0]===oi)?[]:[oi]; // 単選：押した肢に置き換え。同じ肢をもう一度＝取り消し（未回答に戻せる）

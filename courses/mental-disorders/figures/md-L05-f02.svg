@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 462" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">蜂の巣の模写：軽度・中等度・重度の違い</title>
+  <desc id="d">蜂の巣の模写の段階を、お手本と並べて示した図。知的障害が軽度でも六角形の間に隙間が空き、中等度では六角形にならず、重度では丸い塊が集まった形になる。模写だけで知的障害の診断はできない。知的障害は、知的機能の欠陥と適応機能の欠陥がともに発達期の間に生じた場合に診断される。</desc>
+  <style>
+    .ax{fill:none;stroke:currentColor;stroke-width:1.4}
+    .lvl{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}
+    .gd{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+    .cv{fill:none;stroke:currentColor;stroke-width:2.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+    .lnd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:6 4}
+    .fr{fill:none;stroke:currentColor;stroke-width:1;opacity:.4}
+    .f1{fill:currentColor;fill-opacity:.10;stroke:none}
+    .f2{fill:currentColor;fill-opacity:.24;stroke:none}
+    .b1{fill:currentColor;fill-opacity:.10;stroke:currentColor;stroke-width:1.4}
+    .b2{fill:currentColor;fill-opacity:.24;stroke:currentColor;stroke-width:1.4}
+    .blob{fill:currentColor;fill-opacity:.24;stroke:currentColor;stroke-width:1.8}
+    .ah{fill:currentColor;stroke:none}
+    .lab{fill:currentColor;font-size:16px;font-weight:600}
+    .it{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <rect class="fr" x="16" y="16" width="176" height="180" rx="6"/>
+  <text class="lab" x="26" y="40">お手本：蜂の巣</text>
+  <rect class="fr" x="208" y="16" width="176" height="180" rx="6"/>
+  <text class="lab" x="218" y="40">軽度</text>
+  <text class="sm" x="218" y="62">六角形の間に隙間が空く</text>
+  <rect class="fr" x="16" y="208" width="176" height="180" rx="6"/>
+  <text class="lab" x="26" y="232">中等度</text>
+  <text class="sm" x="26" y="254">六角形にならない</text>
+  <rect class="fr" x="208" y="208" width="176" height="180" rx="6"/>
+  <text class="lab" x="218" y="232">重度</text>
+  <text class="sm" x="218" y="254">丸い塊が集まった形</text>
+  <!-- お手本 -->
+  <polygon class="ln" points="104,145 89.3,136.5 89.3,119.5 104,111 118.7,119.5 118.7,136.5"/>
+  <polygon class="ln" points="133.4,145 118.7,136.5 118.7,119.5 133.4,111 148.2,119.5 148.2,136.5"/>
+  <polygon class="ln" points="118.7,170.5 104,162 104,145 118.7,136.5 133.4,145 133.4,162"/>
+  <polygon class="ln" points="89.3,170.5 74.6,162 74.6,145 89.3,136.5 104,145 104,162"/>
+  <polygon class="ln" points="74.6,145 59.8,136.5 59.8,119.5 74.6,111 89.3,119.5 89.3,136.5"/>
+  <polygon class="ln" points="89.3,119.5 74.6,111 74.6,94 89.3,85.5 104,94 104,111"/>
+  <polygon class="ln" points="118.7,119.5 104,111 104,94 118.7,85.5 133.4,94 133.4,111"/>
+  <!-- 軽度：六角形の間に隙間 -->
+  <polygon class="ln" points="296.1,145.5 285.7,137.3 285.8,126.2 297.4,120.7 307,127 306.3,139.7"/>
+  <polygon class="ln" points="327.3,144 316.8,137.3 316,124.7 326.1,117.7 336.4,124.4 337.6,135.9"/>
+  <polygon class="ln" points="313.9,172 302.2,165.8 302,154 312.6,147.5 322.7,152.3 323.1,164.6"/>
+  <polygon class="ln" points="278.5,170.9 268.3,163.8 269.4,151.4 279.7,145.4 291,151.3 291.1,163.8"/>
+  <polygon class="ln" points="267.9,145.1 256,139.6 253.7,127.4 265.2,119.8 276.5,126 278.2,137.5"/>
+  <polygon class="ln" points="278.9,118.5 269.5,111.7 269.2,99.2 280.5,92.7 291.8,100.7 290.5,113.2"/>
+  <polygon class="ln" points="311.5,116.9 300.3,112.1 301,98.7 310.1,93.2 322.1,98.1 322.2,111"/>
+  <!-- 中等度：六角形にならない -->
+  <polygon class="ln" points="107.2,314.6 119.3,325.2 95.5,339.6 89.1,322.3"/>
+  <polygon class="ln" points="131.2,343.3 121.1,324.6 125.6,311.4 149.5,317.1 141.7,331.2"/>
+  <polygon class="ln" points="130.1,338.4 128.5,362 112.3,361.7 106.2,340.1"/>
+  <polygon class="ln" points="102.4,350.4 81,359.3 85.6,334.4"/>
+  <polygon class="ln" points="87.8,315.9 86,329.9 73.4,338.7 64.9,327.3 67.9,314.6"/>
+  <polygon class="ln" points="81.2,289.3 100,292.2 98.6,303.9 79.4,306.4"/>
+  <polygon class="ln" points="132.1,301.7 114.2,314.2 103.3,299 121.1,285.4"/>
+  <!-- 重度：丸い塊の集まり -->
+  <ellipse class="blob" cx="296.6" cy="327.7" rx="12.1" ry="10.1"/>
+  <ellipse class="blob" cx="324.4" cy="325.1" rx="13.5" ry="11.6"/>
+  <ellipse class="blob" cx="309.7" cy="347" rx="11.2" ry="8.8"/>
+  <ellipse class="blob" cx="283.9" cy="345.2" rx="14.2" ry="14.1"/>
+  <ellipse class="blob" cx="267" cy="324.5" rx="13.9" ry="10.4"/>
+  <ellipse class="blob" cx="284.1" cy="304.7" rx="12.5" ry="9.8"/>
+  <ellipse class="blob" cx="306.8" cy="299.9" rx="11.3" ry="9.7"/>
+  <text class="sm" x="16" y="418">※模写だけで知的障害の診断はできない。</text>
+  <text class="sm" x="16" y="438">知的障害は、知的機能の欠陥と適応機能の欠陥が</text>
+  <text class="sm" x="16" y="458">ともに発達期の間に生じた場合に診断される。</text>
+</svg>

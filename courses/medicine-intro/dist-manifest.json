@@ -1,10 +1,10 @@
 {
  "schema": "rx-dist-manifest/1",
- "built": "2026-10-25",
+ "built": "2026-11-03",
  "files": {
-  "content.json": "6c785040d37a5940252c88cac3034683cbb68c17fd61f5d9c18d35c7b8c9ee96",
-  "course.json": "bbdb40b80cb24ee6b98656fd3c8d0a70b9da6bc59346ced1e92497b8a859c33f",
-  "quiz.enc.json": "6275b06c847ecf5323abd70debb7c13e6e07ec456b0d6a2cf57a07506392fd45",
+  "content.json": "3ba249c86fdb5d1b7653cebbbcf9dfc48a1c9167123d6757d3b64761bbf9a015",
+  "course.json": "c316c7c43ec6aa60c5cacff168a3c7a5ac8512cda1ab218b50381b7a14f2e0c1",
+  "quiz.enc.json": "b5ad8af0b48d8979f7dbfabbd5fadd8b0de59dd0e7687036095837f6de148eb8",
   "images/mi-L01-i01.jpg": "36233e4f2c82438394848fdee425992ad4e9606875769c2978944cea8fdc3dbe",
   "images/mi-L01-i02.jpg": "f951877220b46ce4efd939cb43e0e942a8c068b751ba67ba46a6b3782f2269af",
   "images/mi-L01-i03.jpg": "544d52b3692ddec131e89e418a99f2e4aab9f9dcba16d49c3a7a4355e5316625",
@@ -21,6 +21,11 @@
   "images/mi-L03-i06.jpg": "8ae5c35d80e049c2436e3529a33aa632756e33b1ef04ea7d0c537b86be591779",
   "images/mi-L03-i07.jpg": "5aba1326e1a2e6c9bf3fc2e45b1c4d08f0bb5007387c87bfe81d6e1987314ee8",
   "images/mi-L03-i08.jpg": "58ffa46196518c46b6e9c60802da1f412de423eb7791dd5c9bcbf4ceb35f5b2e",
+  "images/mi-L05-i01.jpg": "fbef30cc2a1b01f854f3a3e7203bb8fb93bc3d218cde90672e0a2960525c96fd",
+  "images/mi-L05-i02.jpg": "342ec21aa073b294209252d511a8487ba0b962e65ed4569880b8a1e804d405b5",
+  "images/mi-L05-i03.jpg": "2d6c9b574caad000f1b53a946989cc3a30ead7c1a20dc21e73b141ea0b2dbbcb",
+  "images/mi-L05-i04.jpg": "cb65b537f51347593813b7b13957615e3337b5040a16083e77b88fd380d4ba31",
+  "images/mi-L05-i05.jpg": "90f0254e654342321a7da0034d2220244776c5a364c678fe5a9e85a2422d5515",
   "figures/mi-L01-f01.svg": "6988ffd7a4c4d562f88ee55c0d496f3229e1299aa6fa267a09bab5ed4f792070",
   "figures/mi-L01-f02.svg": "22fc570e4d68eb84c8e7381f6114a36d88456c6ac1272fca1c53c4f5ae1cf28a",
   "figures/mi-L02-f01.svg": "a6520cf993d6f3f68c72ebfd85301312059e3a4cde53c3b1a93bc57079ad1a36",
@@ -40,6 +45,9 @@
   "figures/mi-L04-f01.svg": "ff55c7c299a76df25305a85a6575f1c0b784f8e71eef9ec2961578f317d4d65b",
   "figures/mi-L04-f02.svg": "f4af39a9a8006ec16d551ea5b194c1cac1f07de6e9f2ae59a8b9ef00c92f6bdd",
   "figures/mi-L04-f03.svg": "dfc0505503293091dd34168d7629ba6788e42692f2803ca3a281484d09688389",
-  "figures/mi-L04-f04.svg": "b57c999cae6d9d73a50a4d5e8e51f8025d47551bf61768b95f44f78078323c10"
+  "figures/mi-L04-f04.svg": "b57c999cae6d9d73a50a4d5e8e51f8025d47551bf61768b95f44f78078323c10",
+  "figures/mi-L05-f01.svg": "e73eac7397127ca305626fe411a4d053e9e155c14dee003cf43b1b35f1711f37",
+  "figures/mi-L05-f02.svg": "849b59faf31199c01f887dba05d82bb530580a580c2c01f37bd943a7d3590447",
+  "figures/mi-L05-f03.svg": "d617a993bbd55cb2d9086eae1d30c9757d061d1ac38a1037a05367fdf97ee5c8"
  }
 }

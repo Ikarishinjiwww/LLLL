@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 514" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">造血と急性白血病のしくみ</title>
+  <desc id="d">上は健康なときの造血、下は急性白血病のときを示す模式図である。血液の細胞成分は、骨の内部にある骨髄で作られる。骨髄の造血幹細胞は自分と同じ細胞を複製し、赤血球・白血球・血小板に分化する。急性白血病では、骨髄で白血球系の異常な細胞が急に増え、正常な赤血球・白血球・血小板が作られにくくなる。赤血球が作られにくくなって貧血になり、酸素が十分に運ばれないので息切れやだるさが出る。増えた白血球は本来の働きを果たせないので、感染症にかかりやすくなる。血小板が減って出血傾向になり、皮膚の下に内出血が広がる皮下出血が起こりやすい。貧血による息切れやだるさ、感染による発熱、止まりにくい出血の3つがそろったら、若い人でも白血病を疑う。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.2}
+    .stem{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1.6}
+    .cell{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.4}
+    .nuc{fill:currentColor;fill-opacity:.5}
+    .abn{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1.2}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.6}
+    .sep{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:4 4;opacity:.5}
+    .lab{fill:currentColor;font-size:16px;font-weight:600}
+    .it{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <text class="sm" x="16" y="20">模式図。上は健康なとき、下は急性白血病のとき</text>
+
+  <!-- 健康なときの骨髄 -->
+  <rect class="box" x="16" y="32" width="368" height="142" rx="10"/>
+  <text class="sm" x="28" y="52">健康なときの骨髄</text>
+  <circle class="stem" cx="200" cy="72" r="15"/>
+  <text class="it" x="176" y="77" text-anchor="end">造血幹細胞</text>
+  <path class="arr" d="M214 63 C232 52 234 92 216 82" marker-end="url(#ah)"/>
+  <text class="sm" x="232" y="77">自分と同じ細胞を複製</text>
+  <path class="arr" d="M190 88 L86 114" marker-end="url(#ah)"/>
+  <path class="arr" d="M200 88 L200 112" marker-end="url(#ah)"/>
+  <path class="arr" d="M210 88 L314 114" marker-end="url(#ah)"/>
+  <ellipse class="cell" cx="72" cy="131" rx="19" ry="11"/>
+  <ellipse class="nuc" cx="72" cy="131" rx="8" ry="4" style="fill-opacity:.22"/>
+  <circle class="cell" cx="200" cy="131" r="13"/>
+  <path class="nuc" d="M191 129 C191 122 199 122 199 128 C199 122 208 123 207 130 C207 136 200 136 199 133 C197 138 191 136 191 129 Z"/>
+  <ellipse class="nuc" cx="320" cy="127" rx="5.5" ry="3.2"/>
+  <ellipse class="nuc" cx="335" cy="129" rx="4.5" ry="2.8"/>
+  <ellipse class="nuc" cx="326" cy="137" rx="5" ry="3"/>
+  <text class="it" x="72" y="164" text-anchor="middle">赤血球</text>
+  <text class="it" x="200" y="164" text-anchor="middle">白血球</text>
+  <text class="it" x="328" y="164" text-anchor="middle">血小板</text>
+
+  <!-- 急性白血病のときの骨髄 -->
+  <text class="lab" x="16" y="202">急性白血病のとき</text>
+  <rect class="box" x="16" y="212" width="368" height="100" rx="10"/>
+  <text class="sm" x="28" y="232">骨髄</text>
+  <circle class="stem" cx="64" cy="266" r="13"/>
+  <text class="sm" x="64" y="301" text-anchor="middle">造血幹細胞</text>
+  <path class="arr" d="M79 266 L118 266" marker-end="url(#ah)"/>
+  <g>
+    <circle class="abn" cx="138" cy="248" r="9"/>
+    <circle class="abn" cx="158" cy="242" r="9"/>
+    <circle class="abn" cx="178" cy="248" r="9"/>
+    <circle class="abn" cx="198" cy="242" r="9"/>
+    <circle class="abn" cx="218" cy="248" r="9"/>
+    <circle class="abn" cx="146" cy="266" r="9"/>
+    <circle class="abn" cx="166" cy="263" r="9"/>
+    <circle class="abn" cx="186" cy="268" r="9"/>
+    <circle class="abn" cx="206" cy="264" r="9"/>
+    <circle class="abn" cx="226" cy="268" r="9"/>
+    <circle class="abn" cx="138" cy="286" r="9"/>
+    <circle class="abn" cx="158" cy="284" r="9"/>
+    <circle class="abn" cx="178" cy="289" r="9"/>
+    <circle class="abn" cx="198" cy="285" r="9"/>
+    <circle class="abn" cx="218" cy="289" r="9"/>
+  </g>
+  <text class="sm" x="246" y="252">白血球系の</text>
+  <text class="sm" x="246" y="272">異常な細胞が</text>
+  <text class="sm" x="246" y="292">急に増える</text>
+
+  <!-- その結果 -->
+  <path class="arr" d="M200 312 L200 326" marker-end="url(#ah)"/>
+  <text class="sm" x="200" y="344" text-anchor="middle">正常な赤血球・白血球・血小板が作られにくくなる</text>
+  <path class="arr" d="M72 352 L72 370" marker-end="url(#ah)"/>
+  <path class="arr" d="M200 352 L200 370" marker-end="url(#ah)"/>
+  <path class="arr" d="M328 352 L328 370" marker-end="url(#ah)"/>
+  <text class="sm" x="72" y="390" text-anchor="middle">赤血球が作られ</text>
+  <text class="sm" x="72" y="408" text-anchor="middle">にくくなる</text>
+  <text class="sm" x="200" y="390" text-anchor="middle">増えた白血球は</text>
+  <text class="sm" x="200" y="408" text-anchor="middle">働きを果たせない</text>
+  <text class="sm" x="328" y="390" text-anchor="middle">血小板が減る</text>
+  <text class="lab" x="72" y="434" text-anchor="middle">貧血</text>
+  <text class="lab" x="200" y="434" text-anchor="middle">感染症</text>
+  <text class="lab" x="328" y="434" text-anchor="middle">出血傾向</text>
+  <text class="sm" x="72" y="456" text-anchor="middle">息切れやだるさ</text>
+  <text class="sm" x="200" y="456" text-anchor="middle">発熱</text>
+  <text class="sm" x="328" y="456" text-anchor="middle">皮下出血</text>
+  <path class="sep" d="M16 468 L384 468"/>
+  <text class="sm" x="16" y="486">皮下出血：皮膚の下に内出血が広がる</text>
+  <text class="lab" x="16" y="508">3つがそろったら、若い人でも白血病を疑う</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">脳を包む膜と、頭の中の出血の場所</title>
+  <desc id="d">頭の断面の一部を拡大した模式図で、上が外側である。脳は外側から順に、頭蓋骨・硬膜・くも膜・くも膜下腔・軟膜に包まれている。中枢神経である脳と脊髄は、髄液に浮かんだ状態にある。斜線の部分は、血がたまったところを表す。頭蓋骨と硬膜の間に血がたまるのが硬膜外血腫で、硬膜とくも膜の間にたまるのが硬膜下血腫（急性・慢性とも）である。脳の中の出血は脳出血とよび、脳の周りのくも膜下腔の出血はくも膜下出血とよぶ。</desc>
+  <defs>
+    <pattern id="hb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="currentColor" fill-opacity=".18"/>
+      <line x1="1.2" y1="0" x2="1.2" y2="5" stroke="currentColor" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+  <style>
+    .bone{fill:currentColor;fill-opacity:.24;stroke:currentColor;stroke-width:1.2}
+    .dura{fill:currentColor;fill-opacity:.5;stroke:currentColor;stroke-width:1}
+    .arach{fill:currentColor;fill-opacity:.55}
+    .csf{fill:currentColor;fill-opacity:.10}
+    .web{fill:none;stroke:currentColor;stroke-width:1;opacity:.35}
+    .pia{fill:none;stroke:currentColor;stroke-width:1.6}
+    .brain{fill:currentColor;fill-opacity:.13}
+    .blood{stroke:currentColor;stroke-width:1.2}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .lab{fill:currentColor;font-size:16px;font-weight:600}
+    .it{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <text class="sm" x="16" y="20">頭の断面の一部を拡大した模式図（上が外側）</text>
+
+  <!-- 層（x 112〜384） -->
+  <rect class="csf" x="112" y="101" width="272" height="50"/>
+  <path class="brain" d="M112 151 L330 151 C338 151 340 191 350 191 C360 191 362 151 370 151 L384 151 L384 268 L112 268 Z"/>
+  <path class="web" d="M118 102 L118 149 M210 102 L210 149 M262 112 L262 149"/>
+  <rect class="bone" x="112" y="48" width="272" height="36"/>
+  <path class="dura" d="M112 84 L124 84 Q162 120 200 84 L384 84 L384 96 L200 96 Q162 132 124 96 L112 96 Z"/>
+  <path class="arach" d="M112 98 L124 98 Q162 134 200 98 L214 98 Q259 121 304 98 L384 98 L384 101 L304 101 Q259 124 214 101 L200 101 Q162 137 124 101 L112 101 Z"/>
+  <path class="pia" d="M112 151 L330 151 C338 151 340 191 350 191 C360 191 362 151 370 151 L384 151"/>
+
+  <!-- 出血（斜線） -->
+  <path class="blood" fill="url(#hb)" d="M124 84 Q162 120 200 84 Z"/>
+  <path class="blood" fill="url(#hb)" d="M214 97 Q259 119 304 97 Z"/>
+  <path class="blood" fill="url(#hb)" d="M320 102 L384 102 L384 150 L370 150 C362 150 360 189 350 189 C340 189 338 150 330 150 L318 150 C310 136 324 118 320 102 Z"/>
+  <path class="blood" fill="url(#hb)" d="M168 206 C176 196 202 198 212 208 C220 218 214 232 198 234 C182 236 162 228 164 218 C165 213 166 209 168 206 Z"/>
+
+  <!-- 番号 -->
+  <text class="lab" x="162" y="40" text-anchor="middle">①</text>
+  <text class="lab" x="259" y="40" text-anchor="middle">②</text>
+  <text class="lab" x="352" y="40" text-anchor="middle">③</text>
+  <path class="lead" d="M162 44 L162 92 M259 44 L259 101 M352 44 L352 126"/>
+  <text class="lab" x="226" y="226">④</text>
+
+  <!-- 層の名前 -->
+  <text class="it" x="16" y="71">頭蓋骨</text>
+  <path class="lead" d="M64 66 L112 66"/>
+  <text class="it" x="16" y="95">硬膜</text>
+  <path class="lead" d="M50 90 L112 90"/>
+  <text class="it" x="16" y="118">くも膜</text>
+  <path class="lead" d="M64 113 L112 100"/>
+  <text class="sm" x="16" y="140">くも膜下腔</text>
+  <text class="sm" x="16" y="158">（髄液）</text>
+  <path class="lead" d="M90 135 L112 128"/>
+  <text class="it" x="16" y="186">軟膜</text>
+  <path class="lead" d="M50 181 L112 152"/>
+  <text class="it" x="16" y="228">脳</text>
+  <path class="lead" d="M36 223 L112 223"/>
+
+  <!-- 凡例 -->
+  <text class="sm" x="16" y="292">斜線：血がたまったところ</text>
+  <text class="it" x="16" y="318">① 硬膜外血腫：頭蓋骨と硬膜の間</text>
+  <text class="it" x="16" y="342">② 硬膜下血腫：硬膜とくも膜の間</text>
+  <text class="sm" x="40" y="361">（急性・慢性とも）</text>
+  <text class="it" x="16" y="386">③ くも膜下出血：くも膜下腔（脳の周り）</text>
+  <text class="it" x="16" y="410">④ 脳出血：脳の中</text>
+  <text class="sm" x="16" y="440">中枢神経である脳と脊髄は、髄液に浮かんだ状態にある。</text>
+</svg>

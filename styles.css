@@ -850,8 +850,9 @@ body[data-mode="exam"]{ --t-2:200ms; --shift:0px; } /* 模考降噪: 更快 + �
 @keyframes navLeaveFwd{ from{opacity:1;transform:none} to{opacity:0;transform:translateX(calc(-.6 * var(--shift)))} }
 @keyframes navLeaveBack{ from{opacity:1;transform:none} to{opacity:0;transform:translateX(calc(.6 * var(--shift)))} }
 /* qbody 帧内题切换 (局部内容, 比导航更轻更快; 仅 goNext/goPrev, 答题/揭示就地不触发) */
-.rbody.qstep-next{ animation:qStepN var(--q-dur) var(--ease) both; }
-.rbody.qstep-prev{ animation:qStepP var(--q-dur) var(--ease) both; }
+/* 填充は backwards だけ（終わった後まで効かせない）：both だと終了後も動画が「効いたまま」で、.rbody が fixed の子孫の包含块になり、第二題から固定の判定行（.rx-vb-fixed）が頁と一緒に流れて見えなくなった（4.3.3.1 F-1：S8 模拟器冒烟・top＝−329）。終わりの帧は transform:none なので見た目は同じ */
+.rbody.qstep-next{ animation:qStepN var(--q-dur) var(--ease) backwards; }
+.rbody.qstep-prev{ animation:qStepP var(--q-dur) var(--ease) backwards; }
 @keyframes qStepN{ from{transform:translateX(var(--shift))} to{transform:none} }
 @keyframes qStepP{ from{transform:translateX(calc(-1 * var(--shift)))} to{transform:none} }
 /* 模考は --shift:0 で自動的に純フェード(横滑ゼロ) → qStepExam 特例は不要に */
