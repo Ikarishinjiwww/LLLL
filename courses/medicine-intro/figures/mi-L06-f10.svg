@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 338" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">細菌とウイルスの大きさ（同じ縮尺の模式図）</title>
+  <desc id="d">同じ縮尺で描くと、細菌（1〜5μm程度）は一つの細胞として見え、ウイルス（10〜400nm程度）はそれよりずっと小さな粒である。1μmは1000nm。100nmと400nmのウイルスを例として、同じ縮尺で示している。細菌は普通の顕微鏡で見えるが、ウイルスは電子顕微鏡でないと見えない。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .hb{fill:currentColor;font-size:22px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <text class="lab" x="10" y="22">同じ縮尺で並べると</text>
+  <text class="h" x="10" y="52">細菌（1〜5μm程度）</text>
+  <rect class="fill1" x="20" y="64" width="280" height="72" rx="36" style="stroke-width:3"/>
+  <rect class="faint" x="27" y="71" width="266" height="58" rx="29"/>
+  <circle cx="70" cy="92" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="110" cy="112" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="150" cy="90" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="196" cy="108" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="240" cy="94" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="262" cy="116" r="2.4" fill="currentColor" fill-opacity=".4"/>
+  <text class="h" x="10" y="176">ウイルス（10〜400nm程度）</text>
+  <circle class="fill2" cx="30" cy="200" r="7"/>
+  <circle class="fill2" cx="54" cy="200" r="7"/>
+  <circle class="fill2" cx="78" cy="200" r="7"/>
+  <text class="sm" x="10" y="240">図のウイルスは100nm</text>
+  <circle class="boxd" cx="150" cy="202" r="28"/>
+  <text class="sm" x="188" y="207">大きいもので400nm</text>
+  <path class="arr" d="M20 262 L160 262 M20 255 L20 269 M160 255 L160 269"/>
+  <text class="lab" x="170" y="267">1μm（＝1000nm）</text>
+  <text class="lab" x="10" y="302">細菌：普通の顕微鏡で見える</text>
+  <text class="lab" x="10" y="326">ウイルス：電子顕微鏡でないと見えない</text>
+</svg>

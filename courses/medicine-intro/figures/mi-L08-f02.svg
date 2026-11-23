@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">体温の帯（模式図）</title>
+  <desc id="d">体温の帯の図。目盛りは29から44℃まで。36〜37℃が正常体温、36〜41℃は調節機能正常と示されている。35℃より下の側と、42℃より上の側は、外向きの矢印とともに中枢機能障害と示されている。目盛りの右端の上に、右向きの矢印と「死」がある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="thin" d="M8 92 L392 92 M8 124 L392 124"/>
+  <path class="thin" d="M142 46 L142 160 M194 46 L194 92 M294 92 L294 160"/>
+  <text class="sm" x="168.0" y="38.0" text-anchor="middle">正常体温</text>
+  <path class="arr" marker-start="url(#ahs)" marker-end="url(#ah)" d="M145 66 L191 66"/>
+  <text class="sm" x="26.0" y="113.0" text-anchor="middle">29</text>
+  <text class="sm" x="50.0" y="113.0" text-anchor="middle">30</text>
+  <text class="sm" x="102.0" y="113.0" text-anchor="middle">34</text>
+  <text class="sm" x="126.0" y="113.0" text-anchor="middle">35</text>
+  <text class="sm" x="158.0" y="113.0" text-anchor="middle">36</text>
+  <text class="sm" x="182.0" y="113.0" text-anchor="middle">37</text>
+  <text class="sm" x="206.0" y="113.0" text-anchor="middle">38</text>
+  <text class="sm" x="230.0" y="113.0" text-anchor="middle">39</text>
+  <text class="sm" x="254.0" y="113.0" text-anchor="middle">40</text>
+  <text class="sm" x="278.0" y="113.0" text-anchor="middle">41</text>
+  <text class="sm" x="310.0" y="113.0" text-anchor="middle">42</text>
+  <text class="sm" x="334.0" y="113.0" text-anchor="middle">43</text>
+  <text class="sm" x="358.0" y="113.0" text-anchor="middle">44</text>
+  <text class="sm" x="382.0" y="113.0" text-anchor="middle">℃</text>
+  <path class="fill3" d="M352 78 L366 78 L366 80 L373 76 L366 72 L366 74 L352 74 Z"/>
+  <text class="sm" x="377.0" y="81.0">死</text>
+  <path class="arr" marker-start="url(#ahs)" marker-end="url(#ah)" d="M11 136 L139 136"/>
+  <text class="sm" x="75.0" y="156.0" text-anchor="middle">中枢機能障害</text>
+  <path class="thin" d="M144 136 L152 130 L152 133.5 L284 133.5 L284 130 L292 136 L284 142 L284 138.5 L152 138.5 L152 142 Z"/>
+  <text class="sm" x="218.0" y="156.0" text-anchor="middle">調節機能正常</text>
+  <path class="arr" marker-start="url(#ahs)" marker-end="url(#ah)" d="M297 136 L389 136"/>
+  <text class="sm" x="343.0" y="156.0" text-anchor="middle">中枢機能障害</text>
+</svg>

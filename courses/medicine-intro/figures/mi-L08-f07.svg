@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 592" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">心臓のしくみと不整脈（模式図）</title>
+  <desc id="d">2つの心臓を上下に並べた図。上の心臓には「正常な心臓」とあり、洞結節から房室結節へ、そこから心室へと電気信号が流れる道筋を実線の矢印で示す。下の心臓には「異常な電気信号で脈が乱れる」とあり、心房の中を回る矢印が描かれている。矢印の見本に「電気信号の流れ」とある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="arr" marker-end="url(#ah)" d="M246 26 L286 26"/>
+  <text class="sm" x="292.0" y="31.0">電気信号の流れ</text>
+  <g transform="translate(36 0)">
+  <path class="thin" d="M148 46 L148 68 M164 46 L164 68 M180 44 C204 34 218 50 206 68"/>
+  <path class="body" d="M110 68 C80 116 88 186 138 228 C160 244 184 240 216 208 C246 176 242 104 208 68 C184 48 134 48 110 68 Z"/>
+  <path class="faint" d="M162 104 L166 226"/>
+  <ellipse class="fill3" cx="130" cy="84" rx="9" ry="6"/>
+  <circle class="fill3" cx="162" cy="128" r="6"/>
+  <path class="line" marker-end="url(#ah)" d="M136 90 L157 120"/>
+  <path class="line" d="M162 135 L166 212"/>
+  <path class="line" marker-end="url(#ah)" d="M166 212 C148 216 128 204 118 184"/>
+  <path class="line" marker-end="url(#ah)" d="M166 212 C190 210 212 190 220 160"/>
+  <text class="sm" x="8.0" y="80.0">洞結節</text>
+  <path class="lead" d="M52 76 L120 82"/>
+  <text class="sm" x="8.0" y="142.0">房室結節</text>
+  <path class="lead" d="M66 138 L155 130"/>
+  <rect class="box" x="110" y="252" width="120" height="30" rx="4"/>
+  <text class="lab" x="170.0" y="273.0" text-anchor="middle">正常な心臓</text>
+  <path class="thin" d="M148 312 L148 334 M164 312 L164 334 M180 310 C204 300 218 316 206 334"/>
+  <path class="body" d="M110 334 C80 382 88 452 138 494 C160 510 184 506 216 474 C246 442 242 370 208 334 C184 314 134 314 110 334 Z"/>
+  <path class="faint" d="M162 370 L166 492"/>
+  <path class="arr" marker-end="url(#ah)" d="M124 362 A10 10 0 1 1 142 369"/>
+  <path class="arr" marker-end="url(#ah)" d="M174 358 A10 10 0 1 1 192 365"/>
+  <rect class="box" x="72" y="518" width="196" height="30" rx="4"/>
+  <text class="sm" x="170.0" y="539.0" text-anchor="middle">異常な電気信号で脈が乱れる</text>
+  </g>
+</svg>

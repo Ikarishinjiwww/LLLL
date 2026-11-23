@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 368" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">眼球の断面（模式図）</title>
+  <desc id="d">この図は、眼圧が目の中から外へ向かってかかる圧力であることを示す。眼圧が高くなると、視神経が傷むことがある。眼球の断面の図で、結膜（けつまく）、強膜（きょうまく）、網膜（もうまく）、黄斑（おうはん）、視神経（ししんけい）、硝子体（しょうしたい）、水晶体（すいしょうたい）、虹彩（こうさい）、角膜（かくまく）が示されている。中央の眼圧から外向きに8本の矢印が出ている。視神経が眼球から出るところに×印がある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="line" d="M318 196 L392 206 M318 228 L392 236"/>
+  <ellipse class="body" cx="206" cy="176" rx="120" ry="112"/>
+  <ellipse class="faint" cx="206" cy="176" rx="110" ry="102"/>
+  <path class="line" d="M100 112 C70 128 62 160 64 176 C62 196 70 226 100 240"/>
+  <path class="thin" d="M96 108 C110 74 140 56 172 50 L172 58 C146 64 122 80 108 110"/>
+  <ellipse class="fill1" cx="104" cy="176" rx="12" ry="30"/>
+  <path class="thick" d="M96 128 C104 132 108 140 104 146 M96 224 C104 220 108 212 104 206"/>
+  <text class="ttl" x="206.0" y="184.0" text-anchor="middle">眼圧</text>
+  <path class="fill2" d="M188.2 146.0 L176.3 130.3 L179.1 128.2 L168.1 125.2 L167.9 136.6 L170.7 134.5 L182.6 150.2 Z"/>
+  <path class="fill2" d="M227.0 148.4 L237.2 131.8 L240.2 133.6 L239.0 122.3 L228.3 126.3 L231.3 128.1 L221.0 144.7 Z"/>
+  <path class="fill2" d="M173.3 161.1 L153.6 154.4 L154.8 151.1 L144.0 154.8 L150.3 164.3 L151.4 161.0 L171.0 167.7 Z"/>
+  <path class="fill2" d="M241.0 167.7 L260.6 161.0 L261.7 164.3 L268.0 154.8 L257.2 151.1 L258.4 154.4 L238.7 161.1 Z"/>
+  <path class="fill2" d="M171.0 184.3 L151.4 191.0 L150.3 187.7 L144.0 197.2 L154.8 200.9 L153.6 197.6 L173.3 190.9 Z"/>
+  <path class="fill2" d="M237.2 193.6 L256.2 201.8 L254.8 205.0 L265.8 202.2 L260.4 192.2 L259.0 195.4 L240.0 187.2 Z"/>
+  <path class="fill2" d="M187.7 205.3 L179.0 222.6 L175.9 221.0 L178.1 232.2 L188.4 227.3 L185.3 225.7 L193.9 208.4 Z"/>
+  <path class="fill2" d="M218.1 208.4 L226.7 225.7 L223.6 227.3 L233.9 232.2 L236.1 221.0 L233.0 222.6 L224.3 205.3 Z"/>
+  <path class="cross" d="M306 196 L328 222 M328 196 L306 222"/>
+  <text class="sm" x="150.0" y="32.0" text-anchor="middle">結膜</text>
+  <path class="lead" d="M150 36 L156 54"/>
+  <text class="sm" x="250.0" y="40.0" text-anchor="middle">強膜</text>
+  <path class="lead" d="M250 44 L246 66"/>
+  <text class="sm" x="356.0" y="72.0" text-anchor="middle">網膜</text>
+  <path class="lead" d="M350 78 L308 120"/>
+  <text class="sm" x="366.0" y="124.0" text-anchor="middle">黄斑</text>
+  <path class="lead" d="M356 130 L318 186"/>
+  <text class="sm" x="350.0" y="284.0" text-anchor="middle">視神経</text>
+  <path class="lead" d="M350 270 L366 226"/>
+  <text class="sm" x="232.0" y="330.0" text-anchor="middle">硝子体</text>
+  <path class="lead" d="M228 316 L214 248"/>
+  <text class="sm" x="40.0" y="318.0" text-anchor="middle">水晶体</text>
+  <path class="lead" d="M52 304 L104 196"/>
+  <text class="sm" x="36.0" y="270.0" text-anchor="middle">虹彩</text>
+  <path class="lead" d="M48 258 L98 224"/>
+  <text class="sm" x="36.0" y="104.0" text-anchor="middle">角膜</text>
+  <path class="lead" d="M44 110 L68 150"/>
+</svg>

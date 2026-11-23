@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 654" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">腰椎と頸椎の図（模式図）</title>
+  <desc id="d">この図は、背骨の椎間板や骨、靱帯（じんたい）が変化すると、その近くの神経が押されることを示す。押された神経の先に、しびれや痛みが出る。二つの図がある。腰椎拡大図は変化の前と後を並べる。前の図には脊柱管、馬尾神経、椎間板、後縦靱帯、黄色靱帯が示されている。後の図には馬尾神経、椎間板の突出、靱帯の肥厚、骨・関節の変形、脊椎骨のずれが示されている。頸椎横断図では、椎間板変性により生じた骨の出っ張り（骨棘）が神経根を圧迫している（圧迫された神経根）。図の下に「神経根症」とある。頸椎横断図には椎間板、脊髄、神経根、棘突起も示されている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="h" x="200.0" y="22.0" text-anchor="middle">腰椎拡大図</text>
+  <text class="sm" x="316.0" y="44.0" text-anchor="middle">馬尾神経</text>
+  <path class="lead" d="M316 48 L308 100"/>
+  <text class="sm" x="222.0" y="66.0">椎間板の突出</text>
+  <path class="lead" d="M262 70 L292 138"/>
+  <text class="sm" x="394.0" y="66.0" text-anchor="end">靱帯の肥厚</text>
+  <path class="lead" d="M360 70 L320 134"/>
+  <g transform="translate(0 30)">
+  <rect class="fill1" x="62" y="52" width="46" height="50" rx="5"/>
+  <rect class="body" x="144" y="58" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="62" y="112" width="46" height="50" rx="5"/>
+  <rect class="body" x="144" y="118" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="62" y="172" width="46" height="50" rx="5"/>
+  <rect class="body" x="144" y="178" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="62" y="232" width="46" height="50" rx="5"/>
+  <rect class="body" x="144" y="238" width="28" height="38" rx="8"/>
+  <rect class="fill2" x="62" y="102" width="46" height="10"/>
+  <rect class="fill2" x="62" y="162" width="46" height="10"/>
+  <rect class="fill2" x="62" y="222" width="46" height="10"/>
+  <path class="thin" d="M108 50 L108 282"/>
+  <rect class="fill3" x="108" y="50" width="4" height="232"/>
+  <path class="thin" d="M140 50 L140 282"/>
+  <path class="faint" d="M118 50 L118 282"/>
+  <path class="faint" d="M124 50 L124 282"/>
+  <path class="faint" d="M130 50 L130 282"/>
+  <rect class="fill3" x="140" y="64" width="5" height="22"/>
+  <rect class="fill3" x="140" y="124" width="5" height="22"/>
+  <rect class="fill3" x="140" y="184" width="5" height="22"/>
+  <rect class="fill3" x="140" y="244" width="5" height="22"/>
+  <text class="sm" x="121.0" y="44.0" text-anchor="middle">脊柱管</text>
+  <path class="lead" d="M121 48 L121 62"/>
+  <text class="sm" x="4.0" y="84.0">馬尾</text>
+  <text class="sm" x="4.0" y="100.0">神経</text>
+  <path class="lead" d="M34 90 L122 90"/>
+  <text class="sm" x="4.0" y="172.0">椎間板</text>
+  <path class="lead" d="M48 168 L82 166"/>
+  <text class="sm" x="4.0" y="244.0">後縦</text>
+  <text class="sm" x="4.0" y="260.0">靱帯</text>
+  <path class="lead" d="M34 250 L110 250"/>
+  <text class="sm" x="142.0" y="304.0" text-anchor="middle">黄色靱帯</text>
+  <path class="lead" d="M142 290 L142 268"/>
+  <path class="fill2" d="M184.0 166.0 L200.0 166.0 L200.0 172.0 L212.0 160.0 L200.0 148.0 L200.0 154.0 L184.0 154.0 Z"/>
+  <rect class="fill1" x="238" y="52" width="46" height="50" rx="5"/>
+  <rect class="body" x="320" y="58" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="238" y="112" width="46" height="50" rx="5"/>
+  <rect class="body" x="320" y="118" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="246" y="172" width="46" height="50" rx="5"/>
+  <rect class="body" x="328" y="178" width="28" height="38" rx="8"/>
+  <rect class="fill1" x="246" y="232" width="46" height="50" rx="5"/>
+  <rect class="body" x="328" y="238" width="28" height="38" rx="8"/>
+  <rect class="fill2" x="238" y="102" width="46" height="10"/>
+  <rect class="fill2" x="246" y="162" width="46" height="10"/>
+  <rect class="fill2" x="246" y="222" width="46" height="10"/>
+  <path class="fill2" d="M284 100 C300 102 300 114 284 114 Z"/>
+  <path class="thin" d="M286 50 L286 104 C302 106 302 116 288 118 L294 282"/>
+  <path class="thin" d="M316 50 L316 98 C306 104 306 120 316 126 L324 282"/>
+  <path class="faint" d="M300 50 L300 100 C302 112 304 120 304 140 L308 282"/>
+  <path class="faint" d="M304 50 L304 100 C306 112 308 120 308 140 L312 282"/>
+  <path class="faint" d="M308 50 L308 100 C310 112 312 120 312 140 L316 282"/>
+  <ellipse class="fill3" cx="318" cy="108" rx="8" ry="12"/>
+  <path class="fill2" d="M328 158 C338 150 348 160 342 170 C336 178 326 172 328 158 Z"/>
+  <text class="sm" x="394.0" y="320.0" text-anchor="end">骨・関節の変形</text>
+  <path class="lead" d="M350 306 L334 172"/>
+  <text class="sm" x="222.0" y="304.0">脊椎骨のずれ</text>
+  <path class="lead" d="M244 290 L264 200 M262 290 L270 258"/>
+  <path class="faint" d="M0 336 L400 336"/>
+  <text class="h" x="200.0" y="360.0" text-anchor="middle">頸椎横断図</text>
+  <ellipse class="body" cx="236" cy="414" rx="56" ry="30"/>
+  <ellipse class="fill1" cx="236" cy="414" rx="38" ry="18"/>
+  <text class="sm" x="236.0" y="419.0" text-anchor="middle">椎間板</text>
+  <path class="line" d="M170 432 C162 470 206 500 226 512 L218 556 L254 556 L246 512 C266 500 310 470 302 432"/>
+  <path class="line" d="M180 420 L136 412 L130 436 L174 446 M292 420 L336 412 L342 436 L298 446"/>
+  <circle class="thin" cx="156" cy="426" r="7"/><circle class="thin" cx="316" cy="426" r="7"/>
+  <ellipse class="fill1" cx="150" cy="462" rx="20" ry="11"/><ellipse class="fill1" cx="322" cy="462" rx="20" ry="11"/>
+  <ellipse class="fill2" cx="240" cy="466" rx="24" ry="16"/>
+  <text class="sm" x="240.0" y="471.0" text-anchor="middle">脊髄</text>
+  <path class="thin" d="M216 462 L184 452 L116 420 M216 468 L184 458 L116 426"/>
+  <path class="thin" d="M264 462 L296 450 L356 418 M264 468 L296 456 L356 424"/>
+  <path class="thick" d="M182 438 C186 444 184 450 178 452"/>
+  <ellipse class="fill3" cx="180" cy="455" rx="6" ry="4"/>
+  <text class="sm" x="8.0" y="384.0">椎間板変性により生じた</text>
+  <text class="sm" x="8.0" y="402.0">骨の出っ張り（骨棘）</text>
+  <path class="arr" marker-end="url(#ah)" d="M150.0 406.0 L180.0 446.0"/>
+  <text class="sm" x="60.0" y="434.0" text-anchor="end">神経根</text>
+  <path class="lead" d="M62 430 L116 424"/>
+  <text class="sm" x="8.0" y="498.0">圧迫された</text>
+  <text class="sm" x="8.0" y="516.0">神経根</text>
+  <path class="lead" d="M78 500 L178 458"/>
+  <text class="sm" x="296.0" y="540.0">棘突起</text>
+  <path class="thin" marker-end="url(#ah)" d="M292.0 535.0 L240.0 532.0"/>
+  <text class="h" x="236.0" y="588.0" text-anchor="middle">神経根症</text>
+  </g>
+</svg>

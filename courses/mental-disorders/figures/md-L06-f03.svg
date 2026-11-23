@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 268" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">離脱症状の時間経過</title>
+  <desc id="d">断酒後の経過（時間）を横軸にとると、20時間前後に早期の小さな山、70時間前後に後期の大きな山がある。後期の山が振戦せん妄で、生命の危険がある。</desc>
+  <style>
+    .ax{fill:none;stroke:currentColor;stroke-width:1.4}
+    .tk{fill:none;stroke:currentColor;stroke-width:1.2}
+    .pk{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}
+    .c1{fill:currentColor;fill-opacity:.10;stroke:currentColor;stroke-width:2}
+    .c2{fill:currentColor;fill-opacity:.26;stroke:currentColor;stroke-width:2.6}
+    .ah{fill:currentColor;stroke:none}
+    .lab{fill:currentColor;font-size:15px;font-weight:600}
+    .it{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <path class="ax" d="M48 220 L48 38"/>
+  <polygon class="ah" points="48,30 43,40 53,40"/>
+  <text class="sm" x="56" y="34">症状の強さ</text>
+  <path class="ax" d="M48 220 L384 220"/>
+  <path class="tk" d="M48.0 220 L48.0 226 M122.7 220 L122.7 226 M197.3 220 L197.3 226 M272.0 220 L272.0 226 M346.7 220 L346.7 226"/>
+  <text class="sm" x="48.0" y="241" text-anchor="middle">0</text>
+  <text class="sm" x="122.7" y="241" text-anchor="middle">24</text>
+  <text class="sm" x="197.3" y="241" text-anchor="middle">48</text>
+  <text class="sm" x="272.0" y="241" text-anchor="middle">72</text>
+  <text class="sm" x="346.7" y="241" text-anchor="middle">96</text>
+  <text class="sm" x="216" y="262" text-anchor="middle">断酒後の経過（時間）</text>
+  <!-- 早期（小離脱）：頂点 20 時間前後 -->
+  <path class="c1" d="M48.0 220 L48.0 214.1 L54.2 210.5 L60.4 205.6 L66.7 199.1 L72.9 191.2 L79.1 182.2 L85.3 172.8 L91.6 163.9 L97.8 156.6 L104.0 151.7 L110.2 150.0 L116.4 151.7 L122.7 156.6 L128.9 163.9 L135.1 172.8 L141.3 182.2 L147.6 191.2 L153.8 199.1 L160.0 205.6 L166.2 210.5 L172.4 214.1 L178.7 216.5 L184.9 218.0 L191.1 218.9 L197.3 219.4 L203.6 219.7 L209.8 219.9 L216.0 219.9 L216.0 220 Z"/>
+  <path class="pk" d="M110.2 150 L110.2 220"/>
+  <text class="lab" x="116.2" y="118" text-anchor="middle">早期（小離脱）</text>
+  <text class="it" x="116.2" y="140" text-anchor="middle">20時間前後</text>
+  <!-- 後期（大離脱＝振戦せん妄）：頂点 70 時間前後 -->
+  <path class="c2" d="M128.9 220 L128.9 217.9 L135.1 216.9 L141.3 215.5 L147.6 213.7 L153.8 211.2 L160.0 208.0 L166.2 204.0 L172.4 198.9 L178.7 192.7 L184.9 185.3 L191.1 176.6 L197.3 166.8 L203.6 155.9 L209.8 144.1 L216.0 131.7 L222.2 119.1 L228.4 106.7 L234.7 95.1 L240.9 84.7 L247.1 76.0 L253.3 69.4 L259.6 65.4 L265.8 64.0 L272.0 65.4 L278.2 69.4 L284.4 76.0 L290.7 84.7 L296.9 95.1 L303.1 106.7 L309.3 119.1 L315.6 131.7 L321.8 144.1 L328.0 155.9 L334.2 166.8 L340.4 176.6 L346.7 185.3 L352.9 192.7 L359.1 198.9 L365.3 204.0 L371.6 208.0 L377.8 211.2 L384.0 213.7 L384.0 220 Z"/>
+  <path class="pk" d="M265.8 64 L265.8 220"/>
+  <text class="lab" x="265.8" y="34" text-anchor="middle">後期（大離脱＝振戦せん妄）</text>
+  <text class="it" x="265.8" y="56" text-anchor="middle">70時間前後</text>
+  <text class="lab" x="313.8" y="114">生命の危険</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 456" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">大動脈瘤と、大動脈の壁が裂ける様子（模式図）</title>
+  <desc id="d">この図は、大動脈のこぶの3つの形と、大動脈の壁が裂けていく様子を示す。上の段には、真性大動脈瘤、仮性大動脈瘤、解離性大動脈瘤（大動脈解離）の3つを並べる。真性大動脈瘤は、壁そのものがこぶのようにふくらんだもので、仮性大動脈瘤は、壁が破れて、壁の外側に血液で満たされた空間ができたものである。下の段は、心臓から出て弓のように曲がる大動脈の、曲がった部分を拡大したものである。右の拡大図では、曲がった部分の壁の内側に裂け目ができている。血液が裂け目から壁の中に入り、壁の中ともとの通り道の両方を下へ流れる様子を矢印で示す。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="line" d="M48 30 L48 190 M44 30 L44 190"/>
+  <path class="line" d="M84 30 L84 70 C116 80 116 140 84 150 L84 190 M88 30 L88 68 C122 80 122 140 88 152 L88 190"/>
+  <path class="fill1" d="M48 30 L84 30 L84 70 C116 80 116 140 84 150 L84 190 L48 190 Z"/>
+  <text class="sm" x="66.0" y="216.0" text-anchor="middle">真性大動脈瘤</text>
+  <path class="line" d="M181 30 L181 190 M177 30 L177 190"/>
+  <path class="fill1" d="M181 30 L217 30 L217 190 L181 190 Z"/>
+  <path class="line" d="M217 30 L217 98 M221 30 L221 98 M217 132 L217 190 M221 132 L221 190"/>
+  <path class="thin" d="M221 98 C262 86 262 144 221 132"/>
+  <path class="fill1" d="M221 98 C262 86 262 144 221 132 Z"/>
+  <text class="sm" x="200.0" y="216.0" text-anchor="middle">仮性大動脈瘤</text>
+  <path class="line" d="M316 30 L316 66 C286 78 286 146 316 156 L316 190 M352 30 L352 66 C386 78 386 146 352 156 L352 190"/>
+  <path class="fill1" d="M316 66 C286 78 286 146 316 156 L352 156 C386 146 386 78 352 66 Z"/>
+  <path class="line" d="M322 30 L322 190 M346 30 L346 190"/>
+  <path class="fill2" d="M322 30 L346 30 L346 190 L322 190 Z"/>
+  <text class="sm" x="334.0" y="216.0" text-anchor="middle">解離性大動脈瘤</text>
+  <text class="sm" x="334.0" y="234.0" text-anchor="middle">（大動脈解離）</text>
+  <path class="faint" d="M0 248 L400 248"/>
+  <circle class="body" cx="50" cy="270" r="13"/>
+  <path class="body" d="M38 286 L62 286 C84 290 92 300 92 320 L90 410 L10 410 L8 320 C8 300 16 290 38 286 Z"/>
+  <path class="thick" d="M44 352 C40 330 42 306 52 302 C62 298 66 310 62 330 L60 380"/>
+  <ellipse class="fill3" cx="48" cy="350" rx="10" ry="12"/>
+  <rect class="thin" x="50" y="296" width="16" height="16"/>
+  <path class="arr" d="M66 300 C86 278 104 274 122 280" marker-end="url(#ah)"/>
+  <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(0 0)" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="34"/>
+  <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(150 0)" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="34"/>
+  <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="24"/>
+  <path class="arr" d="M196 330 L193 372" marker-end="url(#ah)"/>
+  <path class="fill3" d="M236.0 354.0 L252.0 354.0 L252.0 358.0 L262.0 350.0 L252.0 342.0 L252.0 346.0 L236.0 346.0 Z"/>
+  <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(146 4)" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="16"/>
+  <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(157 -6)" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="10"/>
+  <path class="thin" d="M328 286 L332 280 L336 287 L340 281"/>
+  <path class="arr" d="M300 294 C316 288 326 284 332 286" marker-end="url(#ah)"/>
+  <path class="arr" d="M356 300 C362 320 362 350 358 380" marker-end="url(#ah)"/>
+  <path class="arr" d="M342 330 L339 372" marker-end="url(#ah)"/>
+</svg>

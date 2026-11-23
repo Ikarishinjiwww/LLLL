@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">腰に針を刺して髄液をとる図（模式図）</title>
+  <desc id="d">腰に針を刺して髄液をとる図。右は頭から腰までを横から見た図で、脳、脳室、脊髄、髄液腔が示され、針は腰部の髄液腔に刺さっている。脊髄は針の位置までは来ていない。左下の拡大図では、皮膚を通った針の先が、脊髄の端より下の脳脊髄液（髄液）に入っている。左上の、膝を抱えて丸くなった人の腰のあたりに「この辺りに刺す」とある。図には「腰部の髄液腔を刺せば、脊髄を傷つけることはない。」と書かれている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <g transform="translate(-226 -226)">
+  <circle class="body" cx="332" cy="250" r="16"/>
+  <path class="body" d="M318 262 C296 280 292 314 306 328 C330 340 366 334 384 318 C390 302 380 288 364 284 C354 268 342 262 330 264 Z"/>
+  <path class="thick" d="M322 262 C304 280 300 308 310 324"/>
+  <path class="line" d="M340 276 L372 296"/>
+  <rect class="box" x="230" y="350" width="152" height="26"/>
+  <text class="sm" x="306.0" y="368.0" text-anchor="middle">この辺りに刺す</text>
+  <path class="lead" d="M290 350 L306 324"/>
+  </g>
+  <path class="faint" d="M70 246 L84 104 M150 246 L92 104"/>
+  <g transform="translate(-180 190)">
+  <circle class="thin" cx="290" cy="112" r="70"/>
+  <clipPath id="c3"><circle cx="290" cy="112" r="69"/></clipPath>
+  <g clip-path="url(#c3)">
+  <path class="fill3" d="M222 40 L232 40 L232 190 L222 190 Z"/>
+  <rect class="thin" x="240" y="50" width="30" height="44" rx="4"/>
+  <rect class="thin" x="312" y="50" width="30" height="44" rx="4"/>
+  <rect class="thin" x="240" y="104" width="30" height="44" rx="4"/>
+  <rect class="thin" x="312" y="104" width="30" height="44" rx="4"/>
+  <rect class="thin" x="240" y="156" width="30" height="44" rx="4"/>
+  <rect class="thin" x="312" y="156" width="30" height="44" rx="4"/>
+  <path class="fill1" d="M274 40 L308 40 L308 190 L274 190 Z"/>
+  <path class="fill2" d="M276 40 L306 40 L300 88 L291 110 L282 88 Z"/>
+  </g>
+  <path class="thick" d="M214 138 L292 133"/>
+  <rect class="box" x="204" y="10" width="42" height="24"/>
+  <text class="sm" x="225.0" y="27.0" text-anchor="middle">皮膚</text>
+  <path class="lead" d="M225 34 L227 62"/>
+  <rect class="box" x="268" y="10" width="42" height="24"/>
+  <text class="sm" x="289.0" y="27.0" text-anchor="middle">脊髄</text>
+  <path class="lead" d="M289 34 L291 70"/>
+  <rect class="box" x="248" y="192" width="74" height="24"/>
+  <text class="sm" x="285.0" y="209.0" text-anchor="middle">脳脊髄液</text>
+  <path class="lead" d="M285 192 L291 160"/>
+  </g>
+  <g transform="translate(176 0)">
+  <path class="body" d="M47 105 C40 40 140 0 150 70 C156 105 146 128 136 140 C150 170 156 230 146 300 C140 340 170 370 166 410 L150 420 L70 420 C60 330 58 250 66 170 C50 160 44 140 50 128 Z"/>
+  <ellipse class="fill2" cx="100" cy="70" rx="42" ry="40"/>
+  <ellipse class="thin" cx="102" cy="74" rx="22" ry="11"/>
+  <text class="sm" x="100.0" y="48.0" text-anchor="middle">脳</text>
+  <text class="sm" x="102.0" y="79.0" text-anchor="middle">脳室</text>
+  <path class="fill2" d="M104 108 L136 108 L138 300 L142 405 L118 405 L112 300 Z"/>
+  <path class="fill1" d="M113 108 L127 108 L127 318 L120 334 L113 318 Z"/>
+  <text class="sm" x="98.0" y="210.0" text-anchor="end">脊髄</text>
+  <path class="lead" d="M100 205 L119 205"/>
+  <text class="sm" x="98.0" y="368.0" text-anchor="end">髄液腔</text>
+  <path class="lead" d="M100 363 L120 363"/>
+  <path class="box" d="M126 382 L198 350 L203 361 L131 390 Z"/>
+  <ellipse class="fill1" cx="210" cy="378" rx="5" ry="8"/>
+  <ellipse class="fill1" cx="214" cy="402" rx="5" ry="8"/>
+  </g>
+  <text class="lab" x="8.0" y="444.0">腰部の髄液腔を刺せば、脊髄を</text>
+  <text class="lab" x="8.0" y="466.0">傷つけることはない。</text>
+</svg>

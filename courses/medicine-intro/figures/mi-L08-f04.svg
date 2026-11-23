@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 396" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">お腹の痛い場所と主な病気（模式図）</title>
+  <desc id="d">お腹の痛い場所と主な病気の図。正面から見た人の腹部の7か所に印があり、それぞれに病名の箱がつながっている。左右は本人から見た向きで、本人の右側の病気は図の左側の箱にある。本人の右上は胆石、胆のう炎、尿管結石、腎盂炎など、みぞおちは胃炎、胃・十二指腸、膵炎、腹部の内臓痛などである。左上は膵炎、腎・尿管結石、腎盂炎など、へその周りは腸炎、腸閉塞などである。右下は虫垂炎、憩室炎、尿管結石など、左下は憩室炎、便秘、尿管結石などである。下腹部の中央は膀胱炎、婦人科疾患などである。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <rect class="fill2" x="60" y="6" width="280" height="28"/>
+  <text class="lab" x="200.0" y="26.0" text-anchor="middle">お腹の痛い場所と主な病気</text>
+  <circle class="body" cx="200" cy="72" r="22"/>
+  <circle class="dot" cx="192" cy="70" r="2"/><circle class="dot" cx="208" cy="70" r="2"/>
+  <path class="body" d="M190 94 L210 94 C238 98 248 112 248 140 L248 366 L152 366 L152 140 C152 112 162 98 190 94 Z"/>
+  <circle class="fill3" cx="176" cy="214" r="7"/>
+  <circle class="fill3" cx="200" cy="202" r="7"/>
+  <circle class="fill3" cx="224" cy="214" r="7"/>
+  <circle class="fill3" cx="200" cy="240" r="7"/>
+  <circle class="fill3" cx="176" cy="268" r="7"/>
+  <circle class="fill3" cx="224" cy="268" r="7"/>
+  <circle class="fill3" cx="200" cy="296" r="7"/>
+  <rect class="box" x="4" y="120" width="146" height="88" rx="6"/>
+  <text class="sm" x="12.0" y="142.0">・胆石</text>
+  <text class="sm" x="12.0" y="161.0">・胆のう炎</text>
+  <text class="sm" x="12.0" y="180.0">・尿管結石</text>
+  <text class="sm" x="12.0" y="199.0">・腎盂炎 など</text>
+  <path class="lead" d="M150 164.0 L176 214"/>
+  <rect class="box" x="4" y="222" width="146" height="69" rx="6"/>
+  <text class="sm" x="12.0" y="244.0">・虫垂炎</text>
+  <text class="sm" x="12.0" y="263.0">・憩室炎</text>
+  <text class="sm" x="12.0" y="282.0">・尿管結石 など</text>
+  <path class="lead" d="M150 256.5 L176 268"/>
+  <rect class="box" x="4" y="314" width="146" height="50" rx="6"/>
+  <text class="sm" x="12.0" y="336.0">・膀胱炎</text>
+  <text class="sm" x="12.0" y="355.0">・婦人科疾患 など</text>
+  <path class="lead" d="M150 339.0 L200 296"/>
+  <rect class="box" x="250" y="44" width="146" height="88" rx="6"/>
+  <text class="sm" x="258.0" y="66.0">・胃炎</text>
+  <text class="sm" x="258.0" y="85.0">・胃・十二指腸</text>
+  <text class="sm" x="258.0" y="104.0">・膵炎</text>
+  <text class="sm" x="258.0" y="123.0">・腹部の内臓痛 など</text>
+  <path class="lead" d="M250 88.0 L200 202"/>
+  <rect class="box" x="250" y="140" width="146" height="69" rx="6"/>
+  <text class="sm" x="258.0" y="162.0">・膵炎</text>
+  <text class="sm" x="258.0" y="181.0">・腎・尿管結石</text>
+  <text class="sm" x="258.0" y="200.0">・腎盂炎 など</text>
+  <path class="lead" d="M250 174.5 L224 214"/>
+  <rect class="box" x="250" y="222" width="146" height="50" rx="6"/>
+  <text class="sm" x="258.0" y="244.0">・腸炎</text>
+  <text class="sm" x="258.0" y="263.0">・腸閉塞 など</text>
+  <path class="lead" d="M250 247.0 L200 240"/>
+  <rect class="box" x="250" y="284" width="146" height="69" rx="6"/>
+  <text class="sm" x="258.0" y="306.0">・憩室炎</text>
+  <text class="sm" x="258.0" y="325.0">・便秘</text>
+  <text class="sm" x="258.0" y="344.0">・尿管結石 など</text>
+  <path class="lead" d="M250 318.5 L224 268"/>
+  <text class="sm" x="12.0" y="388.0">正面から見た図：図の左＝体の右側</text>
+</svg>

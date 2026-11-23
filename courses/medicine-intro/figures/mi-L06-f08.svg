@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">DNAからタンパク質ができるまで（模式図）</title>
+  <desc id="d">DNAの情報はRNAに写し取られる（転写）。リボソームがRNAの塩基を3つずつ読み、そのたびに運ばれてきたアミノ酸をつないでいく（翻訳）。つながったアミノ酸がタンパク質になる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .hb{fill:currentColor;font-size:22px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <text class="h" x="10" y="46">DNA</text>
+  <text class="h" x="10" y="154">RNA</text>
+  <text class="h" x="10" y="384">タンパク質</text>
+  <path class="thin" d="M104 28 L390 28 M104 54 L390 54"/>
+  <path class="faint" d="M112 28 L112 54"/>
+  <path class="faint" d="M126 28 L126 54"/>
+  <path class="faint" d="M140 28 L140 54"/>
+  <path class="faint" d="M154 28 L154 54"/>
+  <path class="faint" d="M168 28 L168 54"/>
+  <path class="faint" d="M182 28 L182 54"/>
+  <path class="faint" d="M196 28 L196 54"/>
+  <path class="faint" d="M210 28 L210 54"/>
+  <path class="faint" d="M224 28 L224 54"/>
+  <path class="faint" d="M238 28 L238 54"/>
+  <path class="faint" d="M252 28 L252 54"/>
+  <path class="faint" d="M266 28 L266 54"/>
+  <path class="faint" d="M280 28 L280 54"/>
+  <path class="faint" d="M294 28 L294 54"/>
+  <path class="faint" d="M308 28 L308 54"/>
+  <path class="faint" d="M322 28 L322 54"/>
+  <path class="faint" d="M336 28 L336 54"/>
+  <path class="faint" d="M350 28 L350 54"/>
+  <path class="faint" d="M364 28 L364 54"/>
+  <path class="faint" d="M378 28 L378 54"/>
+  <path class="arr" marker-end="url(#ah)" d="M30 62 L30 132"/>
+  <text class="h" x="42" y="104">転写</text>
+  <ellipse class="fill1" cx="236" cy="156" rx="52" ry="30"/>
+  <path class="thin" d="M104 150 L390 150"/>
+  <path class="thin" d="M110 150 L110 160"/>
+  <path class="thin" d="M124 150 L124 160"/>
+  <path class="thin" d="M138 150 L138 160"/>
+  <path class="thin" d="M152 150 L152 160"/>
+  <path class="thin" d="M166 150 L166 160"/>
+  <path class="thin" d="M180 150 L180 160"/>
+  <path class="thin" d="M194 150 L194 160"/>
+  <path class="thin" d="M208 150 L208 160"/>
+  <path class="thin" d="M222 150 L222 160"/>
+  <path class="thin" d="M236 150 L236 160"/>
+  <path class="thin" d="M250 150 L250 160"/>
+  <path class="thin" d="M264 150 L264 160"/>
+  <path class="thin" d="M278 150 L278 160"/>
+  <path class="thin" d="M292 150 L292 160"/>
+  <path class="thin" d="M306 150 L306 160"/>
+  <path class="thin" d="M320 150 L320 160"/>
+  <path class="thin" d="M334 150 L334 160"/>
+  <path class="thin" d="M348 150 L348 160"/>
+  <path class="thin" d="M362 150 L362 160"/>
+  <path class="thin" d="M376 150 L376 160"/>
+  <path class="thin" d="M190 141 L190 135 L226 135 L226 141"/>
+  <path class="thin" d="M232 141 L232 135 L268 135 L268 141"/>
+  <text class="sm" x="236" y="122" text-anchor="middle">塩基を3つずつ読む</text>
+  <text class="sm" x="296" y="204">リボソーム</text>
+  <path class="arr" marker-end="url(#ah)" d="M30 166 L30 360"/>
+  <text class="h" x="42" y="264">翻訳</text>
+  <path class="thin" d="M236 202 L212 222 L188 238 L164 250 L140 258"/>
+  <circle class="fill2" cx="236" cy="202" r="10"/>
+  <circle class="fill2" cx="212" cy="222" r="10"/>
+  <circle class="fill2" cx="188" cy="238" r="10"/>
+  <circle class="fill2" cx="164" cy="250" r="10"/>
+  <circle class="fill2" cx="140" cy="258" r="10"/>
+  <circle class="fill1" cx="330" cy="248" r="10"/>
+  <path class="arr" marker-end="url(#ah)" d="M318 240 L270 214"/>
+  <text class="sm" x="240" y="290">アミノ酸がつながる</text>
+  <path class="thin" d="M120 370 L142 358 L164 370 L186 384 L208 372 L230 358 L252 366 L274 380 L296 370 L318 356 L340 364 L362 378"/>
+  <circle class="fill2" cx="120" cy="370" r="9"/>
+  <circle class="fill2" cx="142" cy="358" r="9"/>
+  <circle class="fill2" cx="164" cy="370" r="9"/>
+  <circle class="fill2" cx="186" cy="384" r="9"/>
+  <circle class="fill2" cx="208" cy="372" r="9"/>
+  <circle class="fill2" cx="230" cy="358" r="9"/>
+  <circle class="fill2" cx="252" cy="366" r="9"/>
+  <circle class="fill2" cx="274" cy="380" r="9"/>
+  <circle class="fill2" cx="296" cy="370" r="9"/>
+  <circle class="fill2" cx="318" cy="356" r="9"/>
+  <circle class="fill2" cx="340" cy="364" r="9"/>
+  <circle class="fill2" cx="362" cy="378" r="9"/>
+</svg>

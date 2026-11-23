@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 382" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">知的障害の程度とてんかんの合併率（グラフ）</title>
+  <desc id="d">てんかんの合併率は、知的障害が軽度で11%、中等度で24%、重度で42%である。知的障害が重いほど、てんかんを合併しやすい。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">知的障害の程度とてんかんの合併率</text>
+  <path class="faint" d="M70 262 L384 262"/>
+  <text class="sm" x="62" y="267" text-anchor="end">0%</text>
+  <path class="faint" d="M70 222 L384 222"/>
+  <text class="sm" x="62" y="227" text-anchor="end">10%</text>
+  <path class="faint" d="M70 182 L384 182"/>
+  <text class="sm" x="62" y="187" text-anchor="end">20%</text>
+  <path class="faint" d="M70 142 L384 142"/>
+  <text class="sm" x="62" y="147" text-anchor="end">30%</text>
+  <path class="faint" d="M70 102 L384 102"/>
+  <text class="sm" x="62" y="107" text-anchor="end">40%</text>
+  <path class="faint" d="M70 62 L384 62"/>
+  <text class="sm" x="62" y="67" text-anchor="end">50%</text>
+  <path class="thin" d="M70 262 L384 262 M70 262 L70 56"/>
+  <rect class="fill1" x="100" y="218" width="64" height="44"/>
+  <text class="h" x="132" y="208" text-anchor="middle">11%</text>
+  <text class="lab" x="132" y="286" text-anchor="middle">軽度</text>
+  <rect class="fill2" x="196" y="166" width="64" height="96"/>
+  <text class="h" x="228" y="156" text-anchor="middle">24%</text>
+  <text class="lab" x="228" y="286" text-anchor="middle">中等度</text>
+  <rect class="fill3" x="292" y="94" width="64" height="168"/>
+  <text class="h" x="324" y="84" text-anchor="middle">42%</text>
+  <text class="lab" x="324" y="286" text-anchor="middle">重度</text>
+  <text class="sm" x="200" y="312" text-anchor="middle">知的障害の程度</text>
+  <text class="lab" x="200" y="344" text-anchor="middle">知的障害が重いほど、てんかんを合併しやすい</text>
+</svg>

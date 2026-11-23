@@ -22,10 +22,10 @@
   <text class="it" x="30" y="292">□ 集中力の低下</text>
   <text class="it" x="30" y="316">□ 死にたい気持ち（希死念慮）</text>
   <rect class="box" x="16" y="344" width="368" height="152" rx="8"/>
-  <text class="lab" x="30" y="368">診断に必要な条件（3つとも満たす）</text>
+  <text class="lab" x="30" y="368">診断に必要な条件（すべて満たす）</text>
   <text class="it" x="30" y="392">① 9つのうち5つ以上</text>
   <text class="it" x="30" y="414">② その中に核となる症状が少なくとも1つ</text>
   <text class="it" x="30" y="436">③ 同じ2週間の間にみられる</text>
   <text class="it" x="52" y="458">（症状の多くはほとんど毎日）</text>
-  <text class="sm" x="30" y="484">※このほか、苦痛や機能の障害があることも必要</text>
+  <text class="it" x="30" y="480">④ 苦痛や機能の障害がある</text>
 </svg>

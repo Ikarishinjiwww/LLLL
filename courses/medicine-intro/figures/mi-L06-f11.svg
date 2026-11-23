@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">病原性と抵抗力（模式図）</title>
+  <desc id="d">宿主（ヒト）の抵抗力と、病原微生物の病原性を天秤の両側に置いた図。ワクチン接種や体力をつけることで、抵抗力は高まる。抵抗力が落ちている人には、高齢者や乳幼児、がん・白血病・糖尿病の人がいる。感染症になるかどうかには、病原性と抵抗力の両方が関わる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .beam{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:19px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="30" text-anchor="middle">病原性と抵抗力</text>
+  <text class="h" x="90" y="72" text-anchor="middle">宿主の抵抗力</text>
+  <text class="h" x="310" y="72" text-anchor="middle">病原性</text>
+  <path class="beam" d="M60 100 L340 100"/>
+  <path class="fill2" d="M200 100 L182 146 L218 146 Z"/>
+  <path class="thin" d="M168 146 L232 146"/>
+  <path class="thin" d="M90 100 L62 140 M90 100 L118 140"/>
+  <path class="fill1" d="M56 140 L124 140 Q90 166 56 140 Z"/>
+  <path class="thin" d="M310 100 L282 140 M310 100 L338 140"/>
+  <path class="fill1" d="M276 140 L344 140 Q310 166 276 140 Z"/>
+  <circle class="fill2" cx="298" cy="132" r="6"/><circle class="fill2" cx="314" cy="130" r="6"/><circle class="fill2" cx="324" cy="134" r="5"/>
+  <text class="lab" x="90" y="196" text-anchor="middle">ワクチン接種・</text>
+  <text class="lab" x="90" y="218" text-anchor="middle">体力をつける</text>
+  <text class="lab" x="90" y="240" text-anchor="middle">→ 抵抗力が高まる</text>
+  <text class="lab" x="310" y="196" text-anchor="middle">病原微生物が</text>
+  <text class="lab" x="310" y="218" text-anchor="middle">病気を起こす力</text>
+  <rect class="boxd" x="40" y="264" width="320" height="92" rx="8"/>
+  <text class="h" x="200" y="290" text-anchor="middle">抵抗力が落ちている人</text>
+  <text class="lab" x="200" y="316" text-anchor="middle">高齢者・乳幼児</text>
+  <text class="lab" x="200" y="340" text-anchor="middle">がん・白血病・糖尿病の人</text>
+  <rect class="box" x="8" y="372" width="384" height="62" rx="8"/>
+  <text class="h" x="200" y="398" text-anchor="middle">感染症になるかどうかには、</text>
+  <text class="h" x="200" y="422" text-anchor="middle">病原性と抵抗力の両方が関わる</text>
+</svg>

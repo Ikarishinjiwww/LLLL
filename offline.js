@@ -45,13 +45,15 @@ function swSafeNow(){ // 画面の積み重ね（viewStack）が全部安全点�
   const st=(typeof viewStack!=='undefined' && viewStack.length)?viewStack:[];
   return SW_SAFE.test(SW.frame||'') && st.every(function(f){ return SW_SAFE.test((f&&f.key)||''); }); // いま知らされた画面と積み重ねの両方：registerFrame で知らせと積むのがどちらが先でも同じ（CR433-11）
 }
-function swOnFrame(key){ SW.frame=key; swPrompt(); swNetChip(); } // 出栈（goBack）も描き直しで registerFrame→ここを通る
+function swOnFrame(key){ SW.frame=key; swPrompt(); swUpgBar(); if(SW.pack && SW.pack.done) SW.pack=null; swPackBar(); swNetChip(); } // 出栈（goBack）も描き直しで registerFrame→ここを通る
 function swPrompt(){
   const old=document.getElementById('swUpd'); if(old) old.remove();
   if(!(SW.waiting||SW.reloadOnly) || !swSafeNow()) return;
   document.body.appendChild(el('div',{id:'swUpd',class:'sw-upd',role:'status'},[
     el('span',{class:'jp',text:t('swReady')}),
     el('button',{class:'btn sm jp',text:SW.reloadOnly?t('swReload'):t('swUpdate'),onclick:swApply}) ]));
+  const ug=document.getElementById('swUpg'); if(ug) ug.remove(); // 升版後の条も更新の条に譲る（SW.upg は残す：更新の条が消えた次の首页で出る）
+  const pk=document.getElementById('swPack'); if(pk) pk.remove(); // 重存条が先に出ていても更新の一枚だけにする（swPackBar の逆方向：Codex 11-17 P1）。SW.pack は残し、更新条が消えた次の安全点で画き直す
 }
 function swApply(){ // 押した時点の登録上の waiting を使う（他タブが途中版へ上げた後に最新版が来ていても一回で最新へ）
   const w=(SW.reg&&SW.reg.waiting)||null;
@@ -109,7 +111,7 @@ async function swPackStatus(meta){
   }
   const list=swPackList(meta,snap); let have=0;
   for(const u of list){ if(await cache.match(u)) have++; }
-  return { have:have, total:list.length, complete:have===list.length };
+  return { have:have, total:list.length, complete:have===list.length, fp:swPackFp(list) }; // fp＝这份清单的指纹（重存提示用）
 }
 /* 保存：先取核心数据（这就是要保存的快照）→ 由它推清单 → 存快照・取图 → 按同一清单核对 */
 async function swSavePack(meta,onProgress){
@@ -138,8 +140,114 @@ async function swSavePack(meta,onProgress){
   }
   let have=0;
   for(const u of list){ if(await cache.match(u)) have++; }
-  return { have:have, total:list.length, complete:have===list.length };
+  const fp=swPackFp(list);
+  if(have===list.length) swPackMark(meta.id,'saved',fp); // 保存完整＝「用户保存过这课」（重存提示的判据）
+  return { have:have, total:list.length, complete:have===list.length, fp:fp };
 }
+
+/* ---------- 重存提示（积压 二-8）：保存过离线包的课，课程新增内容后离线包缺新文件 → 打开该课时提示一次 ----------
+ * 「保存过」不能用缓存里有没有东西判断：SW 安装时预热各课核心数据，看过的图也进同一个数据缓存。所以在保存完整时记下来。
+ * 记录＝全局键 quiz:offlinePack ＝ {课程ID:{saved:保存完整时的清单指纹, nudged:已提示过的清单指纹}}。
+ * 不在课程命名空间（这是本机缓存的事，不是学习数据）：不受单写者守卫（只读标签保存离线包也记）、不进导出、不随两档重置清掉。
+ * 写前先读、相同不写；多标签同时写不同的课可能丢一方的记录，结局只是少提示一次或多提示一次。 */
+const SW_PACK_KEY='quiz:offlinePack'; // 整个源共用（同一源下另一路径的部署也读同一张表：那边的 saved 只会让这边多提示一次）
+function swPackFp(list){ return swScopeTag(list.slice().sort().join('\n')); }
+function swPackMarks(){ const m=lsGet(SW_PACK_KEY,null); return (m && typeof m==='object' && !Array.isArray(m))?m:{}; }
+function swPackMark(cid,field,fp){ // true＝记录里已是这个值（本来就是或写进去了）；写不进去（配额满・存储不可用）＝false
+  try{ const all=swPackMarks(), cur=(all[cid] && typeof all[cid]==='object')?all[cid]:{};
+    if(cur[field]===fp) return true;
+    all[cid]=Object.assign({},cur); all[cid][field]=fp; return lsSet(SW_PACK_KEY,all)===true; }catch(e){ return false; }
+}
+/* 课程载入完成时调用（core.js loadCourse・rx-views.js loadRxCourse 各一行）。等页面这次取的课程数据进了缓存再核对（SW 在回应之后才写缓存）。
+ * 从没保存过（没有 saved 记录：不按缓存推测，总指挥 11-17）・离线・已完整・这份清单提示过的都不出。SW.packSeq／packCid／packBusy＝判定的进度（回归用来确认判定跑完）。
+ * 判定出提示后记在 SW.pack（{meta, fp, marked, say, busy, done}）；提示条和更新提示一样只在安全点画（swSafeNow），随 swOnFrame 重画：
+ * 练习・模试里不出，回到首页再出，换语言也跟着换。nudged 在第一次真画出来时才写（同一份清单只提示一次；没画出来就刷新・切课的，下次还会提示）。
+ * 保存进度与结果只写进按钮所属的那份提示（P），切到别的课不会写到别的课的提示条上；保存完成后，下一次换画面就收起。 */
+const SW_PACK_WAIT=1200;
+function swPackNudge(meta){
+  const seq=SW.packSeq=(SW.packSeq||0)+1; SW.packCid=meta?meta.id:null; SW.packBusy=true; SW.pack=null; swPackBar();
+  const done=function(){ if(SW.packSeq===seq) SW.packBusy=false; };
+  if(!meta || !SW.ok || !window.caches){ done(); return; }
+  setTimeout(function(){ swPackCheck(meta,seq).catch(function(){}).then(done); },SW_PACK_WAIT);
+}
+async function swPackCheck(meta,seq){
+  const live=function(){ return SW.packSeq===seq && App.course===meta && navigator.onLine!==false; }; // 等待中切了课・断了网就作罢
+  if(!live()) return;
+  const mark=swPackMarks()[meta.id]||{};
+  if(!mark.saved) return;                    // 没有「保存过」的记录就不提示，也不按缓存推测（总指挥 11-17 取代 11-16 的推测：看过图的新设备也会被当成存过，真机上对第一次来的学生说了「新しい内容が増えました」）。本版之前存过的设备由更新情報的一句告知
+  const s=await swPackStatus(meta);
+  if(!s || !live() || s.complete) return;    // 完整的不提示
+  const fp=s.fp||'';                          // 核心数据都不在缓存里（被浏览器清掉）也算一份清单
+  if(mark.nudged===fp) return;               // 这份清单提示过
+  SW.pack={ meta:meta, fp:fp, marked:false, say:null, busy:false, done:false };
+  swPackBar();
+}
+function swPackText(){ const y=SW.pack&&SW.pack.say; return y?t(y.k).replace('{n}',y.n).replace('{m}',y.m):t('swPackNudge'); }
+function swPackSay(P,k,n,m){ if(!P || SW.pack!==P) return; P.say={k:k,n:n,m:m}; const x=document.querySelector('#swPack .sw-pack-msg'); if(x) x.textContent=swPackText(); }
+function swPackBar(){ // 提示条（与更新提示同形）；按「もう一度保存」＝ swSavePack，进度与结果沿用设置里的文案
+  const old=document.getElementById('swPack'); if(old) old.remove();
+  const P=SW.pack;
+  if(!P || App.course!==P.meta || !swSafeNow()) return;
+  if(SW.upg && SW.frame==='home') return; // 首页では升版後の条が先（S6 11-17：#39 门＞更新条＞升版後の条＞甲）。首页以外では升版の条は出ないので甲は照常出す（S6 11-21・CR4333-8 #1：首页で按さないと重存の提示が出ないままだった）。首页に戻ると swUpgBar が甲を一旦外し、按したら swUpgSeen が甲を戻す（P は残す）
+  if(document.getElementById('swUpd')) return; // 更新の提示条と同時に出さない（S6 11-16）：先に更新して読み直し、新しい版の清单で判定し直す（先に保存すると旧版の清单を存して更新後また欠ける）。提示条が消えた次の安全点で画く
+  if(!P.marked){
+    if((swPackMarks()[P.meta.id]||{}).nudged===P.fp){ SW.pack=null; return; } // 判定と描画の間に別のタブが同じ清单を提示済み（Codex 11-17 P2）：こちらは出さない
+    if(!swPackMark(P.meta.id,'nudged',P.fp)){ SW.pack=null; return; } P.marked=true; } // 记不下「提示过」就不出：否则每次打开都出（宁可少提示）
+  const msg=el('span',{class:'jp sw-pack-msg',text:swPackText()});
+  const close=el('button',{class:'btn ghost sm jp',text:t('close'),onclick:function(){ SW.pack=null; swPackBar(); }});
+  const save=el('button',{class:'btn sm jp',text:t('swPackNow'),onclick:async function(){
+    if(P.busy) return; P.busy=true; save.disabled=true;
+    try{
+      const r=await swSavePack(P.meta,function(n,m){ swPackSay(P,'swSaving',n,m); }); // saved 由 swSavePack 按 P.meta 记
+      swPackSay(P,r.complete?'swSaved':'swSaveFail'); if(r.complete) P.done=true;
+    }catch(e){ swPackSay(P,(e && e.name==='QuotaExceededError')?'swQuota':'swSaveFail'); }
+    P.busy=false; swPackBar();
+  }});
+  if(P.busy) save.disabled=true;
+  document.body.appendChild(el('div',{id:'swPack',class:'sw-upd sw-pack',role:'status'},P.done?[msg,close]:[msg,save,close]));
+}
+
+/* ---------- 升版后的一次性提示条（前端计划 011 十一；总指挥 11-17 定做、S6 规格） ----------
+ * 全局键 quiz:lastVer＝这台设备「看过」的最后版本（版本字串）。不在课程命名空间：导出・导入・两档重置都不碰，写它也不要写锁。
+ * 启动时判一次（boot：lsScan 之后、写任何学习数据之前）：
+ *   键是版本字串、比 APP_VERSION 旧 → 升版；没有键（或不是版本字串）而本机有课程键（quiz:<课>:…）→ 从还没有本键的旧版升上来；
+ *   没有键也没有课程键＝全新设备 → 当场写键、不出条；键 ≥ APP_VERSION（同版・回滚）→ 什么都不做（与 ackVer 同样只升）。
+ *   键是版本字串时只看键（数不清别的键也照判：键本身就说明这台设备看过旧版）；没有可用的键而数不清键（lsUsedOk 为假）・存储读不了 → 不判、不写、不出（宁可少一次。CR4333-8 #3）。
+ * 条只在首页出（新旧课的首页，frame＝home），同时只出一条：#39 确认门 ＞ 新版待更新的条（#swUpd）＞ 本条（#swUpg）＞ 离线重存（#swPack，甲）。
+ * 写键＝按「更新内容を見る」或「閉じる」时、或从設定打开更新内容时（openUpdates）；画出来不写（S6 11-17）。写不进去也收起本次，下次启动再出。
+ * 别的标签按掉（storage 事件里 lastVer 已到本版）：本标签也收起。 */
+const SW_LASTVER_KEY='quiz:lastVer';
+function swVerOk(v){ return typeof v==='string' && typeof VER_RE!=='undefined' && VER_RE.test(v); }
+function swUpgInit(){
+  SW.upg=null;
+  if(typeof appVerOk!=='function' || !appVerOk()) return;
+  const v=lsGet(SW_LASTVER_KEY,null);
+  if(swVerOk(v)){ if(verCmp(v,APP_VERSION)<0) SW.upg={v:APP_VERSION}; return; }
+  if(!lsUsedOk) return;
+  if(Object.keys(lsSize).some(function(k){ return /^quiz:[^:]+:/.test(k); })) SW.upg={v:APP_VERSION}; // 课程键＝有学习数据（札も含む：旧版で開いたことのある端末）
+  else lsSet(SW_LASTVER_KEY,APP_VERSION); // 全新设备
+}
+function swUpgSeen(){ // 看过：记下本版，条收起，甲可以出
+  if(!SW.upg) return;
+  SW.upg=null;
+  const cur=lsGet(SW_LASTVER_KEY,null); if(!(swVerOk(cur) && verCmp(cur,APP_VERSION)>=0)) lsSet(SW_LASTVER_KEY,APP_VERSION); // 只往大写（CR4333-8 #4）：新版的标签已写了更新的版本时，旧版标签按掉不写回旧版
+  swUpgBar(); swPackBar();
+}
+function swUpgGateOn(){ if(typeof updateGateOn!=='undefined' && updateGateOn) return true; const g=document.querySelector('#modalRoot [data-update-gate]'); return !!g && !g.closest('.closing'); } // 关门动画中的门（closeModal 加 .closing、animationend 或 500ms 后才移除）不算（CR4333-8 #2：openUpdateGate 末尾的 swUpgBar 被它挡住）
+function swUpgBar(){
+  const old=document.getElementById('swUpg'); if(old) old.remove();
+  if(!SW.upg || SW.frame!=='home' || !swSafeNow() || swUpgGateOn() || document.getElementById('swUpd')) return;
+  const pk=document.getElementById('swPack'); if(pk) pk.remove();
+  const msg=el('span',{class:'jp sw-pack-msg',text:t('swUpdated').replace('{v}',SW.upg.v)});
+  const see=el('button',{class:'btn sm jp',text:t('swSeeUpdates'),onclick:function(){ swUpgSeen(); openUpdates(); }});
+  const close=el('button',{class:'btn ghost sm jp',text:t('close'),onclick:swUpgSeen});
+  document.body.appendChild(el('div',{id:'swUpg',class:'sw-upd sw-pack sw-upg',role:'status'},[msg,see,close])); // 形は重存の条と同じ（窄屏で折り返す・左揃え）
+}
+window.addEventListener('storage',function(e){
+  if(e.storageArea!==localStorage || e.key!==SW_LASTVER_KEY || !SW.upg) return;
+  let v=null; try{ v=JSON.parse(e.newValue); }catch(_){}
+  if(swVerOk(v) && verCmp(v,APP_VERSION)>=0){ SW.upg=null; swUpgBar(); swPackBar(); }
+});
 
 /* ---------- 设置区块 ---------- */
 function swSettingsBlock(){

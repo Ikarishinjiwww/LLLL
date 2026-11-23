@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">接種回数と抗体の量（模式図）</title>
+  <desc id="d">この図は、生ワクチンは1回の接種で抗体の量が感染予防レベルより上に保たれ、不活化ワクチンは何回か接種を重ねて抗体の量を上げていくことを示す。左は生ワクチンで、「接種」の矢印は1つである。抗体の量は点線の感染予防レベルの下から急に上がって山になり、下がったあとも感染予防レベルより上で保たれる。右は不活化ワクチンで、「初回接種」の矢印が2つ（最初の接種を2回受ける）、「追加接種」の矢印が2つある。抗体の量は、接種のたびに上がっては感染予防レベルの近くまで戻り、2回目の追加接種のあとは大きく上がる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="h" x="200.0" y="22.0" text-anchor="middle">接種回数と抗体の量</text>
+  <text class="smb" x="80.0" y="48.0" text-anchor="middle">生ワクチン</text>
+  <text class="sm" x="12.0" y="70.0">抗体の量</text>
+  <path class="thin" d="M12 76 L12 210 L152 210"/>
+  <path class="dots" d="M14 160 L152 160"/>
+  <text class="smb" x="280.0" y="48.0" text-anchor="middle">不活化ワクチン</text>
+  <text class="sm" x="172.0" y="70.0">抗体の量</text>
+  <path class="thin" d="M172 76 L172 210 L392 210"/>
+  <path class="dots" d="M174 160 L392 160"/>
+  <path class="thick" d="M16 194 C34 194 44 192 52 186 C62 176 68 120 84 104 C96 94 104 120 118 128 C128 132 138 132 150 132"/>
+  <path class="arr" marker-end="url(#ah)" d="M46.0 236.0 L46.0 216.0"/>
+  <text class="sm" x="46.0" y="252.0" text-anchor="middle">接種</text>
+  <path class="thick" d="M176 196 C190 194 198 190 208 182 C220 172 228 150 244 144 C256 140 262 154 272 158 C282 160 286 150 292 136 C298 124 306 120 314 128 C322 138 330 156 342 158 C352 160 356 140 364 118 C372 98 380 86 390 78"/>
+  <path class="arr" marker-end="url(#ah)" d="M196.0 236.0 L196.0 216.0"/>
+  <path class="arr" marker-end="url(#ah)" d="M214.0 236.0 L214.0 216.0"/>
+  <path class="arr" marker-end="url(#ah)" d="M278.0 236.0 L278.0 216.0"/>
+  <path class="arr" marker-end="url(#ah)" d="M346.0 236.0 L346.0 216.0"/>
+  <text class="sm" x="205.0" y="252.0" text-anchor="middle">初回接種</text>
+  <text class="sm" x="278.0" y="252.0" text-anchor="middle">追加接種</text>
+  <text class="sm" x="346.0" y="252.0" text-anchor="middle">追加接種</text>
+  <path class="dots" d="M104 276 L140 276"/>
+  <text class="sm" x="148.0" y="281.0">感染予防レベル</text>
+</svg>

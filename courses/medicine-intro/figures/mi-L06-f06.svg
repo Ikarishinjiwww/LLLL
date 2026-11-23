@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 426" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">がんのステージⅠ〜Ⅳと進み方（模式図）</title>
+  <desc id="d">がんはできた場所で深く広がり、リンパ節へ、さらに他の臓器へと進む。ステージⅠでは筋肉層にとどまり、リンパ節への転移はない。ステージⅡでは、リンパ節に転移せずに筋肉層を超えるか、腫瘍は広がらずにリンパ節に少し転移する。ステージⅢでは浸潤し、リンパ節にも転移している。ステージⅣでは他の臓器へ転移している。TNMの基準は、部位ごとに細かく定められている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .hb{fill:currentColor;font-size:22px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <rect class="box" x="6" y="8" width="72" height="88" rx="8"/>
+  <text class="sm" x="42" y="42" text-anchor="middle">ステージ</text>
+  <text class="hb" x="42" y="74" text-anchor="middle">Ⅰ</text>
+  <rect class="faint" x="88" y="24" width="148" height="66"/>
+  <rect x="88" y="44" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
+  <path class="thin" d="M88 24 L236 24"/>
+  <path class="fill2" d="M132.0 38.0 L128.9 43.3 L128.3 49.6 L122.4 50.5 L118.8 55.7 L113.7 52.4 L108.0 53.6 L105.8 47.6 L101.0 44.2 L102.5 38.0 L101.0 31.8 L105.5 28.0 L108.0 22.4 L113.8 23.8 L118.8 20.3 L122.5 25.3 L128.3 26.4 L128.5 32.9 Z"/>
+  <text class="sm" x="150" y="59">筋肉層</text>
+  <text class="lab" x="246" y="38">筋肉層にとどまる</text>
+  <text class="lab" x="246" y="60">リンパ節転移なし</text>
+  <rect class="box" x="6" y="106" width="72" height="88" rx="8"/>
+  <text class="sm" x="42" y="140" text-anchor="middle">ステージ</text>
+  <text class="hb" x="42" y="172" text-anchor="middle">Ⅱ</text>
+  <rect class="faint" x="88" y="122" width="148" height="66"/>
+  <rect x="88" y="142" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
+  <path class="thin" d="M88 122 L236 122"/>
+  <path class="fill2" d="M140.0 148.0 L135.9 155.2 L136.5 164.2 L129.2 165.7 L127.1 175.3 L120.5 171.7 L114.9 177.7 L110.6 170.2 L103.6 170.7 L102.6 161.5 L96.9 156.5 L99.4 148.0 L96.9 139.5 L103.6 135.3 L103.6 125.3 L110.7 126.3 L114.9 118.3 L120.5 123.9 L127.1 120.7 L130.0 129.2 L136.5 131.8 L135.9 140.8 Z"/>
+  <text class="lab" x="246" y="114">リンパ節転移なしで</text>
+  <text class="lab" x="246" y="131">筋肉層を超える</text>
+  <text class="sm" x="318" y="154" text-anchor="middle">または</text>
+  <text class="lab" x="246" y="177">広がらずに</text>
+  <text class="lab" x="246" y="194">リンパ節に少し転移</text>
+  <rect class="box" x="6" y="204" width="72" height="88" rx="8"/>
+  <text class="sm" x="42" y="238" text-anchor="middle">ステージ</text>
+  <text class="hb" x="42" y="270" text-anchor="middle">Ⅲ</text>
+  <rect class="faint" x="88" y="220" width="148" height="66"/>
+  <rect x="88" y="240" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
+  <path class="thin" d="M88 220 L236 220"/>
+  <path class="fill2" d="M140.0 246.0 L134.8 252.7 L136.5 262.2 L129.7 264.4 L127.1 273.3 L120.6 270.6 L114.9 275.7 L110.3 269.1 L103.6 268.7 L103.6 258.7 L96.9 254.5 L100.5 246.0 L96.9 237.5 L103.0 232.8 L103.6 223.3 L110.4 223.4 L114.9 216.3 L120.6 220.9 L127.1 218.7 L129.2 228.3 L136.5 229.8 L134.8 239.3 Z"/>
+  <ellipse class="fill1" cx="178" cy="270" rx="16" ry="10"/>
+  <circle class="fill3" cx="172" cy="272" r="2.6"/>
+  <circle class="fill3" cx="178" cy="268" r="2.6"/>
+  <circle class="fill3" cx="184" cy="272" r="2.6"/>
+  <path class="lead" d="M140 262 L162 268"/>
+  <text class="lab" x="246" y="234">浸潤し、</text>
+  <text class="lab" x="246" y="256">リンパ節にも転移</text>
+  <rect class="box" x="6" y="302" width="72" height="88" rx="8"/>
+  <text class="sm" x="42" y="336" text-anchor="middle">ステージ</text>
+  <text class="hb" x="42" y="368" text-anchor="middle">Ⅳ</text>
+  <rect class="faint" x="88" y="318" width="148" height="66"/>
+  <rect x="88" y="338" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
+  <path class="thin" d="M88 318 L236 318"/>
+  <path class="fill2" d="M140.0 344.0 L135.5 351.0 L136.5 360.2 L130.2 363.2 L127.1 371.3 L120.4 367.2 L114.9 373.7 L110.7 365.7 L103.6 366.7 L103.0 357.2 L96.9 352.5 L99.8 344.0 L96.9 335.5 L102.3 330.3 L103.6 321.3 L110.9 322.7 L114.9 314.3 L120.5 320.3 L127.1 316.7 L129.7 325.6 L136.5 327.8 L135.5 337.0 Z"/>
+  <ellipse class="fill1" cx="178" cy="368" rx="16" ry="10"/>
+  <circle class="fill3" cx="172" cy="370" r="2.6"/>
+  <circle class="fill3" cx="178" cy="366" r="2.6"/>
+  <circle class="fill3" cx="184" cy="370" r="2.6"/>
+  <path class="lead" d="M140 360 L162 366"/>
+  <ellipse class="fill1" cx="216" cy="338" rx="16" ry="18"/>
+  <circle class="fill3" cx="211" cy="334" r="2.6"/>
+  <circle class="fill3" cx="221" cy="340" r="2.6"/>
+  <circle class="fill3" cx="214" cy="346" r="2.6"/>
+  <path class="arr" marker-end="url(#ah)" d="M188 360 L204 352"/>
+  <text class="lab" x="246" y="332">他の臓器へ</text>
+  <text class="lab" x="246" y="354">転移する</text>
+  <text class="sm" x="200" y="414" text-anchor="middle">TNMの基準は、部位ごとに細かく定められている。</text>
+</svg>

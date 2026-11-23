@@ -9,7 +9,7 @@
  * 只处理本作用域内的同源 GET；跨源（Google Fonts 等）与 POST 不碰。同源的自托管字体（fonts/*.woff2、名带内容哈希）走 DATA：安装时按 fonts/noto-subset.css 的 url() 预取（不挡安装），
  *   以后 cache-first；继承旧版 DATA 时丢掉当前 CSS 不再引用的旧哈希字体。真题层只有密文（quiz.enc.json）会进缓存，明文只在页面内存。 */
 'use strict';
-const VERSION='4.3.3.1';
+const VERSION='4.3.3.3';
 const SCOPE=self.registration.scope;
 function scopeTag(path){ let h=5381; for(let i=0;i<path.length;i++) h=((h*33)^path.charCodeAt(i))>>>0; return h.toString(36); } // offline.js・tools/sw_unregister.js 同式
 const PFX='rx-'+scopeTag(new URL(SCOPE).pathname)+'-';
@@ -171,16 +171,33 @@ async function partFirst(req,ver){
     return res;
   }catch(_){ return offline(); }
 }
-/* 数据（JSON）：网络优先、成功即更新本版缓存；断网・超时・5xx 时用缓存（本版优先）；4xx 照实返回 */
+/* 数据（JSON）：网络优先、成功即更新本版缓存；断网・超时・5xx 时用缓存（本版优先）；4xx 照实返回。
+ * 超时给了缓存时，网络那一份晚到也照样写进本版缓存（积压二-31：以前被丢掉，网络一直慢的设备要等下一次 SW 安装才换到新数据）。
+ * 同一 URL 的先后：后发出的请求已经写过缓存，先发出的那份再晚到就不写（先发出的内容可能更旧：Codex 11-17 P1）。
+ * Cache.put 读完响应体才提交，所以先读完体，读完的才排进同一 URL 的提交队列，在队里比番号・写入（头先到、体慢的旧份也盖不掉新份：Codex 11-17 二轮 F1）。
+ * 体读不完（一直不结束・中途断开）的永远进不了队：堵不住后面的，也打不断队里的先后（Codex 11-17 三轮 N1・N2）。put 自己吞掉错误，所以队里的 promise 不会 reject。
+ * 番号与队列只在本 SW 存活期间有效，足够覆盖 waitUntil 等待中的晚到 */
+const DATA_SEQ=new Map(), DATA_Q=new Map(); let dataSeq=0; // URL → 已写进缓存的最新请求番号・该 URL 的提交队列（写完即删）
+function dataPut(req,res,n){
+  const u=req.url;
+  return res.clone().arrayBuffer().then(function(){ // 体を読み終えたものだけが提交の列に入る
+    const q=(DATA_Q.get(u)||Promise.resolve()).then(function(){
+      if(n<(DATA_SEQ.get(u)||0)) return;
+      DATA_SEQ.set(u,n); return put(DATA,req,res); });
+    DATA_Q.set(u,q); q.then(function(){ if(DATA_Q.get(u)===q) DATA_Q.delete(u); });
+    return q;
+  }).catch(function(){}); // 体が途中で切れた（ネット断）ものは書かない
+}
 async function dataFirst(e,req){
-  const net=fetch(req);
+  const n=++dataSeq, net=fetch(req);
   let res=null;
   try{ res=await within(net,NET_WAIT); }
   catch(err){
-    const hit=await matchOwn(req); if(hit) return hit;
+    const hit=await matchOwn(req);
+    if(hit){ e.waitUntil(net.then(function(r){ if(r.ok) return dataPut(req,r,n); }).catch(function(){})); return hit; }
     try{ res=await net; }catch(_){ return offline(); }
   }
-  if(res.ok){ e.waitUntil(put(DATA,req,res.clone())); return res; }
+  if(res.ok){ e.waitUntil(dataPut(req,res.clone(),n)); return res; }
   if(res.status>=500){ const hit=await matchOwn(req); if(hit) return hit; }
   return res;
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 410" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">意図と目的で分ける流れ</title>
+  <desc id="d">体の症状を本人が意図して作っているかで最初に分ける。意図していなければ身体症状症や転換性障害を考える。意図して作っている場合は、外的な利益のためかで分け、外的な利益のためなら詐病、そうでなければ虚偽性障害である。ここで取り上げた疾患の特徴を比較する図であり、診断にはほかの条件も確認する。</desc>
+  <style>
+    .bx{fill:none;stroke:currentColor;stroke-width:1.6}
+    .q{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 3}
+    .ln{fill:none;stroke:currentColor;stroke-width:1.6}
+    .ah{fill:currentColor;stroke:none}
+    .lab{fill:currentColor;font-size:15px;font-weight:600}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <rect class="q" x="70" y="10" width="260" height="58" rx="8"/>
+  <text class="sm" x="200" y="34" text-anchor="middle">体の症状を、本人が</text>
+  <text class="sm" x="200" y="56" text-anchor="middle">意図して作っているか</text>
+  <path class="ln" d="M130 68 L96 112"/><polygon class="ah" points="91,118 93,107 101,113"/>
+  <text class="sm" x="104" y="94" text-anchor="end">いいえ</text>
+  <path class="ln" d="M270 68 L300 112"/><polygon class="ah" points="305,118 296,112 304,106"/>
+  <text class="sm" x="294" y="94">はい</text>
+  <rect class="bx" x="10" y="120" width="170" height="64" rx="6"/>
+  <text class="lab" x="95" y="148" text-anchor="middle">身体症状症</text>
+  <text class="lab" x="95" y="172" text-anchor="middle">転換性障害</text>
+  <rect class="q" x="210" y="120" width="180" height="64" rx="8"/>
+  <text class="sm" x="300" y="146" text-anchor="middle">外的な利益の</text>
+  <text class="sm" x="300" y="168" text-anchor="middle">ためか</text>
+  <path class="ln" d="M260 184 L240 236"/><polygon class="ah" points="237,244 235,233 244,236"/>
+  <text class="sm" x="242" y="212" text-anchor="end">はい</text>
+  <path class="ln" d="M340 184 L356 236"/><polygon class="ah" points="358,244 351,236 360,233"/>
+  <text class="sm" x="356" y="212">いいえ</text>
+  <rect class="bx" x="186" y="246" width="100" height="40" rx="6"/>
+  <text class="lab" x="236" y="272" text-anchor="middle">詐病</text>
+  <rect class="bx" x="292" y="246" width="104" height="40" rx="6"/>
+  <text class="lab" x="344" y="272" text-anchor="middle">虚偽性障害</text>
+  <text class="sm" x="236" y="312" text-anchor="middle">金銭・休暇など</text>
+  <text class="sm" x="344" y="312" text-anchor="middle">病人として</text>
+  <text class="sm" x="344" y="332" text-anchor="middle">大切にされたい</text>
+  <text class="sm" x="95" y="212" text-anchor="middle">本人に本当に</text>
+  <text class="sm" x="95" y="232" text-anchor="middle">起きている症状</text>
+  <!-- 図の位置づけ（見える一句） -->
+  <text class="sm" x="200" y="376" text-anchor="middle">ここで取り上げた疾患の特徴を比較する図であり、</text>
+  <text class="sm" x="200" y="396" text-anchor="middle">診断にはほかの条件も確認する。</text>
+</svg>

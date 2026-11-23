@@ -10,7 +10,7 @@
     .lab{fill:currentColor;font-size:15px}
     .sm{fill:currentColor;font-size:13.5px;opacity:.9}
   </style>
-  <text class="sm" x="16" y="20">↓ は手順の順番（治療法の一例・模式）</text>
+  <text class="sm" x="16" y="20">↓ は治療の手順（一例・模式）</text>
   <text class="lab" x="16" y="46">① カテーテルで、バルーンとステントを</text>
   <text class="lab" x="40" y="66">狭い部分まで進める</text>
   <path class="wall" d="M20 84 H380 M20 136 H380"/>

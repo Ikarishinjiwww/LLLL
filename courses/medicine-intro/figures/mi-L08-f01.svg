@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 388" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">熱の種類（模式図）</title>
+  <desc id="d">4つの熱の種類を、それぞれ小さなグラフで示す。どのグラフも縦軸は36.0から40℃で、37.0に点線がある。弛張熱は点線より上でギザギザに上がり下がりし、持続（稽留）熱は高い所で小さく上下しながら横ばいが続く。周期熱は高い時期と、点線の少し下で横ばいの時期が入れ替わり、間欠熱は鋭く高い山と、点線より下に下がる時期を繰り返す。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <rect class="box" x="4" y="8" width="194" height="172" rx="8"/>
+  <text class="smb" x="101.0" y="30.0" text-anchor="middle">弛張熱</text>
+  <path class="thin" d="M48 38 L48 168.0"/>
+  <path class="thin" d="M44 42.0 L48 42.0"/>
+  <text class="sm" x="42.0" y="47.0" text-anchor="end">40℃</text>
+  <path class="thin" d="M44 72.0 L48 72.0"/>
+  <text class="sm" x="42.0" y="77.0" text-anchor="end">39.0</text>
+  <path class="thin" d="M44 102.0 L48 102.0"/>
+  <text class="sm" x="42.0" y="107.0" text-anchor="end">38.0</text>
+  <path class="thin" d="M44 132.0 L48 132.0"/>
+  <text class="sm" x="42.0" y="137.0" text-anchor="end">37.0</text>
+  <path class="thin" d="M44 162.0 L48 162.0"/>
+  <text class="sm" x="42.0" y="167.0" text-anchor="end">36.0</text>
+  <path class="dash" d="M48 132.0 L194 132.0"/>
+  <path class="line" d="M54.0 102.0 L70.8 72.0 L87.5 117.0 L104.2 72.0 L121.0 117.0 L137.8 72.0 L154.5 117.0 L171.2 72.0 L188.0 114.0"/>
+  <rect class="box" x="202" y="8" width="194" height="172" rx="8"/>
+  <text class="smb" x="299.0" y="30.0" text-anchor="middle">持続（稽留）熱</text>
+  <path class="thin" d="M246 38 L246 168.0"/>
+  <path class="thin" d="M242 42.0 L246 42.0"/>
+  <text class="sm" x="240.0" y="47.0" text-anchor="end">40℃</text>
+  <path class="thin" d="M242 72.0 L246 72.0"/>
+  <text class="sm" x="240.0" y="77.0" text-anchor="end">39.0</text>
+  <path class="thin" d="M242 102.0 L246 102.0"/>
+  <text class="sm" x="240.0" y="107.0" text-anchor="end">38.0</text>
+  <path class="thin" d="M242 132.0 L246 132.0"/>
+  <text class="sm" x="240.0" y="137.0" text-anchor="end">37.0</text>
+  <path class="thin" d="M242 162.0 L246 162.0"/>
+  <text class="sm" x="240.0" y="167.0" text-anchor="end">36.0</text>
+  <path class="dash" d="M246 132.0 L392 132.0"/>
+  <path class="line" d="M252.0 54.0 L268.8 45.0 L285.5 54.0 L302.2 45.0 L319.0 54.0 L335.8 45.0 L352.5 54.0 L369.2 45.0 L386.0 54.0"/>
+  <rect class="box" x="4" y="188" width="194" height="172" rx="8"/>
+  <text class="smb" x="101.0" y="210.0" text-anchor="middle">周期熱</text>
+  <path class="thin" d="M48 218 L48 348.0"/>
+  <path class="thin" d="M44 222.0 L48 222.0"/>
+  <text class="sm" x="42.0" y="227.0" text-anchor="end">40℃</text>
+  <path class="thin" d="M44 252.0 L48 252.0"/>
+  <text class="sm" x="42.0" y="257.0" text-anchor="end">39.0</text>
+  <path class="thin" d="M44 282.0 L48 282.0"/>
+  <text class="sm" x="42.0" y="287.0" text-anchor="end">38.0</text>
+  <path class="thin" d="M44 312.0 L48 312.0"/>
+  <text class="sm" x="42.0" y="317.0" text-anchor="end">37.0</text>
+  <path class="thin" d="M44 342.0 L48 342.0"/>
+  <text class="sm" x="42.0" y="347.0" text-anchor="end">36.0</text>
+  <path class="dash" d="M48 312.0 L194 312.0"/>
+  <path class="line" d="M54.0 318.0 L64.7 234.0 L72.8 228.0 L80.8 234.0 L88.8 228.0 L96.9 234.0 L104.9 318.0 L113.0 321.0 L121.0 318.0 L129.0 321.0 L137.1 318.0 L147.8 234.0 L158.5 228.0 L169.2 234.0 L180.0 228.0 L188.0 234.0"/>
+  <rect class="box" x="202" y="188" width="194" height="172" rx="8"/>
+  <text class="smb" x="299.0" y="210.0" text-anchor="middle">間欠熱</text>
+  <path class="thin" d="M246 218 L246 348.0"/>
+  <path class="thin" d="M242 222.0 L246 222.0"/>
+  <text class="sm" x="240.0" y="227.0" text-anchor="end">40℃</text>
+  <path class="thin" d="M242 252.0 L246 252.0"/>
+  <text class="sm" x="240.0" y="257.0" text-anchor="end">39.0</text>
+  <path class="thin" d="M242 282.0 L246 282.0"/>
+  <text class="sm" x="240.0" y="287.0" text-anchor="end">38.0</text>
+  <path class="thin" d="M242 312.0 L246 312.0"/>
+  <text class="sm" x="240.0" y="317.0" text-anchor="end">37.0</text>
+  <path class="thin" d="M242 342.0 L246 342.0"/>
+  <text class="sm" x="240.0" y="347.0" text-anchor="end">36.0</text>
+  <path class="dash" d="M246 312.0 L392 312.0"/>
+  <path class="line" d="M252.0 324.0 L265.4 234.0 L278.8 324.0 L292.2 321.0 L305.6 324.0 L319.0 234.0 L332.4 324.0 L345.8 321.0 L359.2 324.0 L372.6 234.0 L386.0 324.0"/>
+</svg>

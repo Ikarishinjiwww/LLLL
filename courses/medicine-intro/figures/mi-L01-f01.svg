@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">ICFの構成要素と相互作用</title>
-  <desc id="d">健康状態、心身機能・身体構造、活動、参加は双方向に影響し合い、背景因子である環境因子と個人因子が各要素に影響する。心身機能・身体構造、活動、参加の否定的な側面は、それぞれ機能障害、活動制限、参加制約である。</desc>
+  <desc id="d">健康状態、心身機能・身体構造、活動、参加が双方向の矢印で結ばれ、背景因子である環境因子と個人因子が各要素に影響する図。心身機能・身体構造、活動、参加の否定的な側面は、それぞれ機能障害、活動制限、参加制約である。</desc>
   <style>
     .box{fill:none;stroke:currentColor;stroke-width:2}
     .lab{fill:currentColor;font-size:15px}
@@ -38,5 +38,4 @@
   <path class="ln" d="M200 300 L200 256" marker-end="url(#a)" marker-start="url(#a)"/>
   <path class="ln" d="M440 300 L440 256" marker-end="url(#a)" marker-start="url(#a)"/>
   <text class="sm" x="320" y="388" text-anchor="middle">背景因子（環境因子・個人因子）</text>
-  <text class="sm" x="20" y="412">配布資料スライド33の図をもとに作成</text>
 </svg>

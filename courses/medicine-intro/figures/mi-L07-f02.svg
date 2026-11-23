@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 366" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">全般発作と部分発作（模式図）</title>
+  <desc id="d">脳を横から見た図を二つ並べている。全般発作では脳全体が電気の嵐に巻き込まれ、最初から意識がなくなることが多い。部分発作は脳のある部分から始まる。そこから点線の矢印のように広がって全身のけいれんになるものを、二次性全般化発作という。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">全般発作と部分発作</text>
+  <rect class="box" x="8" y="40" width="186" height="262" rx="8"/>
+  <rect class="box" x="206" y="40" width="186" height="262" rx="8"/>
+  <text class="h" x="101" y="66" text-anchor="middle">全般発作</text>
+  <text class="h" x="299" y="66" text-anchor="middle">部分発作</text>
+  <g transform="translate(101 140)">
+    <path class="fill1" d="M14 36 L18 70 L32 70 L34 36 Z"/>
+    <ellipse class="fill1" cx="48" cy="48" rx="22" ry="11"/>
+    <path class="fill3" d="M-76 8 C-80 -36 -40 -60 4 -58 C50 -56 80 -30 78 4 C77 24 66 34 50 34 L22 34 C12 34 2 40 -10 40 C-42 40 -73 32 -76 8 Z"/>
+    <path class="faint" d="M-20 -54 C-10 -30 -6 -10 -14 12 M18 -56 C20 -36 28 -20 46 -12"/>
+  </g>
+  <g transform="translate(299 140)">
+    <path class="fill1" d="M14 36 L18 70 L32 70 L34 36 Z"/>
+    <ellipse class="fill1" cx="48" cy="48" rx="22" ry="11"/>
+    <path class="fill1" d="M-76 8 C-80 -36 -40 -60 4 -58 C50 -56 80 -30 78 4 C77 24 66 34 50 34 L22 34 C12 34 2 40 -10 40 C-42 40 -73 32 -76 8 Z"/>
+    <path class="faint" d="M-20 -54 C-10 -30 -6 -10 -14 12 M18 -56 C20 -36 28 -20 46 -12"/>
+    <ellipse class="fill3" cx="-44" cy="-4" rx="18" ry="15"/>
+    <path class="arrd" marker-end="url(#ah)" d="M-26 -12 C-6 -30 14 -36 30 -34"/>
+    <path class="arrd" marker-end="url(#ah)" d="M-24 4 C-4 8 22 8 44 0"/>
+  </g>
+  <text class="sm" x="101" y="234" text-anchor="middle">脳全体が</text>
+  <text class="sm" x="101" y="254" text-anchor="middle">電気の嵐に巻き込まれる</text>
+  <text class="sm" x="101" y="276" text-anchor="middle">最初から意識が</text>
+  <text class="sm" x="101" y="294" text-anchor="middle">なくなることが多い</text>
+  <text class="sm" x="299" y="234" text-anchor="middle">脳のある部分から</text>
+  <text class="sm" x="299" y="254" text-anchor="middle">始まる</text>
+  <text class="sm" x="16" y="330">点線の矢印：部分発作から始まって全身の</text>
+  <text class="sm" x="16" y="352">けいれんに広がるものを、二次性全般化発作という</text>
+</svg>

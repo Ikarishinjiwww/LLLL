@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 502" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">耳の構造：外耳・中耳・内耳と耳管</title>
-  <desc id="d">上は耳の断面の模式図で、左が頭の外側である。耳は外耳・中耳・内耳からなり、内耳には聴覚をつかさどる蝸牛と、平衡感覚に関わる半規管などがある。中耳は、鼓膜と、空気で満たされた鼓室からなる。鼻の奥と中耳は耳管でつながっている。風邪のときに鼻の菌やウイルスが耳管を通って中耳に入ると、中耳炎を起こす。破線の矢印は、菌やウイルスが鼻の奥から中耳へ入る向きを表す。メニエール病は、内耳にリンパ液が過剰にたまる内リンパ水腫で起こる。下は耳管の形を比べた図である。3歳以下の子どもは、耳管が太く、短く、水平に近いため、中耳炎になりやすい。成長すると耳管は斜めに傾くので、大人は子どもより鼻の菌が中耳に入りにくい。</desc>
+  <desc id="d">上は耳の断面の模式図で、左が頭の外側である。耳は外耳・中耳・内耳からなり、内耳には半規管や蝸牛がある。中耳には、鼓膜・耳小骨・鼓室・耳管がある。鼻の奥と中耳は耳管でつながっている。風邪のときに鼻の菌やウイルスが耳管を通って中耳に入ると、中耳炎を起こす。破線の矢印は、菌やウイルスが鼻の奥から中耳へ入る向きを表す。メニエール病は、内耳にリンパ液が過剰にたまる内リンパ水腫で起こる。下は耳管の形を比べた図である。3歳以下の子どもは、耳管が太く（広く）、水平に近いため、中耳炎になりやすい。成長すると耳管は斜めに傾くので、大人は子どもより鼻の菌が中耳に入りにくい。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -43,11 +43,19 @@
   <!-- 鼻の奥から中耳へ -->
   <path class="bac" d="M292 228 L206 163" marker-end="url(#ah)"/>
 
+  <!-- 耳小骨・鼓室・外耳道（S3 11-22） -->
+  <path class="inner" d="M151 117 L165 105 L179 110 L190 106 L205 111"/>
+  <circle cx="165" cy="105" r="3" fill="currentColor"/>
+  <circle cx="179" cy="110" r="3" fill="currentColor"/>
+  <circle cx="190" cy="106" r="3" fill="currentColor"/>
+  <path class="lead" d="M178 88 L178 106"/>
+  <text class="it" x="152" y="84">耳小骨</text>
+  <text class="it" x="168" y="142">鼓室</text>
+  <text class="it" x="76" y="128">外耳道</text>
   <path class="lead" d="M134 172 L151 138"/>
   <text class="it" x="104" y="186">鼓膜</text>
   <text class="it" x="272" y="82">半規管など</text>
-  <text class="sm" x="272" y="100">（平衡感覚）</text>
-  <text class="it" x="278" y="146">蝸牛（聴覚）</text>
+  <text class="it" x="278" y="146">蝸牛</text>
   <text class="it" x="200" y="228">耳管</text>
   <text class="it" x="290" y="264">鼻の奥</text>
 
@@ -67,6 +75,6 @@
   <text class="sm" x="220" y="418">中耳</text>
   <polygon class="tubef" points="255.4,408.3 333.4,438.3 330.6,445.7 252.6,415.7"/>
   <text class="sm" x="338" y="452">鼻の奥</text>
-  <text class="sm" x="16" y="474">子ども：太く、短く、水平に近い → 中耳炎になりやすい</text>
+  <text class="sm" x="16" y="474">子ども：太く（広く）、水平に近い → 中耳炎になりやすい</text>
   <text class="sm" x="16" y="494">大人：斜めに傾く → 子どもより鼻の菌が中耳に入りにくい</text>
 </svg>

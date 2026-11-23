@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 636" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">痛みの種類（模式図）</title>
+  <desc id="d">この図は、痛みの出どころによって内臓痛・体性痛・関連痛が分かれることを示す。体の正面の図で、胃の病変部から、内臓の知覚神経（実線）が上へ伸びて脊髄につながる。肩の関連痛の印からの体性神経（点線）も、脊髄につながっている。胃の病気の痛みが、離れた肩に感じられるのが関連痛である。線に矢印はない。腹壁の側の病変部には、体性痛と、痛みを感じる部分の印がある。腹腔を壁側腹膜（実線）が囲み、胃や腸は臓側腹膜（点線）に覆われている。下のほうには「ここで壁側腹膜は反転し、腹腔内臓器を覆う臓側腹膜になる」とある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="body" d="M180 10 L220 10 L222 56 C260 66 330 70 352 96 C368 120 360 300 352 450 L48 450 C40 300 32 120 48 96 C70 70 140 66 178 56 Z"/>
+  <path class="thin" d="M194 34 L194 140 M206 34 L206 140"/>
+  <circle class="thin" cx="200" cy="26" r="9"/>
+  <path class="thin" d="M196 22 L204 30 M204 22 L196 30"/>
+  <text class="sm" x="234.0" y="46.0">脊髄</text>
+  <path class="lead" d="M232 42 L207 62"/>
+  <circle class="thin" cx="116" cy="122" r="7"/>
+  <path class="line" d="M105.7 118.2 L98.1 115.5"/>
+  <path class="line" d="M108.2 114.2 L102.6 108.6"/>
+  <path class="line" d="M112.2 111.7 L109.5 104.1"/>
+  <path class="line" d="M117.0 111.0 L117.7 103.1"/>
+  <path class="line" d="M121.5 112.5 L125.5 105.5"/>
+  <text class="sm" x="56.0" y="148.0">関連痛</text>
+  <path class="dash" d="M123 122 L194 122"/>
+  <text class="sm" x="124.0" y="74.0">体性神経</text>
+  <path class="lead" d="M150 78 L166 120"/>
+  <path class="line" d="M150 252 L150 134 L194 134"/>
+  <text class="sm" x="212.0" y="156.0">内臓の</text>
+  <text class="sm" x="212.0" y="174.0">知覚神経</text>
+  <path class="lead" d="M210 152 L186 136"/>
+  <rect class="peri" x="128" y="190" width="176" height="252" rx="26"/>
+  <text class="sm" x="300.0" y="172.0">腹膜</text>
+  <path class="lead" d="M302 176 L292 192"/>
+  <path class="fill1" d="M196 190 L204 190 L204 210 C240 205 262 225 258 250 C254 280 220 290 190 286 C160 284 148 268 150 250 C152 232 170 214 196 210 Z"/>
+  <path class="boxd" d="M196 190 L204 190 L204 210 C240 205 262 225 258 250 C254 280 220 290 190 286 C160 284 148 268 150 250 C152 232 170 214 196 210 Z"/>
+  <rect class="fill1" x="152" y="298" width="120" height="22" rx="11" stroke-dasharray="5 4"/>
+  <rect class="fill1" x="160" y="326" width="124" height="22" rx="11" stroke-dasharray="5 4"/>
+  <rect class="fill1" x="152" y="354" width="120" height="22" rx="11" stroke-dasharray="5 4"/>
+  <rect class="fill1" x="160" y="382" width="124" height="22" rx="11" stroke-dasharray="5 4"/>
+  <path class="boxd" d="M194 404 L194 450 M206 404 L206 450"/>
+  <circle class="dot" cx="150" cy="252" r="7"/>
+  <text class="sm" x="285.0" y="226.0" text-anchor="middle">腹</text>
+  <text class="sm" x="285.0" y="242.0" text-anchor="middle">腔</text>
+  <circle class="dot" cx="304" cy="330" r="7"/>
+  <path class="line" d="M311.7 320.8 L316.9 314.7"/>
+  <path class="line" d="M314.9 324.9 L322.1 321.5"/>
+  <path class="line" d="M316.0 330.0 L324.0 330.0"/>
+  <path class="line" d="M314.9 335.1 L322.1 338.5"/>
+  <path class="line" d="M311.7 339.2 L316.9 345.3"/>
+  <text class="sm" x="338.0" y="316.0" text-anchor="middle">体</text>
+  <text class="sm" x="338.0" y="332.0" text-anchor="middle">性</text>
+  <text class="sm" x="338.0" y="348.0" text-anchor="middle">痛</text>
+  <text class="sm" x="8.0" y="476.0">ここで</text>
+  <text class="sm" x="8.0" y="494.0">壁側腹膜は反転し、</text>
+  <text class="sm" x="8.0" y="512.0">腹腔内臓器を覆う</text>
+  <text class="sm" x="8.0" y="530.0">臓側腹膜になる</text>
+  <path class="arr" marker-end="url(#ah)" d="M132.0 506.0 L196.0 446.0"/>
+  <rect class="thin" x="14" y="548" width="372" height="58"/>
+  <path class="line" d="M30 572 L33 562"/>
+  <path class="line" d="M39 572 L42 562"/>
+  <path class="line" d="M48 572 L51 562"/>
+  <path class="line" d="M57 572 L60 562"/>
+  <text class="sm" x="72.0" y="572.0">痛みを感じる部分</text>
+  <circle class="dot" cx="240" cy="567" r="6"/>
+  <text class="sm" x="256.0" y="572.0">病変部</text>
+  <path class="peri" d="M26 592 L62 592"/>
+  <text class="sm" x="72.0" y="597.0">壁側腹膜</text>
+  <path class="dash" d="M226 592 L262 592"/>
+  <text class="sm" x="272.0" y="597.0">臓側腹膜</text>
+</svg>

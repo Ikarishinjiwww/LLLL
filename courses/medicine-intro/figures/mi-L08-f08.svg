@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">肺塞栓が起こる様子（模式図）</title>
+  <desc id="d">肺塞栓症の図。足の静脈にできた血の塊（静脈血栓）が剥がれ、血流に乗って心臓を通り、肺に移動する。肺の血管がつまり、その先の肺の一部が「肺塞栓症」として黒く示されている。静脈の中の矢印は上向きである。肺、肺動脈、心臓も示されている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <circle class="body" cx="205" cy="34" r="24"/>
+  <path class="body" d="M190 58 L220 58 C262 64 282 80 282 110 L276 320 L250 330 L262 424 L148 424 L160 330 L134 320 L128 110 C128 80 148 64 190 58 Z"/>
+  <ellipse class="fill1" cx="170" cy="150" rx="34" ry="66"/>
+  <ellipse class="fill1" cx="242" cy="150" rx="34" ry="66"/>
+  <path class="fill3" d="M226 92 C240 86 262 90 270 104 L242 116 Z"/>
+  <path d="M205 172 L205 132 M205 132 L180 114 M205 132 L238 112" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+  <path class="cross" d="M234 108 L244 116"/>
+  <ellipse class="fill3" cx="207" cy="192" rx="24" ry="22"/>
+  <path d="M205 214 L205 330 M205 330 L176 420 M205 330 L234 420" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+  <path class="cross" d="M183 392 L186 382"/>
+  <ellipse class="fill3" cx="205" cy="300" rx="4" ry="6"/>
+  <path class="thin" marker-end="url(#ah)" d="M205.0 262.0 L205.0 246.0"/>
+  <path class="thin" marker-end="url(#ah)" d="M191.0 372.0 L194.0 360.0"/>
+  <text class="sm" x="8.0" y="112.0">肺</text>
+  <path class="lead" d="M26 108 L150 108"/>
+  <text class="sm" x="8.0" y="142.0">肺動脈</text>
+  <path class="lead" d="M56 138 L200 138"/>
+  <text class="sm" x="8.0" y="194.0">心臓</text>
+  <path class="lead" d="M40 190 L184 190"/>
+  <text class="sm" x="8.0" y="272.0">剥がれた血栓が血流に</text>
+  <text class="sm" x="8.0" y="290.0">乗って肺に移動</text>
+  <path class="lead" d="M112 286 L200 300"/>
+  <text class="sm" x="8.0" y="370.0">足の静脈にできた</text>
+  <text class="sm" x="8.0" y="388.0">血の塊（静脈血栓）</text>
+  <path class="lead" d="M136 384 L182 388"/>
+  <text class="sm" x="300.0" y="84.0">肺塞栓症</text>
+  <path class="lead" d="M298 80 L262 96"/>
+  <text class="sm" x="284.0" y="132.0">肺の血管がつまる</text>
+  <path class="lead" d="M282 128 L246 114"/>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">嘔吐が起こる流れ（模式図）</title>
+  <desc id="d">この図は、いろいろな原因による刺激が嘔吐中枢に伝わり、そこから嘔吐が起こることを示す。左の末梢性の枠には、耳鼻科疾患、眼科疾患、循環器疾患、消化器疾患、婦人科疾患、泌尿器科疾患の分類が並ぶ。右の中枢性の枠には、脳圧亢進（脳の中の圧力が高まること）、脳血管障害、薬物・中毒、代謝異常、内分泌疾患、精神的要因の分類が並ぶ。両側から矢印が中央の嘔吐中枢に向かい、嘔吐中枢から迷走神経、交感神経、横隔膜神経、腹筋を経て、嘔吐が起こる。上の脳の図には、嘔吐中枢とCTZの位置が別々に示されている。中枢性の枠の左側には「化学受容体引き金帯（CTZ）」と縦に書かれ、薬物・中毒と代謝異常の2段の横に並んでいる。薬物や毒素、体の中でできる物質による刺激は、CTZで受け止められてから嘔吐中枢に伝わる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="smb" x="8.0" y="22.0">悪心・嘔吐の原因</text>
+  <rect class="thin" x="4" y="52" width="112" height="398" rx="14"/>
+  <rect class="fill1" x="30" y="40" width="60" height="24"/>
+  <text class="smb" x="60.0" y="57.0" text-anchor="middle">末梢性</text>
+  <rect class="thin" x="266" y="52" width="130" height="398" rx="14"/>
+  <rect class="fill1" x="306" y="40" width="60" height="24"/>
+  <text class="smb" x="336.0" y="57.0" text-anchor="middle">中枢性</text>
+  <rect class="fill1" x="12" y="76" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="93.0" text-anchor="middle">耳鼻科疾患</text>
+  <rect class="fill1" x="12" y="138" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="155.0" text-anchor="middle">眼科疾患</text>
+  <rect class="fill1" x="12" y="200" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="217.0" text-anchor="middle">循環器疾患</text>
+  <rect class="fill1" x="12" y="262" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="279.0" text-anchor="middle">消化器疾患</text>
+  <rect class="fill1" x="12" y="324" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="341.0" text-anchor="middle">婦人科疾患</text>
+  <rect class="fill1" x="12" y="386" width="96" height="24" stroke="none"/>
+  <text class="sm" x="60.0" y="403.0" text-anchor="middle">泌尿器科疾患</text>
+  <rect class="fill1" x="310" y="76" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="93.0" text-anchor="middle">脳圧亢進</text>
+  <rect class="fill1" x="310" y="138" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="155.0" text-anchor="middle">脳血管障害</text>
+  <rect class="fill1" x="310" y="200" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="217.0" text-anchor="middle">薬物・中毒</text>
+  <rect class="fill1" x="310" y="262" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="279.0" text-anchor="middle">代謝異常</text>
+  <rect class="fill1" x="310" y="324" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="341.0" text-anchor="middle">内分泌疾患</text>
+  <rect class="fill1" x="310" y="386" width="80" height="24" stroke="none"/>
+  <text class="sm" x="349.0" y="403.0" text-anchor="middle">精神的要因</text>
+  <rect class="fill1" x="272" y="196" width="34" height="126" stroke="none"/>
+  <text class="sm" x="297.0" y="214.0" text-anchor="middle">化</text>
+  <text class="sm" x="297.0" y="229.0" text-anchor="middle">学</text>
+  <text class="sm" x="297.0" y="244.0" text-anchor="middle">受</text>
+  <text class="sm" x="297.0" y="259.0" text-anchor="middle">容</text>
+  <text class="sm" x="297.0" y="274.0" text-anchor="middle">体</text>
+  <text class="sm" x="281.0" y="210.0" text-anchor="middle">引</text>
+  <text class="sm" x="281.0" y="225.0" text-anchor="middle">き</text>
+  <text class="sm" x="281.0" y="240.0" text-anchor="middle">金</text>
+  <text class="sm" x="281.0" y="255.0" text-anchor="middle">帯</text>
+  <text class="sm" x="281" y="270" transform="rotate(90 281 270)">（CTZ）</text>
+  <path class="body" d="M138 112 C130 70 170 44 200 46 C240 46 262 70 252 104 C248 118 230 124 214 120 L214 158 L200 158 L200 124 C176 128 144 128 138 112 Z"/>
+  <path class="faint" d="M160 96 C176 84 210 84 228 98"/>
+  <circle class="dot" cx="205" cy="146" r="5"/><circle class="dot" cx="212" cy="132" r="5"/>
+  <text class="smb" x="186.0" y="150.0" text-anchor="end">嘔吐中枢</text>
+  <path class="lead" d="M188 146 L200 146"/>
+  <text class="sm" x="228.0" y="130.0">CTZ</text>
+  <path class="lead" d="M226 130 L216 132"/>
+  <path class="fill3" d="M118.0 216.0 L138.0 216.0 L138.0 220.0 L148.0 212.0 L138.0 204.0 L138.0 208.0 L118.0 208.0 Z"/>
+  <path class="fill3" d="M266.0 208.0 L248.0 208.0 L248.0 204.0 L238.0 212.0 L248.0 220.0 L248.0 216.0 L266.0 216.0 Z"/>
+  <rect class="fill1" x="152" y="186" width="84" height="54" rx="8"/>
+  <text class="h" x="194.0" y="208.0" text-anchor="middle">嘔吐</text>
+  <text class="h" x="194.0" y="228.0" text-anchor="middle">中枢</text>
+  <path class="fill3" d="M190.0 242.0 L190.0 255.0 L186.0 255.0 L194.0 264.0 L202.0 255.0 L198.0 255.0 L198.0 242.0 Z"/>
+  <rect class="fill1" x="144" y="266" width="100" height="84" stroke="none"/>
+  <text class="sm" x="194.0" y="286.0" text-anchor="middle">迷走神経</text>
+  <text class="sm" x="194.0" y="305.0" text-anchor="middle">交感神経</text>
+  <text class="sm" x="194.0" y="324.0" text-anchor="middle">横隔膜神経</text>
+  <text class="sm" x="194.0" y="343.0" text-anchor="middle">腹筋</text>
+  <path class="fill3" d="M190.0 352.0 L190.0 365.0 L186.0 365.0 L194.0 374.0 L202.0 365.0 L198.0 365.0 L198.0 352.0 Z"/>
+  <path class="fill2" d="M194.0 374.0 L199.7 388.7 L212.0 378.8 L209.6 394.4 L225.2 392.0 L215.3 404.3 L230.0 410.0 L215.3 415.7 L225.2 428.0 L209.6 425.6 L212.0 441.2 L199.7 431.3 L194.0 446.0 L188.3 431.3 L176.0 441.2 L178.4 425.6 L162.8 428.0 L172.7 415.7 L158.0 410.0 L172.7 404.3 L162.8 392.0 L178.4 394.4 L176.0 378.8 L188.3 388.7 Z"/>
+  <text class="h" x="194.0" y="416.0" text-anchor="middle">嘔吐</text>
+</svg>

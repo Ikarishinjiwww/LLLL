@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 444" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">母親の年齢とダウン症の出生頻度（グラフ）</title>
+  <desc id="d">ダウン症の出生頻度は、母親の年齢が高いほど高い。母親が20歳で約1600人に1人、30歳で約1000人に1人、40歳で約100人に1人、45歳で約30人に1人で、40歳を超えると急に上がる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">母親の年齢とダウン症の出生頻度</text>
+  <path class="thin" d="M70 300 L384 300"/>
+  <path class="arr" marker-end="url(#ah)" d="M70 300 L70 96"/>
+  <text class="sm" x="78" y="82">出生頻度</text>
+  <text class="sm" x="78" y="102">（高い）</text>
+  <path class="line" d="M101.0 296.4 L207.0 294.3 L313.0 243.0 L366.0 110.0"/>
+  <circle class="dot" cx="101.0" cy="296.4" r="5"/>
+  <path class="faint" d="M101.0 296.4 L101.0 300"/>
+  <text class="lab" x="101.0" y="322" text-anchor="middle">20歳</text>
+  <circle class="dot" cx="207.0" cy="294.3" r="5"/>
+  <path class="faint" d="M207.0 294.3 L207.0 300"/>
+  <text class="lab" x="207.0" y="322" text-anchor="middle">30歳</text>
+  <circle class="dot" cx="313.0" cy="243.0" r="5"/>
+  <path class="faint" d="M313.0 243.0 L313.0 300"/>
+  <text class="lab" x="313.0" y="322" text-anchor="middle">40歳</text>
+  <circle class="dot" cx="366.0" cy="110.0" r="5"/>
+  <path class="faint" d="M366.0 110.0 L366.0 300"/>
+  <text class="lab" x="366.0" y="322" text-anchor="middle">45歳</text>
+  <text class="h" x="96.0" y="284.0">約1600人に1人</text>
+  <path class="faint" d="M207.0 233.0 L207.0 289.0"/>
+  <text class="h" x="207.0" y="228.0" text-anchor="middle">約1000人に1人</text>
+  <path class="faint" d="M308.0 204.0 L313.0 238.0"/>
+  <text class="h" x="305.0" y="200.0" text-anchor="end">約100人に1人</text>
+  <text class="h" x="354.0" y="112.0" text-anchor="end">約30人に1人</text>
+  <text class="sm" x="200" y="346" text-anchor="middle">母親の年齢</text>
+  <text class="lab" x="200" y="380" text-anchor="middle">母親の年齢が高いほど、出生頻度は高い</text>
+  <text class="lab" x="200" y="404" text-anchor="middle">40歳を超えると、急に上がる</text>
+</svg>

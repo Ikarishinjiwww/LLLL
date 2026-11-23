@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">フローボリューム曲線（模式図）</title>
+  <desc id="d">この図は、ぜん息があると、吐き始めてすぐに息を吐くスピードが落ち、曲線が下にへこんだ形になることを示す。フローボリューム曲線の図で、縦軸は息を吐くスピード（flow）、横軸は肺気量（volume）で、目盛りはない。正常な場合（ぜん息でない場合）は、丸くふくらみのある山が徐々に下がってくる。ぜん息の場合は、下にへこんだような山になる（ぜん息様の変化）。ぜん息の曲線から正常な曲線へ向かう矢印があり、「きちんと治療すれば、正常な形に近づく。」と添えられている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="h" x="200.0" y="22.0" text-anchor="middle">フローボリューム曲線</text>
+  <text class="sm" x="8.0" y="46.0">息を吐くスピード（flow）ℓ／秒</text>
+  <path class="thin" d="M60 56 L60 250 L388 250"/>
+  <text class="sm" x="388.0" y="272.0" text-anchor="end">肺気量（volume）ℓ</text>
+  <path class="thick" d="M60 250 C66 110 74 70 94 66 C200 64 300 150 340 250"/>
+  <path class="thick" d="M60 250 C64 160 74 122 100 120 C122 120 122 196 172 214 C232 236 300 244 340 250" stroke-dasharray="7 5"/>
+  <path class="arr" marker-end="url(#ah)" d="M152.0 206.0 L312.0 206.0"/>
+  <text class="sm" x="250.0" y="86.0">正常な場合</text>
+  <path class="lead" d="M248 82 L222 96"/>
+  <text class="sm" x="196.0" y="182.0">ぜん息の場合</text>
+  <path class="lead" d="M194 178 L176 198"/>
+  <path class="thick" d="M16 300 L48 300"/>
+  <text class="smb" x="56.0" y="305.0">正常な場合</text>
+  <text class="sm" x="56.0" y="325.0">ぜん息でない場合は、丸くふくらみのある山が</text>
+  <text class="sm" x="56.0" y="343.0">徐々に下がってくる。</text>
+  <path class="thick" d="M16 370 L48 370" stroke-dasharray="7 5"/>
+  <text class="smb" x="56.0" y="375.0">ぜん息の場合</text>
+  <text class="sm" x="56.0" y="395.0">下にへこんだような山になる（ぜん息様の変化）。</text>
+  <path class="arr" marker-end="url(#ah)" d="M16.0 420.0 L48.0 420.0"/>
+  <text class="sm" x="56.0" y="425.0">きちんと治療すれば、正常な形に近づく。</text>
+</svg>

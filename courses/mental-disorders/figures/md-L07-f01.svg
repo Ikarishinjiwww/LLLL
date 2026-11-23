@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 426" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">摂食障害の見分けの流れ</title>
+  <desc id="d">まず明らかな低体重かどうかで分ける。低体重なら神経性やせ症で、過食や排出行動がなければ摂食制限型、あれば過食排出型である。低体重でなければ、過食のあとに代償行動があるかで分け、あれば神経性過食症、なければ過食性障害である。ここで取り上げた疾患の特徴を比較する図であり、診断にはほかの条件も確認する。</desc>
+  <style>
+    .bx{fill:none;stroke:currentColor;stroke-width:1.6}
+    .q{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 3}
+    .ln{fill:none;stroke:currentColor;stroke-width:1.6}
+    .ah{fill:currentColor;stroke:none}
+    .lab{fill:currentColor;font-size:15px;font-weight:600}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <!-- 問い1：明らかな低体重か -->
+  <rect class="q" x="100" y="10" width="200" height="40" rx="8"/>
+  <text class="lab" x="200" y="36" text-anchor="middle">明らかな低体重か</text>
+  <path class="ln" d="M150 50 L100 92"/><polygon class="ah" points="96,96 99,86 106,92"/>
+  <text class="sm" x="104" y="72" text-anchor="end">はい</text>
+  <path class="ln" d="M250 50 L300 92"/><polygon class="ah" points="304,96 294,92 301,86"/>
+  <text class="sm" x="296" y="72">いいえ</text>
+  <!-- 左：神経性やせ症 -->
+  <rect class="bx" x="10" y="98" width="180" height="40" rx="6"/>
+  <text class="lab" x="100" y="124" text-anchor="middle">神経性やせ症</text>
+  <path class="ln" d="M100 138 L100 160"/><polygon class="ah" points="100,168 95,158 105,158"/>
+  <rect class="q" x="10" y="170" width="180" height="58" rx="8"/>
+  <text class="sm" x="100" y="194" text-anchor="middle">過食や排出行動が</text>
+  <text class="sm" x="100" y="214" text-anchor="middle">あるか</text>
+  <path class="ln" d="M60 228 L50 262"/><polygon class="ah" points="48,270 45,259 55,261"/>
+  <text class="sm" x="40" y="250" text-anchor="end">ない</text>
+  <path class="ln" d="M140 228 L150 262"/><polygon class="ah" points="152,270 145,261 155,259"/>
+  <text class="sm" x="158" y="250">ある</text>
+  <rect class="bx" x="2" y="272" width="94" height="58" rx="6"/>
+  <text class="lab" x="49" y="296" text-anchor="middle">摂食</text>
+  <text class="lab" x="49" y="318" text-anchor="middle">制限型</text>
+  <rect class="bx" x="104" y="272" width="94" height="58" rx="6"/>
+  <text class="lab" x="151" y="296" text-anchor="middle">過食</text>
+  <text class="lab" x="151" y="318" text-anchor="middle">排出型</text>
+  <!-- 右：過食のあとに代償行動があるか -->
+  <rect class="q" x="210" y="98" width="180" height="58" rx="8"/>
+  <text class="sm" x="300" y="122" text-anchor="middle">過食のあとに</text>
+  <text class="sm" x="300" y="142" text-anchor="middle">代償行動があるか</text>
+  <path class="ln" d="M260 156 L250 262"/><polygon class="ah" points="249,270 245,259 255,260"/>
+  <text class="sm" x="248" y="214" text-anchor="end">ある</text>
+  <path class="ln" d="M340 156 L350 262"/><polygon class="ah" points="351,270 345,260 355,259"/>
+  <text class="sm" x="352" y="214">ない</text>
+  <rect class="bx" x="206" y="272" width="94" height="58" rx="6"/>
+  <text class="lab" x="253" y="296" text-anchor="middle">神経性</text>
+  <text class="lab" x="253" y="318" text-anchor="middle">過食症</text>
+  <rect class="bx" x="304" y="272" width="94" height="58" rx="6"/>
+  <text class="lab" x="351" y="296" text-anchor="middle">過食性</text>
+  <text class="lab" x="351" y="318" text-anchor="middle">障害</text>
+  <!-- 補足：体型 -->
+  <text class="sm" x="100" y="362" text-anchor="middle">体型：明らかな低体重</text>
+  <text class="sm" x="300" y="362" text-anchor="middle">体型：正常か過体重</text>
+  <!-- 図の位置づけ（見える一句） -->
+  <text class="sm" x="200" y="396" text-anchor="middle">ここで取り上げた疾患の特徴を比較する図であり、</text>
+  <text class="sm" x="200" y="416" text-anchor="middle">診断にはほかの条件も確認する。</text>
+</svg>

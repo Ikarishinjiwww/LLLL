@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 384" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">パニック症で起こりうる循環</title>
+  <desc id="d">パニック発作（急に不安に駆られる・動悸・発汗・手足の震えなど）から予期不安（またあの発作が出たらどうしよう）が生じ、広場恐怖症（人混みや電車で発作が出たらどうしよう）につながり、それがまたパニック発作につながることがある、という輪である。輪の外に、行ける場所が減って生活が狭まることを示す。</desc>
+  <style>
+    .bx{fill:none;stroke:currentColor;stroke-width:1.6}
+    .ln{fill:none;stroke:currentColor;stroke-width:2}
+    .dl{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 4}
+    .ah{fill:currentColor;stroke:none}
+    .lab{fill:currentColor;font-size:15px;font-weight:600}
+    .sm{fill:currentColor;font-size:14px}
+    .out{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:6 4}
+  </style>
+  <!-- 1 パニック発作（左上） -->
+  <rect class="bx" x="4" y="8" width="164" height="104" rx="8"/>
+  <text class="lab" x="86" y="32" text-anchor="middle">パニック発作</text>
+  <text class="sm" x="86" y="56" text-anchor="middle">急に不安に駆られる・</text>
+  <text class="sm" x="86" y="76" text-anchor="middle">動悸・発汗・</text>
+  <text class="sm" x="86" y="96" text-anchor="middle">手足の震えなど</text>
+  <!-- 2 予期不安（右上） -->
+  <rect class="bx" x="232" y="8" width="164" height="104" rx="8"/>
+  <text class="lab" x="314" y="32" text-anchor="middle">予期不安</text>
+  <text class="sm" x="314" y="60" text-anchor="middle">またあの発作が</text>
+  <text class="sm" x="314" y="80" text-anchor="middle">出たらどうしよう…</text>
+  <!-- 3 広場恐怖症（下） -->
+  <rect class="bx" x="100" y="170" width="200" height="84" rx="8"/>
+  <text class="lab" x="200" y="196" text-anchor="middle">広場恐怖症</text>
+  <text class="sm" x="200" y="220" text-anchor="middle">人混みや電車で</text>
+  <text class="sm" x="200" y="240" text-anchor="middle">発作が出たらどうしよう…</text>
+  <!-- 輪の矢印：発作 → 予期不安 → 広場恐怖症 → 発作 -->
+  <path class="ln" d="M168 60 L219 60"/><polygon class="ah" points="230,60 219,66 219,54"/>
+  <path class="ln" d="M322 112 L290 159"/><polygon class="ah" points="284,168 285,156 295,162"/>
+  <path class="ln" d="M116 170 L84 123"/><polygon class="ah" points="78,114 89,120 79,126"/>
+  <!-- 輪の外：生活が狭まる -->
+  <path class="dl" d="M200 254 L200 285"/><polygon class="ah" points="200,296 194,285 206,285"/>
+  <rect class="out" x="60" y="298" width="280" height="76" rx="10"/>
+  <text class="lab" x="200" y="330" text-anchor="middle">行ける場所が減り</text>
+  <text class="lab" x="200" y="354" text-anchor="middle">生活が狭まる</text>
+</svg>

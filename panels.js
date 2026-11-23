@@ -75,7 +75,7 @@ function helpSecsNeuro(){
 }
 function openHelp(){
   const ic={ exam:ICONS.exam, wrong:ICONS.wrong, weakwrong:NEW_ICONS.weakwrong, cards:NEW_ICONS.cards, book:NEW_ICONS.book, gear:NEW_ICONS.gear,
-    search:NEW_ICONS.search, refresh:NEW_ICONS.refresh, cal:NEW_ICONS.cal, lock:NEW_ICONS.lock, share:NEW_ICONS.share,
+    search:NEW_ICONS.search, refresh:NEW_ICONS.refresh, cal:NEW_ICONS.cal, lock:NEW_ICONS.lock, share:NEW_ICONS.share, list:NEW_ICONS.list, // list：012 第15批 K-35（S6：book と cards の間で同じ図標が続かないように）
     kbd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>' };
   const body=[];
   const secs=(typeof isRxCourse==='function'&&isRxCourse()) ? (t('helpSecsRx')||[]) // U-05: 新课は臨床の使い方を出さない
@@ -93,7 +93,7 @@ function ioBlock(withReset){ withReset=(withReset!==false); // 设置面板 & �
   const includeChk=el('input',{type:'checkbox'});
   const arr=[
     el('p',{class:'muted jp',text:t('ioNote')}),
-    el('label',{class:'checkline'},[ includeChk, document.createTextNode(t('includeRaw')) ]),
+    isRxCourse()?null:el('label',{class:'checkline'},[ includeChk, document.createTextNode(t('includeRaw')) ]), // F13c：新課には記述式の答えが無い（模試も過去問も選択式・rx の記録に生の答えを持たない）ので出さない。書き出しの中身は変わらない（未チェック＝今までの既定）
     el('div',{class:'row'},[
       el('button',{class:'btn',text:t('export'),onclick:()=>doExport(includeChk.checked)}),
       (function(){ // display:none の file input を包む label は Tab 順に乗らない → 本物の button から .click() で開く
@@ -102,18 +102,21 @@ function ioBlock(withReset){ withReset=(withReset!==false); // 设置面板 & �
         return el('span',{style:'display:contents'},[ btn, inp ]); })()
     ])
   ];
+  for(let i=arr.length-1;i>=0;i--) if(!arr[i]) arr.splice(i,1);
   if(importBackupHasSig()){ // 直前の取り込みが戻せる間だけ出す：要約の無い退避（降級した取り込み・戻しも失敗した取り込み・4.2.0 以前の退避）は照合できず必ず断るので出さない（快審第三十五批 三・総指揮定 甲）
     arr.push(el('button',{class:'btn ghost sm',style:'margin-top:8px',text:t('impUndo'),onclick:undoImport}));
   }
   if(withReset){ arr.push(
     el('hr',{style:'border:none;border-top:1px dashed var(--line);margin:16px 0'}),
     el('div',{class:'rubt jp',text:t('resetTitle')}),
-    el('div',{class:'row'},[ // 二段リセット（軽=進捗のみ／重=全ローカルデータ、文案どおり）
-      el('button',{class:'btn ghost',text:t('resetProg'),onclick:doResetProgress}),
-      el('button',{class:'btn ghost',style:'border-color:var(--no-line);color:var(--no-deep)',text:t('reset'),onclick:doReset})
-    ])
+    resetButtons() // 二段リセット（軽=進捗のみ／重=全ローカルデータ、文案どおり）
   ); }
   return arr;
+}
+function resetButtons(){ // 二段リセットの鈕。新課は鈕ごとに何が消えるかを一行で添える（F13a）。旧課は従来どおり一行に二つ
+  const bP=el('button',{class:'btn ghost',text:t('resetProg'),onclick:doResetProgress}), bA=el('button',{class:'btn ghost',style:'border-color:var(--no-line);color:var(--no-deep)',text:t('reset'),onclick:doReset});
+  if(!isRxCourse()) return el('div',{class:'row'},[ bP, bA ]);
+  return el('div',{class:'rx-reset'},[ el('div',{class:'rx-reset-it'},[ bP, el('div',{class:'sethelp jp',text:t('resetProgHelpRx')}) ]), el('div',{class:'rx-reset-it'},[ bA, el('div',{class:'sethelp jp',text:t('resetHelpRx')}) ]) ]);
 }
 function openIO(){ openModal(modalShell(t('ioTitle'),ioBlock())); }
 /* ---------- 完全バックアップ v2（データ字典＝課の名前空間の全鍵） ---------- */
@@ -458,7 +461,7 @@ function courseStat(c){
     if(!ix) return {seen:0, total:0, cur:cur, due:0, line:''}; // 索引がまだ無い（背景で取得中・取れない）ときは件数を出さない。届いたら行を差し替える
     let due=0;
     try{ due=RX.dueQueue(ix,JSON.parse(localStorage.getItem('quiz:'+c.id+':rx:sched')||'null'),RX.dayIndex(new Date()),{}).list.length; }catch(e){}
-    return {seen:0, total:0, cur:cur, due:due, line:due?(t('rxReviewToday')+'　'+tf('rxReviewN',{n:due})):t('rxReviewNone')};
+    return {seen:0, total:0, cur:cur, due:due, line:due?(t('rxDailyTitle')+'　'+tf('rxDailyN',{n:due})):t('rxDailyNone')}; // 件数の単位は新課だけ学習項目（K-26）；名前は新課だけ今日のおさらい（V-7）
   }
   const out={seen:seen, total:total, cur:cur,
     line:(c.shape==='reader')?tf('csReader',{n:total}):tf('csExam',{n:total,m:seen})};
@@ -644,7 +647,7 @@ function courseMenuRow(c){
     if(navGen===gen && App.course && App.course.id===c.id) fn(); // 待つ間に一度でも画面を移ったら（戻ってきても）何もしない（X12b-01：導航代次で判定）
   }; };
   if(c.contract===RX.CONTRACT){
-    if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxReviewToday'),onclick:go(function(){ rxReviewRun(); },true)}));
+    if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxDailyTitle'),onclick:go(function(){ rxReviewRun(); },true)})); // V-7
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmSearch'),onclick:go(function(){ rxSearchOpen(''); })})); // 新課の検索（Q-026）
   }else if(c.shape==='reader'){
     if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxReviewToday'),onclick:go(function(){ spReviewRun(); },true)})); // 旧課の間隔復習（S1-d）
@@ -1566,7 +1569,7 @@ function openSettings(){
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('ioTitle')}),
       isIOSWebKit()?el('div',{class:'sethelp jp',text:t(isStandaloneApp()?'setStoreHome':'setStoreSafari')}):null // U-03: いまの記録がどちら側のものか（iPhone・iPad だけ）
     ].filter(Boolean).concat(ioBlock(false))), /* 書き出し/読み込み (reset は末尾へ) */
-    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('handTitle')}), el('div',{class:'sethelp jp',text:t('handHelp')}), handRow ]),
+    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t(isRxCourse()?'handTitleRx':'handTitle')}), el('div',{class:'sethelp jp',text:t(isRxCourse()?'handHelpRx':'handHelp')}), handRow ]), // F13d
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('setTheme')}), el('div',{class:'sethelp jp',text:t('setThemeHelp')}), themeRow ]), // U-43（快审第二十一批 K2-10）
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('examTitle')}), el('div',{class:'sethelp jp',text:t('examHelp')}),
       el('button',{class:'btn ghost sm jp','data-exam-date-entry':'1',text:t('setExam'),onclick:function(){ closeModal(); openExamDate(); }}) ]), // 4.3.3 #9（F9-u3）：試験日は設定からも（同じ対話框 openExamDate、書くのは setExamDate の canWrite 守り）
@@ -1574,10 +1577,7 @@ function openSettings(){
       el('button',{class:'btn ghost sm',text:t(isMacSafari()?'a2hsBtnMac':'a2hsBtn'),onclick:openAddToHome}) ]), /* ホーム画面に追加 (試験日は StatusCard の鉛筆→openExamDate に分離) */
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('verLabel')}),
       el('button',{class:'btn ghost sm',onclick:openUpdates,html:'<span class="mono">v'+APP_VERSION+'</span> · '+t('updTitle')}) ]), /* 版本 chip 移出顶栏黄金位 → 收进设置 */
-    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('resetTitle')}),
-      el('div',{class:'row'},[
-        el('button',{class:'btn ghost',text:t('resetProg'),onclick:doResetProgress}),
-        el('button',{class:'btn ghost',style:'border-color:var(--no-line);color:var(--no-deep)',text:t('reset'),onclick:doReset}) ]) ])
+    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('resetTitle')}), resetButtons() ])
   ];
   if(isRxCourse()) body.splice(1,0,rxVaultSettingsBlock()); // 新課：真題の解錠（ここでのみ口令を入力）
   if(typeof swSettingsBlock==='function') body.splice(body.length-2,0,swSettingsBlock()); // オフライン（版・リセットの前）
@@ -1625,6 +1625,7 @@ function fireCarePop(kind){
 
 /* ===================== updates modal（用户向、温和、颜文字；详细在 CHANGELOG/dev） ===================== */
 function openUpdates(){
+  if(typeof swUpgSeen==='function') swUpgSeen(); // 更新内容を開いた＝升版後の条は看过（設定の版钮から開いても：S6 11-17）
   const body=[];
   UPDATES.forEach(function(u){
     const blk=el('div',{class:'updblk'},[ el('div',{class:'updv'},[ el('b',{text:'v'+u.v}) ]) ]);

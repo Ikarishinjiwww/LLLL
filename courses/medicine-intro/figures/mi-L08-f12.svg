@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">覚醒のしくみ（模式図）</title>
+  <desc id="d">この図は、脳幹網様体から出た活性化インパルスが大脳へ送られて、覚醒状態が保たれることを示す。脳を正面から切った断面の図で、脳幹網様体から上へ矢印が出ている。実線の矢印は視床（ししょう：脳の中心近くにあり、信号を大脳へ中継する所）に入り、視床の左右から大脳の上と外側へ向かう。破線の矢印は視床を通らずに、左右の大脳の外側へ向かう。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+    <radialGradient id="rg"><stop offset="0" stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <path class="body" d="M200 30 C150 8 72 18 52 78 C32 120 40 170 62 202 C84 240 140 240 180 234 L180 350 L220 350 L220 234 C260 240 316 240 338 202 C360 170 368 120 348 78 C328 18 250 8 200 30 Z"/>
+  <path class="faint" d="M200 30 L200 96"/>
+  <path class="fill1" d="M178 150 C188 156 196 162 200 168 C204 162 212 156 222 150 C214 166 206 176 204 196 L196 196 C194 176 186 166 178 150 Z"/>
+  <circle cx="200" cy="272" r="22" fill="url(#rg)"/>
+  <path class="arr" marker-end="url(#ah)" d="M196.0 260.0 L190.0 202.0"/>
+  <path class="arr" marker-end="url(#ah)" d="M204.0 260.0 L212.0 202.0"/>
+  <path class="line" d="M182 152 C176 136 172 120 170 104"/>
+  <path class="arr" marker-end="url(#ah)" d="M170.0 104.0 L168.0 56.0"/>
+  <path class="line" marker-end="url(#ah)" d="M170 104 C152 86 132 80 112 82"/>
+  <path class="arrd" marker-end="url(#ah)" d="M196 262 C170 230 120 200 76 182"/>
+  <path class="line" d="M218 152 C224 136 228 120 230 104"/>
+  <path class="arr" marker-end="url(#ah)" d="M230.0 104.0 L232.0 56.0"/>
+  <path class="line" marker-end="url(#ah)" d="M230 104 C248 86 268 80 288 82"/>
+  <path class="arrd" marker-end="url(#ah)" d="M204 262 C230 230 280 200 324 182"/>
+  <text class="sm" x="338.0" y="66.0">視床</text>
+  <path class="lead" d="M336 66 L206 172"/>
+  <text class="sm" x="270.0" y="330.0">脳幹網様体</text>
+  <path class="lead" d="M268 324 L206 276"/>
+</svg>

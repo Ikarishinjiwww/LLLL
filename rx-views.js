@@ -42,6 +42,7 @@ async function loadRxCourse(meta){
   showImportSkipped(); // 旧課と同じ：取り込み直後の再読み込みで一度だけ結果を知らせる（新課では呼ばれていなかった）
   rxVaultInit(); // 真题层：取封套、本机有钥匙则免口令解开（不阻塞首页）
   rxPrefetchOthers(); // 跨课链接用：背景取其他新课的公开内容
+  if(typeof swPackNudge==='function') swPackNudge(meta); // 离线包：保存过的课缺了新内容就提示一次重存（offline.js）
   return true;
 }
 
@@ -82,7 +83,7 @@ function rxStatCapNode(){ // 臨床 statCapNode と同じ作り：題数の代�
 function rxSubcard(icon,title,desc,onclick){ return el('button',{class:'subcard',onclick:onclick},[ el('span',{class:'scic',html:NEW_ICONS[icon]}), el('span',{class:'sctx'},[ el('b',{class:'jp',text:title}), el('small',{class:'jp',text:desc}) ]) ]); }
 function rxExamTabNode(){ // 演習側：今日の復習（旗卡）→ 期末の模擬試験・過去問（小卡）→ 回をえらぶ（回格）
   const q=rxQueue(), n=q.list.length;
-  const flag=flagNode({icon:'refresh',pill:t('rxFlagReviewPill'),title:t('rxReviewToday'),desc:n?(tf('rxReviewN',{n:n})+(n>RX_REVIEW_BATCH?'　'+tf('rxReviewBatch',{k:RX_REVIEW_BATCH}):'')):t('rxReviewNone'),cta:t('rxFlagReviewCta'),onCta:rxReviewRun});
+  const flag=flagNode({icon:'refresh',pill:t('rxFlagReviewPill'),title:t('rxDailyTitle'),desc:n?(tf('rxDailyN',{n:n})+(n>RX_REVIEW_BATCH?'　'+tf('rxReviewBatch',{k:RX_REVIEW_BATCH}):'')):t('rxDailyNone'),cta:t('rxFlagReviewCta'),onCta:rxReviewRun});
   if(!n){ const b=flag.querySelector('.fcta'); if(b) b.remove(); } // 無いときは押せないボタンを出さない（U-52 と同じ）
   const vs=rxVaultState(); // 真題層の四状態で小卡の文言と押したときの行き先を分ける（Q-074；none・invalid は以前「押しても何も起きない」だった）
   const mockD={unlocked:'rxSubMockD',locked:'rxLocked',none:'rxVaultNoneMock',invalid:'rxVaultBadMock'}[vs]||'rxVaultNoneMock';
@@ -96,13 +97,14 @@ function rxExamTabNode(){ // 演習側：今日の復習（旗卡）→ 期末�
   const past=rxSubcard('lock',t('rxModePast'),t(pastD),act('past'));
   mock.classList.add('is-mock','is-'+vs); past.classList.add('is-past','is-'+vs); // 状態の印：契約・検索の目印
   if(vs==='none'){ mock.setAttribute('aria-disabled','true'); past.setAttribute('aria-disabled','true'); } // invalid は押すと設定が開くので無効扱いにしない（CR433-31）
-  return homeTabWrap([ flag, el('div',{class:'subrow'},[ mock, past ]) ],[ rxRangePanelNode() ]);
+  const w=homeTabWrap([ flag, el('div',{class:'subrow'},[ mock, past ]) ],[ rxRangePanelNode() ]); w.classList.add('rx-examtab'); return w; // rx-examtab：012 H-1 の間隔を演習側だけに
 }
 function rxModeSheet(Lc){ // 回格→練法面板（Q-074）：行は回ページの演習欄と同じ源（rxModesFor）。一つだけなら直開、無ければ知らせる。面板は modal（viewStack に積まない）
   const L=App.rx&&App.rx.ix.lecById[Lc.id]; if(!L) return;
   const modes=rxModesFor(L);
-  if(!modes.length){ toast(t('rxNoModes')); return; }
-  if(modes.length===1 && !modes[0].locked){ rxModeStart(modes[0],L,{from:'home'}); return; }
+  const pend=L.questions_pending===true, none=RX.qnone(L); // 題が未そろいの回（009 D-7）：練法が一つでも面板を出して一行知らせる（直開だと誰も読めない）。過去問のほかに演習の無い回（011 Q-2）も同じく常に面板
+  if(!modes.length && !none){ toast(t('rxNoModes')); return; }
+  if(modes.length===1 && !modes[0].locked && !pend && !none){ rxModeStart(modes[0],L,{from:'home'}); return; }
   const rows=modes.map(function(m){
     if(m.locked) return el('button',{class:'rx-pkrow jp is-locked','data-mode':m.key,'aria-label':m.label+'（'+t('rxLocked')+'）',onclick:function(){ closeModal(); setTimeout(rxUnlockDialog,0); }},[
       el('span',{class:'pk-i','aria-hidden':'true',html:NEW_ICONS.lock}), el('span',{class:'pk-t',text:m.label}), el('span',{class:'pk-n',text:t('rxUnlockBtn')}), el('span',{class:'pk-a','aria-hidden':'true',text:'›'}) ]);
@@ -110,9 +112,10 @@ function rxModeSheet(Lc){ // 回格→練法面板（Q-074）：行は回ペー�
       const L2=App.rx&&App.rx.ix.lecById[L.id], m2=L2&&rxModesFor(L2).find(function(x){ return x.key===m.key; }); closeModal(); if(!m2||m2.locked) return; rxModeStart(m2,L2,{from:'home'}); }},[
       el('span',{class:'pk-t',text:m.label}), el('span',{class:'pk-n',text:rxModeCountText(m)}), el('span',{class:'pk-a','aria-hidden':'true',text:'›'}) ]);
   });
-  const foot=el('div',{class:'rx-pick-foot'},[ el('span',{class:'pk-hint jp',text:t('rxPickModeHint')}),
+  const foot=el('div',{class:'rx-pick-foot'},[ rows.length?el('span',{class:'pk-hint jp',text:t('rxPickModeHint')}):null, // 選ぶものが無いときは「えらぶとすぐ始まります」を出さない（011 Q-2）
     el('button',{class:'btn ghost sm jp','data-pick-read':'1',text:t('rxPickReadNote')+' ›',onclick:function(){ closeModal(); const L2=App.rx&&App.rx.ix.lecById[L.id]; if(L2) renderRxLecture(L2.id,null,{fast:true,page:0}); }}) ]); // 演習側からも読本へ一跳（1 頁目から）；押した時点で回を引き直す
-  openModal(modalShell(t('rxKaiN').replace('{n}',L.kai)+'　'+(L.title||''),[ el('p',{class:'sethelp jp rx-pick-sub',text:t('rxPickModeSub')}), el('div',{class:'rx-pick','data-pick':'modes','data-lec':L.id},rows), foot ]));
+  openModal(modalShell(t('rxKaiN').replace('{n}',L.kai)+'　'+(L.title||''),[ rows.length?el('p',{class:'sethelp jp rx-pick-sub',text:t('rxPickModeSub')}):null, rows.length?el('div',{class:'rx-pick','data-pick':'modes','data-lec':L.id},rows):null,
+    pend?el('p',{class:'rx-hint rx-qpend jp',text:t('rxQPendingNote')}):null, none?el('p',{class:'rx-hint rx-qpend rx-qnone jp',text:t('rxQNoneNote')}):null, foot ].filter(Boolean))); // 入口が一つも無い（解錠済みで本回に過去問が無い等）ときは「演習の種類をえらぶ」と空の一覧を出さず、説明と「この回のノートを読む ›」だけ
 }
 function rxPastSheet(){ // 過去問→選回面板（Q-074）：題のある回だけ（題数つき）、単回なら直開。範囲は読書の続きの回に引きずられない
   const ix=App.rx&&App.rx.ix; if(!ix || rxVaultState()!=='unlocked') return;
@@ -121,20 +124,21 @@ function rxPastSheet(){ // 過去問→選回面板（Q-074）：題のある回
   if(!lecs.length){ toast(t('rxVaultNoneD')); return; }
   if(lecs.length===1){ start(lecs[0]); return; }
   const rows=lecs.map(function(L){ return el('button',{class:'rx-pkrow jp','data-lec':L.id,onclick:function(){ closeModal(); start(L); }},[
-    el('span',{class:'pk-t',text:t('rxKaiN').replace('{n}',L.kai)+'　'+(L.title||'')}), el('span',{class:'pk-n',text:tf('qCount',{n:rxQuizOf(L.id).length})}), el('span',{class:'pk-a','aria-hidden':'true',text:'›'}) ]); });
+    el('span',{class:'pk-t',text:t('rxKaiN').replace('{n}',L.kai)+'　'+(L.title||'')}), el('span',{class:'pk-n',text:tf('rxQCount',{n:rxQuizOf(L.id).length})}), el('span',{class:'pk-a','aria-hidden':'true',text:'›'}) ]); });
   openModal(modalShell(t('rxPastPickTitle'),[ el('p',{class:'sethelp jp rx-pick-sub',text:t('rxPastPickSub')}), el('div',{class:'rx-pick','data-pick':'past'},rows) ]));
 }
 function rxRangePanelNode(){ // 臨床 rangePanelNode の回格だけ（随机・苦手は新課に無い）：回ごとの覚えた割合、押すと回ページの演習の入口へ
   const ix=App.rx.ix, sched=lsGet(nk('rx:sched'),null), sub=el('div',{class:'rmap'});
   ix.lectures.forEach(function(L){ const m=RX.mastery(L,sched), tot=m.mastered+m.learning+m.new, has=(m.mastered+m.learning)>0, p=tot?Math.round(m.mastered/tot*100):0;
     sub.appendChild(el('button',{class:'kt',onclick:function(){ rxModeSheet(L); }},[ // 回格→練法面板（Q-074）：回ページを経由せず、選んだ練法をそのまま始める
-      el('div',{class:'kh'},[ el('span',{class:'kn',text:tf('kaiN',{n:L.kai})}), el('span',{class:'kb '+(has?(p>=80?'hi':p>=50?'mid':'lo'):'todo'),text:has?tf('rxKaiDone',{p:p}):t('untouched')}) ]),
+      el('div',{class:'kh'},[ el('span',{class:'kn',text:tf('kaiN',{n:L.kai})}), tot?el('span',{class:'kb '+(has?(p>=80?'hi':p>=50?'mid':'lo'):'todo'),text:has?tf('rxKaiDone',{p:p}):t('rxUntouched')}):el('span',{class:'kb-sp','aria-hidden':'true',text:t('rxUntouched')}) ]), // kb-sp：徽標と同じ寸法の見えない詰め物（標題行の高さを隣の回格と揃える：S6 011 十七 Q 乙） // 011 Q-4：数える命題が 0 の回（questions_none）は徽標・棒・「a / b 命題」を出さない（永遠の「未着手」にしない） // 未着手は新課の鍵 rxUntouched（zh「未开始」：S6 11-18）。kb-sp の詰め物も同じ字で寸法をそろえる
       el('div',{class:'ktt jp',text:L.title||'',title:L.title||''}),
-      rxMasteryBar(L), // 覚えた・学習中・未着手の三色（回一覧と同じ棒：新課の良い所を回格にも）
-      el('div',{class:'ksv mono',text:tf('rxKaiSolved',{a:m.mastered,b:tot})})
-    ])); });
-  return el('div',{class:'spanel',id:'reviewHub'},[
-    el('div',{class:'sph'},[ el('b',{text:t('rxRangeTitle')}), el('small',{class:'jp',text:t('rxRangeSub')}) ]),
+      tot?rxMasteryBar(L):null, // 覚えた・学習中・未着手の三色（回一覧と同じ棒：新課の良い所を回格にも）
+      tot?el('div',{class:'ksv mono',text:tf('rxKaiSolved',{a:m.mastered,b:tot}).replace(/(\d) \/ (\d)/,'$1\u00a0/\u00a0$2')}):null, // 数字の間は折らない空白（012 第15批 K-22：狭い格では「120 / 184」ごと二行目へ）
+      L.questions_pending===true?el('div',{class:'kpend jp',text:t('rxQPendingKai')}):null, // 題が未そろいの回：「a / b 命題」の下に小字一行（009 D-7）
+      RX.qnone(L)?el('div',{class:'kpend jp',text:t('rxQNoneKai')}):null // 011 Q-3：過去問のほかに演習の無い回も同じ位置に小字一行
+    ].filter(Boolean))); });
+  return el('div',{class:'spanel rx-range',id:'reviewHub'},[ // 012 H-1：見出しは「▦ 回ごとの進みぐあい」一層（新課は面板が回格一つで、上の「回をえらぶ」は同じことの言い直しだった）。rxRangeTitle・rxRangeSub は旧課だけ
     el('div',{class:'rmaphd'},[ el('span',{class:'mhic',html:NEW_ICONS.grid}), el('div',{class:'rmaphd-t'},[ el('b',{class:'jp',text:t('kaiReachLabel')}), el('small',{class:'jp',text:t('rxKaiReachSub')}) ]) ]),
     el('div',{class:'rmapgroups'},[ el('div',{class:'rchap'},[ sub ]) ])
   ]);
@@ -143,17 +147,14 @@ function rxReviewTabNode(){ // 復習側：読む（旗卡＋続きから）→ 
   const ix=App.rx.ix, rd=lsGet(nk('rx:read'),null), rl=rd&&ix.lecById[rd.lec], rc=rl&&rd.card&&ix.cards[rd.card]&&ix.cards[rd.card].card;
   const chip=rl?(t('flagManualCont')+'　'+t('rxKaiN').replace('{n}',rl.kai)+'　'+(rc?(rc.title||''):(rl.title||''))):null;
   const flag=flagNode({icon:'book',pill:t('flagManualPill'),title:t('rxFlagReadTitle'),desc:t('rxFlagReadD'),cta:t('flagManualCta'),onCta:function(){ const L=ix.lectures[0]; App.rxViewTmp={lec:L.id,view:'read'}; renderRxLecture(L.id,null,{fast:true,page:0}); },chip:chip,onChip:rl?function(){ rxResume(rd); }:null});
-  const subs=el('div',{class:'subrow'},[ // 「覚える」の小卡は撤去（Q-074：読む／覚えるの切替は回ページに残る）
-    rxSubcard('list',t('rxRulesH'),t('rxSubRulesD'),function(){ renderRxRules(); })
-  ]);
   const list=el('div',{class:'rx-lecs'});
   ix.lectures.forEach(function(Lc){
     list.appendChild(el('button',{class:'rx-lec jp','data-lec':Lc.id,onclick:function(){ renderRxLecture(Lc.id,null,{fast:true}); }},[
-      el('span',{class:'rx-lec-n',text:t('rxKaiN').replace('{n}',Lc.kai)}), el('span',{class:'rx-lec-t',text:Lc.title||''}), el('span',{class:'rx-lec-go','aria-hidden':'true',text:'›'}),
-      el('span',{class:'rx-lec-m jp',text:rxMasteryLine(Lc)}), rxMasteryBar(Lc) ]));
+      el('span',{class:'rx-lec-n',text:t('rxKaiN').replace('{n}',Lc.kai)}), el('span',{class:'rx-lec-t'},rxPhraseKids(Lc.title)), el('span',{class:'rx-lec-go','aria-hidden':'true',text:'›'}),
+      Lc.questions_pending===true?el('span',{class:'kpend jp',text:t('rxQPendingKai')}):null, // 回格と同じ一行（009 D-7）。回一覧では標題の下・meta の上：宽屏の二列で meta と棒が格の底に揃ったまま（S6 11-17 ①）
+      RX.qnone(Lc)?el('span',{class:'kpend jp',text:t('rxQNoneKai')}):null ].concat(rxMasteryTot(Lc)?[ el('span',{class:'rx-lec-m jp',text:rxMasteryLine(Lc)}), rxMasteryBar(Lc) ]:[]).filter(Boolean))); // 011 Q-3・Q-4：数える命題が 0 の回は「覚えた・学習中・未着手」と棒を出さない
   });
-  subs.lastChild.classList.add('rx-rules-row'); // 課ページに一度の入口（従来の印）
-  const side=[ flag ]; if(rxRules().length) side.push(subs); // 答え方の原則の無い課では subrow ごと出さない
+  const side=[ flag ]; // 答法規則の入口（小卡）は外した（S6 11-22：規則頁は配布しない）
   return homeTabWrap(side,[ list, rxLookbackNode() ]);
 }
 function rxWeekActivity(){ // 新課の今週：rx:log の事件を日ごとに数える（時刻の無い旧い記録は数えない）
@@ -163,13 +164,24 @@ function rxWeekActivity(){ // 新課の今週：rx:log の事件を日ごとに�
   (Array.isArray(log)?log:[]).forEach(function(e){ const tt=(e&&(e.t||e.at))||0; if(!tt) return; any=true; for(let i=0;i<7;i++){ if(tt>=days[i].start && tt<days[i].start+86400000){ days[i].n++; break; } } });
   return {days:days,total:days.reduce(function(s,d){return s+d.n;},0),any:any};
 }
+function rxPhraseKids(s){ // #12：回名は「・」「、」「）」の後ろでだけ折る（その後ろに <wbr>、CSS は .rx-lec-t の keep-all）。文字は純テキストのまま（標記は解釈しない）
+  const out=[]; let cur='', nb=null; // nb：「（…）」は一つの塊（折らない）。WebKit は keep-all でも「（」の直後で折った（「障害（｜1）」：11-18 R12）
+  const flush=function(){ if(cur){ out.push(cur); cur=''; } };
+  for(const ch of String(s||'')){
+    if(ch==='（' && !nb){ flush(); nb='（'; continue; }
+    if(nb!==null){ nb+=ch; if(ch==='）'){ out.push(el('span',{class:'rx-nb',text:nb})); out.push(el('wbr')); nb=null; } continue; }
+    cur+=ch; if('・、'.indexOf(ch)>=0){ flush(); out.push(el('wbr')); }
+  }
+  if(nb) cur+=nb; flush();
+  return out;
+}
 function rxLookbackNode(){ // 臨床 lookbackNode と同じ面板：左＝回ごとの覚えた割合、右＝今週＋よく引っかかる誤りの型（間違いノートへの橋は新課に無い）
   const ix=App.rx.ix, sched=lsGet(nk('rx:sched'),null);
   const panel=el('div',{class:'spanel'},[ el('div',{class:'sph'},[ el('b',{text:t('lookbackTitle')}), el('small',{class:'jp',text:t('rxLookbackSub')}) ]) ]);
   const L1=el('div',null,[ el('div',{class:'lookh',text:t('rxLookField')}) ]);
   const grid=el('div',{class:'chgrid'}); let anyM=false;
   ix.lectures.forEach(function(L){ const m=RX.mastery(L,sched), tot=m.mastered+m.learning+m.new, has=(m.mastered+m.learning)>0, p=tot?Math.round(m.mastered/tot*100):0; if(has) anyM=true;
-    grid.appendChild(el('div',{class:'chrow2'},[ el('div',{class:'chn jp',text:tf('kaiN',{n:L.kai})+'　'+(L.title||'')}), el('div',{class:'chb'},[ el('i',{style:'width:'+(has?p:0)+'%'}) ]), el('div',{class:'chv',text:has?p+'%':t('untouchedShort')}) ])); });
+    grid.appendChild(el('div',{class:'chrow2'},[ el('div',{class:'chn jp',text:tf('kaiN',{n:L.kai})+'　'+(L.title||'')}) ].concat(RX.qnone(L)?[ el('div',{class:'chq jp',text:t('rxQNoneKai')}) ]:[ el('div',{class:'chb'},[ el('i',{style:'width:'+(has?p:0)+'%'}) ]), el('div',{class:'chv',text:has?p+'%':t('rxUntouched')}) ]))); }); // 011 Q-4（S6 十七）：過去問のほかに演習の無い回は棒と割合の代わりに rxQNoneKai（永遠の「未着手」にしない） // 012 第15批 K-34：一字の「未」を新課の鍵 rxUntouched に
   if(anyM) L1.appendChild(grid); else L1.appendChild(el('div',{class:'gnone jp',style:'padding:6px 0',text:t('lookbackEmpty')}));
   const R1=el('div',null);
   const wa=rxWeekActivity();
@@ -179,7 +191,7 @@ function rxLookbackNode(){ // 臨床 lookbackNode と同じ面板：左＝回ご
     R1.appendChild(wrow); R1.appendChild(el('div',{class:'weekn jp',html:t('rxLookWeekN')+' <b>'+wa.total+'</b> '+t('unitQ')})); R1.appendChild(el('div',{class:'lookdiv'})); }
   R1.appendChild(el('div',{class:'lookh',text:t('rxTopTamper')}));
   const top=RX.topTamper(lsGet(nk('rx:stats'),null),3);
-  if(top.length){ top.forEach(function(x){ R1.appendChild(el('div',{class:'weakrow2'},[ el('span',{class:'jp',text:(typeof rxTamperName==='function'?rxTamperName(x.code,ix.tamper[x.code]):(ix.tamper[x.code]||x.code))}), el('span',{class:'wv',text:String(x.n)}) ])); }); }
+  if(top.length){ top.forEach(function(x){ R1.appendChild(el('div',{class:'weakrow2 rx-tmp-row'},[ el('span',{class:'jp',text:(typeof rxTamperName==='function'?rxTamperName(x.code,ix.tamper[x.code]):(ix.tamper[x.code]||x.code))}), el('span',{class:'wv',text:tf('rxTamperN',{n:x.n})}) ])); }); }
   else R1.appendChild(el('div',{class:'gnone jp',text:t('glanceNone')}));
   panel.appendChild(el('div',{class:'lookgrid'},[ L1, R1 ]));
   return panel;
@@ -193,7 +205,7 @@ function rxStars(imp){ const n=Math.max(0,Math.min(3,imp|0)); return n?'★'.rep
  *   三栏は畳む：本拠の行の下に「試験では：…」を二行まで（全文は DOM に残す）＋比較を開くボタン。triple.tag が memo の命題は二行を出さずボタンだけ（方案 4-4）。
  * 読む：讲解块（第二步：ix.explain）・図・表・症例を前に、命題は「根拠を見る（n）」に畳む。讲解块の無いカードは ★★★ の命題だけ全文（降級：方案 4-2）。
  * 表示の選択は課ごとに quiz:<課>:rx:view（偏好：書けない只読のタブではこの起動の間だけ。只読の説明は出さない）。覚えていなければ讲解块のある回は「読む」、無い回は「覚える」。 */
-let RXR=null; // 描画中だけ：{view, home:{命題:カード id|'gaps'}, done:{}}
+let RXR=null; // 描画中だけ：{view, home:{命題:カード id}, done:{}}
 function rxViewPref(){ const cid=App.course&&App.course.id, m=App.rxViewMem||{}; if(cid && m[cid]) return m[cid]; const v=lsGet(nk('rx:view'),null); return (v==='read'||v==='mem')?v:null; }
 function rxHasExplain(Lc){ const ex=App.rx.ix.explain; return !!ex && (Lc.cards||[]).some(function(c){ return ex[c.id] && ex[c.id].length; }); }
 function rxViewOf(Lc){ const tv=App.rxViewTmp; if(tv && tv.lec===Lc.id) return tv.view; return rxViewPref()||(rxHasExplain(Lc)?'read':'mem'); } // rxViewTmp：落点のための臨時の表示（偏好には書かない。別の回を開くか、利用者が切り替えると消える）
@@ -204,13 +216,13 @@ function rxHomeMap(Lc){ // 本拠（方案 2-1）：非「発展」の欄 → �
   const bp=function(c){ (c.blocks||[]).forEach(function(b){ (b.props||[]).forEach(function(pid){ set(pid,c.id); }); }); };
   const cs=RX.orderOf(Lc).map(function(id){ return ix.cards[id]&&ix.cards[id].card; }).filter(Boolean);
   cs.forEach(function(c){ if(c.kind!=='deep') fp(c); });
-  cs.forEach(function(c){ if(c.kind==='deep'){ fp(c); bp(c); } });
   cs.forEach(function(c){ if(c.rows && c.cols) c.rows.forEach(function(r){ (r.props||[]).forEach(function(pid){ set(pid,c.id); }); }); (c.props||[]).forEach(function(pid){ set(pid,c.id); }); if(c.kind!=='deep') bp(c); });
+  cs.forEach(function(c){ if(c.kind==='deep'){ fp(c); bp(c); } }); // 発展は最後（S6・S2 11-21）：正規のカードに挂かっていれば本拠は必ず正規のカード。期末框も本拠に出る
   cs.forEach(function(c){ (c.answers||[]).forEach(function(pid){ set(pid,c.id); }); });
-  (Lc.gaps||[]).forEach(function(pid){ set(pid,'gaps'); });
   return H; }
 function rxPL(pid,where,opt){ // 覚える：この場所が本拠で、まだ印していなければ全文。そうでなければ短い参照
   const e=App.rx.ix.props[pid]; if(!e) return null;
+  if(RXR && RXR.home[pid] && RXR.home[pid]!==where){ const wc=App.rx.ix.cards[where]; if(wc && wc.card && wc.card.kind==='deep') return rxPropRef(e.prop); } // 発展卡では、本拠が正規のカードにある命題は読む・覚えるとも短い参照（講義外と読まれないように：S2・S6 11-21）
   if(RXR && RXR.view==='mem'){ if(RXR.home[pid]===where && !RXR.done[pid]){ RXR.done[pid]=1; return rxPropLine(e.prop,opt); } return rxPropRef(e.prop); }
   return rxPropLine(e.prop,opt); }
 let rxRefSeq=0;
@@ -223,7 +235,7 @@ function rxPropRef(p){ // 短い参照：★・冒頭（幅に収まる分、CSS
 function rxGoHome(pid){ // 短い参照から本拠へ。跳ぶ前の位置へ戻るボタンを出す（履歴には足さない）
   const H=App.rxHome, h=H&&H.map[pid]; if(!h) return;
   const y0=window.scrollY;
-  if(h==='gaps') rxGoGaps(pid); else rxGoCard(h,pid,{anchor:'prop'});
+  rxGoCard(h,pid,{anchor:'prop'});
   rxBackSpot(y0); }
 function rxBackSpot(y0){ // 「元の位置に戻る」：6 秒で消える。利用者が自分でスクロール・キー操作をしたら消える
   const old=document.querySelector('.rx-backspot'); if(old && old.__off) old.__off(true); // 入れ替えは即時（二つ並ばない）
@@ -235,8 +247,14 @@ function rxBackSpot(y0){ // 「元の位置に戻る」：6 秒で消える。�
   b.__off=off;
   setTimeout(function(){ evs.forEach(function(ev){ window.addEventListener(ev,off,{passive:true,capture:true}); }); },0); // 跳んだ直後の自前のスクロールでは消さない
   document.body.appendChild(b); }
-function rxTriExamLine(p){ return el('div',{class:'rx-tri1 jp','data-tri-for':p.id},[ el('span',{class:'rx-tri1-h',text:t('rxTriExam')+'：'}), el('span',{class:'rx-tri1-x',text:(p.triple&&p.triple.exam)||''}) ]); } // 二行まで（CSS）・全文は DOM に
-function rxTriTog(tr){ // 比較を開く・閉じる（その場で三栏）
+function rxExamRows(ex){ // 考試行の行：配布の串は「期末：〈text〉」「国試：〈text〉」（改行区切り；旧い配布は「／」）。標記を表示の字に換え、二行の text が同じなら一行に（S6 11-22：規則の短句・鏈接は無し）
+  const rows=[]; rxExamSegs(ex).forEach(function(sg){ const m=String(sg).match(/^(期末|国試)：/); rows.push({k:m?m[1]:null, text:m?String(sg).slice(m[0].length):String(sg)}); });
+  const a=rows.filter(function(r){ return r.k==='期末'; })[0], b=rows.filter(function(r){ return r.k==='国試'; })[0];
+  if(a && b && rows.length===2 && a.text.trim()===b.text.trim()) return [{label:t('rxExamBoth'), text:a.text}];
+  return rows.map(function(r){ return {label:r.k==='期末'?t('rxExamFinal'):r.k==='国試'?t('rxExamKokushi'):null, text:r.text}; }); }
+function rxExamKids(ex){ const out=[]; rxExamRows(ex).forEach(function(r,i){ if(i) out.push(el('br')); if(r.label) out.push(el('b',{class:'rx-ex-lb',text:r.label+'：'})); rxNlKids(r.text).forEach(function(y){ out.push(y); }); }); return out; } // 一行に一つの試験（S2・S6 11-22：「／」は付けない） // 行頭の試験名は太字（S6 11-23：脚注に見えて読み飛ばされた）
+function rxTriExamLine(p){ return el('div',{class:'rx-tri1 jp','data-tri-for':p.id},[ el('span',{class:'rx-tri1-x'},rxExamKids(p.triple&&p.triple.exam)) ]); } // 全文を表示（X-1 A：以前は CSS で二行まで） に // 頭の「試験では：」は外す（S6 11-22：各行の「期末試験：」「公認心理師試験：」で足りる）
+function rxTriTog(tr){ // 比較を開く・閉じる（その場で三栏）。考試行が出ている命題には出さない（S6 11-22：考試行と比較は一処だけ）
   const box=el('div',{class:'rx-tri-box'});
   const b=el('button',{class:'rx-tri-tog jp','aria-expanded':'false',text:t('rxTriSee'),onclick:function(){ rxTriSet(b,box,tr,b.getAttribute('aria-expanded')!=='true'); b.focus(); }});
   b.__set=function(on){ rxTriSet(b,box,tr,on); };
@@ -264,13 +282,13 @@ function renderRxLecture(lecId,focusCard,opts){ // opts.fast：利用者が回�
   const kids=[ sectionHead('',goBack,backLabel), // 画面名は直下の h1（第N回 回名）。「ホーム」は戻り先で、この画面の名前ではない（U-31）
     el('h1',{class:'rx-h jp',text:t('rxKaiN').replace('{n}',Lc.kai)+'　'+(Lc.title||'')}) ];
   if(Lc.syllabus) kids.push(el('p',{class:'rx-syl jp',text:Lc.syllabus}));
-  const rg=rxRulesLink('rx-rules-go'); if(rg) kids.push(rg); // 回の先頭から答法规则へ一行（「読む」「覚える」とも）
+  kids.push(el('p',{class:'rx-star-note jp',text:t('rxStarNote')})); // ★ の一句（11-23 定：説明頁も入口も作らず、回頁の頭に一行。読む・覚える とも）
   const tools=rxLectureTools(Lc); kids.push(tools); // 頁内の「目次」薬丸は撤去（#38 ②・Q-075）：顶栏の #tocBtn（rx-lec-view で常駐、App.tocOpen＝rxOpenToc）と ≥1200 の左の常設目次（.rx-stoc）が同じ目次を開く
   if(App.rxViewTmp && App.rxViewTmp.lec!==Lc.id) App.rxViewTmp=null;
   RXR={view:rxViewOf(Lc), home:rxHomeMap(Lc), done:{}}; App.rxHome={lec:Lc.id, map:RXR.home, view:RXR.view};
   kids.push(rxViewSeg(Lc));
   const prac=rxPracticeBar(Lc); if(prac){ prac.id='rx-prac'; kids.push(prac); } // 演習の入口は要点より前（要点 10 件で首屏の外へ押し出されていた：U-56）
-  const gl=(RXR.view==='read')?rxGlossBlock(Lc):null; if(gl) kids.push(gl); // 用語ミニ表：「読む」だけ、要点の前（方案 4-3）
+  const gl=rxGlossBlock(Lc); if(gl) kids.push(gl); // 用語ミニ表：要点の前。「覚える」にも出す（F10c：読者が「覚える」で探した。以前は方案 4-3 で「読む」だけ）
   const sum=rxSummaryBlock(Lc); if(sum){ sum.id='rx-sum'; kids.push(sum); }
   const order=RX.orderOf(Lc).map(function(id){ return ix.cards[id]&&ix.cards[id].card; }).filter(Boolean);
   const mainAll=order.filter(function(c){ return c.kind!=='deep'; }), deep=order.filter(function(c){ return c.kind==='deep'; });
@@ -279,24 +297,27 @@ function renderRxLecture(lecId,focusCard,opts){ // opts.fast：利用者が回�
   let pgIdx=0; if(pages){ if(opts&&typeof opts.page==='number') pgIdx=opts.page; else if(opts&&opts.page==='last') pgIdx=pageN-1; else if(focusCard){ const k=pages.findIndex(function(pg){ return pg.indexOf(focusCard)>=0; }); pgIdx=k>=0?k:(deep.some(function(c){ return c.id===focusCard; })?pageN-1:((App.rxPage||{})[Lc.id]||0)); } else pgIdx=(App.rxPage||{})[Lc.id]||0; /* 発展・ずれ・次の回は最後の頁にある */ pgIdx=Math.max(0,Math.min(pgIdx,pageN-1)); (App.rxPage||(App.rxPage={}))[Lc.id]=pgIdx; }
   const main=pages?mainAll.filter(function(c){ return pages[pgIdx].indexOf(c.id)>=0; }):mainAll, first=!pages||pgIdx===0, last=!pages||pgIdx===pageN-1;
   if(!first){ [sum,gl,prac].forEach(function(n){ const i=n?kids.indexOf(n):-1; if(i>=0) kids.splice(i,1); }); } // 2 頁目以降：要点・演習・用語表は 1 頁目にある
-  if(main.length) kids.push(el('h2',{class:'rx-bh jp',text:t('rxCards')+(pages?('　'+(pgIdx+1)+'/'+pageN):'')})); // カードの無い回に空の見出しを出さない（break-ui B-3）
-  main.forEach(function(c){ kids.push(rxCard(c)); });
+  if(main.length && !pages) kids.push(el('h2',{class:'rx-bh jp',text:t('rxCards')})); // カードの無い回に空の見出しを出さない（break-ui B-3）。翻頁（窄幅）では見出しごと出さない：頁の数は頁底の翻頁条だけ（S6 11-23：同じ所に二つの計数、「カード」が二義）
+  let ofHead=false; main.forEach(function(c){ if(c.outside_final===true && !ofHead){ ofHead=true; // 国試向けの補足（009 D-8）：内容側が主カードの末尾・発展の前に置く。引擎は並べ替えない
+    kids.push(el('h2',{class:'rx-bh jp',id:'rx-outside',text:t('rxOutsideH')}), el('p',{class:'rx-hint rx-of-d jp',text:t('rxOutsideD')})); }
+    kids.push(rxCard(c)); });
   if(last && deep.length){
     const d=el('details',{class:'rx-deep',id:'rx-deep'},[ el('summary',{class:'rx-bh jp',text:t('rxDeep')}) ]);
     deep.forEach(function(c){ const cd=rxCard(c); if((c.title||'').trim()===t('rxDeep').trim()) cd.classList.add('rx-dup-t'); d.appendChild(cd); }); // 「発展」の直下に同名の見出しが重なるときは見出しを一つに
     kids.push(d);
   }
-  const gaps=(last && RXR.view!=='read')?rxGapsBlock(Lc):null; if(gaps){ gaps.id='rx-gaps'; kids.push(gaps); } // ずれは試験の面：「読む」では出さない（末頁）
   const nx=ix.lectures[ix.lectures.indexOf(Lc)+1], pv=ix.lectures[ix.lectures.indexOf(Lc)-1]; // 回の終わりから次の回へ（U-39）
   if(pages) kids.push(rxPager(Lc,pgIdx,pageN,pv,nx)); // 窄幅：旧課読本と同じ翻頁条
-  if(last && nx) kids.push(el('div',{class:'rx-next'},[ el('button',{class:'btn ghost jp',text:t('rxNextLec'),onclick:function(){ renderRxLecture(nx.id,null,{fast:true,page:0}); }}), // 次の回は 1 頁目から（CR432-9：pgIdx は読まれていなかった）
-    el('div',{class:'rx-next-t jp',text:t('rxKaiN').replace('{n}',nx.kai)+'　'+(nx.title||'')}) ]));
+  if(last) kids.push(el('div',{class:'rx-next'},[ // 読整屏第 8 条（S6 11-18）：読み終えたら次の一手。本回の演習（練法面板）を先に、その次に次の回（無ければホーム）
+    el('button',{class:'btn jp rx-next-prac',text:t('rxThisPrac'),onclick:function(){ rxModeSheet(Lc); }}),
+    nx?el('button',{class:'btn ghost jp',text:t('rxNextLec'),onclick:function(){ renderRxLecture(nx.id,null,{fast:true,page:0}); }}):el('button',{class:'btn ghost jp rx-next-home',text:t('rxGoHome'),onclick:function(){ goHome(); }}), // 次の回は 1 頁目から（CR432-9）
+    nx?el('div',{class:'rx-next-t jp',text:t('rxKaiN').replace('{n}',nx.kai)+'　'+(nx.title||'')}):null ].filter(Boolean)));
   const mainCol=el('div',{class:'rx-lec-main'},kids);
   const fast=!!(opts&&opts.fast)&&!focusCard&&!App.rxLand;
   const page=el('div',{class:'rx-lecture rx-lec-grid rx-v-'+RXR.view+(fast?' rx-cv':''),'data-lec':Lc.id},[ rxSideToc(Lc,mainCol), mainCol, rxRail(Lc) ]); // 宽屏（≥1200 目次｜本文、≥1440 ＋辅助栏）：U-41 样张。窄屏は目次と辅助栏を出さず従来どおり
   RXR=null; // 本拠の印し分けはこの描画のあいだだけ（概念ページ・演習の根拠・結果は全文のまま）
-  setView(page); App.rxTocLec=Lc; App.tocOpen=function(){ rxOpenToc(Lc); }; document.body.classList.add('rx-lec-view','rx-wide'); // 目次は顶栏の 44px ボタン（≥1200 は左の常設目次）
-  if(fast) requestAnimationFrame(function(){ requestAnimationFrame(function(){ page.classList.remove('rx-cv'); }); }); // 一度画いてから残りを布局（INP は最初の画までで決まる）
+  setView(page); rxFitTables(page); App.rxTocLec=Lc; App.tocOpen=function(){ rxOpenToc(Lc); }; document.body.classList.add('rx-lec-view','rx-wide'); // 目次は顶栏の 44px ボタン（≥1200 は左の常設目次）
+  if(fast) requestAnimationFrame(function(){ requestAnimationFrame(function(){ page.classList.remove('rx-cv'); rxFitTables(page); }); }); // 首屏の外は布局が後回し（rx-cv）：幅は布局してから測り直す // 一度画いてから残りを布局（INP は最初の画までで決まる）
   rxMarkLanding(); rxSpy();
   if(focusCard){ const n=document.getElementById('rxc-'+focusCard); if(n){ const dt=n.closest('details'); if(dt) dt.open=true; n.scrollIntoView({block:'start'}); } }
 }
@@ -307,24 +328,25 @@ function renderRxLecture(lecId,focusCard,opts){ // opts.fast：利用者が回�
 const RX_PAGE_CHARS=1800, RX_PAGE_MIN=2, RX_PAGE_MAX=4;
 function rxCardWeight(c){ const A=function(x){ return Array.isArray(x)?x:[]; }, S=function(x){ return (typeof x==='string')?x.length:0; }; let n=S(c.title)+S(c.names); A(c.fields).forEach(function(f){ n+=S(f&&f.text)+S(f&&f.label); }); A(c.explain).forEach(function(b){ n+=S(b&&b.text); }); A(c.blocks).forEach(function(b){ n+=S(b&&b.text); }); A(c.rows).forEach(function(r){ A(r&&r.cells).forEach(function(x){ n+=S(x); }); }); A(c.symptoms).forEach(function(x){ n+=S(x); }); /* 配列でない・文字列でない欄は数えない（残缺データでも落ちない：HF1 の規則、夹具 N2） */ if(c.kind==='figure'||c.kind==='photo') n+=400; return n+120; }
 function rxPages(Lc,main){ // main＝発展以外のカード（order の順）。戻り値＝[[id,...],...]
-  const pages=[]; let cur=[], w=0;
-  main.forEach(function(c){ const glue=(c.kind==='figure'||c.kind==='photo'); const cw=rxCardWeight(c);
-    if(cur.length && !glue && ((w+cw>RX_PAGE_CHARS && cur.length>=RX_PAGE_MIN) || cur.length>=RX_PAGE_MAX)){ pages.push(cur); cur=[]; w=0; }
-    cur.push(c.id); w+=cw; });
-  if(cur.length){ if(pages.length && cur.length<RX_PAGE_MIN && pages[pages.length-1].length+cur.length<=RX_PAGE_MAX) pages[pages.length-1]=pages[pages.length-1].concat(cur); else pages.push(cur); } // 末尾の 1 枚だけの頁は前の頁に寄せる
+  const pages=[]; let cur=[], w=0, of=false, curOf=false; // of：国試向けの補足（outside_final）の節に入った。その最初のカードの前で必ず改頁（009 D-8）
+  main.forEach(function(c){ const glue=(c.kind==='figure'||c.kind==='photo'); const cw=rxCardWeight(c), brk=(c.outside_final===true && !of);
+    if(brk) of=true;
+    if(cur.length && (brk || (!glue && ((w+cw>RX_PAGE_CHARS && cur.length>=RX_PAGE_MIN) || cur.length>=RX_PAGE_MAX)))){ pages.push(cur); cur=[]; w=0; curOf=false; }
+    if(brk) curOf=true; cur.push(c.id); w+=cw; });
+  if(cur.length){ if(pages.length && !curOf && cur.length<RX_PAGE_MIN && pages[pages.length-1].length+cur.length<=RX_PAGE_MAX) pages[pages.length-1]=pages[pages.length-1].concat(cur); else pages.push(cur); } // 末尾の 1 枚だけの頁は前の頁に寄せる（国試向けの補足の頁は寄せない）
   return pages.length?pages:[[]];
 }
 function rxPageCount(L){ return readWide()?1:rxPages(L,RX.orderOf(L).map(function(id){ return App.rx.ix.cards[id]&&App.rx.ix.cards[id].card; }).filter(function(c){ return c&&c.kind!=='deep'; })).length; }
+const RX_DOTS_MAX=10; // これを超える頁数は点を描かない（402pt 幅で約 12 点を超えると中段で切れる：前端計画 009 D-1）
 function rxPager(Lc,page,total,pv,nx){ // 旧課 readerPager と同じ形（.rdr-pager）：前へ／次へ・点・n/m。端は隣の回へ
-  const dots=el('div',{class:'rdr-dots','aria-hidden':'true'}); for(let i=0;i<total;i++) dots.appendChild(el('span',{class:i===page?'on':''}));
+  let dots; if(total>RX_DOTS_MAX) dots=el('div',{class:'rdr-prog','aria-hidden':'true'},[ el('i',{class:'rdr-prog-f',style:'width:'+((page+1)/total*100)+'%'}) ]); // 点の代わりに細い進度線（長さ＝今の頁／総頁数）
+  else { dots=el('div',{class:'rdr-dots','aria-hidden':'true'}); for(let i=0;i<total;i++) dots.appendChild(el('span',{class:i===page?'on':''})); }
   const pgn=el('span',{class:'rdr-pgn',role:'text','aria-label':t('dotPage').replace('{n}',String(page+1)).replace('{m}',String(total)),text:(page+1)+'/'+total});
   const go=function(pg){ renderRxLecture(Lc.id,null,{fast:true,page:pg}); window.scrollTo(0,0); };
   let prev; if(page>0){ prev=el('button',{text:'‹ '+t('rdrPrev'),onclick:function(){ go(page-1); }}); }
-  else if(pv){ prev=el('button',{class:'rdr-pg-kai',text:'‹ '+t('rxKaiN').replace('{n}',pv.kai),onclick:function(){ renderRxLecture(pv.id,null,{fast:true,page:rxPageCount(pv)-1}); window.scrollTo(0,0); }}); }
-  else { prev=el('button',{text:'‹ '+t('rdrPrev')}); prev.disabled=true; }
+  else { prev=el('button',{text:'‹ '+t('rdrPrev')}); prev.disabled=true; } // 読整屏第 8 条（S6 11-18）：翻頁条は本回の頁だけ。1 頁目の「前へ」に前の回（「‹ 第6回」）を出さない
   let next; if(page<total-1){ next=el('button',{text:t('rdrNext')+' ›',onclick:function(){ go(page+1); }}); }
-  else if(nx){ next=el('button',{class:'rdr-pg-kai',text:t('rxKaiN').replace('{n}',nx.kai)+' ›',onclick:function(){ renderRxLecture(nx.id,null,{fast:true,page:0}); window.scrollTo(0,0); }}); }
-  else { next=el('button',{text:t('rdrNext')+' ›'}); next.disabled=true; }
+  else { next=el('button',{text:t('rdrNext')+' ›'}); next.disabled=true; } // 末頁の「次へ」も押せない：次の回へは下の終わりの一块から
   return el('div',{class:'rdr-pager rx-pager'},[ prev, el('div',{class:'rdr-pmid'},[ dots, pgn ]), next ]);
 }
 function rxPageOf(L,cardId){ // 窄幅でそのカードが何頁目か（発展・無ければ最後の頁）。宽幅は 0
@@ -382,14 +404,14 @@ function rxGlossBlock(Lc){
 /* 一枚要点：问句在前，点开才显示命题（先答后看）。没有 recall 的项不进（降级）。 */
 function rxSummaryBlock(Lc){
   const ix=App.rx.ix, items=((Lc.summary&&Lc.summary.items)||[]).map(function(it){ return ix.props[it.prop]&&ix.props[it.prop].prop; })
-    .filter(function(p){ return p && p.recall; }); // 件数の上限は内容の闸门（≤15）が守る：ここでは切らない（.slice(0,10) で 11 件目以降が出ていなかった：S5 指摘）
+    .filter(function(p){ return p && p.recall; }); // 件数の上限は無い（内容量は預設しない：預設数値裁定 v1）。ここでは切らない（.slice(0,10) で 11 件目以降が出ていなかった：旧 S5 指摘）
   if(!items.length) return null;
   const box=el('section',{class:'rx-sum'},[ el('h2',{class:'rx-bh jp',text:t('rxSummary')}) ]), FIRST=3; // 最初は 3 件、残りは「残り n 件」で（U-56）
   const rows=items.map(function(p,i){
-    const ans=el('div',{class:'rx-sum-a jp hide'},[ rxPropLine(p,{noTriple:true}) ]), hint=el('span',{class:'rx-q-h',text:t('rxShow')});
+    const kk=rxKimLec(p), ans=el('div',{class:'rx-sum-a jp hide'},[ rxPropLine(p,{noTriple:true}), kk?(kk.differs?rxKimBox(p,false,{}):rxTriExamLine(p)):null ].filter(Boolean)), hint=el('span',{class:'rx-q-h',text:t('rxShow')}); // 期末照講義：答句と一緒に隠し・一緒に出す（考試行は答えを引いているので問いの横には出さない）
     const btn=el('button',{class:'rx-sum-q jp','aria-expanded':'false',onclick:function(){
       const open=ans.classList.toggle('hide')===false; btn.setAttribute('aria-expanded',String(open)); hint.textContent=t(open?'rxHideAns':'rxShow'); }},[ // 開いたら「答えを隠す」
-      p.core?rxCoreBadge():null, el('span',{class:'rx-q-t',text:p.recall}), hint ].filter(Boolean)); // 要点でも核心の問いに小標（契約裁定 3：核心が前、真題挂钩は印さない）
+      el('span',{class:'rx-q-t',text:p.recall}), hint ]); // 「核心」の小標は外す（S6 11-22：一行に ★ 一組だけ）
     const row=el('div',{class:'rx-sum-i'+(i>=FIRST?' rx-sum-x':'')},[btn,ans]); box.appendChild(row); return row;
   });
   if(rows.length>FIRST){
@@ -401,7 +423,6 @@ function rxSummaryBlock(Lc){
 }
 
 let rxPrqSeq=0;
-function rxCoreBadge(){ return el('span',{class:'rx-core jp',title:t('rxCoreTitle'),text:t('rxCore')}); } // 「核心」の小標：命題行・要点の問い・先修の札で同じ部品（遮って思い出す時は行ごと遮られる）
 function rxPrereqRow(c,ids0,opt){ // 先に確認（卡片級の先修：Q-030、先修_合并与裁定 10-18）：このカードを読む前に押さえる核心命題への札（最多 3）。自分のカードが本拠の命題は出さない；核心でない・解決できない id は飛ばす（宽松校验は S1：ix.prereq ができたらそちらを読む）
   // 塊級（#13・S3 塊級規格 v1）：ids0＝explain[].prereq、opt.blk＝塊 id。濾し方は卡片級と同じ（本拠が自分のカード・後ろのカード・核心でない・解決できないは出さない、最多 3）；卡片級と塊級は各々出す（重複の警告は閘門 B16w）
   const ix=App.rx.ix, ce=ix.cards[c.id], lec=ce?ce.lec:null, blk=opt&&opt.blk;
@@ -413,10 +434,10 @@ function rxPrereqRow(c,ids0,opt){ // 先に確認（卡片級の先修：Q-030�
     const home=RX.firstCardOf(ix,pid); return !!home && home!==c.id && before(home); }).slice(0,3);
   if(!ids.length) return null;
   const chips=ids.map(function(pid){ const e=ix.props[pid], home=RX.firstCardOf(ix,pid), other=(e.lec!==lec)?ix.lecById[e.lec]:null, id='rxprq-'+(++rxPrqSeq);
-    const badge=rxCoreBadge(); badge.id=id+'-c'; const kai=other?el('span',{class:'rx-prq-k',id:id+'-k',text:t('rxKaiN').replace('{n}',other.kai)}):null, tx=el('span',{class:'rx-prq-t',id:id+'-t',lang:'ja',text:e.prop.text});
+    const kai=other?el('span',{class:'rx-prq-k',id:id+'-k',text:t('rxKaiN').replace('{n}',other.kai)}):null, tx=el('span',{class:'rx-prq-t',id:id+'-t',lang:'ja',text:e.prop.text});
     // 読み上げ名＝動作（画面の言語）＋可視の「核心」・回次・命題（ja）：可視文字を含めないと WCAG 2.5.3（CR432-3）。rxPropRef と同じ組み方
-    return el('button',{class:'rx-prq jp','data-prq':pid,title:e.prop.text,'aria-labelledby':id+'-a '+id+'-c'+(kai?' '+id+'-k':'')+' '+id+'-t',onclick:function(){ rxGoCard(home,pid,{anchor:'prop',hold:true}); }},[ // 落点＝本拠の行（C-N01 の anchor/hold）。別の回は rxGoCard が描いてから落ちる
-      badge, kai, tx, el('span',{class:'rx-prq-a','aria-hidden':'true',text:'↗'}), el('span',{id:id+'-a',hidden:'',lang:App.lang==='zh'?'zh-Hans':'ja',text:t('rxPrereqGo')}) ].filter(Boolean)); });
+    return el('button',{class:'rx-prq jp','data-prq':pid,title:e.prop.text,'aria-labelledby':id+'-a'+(kai?' '+id+'-k':'')+' '+id+'-t',onclick:function(){ rxGoCard(home,pid,{anchor:'prop',hold:true}); }},[ // 落点＝本拠の行（C-N01 の anchor/hold）。別の回は rxGoCard が描いてから落ちる
+      kai, tx, el('span',{class:'rx-prq-a','aria-hidden':'true',text:'↗'}), el('span',{id:id+'-a',hidden:'',lang:App.lang==='zh'?'zh-Hans':'ja',text:t('rxPrereqGo')}) ].filter(Boolean)); });
   return el('div',blk?{class:'rx-prereq rx-prereq-blk','data-explain-prq':blk}:{class:'rx-prereq'},[ el('span',{class:'rx-prq-l jp',text:t('rxPrereq')}) ].concat(chips));
 }
 /* 命题一行：★（重点徽标）＋「重点」＋「核心」＋命题文；有 triple 时只在按 order 首次出现的卡片里展开三栏，其余处给一条跳转。 */
@@ -424,14 +445,14 @@ function rxPropLine(p,opt){
   opt=opt||{};
   const line=el('div',{class:'rx-prop','data-prop':p.id},[
     el('span',{class:'rx-stars','aria-hidden':'true',text:rxStars(p.imp)}),
-    p.imp>=3?el('span',{class:'rx-imp jp',text:t('rxImp')}):null,
-    p.core?rxCoreBadge():null, // 「核心」＝この回を理解する土台になる命題（Q-030：★ とは別の軸、★ →「重点」→「核心」→ 命題文の順）
+    null, // 「重点」札は外す（S6 11-21：imp>=3＝★★★ と完全に重複。原型で先に）
+    null, // 「核心」札も外す（S6 11-22：内部の分類を学生に見せない。一行に ★ 一組だけ）
     el('span',{class:'rx-pt jp',text:p.text})
   ].filter(Boolean));
   if(!p.triple || opt.noTriple) return line;
   if(RXR){ const tag=String(p.triple.tag||'').toLowerCase(), kids=[line];
-    if(RXR.view==='mem' && tag!=='memo') kids.push(rxTriExamLine(p)); // memo（講義の備忘）は二行を出さず比較の入口だけ（方案 4-4）
-    return el('div',{class:'rx-prop-w'},kids.concat(rxTriTog(p.triple))); }
+    const shown=(RXR.view==='mem' && tag!=='memo') || !!opt.examShown; if(RXR.view==='mem' && tag!=='memo'){ const k=rxKimLec(p); kids.push(k && k.differs ? rxKimBox(p,false,{}) : rxTriExamLine(p)); } // 覚える の本拠の行でも期末框（読むと同じ形：S6 11-23）。覚える で全文の行は本拠だけ // memo（講義の備忘）は二行を出さず比較の入口だけ（方案 4-4）
+    return el('div',{class:'rx-prop-w'},shown?kids:kids.concat(rxTriTog(p.triple))); } // 考試行が出ている命題には「比較」を出さない（S6 11-22：一処だけ、考試行を残す）
   const first=rxTriHome(p.id);
   if(first && opt.cardId===first) return el('div',{class:'rx-prop-w'},[ line, rxTriple(p.triple) ]);
   if(first) return el('div',{class:'rx-prop-w'},[ line,
@@ -446,8 +467,8 @@ function rxTriple(tr){
     el('div',{class:'rx-tri-c'},[ el('div',{class:'rx-tri-h jp',text:t('rxTriLec')}), el('p',{class:'jp',text:tr.lecture||''}) ]),
     el('div',{class:'rx-tri-c'},[ el('div',{class:'rx-tri-h jp',text:t('rxTriStd')}), el('p',{class:'jp',text:tr.standard||''}),
       refs.length?el('div',{class:'rx-refs jp',text:refs.join('・')}):null ].filter(Boolean)),
-    el('div',{class:'rx-tri-c'},[ el('div',{class:'rx-tri-h jp',text:t('rxTriExam')}), el('p',{class:'jp',text:tr.exam||''}) ])
-  ]);
+    el('div',{class:'rx-tri-c'},[ el('div',{class:'rx-tri-h jp',text:t('rxTriExam')}), el('p',{class:'jp'},rxExamKids(tr.exam)) ])
+  ].filter(Boolean));
 }
 
 function rxGoCard(cardId,propId,opts){ // opts.reveal：遮っていれば解く（検索の落点だけ）。opts.anchor==='prop'：その命題の行を顶栏下約 1/3 に。opts.hold：高亮を利用者が動かすまで（最長約 3 秒）。検索の「本文」落点用（复查 C-N01）。他の呼び手は従来どおりカード頭
@@ -457,7 +478,7 @@ function rxGoCard(cardId,propId,opts){ // opts.reveal：遮っていれば解く
   if(!here){ renderRxLecture(ce.lec,cardId); }
   if(propId){ const c0=document.getElementById('rxc-'+cardId), H=App.rxHome; // 覚える：このカードでは短い参照なら、本拠のカードの本拠の行へ（方案 2-3）
     if(c0 && !c0.querySelector('[data-prop="'+propId+'"]') && H && H.lec===ce.lec){ const h=H.map[propId];
-      if(h==='gaps'){ rxGoGaps(propId,opts); return; } if(h && App.rx.ix.cards[h]) cardId=h; } }
+      if(h && App.rx.ix.cards[h]) cardId=h; } }
   let n=document.getElementById('rxc-'+cardId); if(!n && App.rx.ix.cards[cardId]){ renderRxLecture(App.rx.ix.cards[cardId].lec,cardId); n=document.getElementById('rxc-'+cardId); } // 本拠のカードが別の頁（窄幅の翻頁）：その頁を描いてから（PS18：検索の落点）
   if(!n) return;
   const dt=n.closest('details'); if(dt) dt.open=true; // 発展のカードは畳まれている
@@ -480,18 +501,9 @@ function rxFocusLanding(n){ // preventScroll：対位（rxAlignLanding）の位�
     if(c && c.id.indexOf('rxc-')===0) rxAlignLanding(c.id.slice(4),null); // 錨を頭に付け替える（カード頭を顶栏の下に、利用者が動くまで保つ）
     const r=n.getBoundingClientRect(), tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0; if(r.top<top || r.bottom>window.innerHeight) n.scrollIntoView({block:'start'}); } // 最初の一回はすぐ合わせる（錨の最初の刻みは 400ms 後）
   try{ n.focus({preventScroll:true}); }catch(e){} }
-function rxGoGaps(pid,opts){ opts=opts||{}; // 本拠が「講義と標準のずれ」の命題（ずれにだけ出る）：その行へ。どの画面からでも呼べる（検索の落点も：S1 と合意）
-  const e=App.rx.ix.props[pid], Lc=e&&App.rx.ix.lecById[e.lec]; if(!Lc) return;
-  const sel='[data-prop="'+pid+'"]', on=function(){ const g=[].slice.call(document.querySelectorAll('#view .rx-lecture[data-lec="'+Lc.id+'"] #rx-gaps')).filter(function(x){ return !x.closest('.nav-leave-fwd,.nav-leave-back'); })[0]; return g&&g.querySelector(sel); }; // 離場層の古い頁は数えない
-  if(!on()){ if(rxViewOf(Lc)==='read') App.rxViewTmp={lec:Lc.id,view:'mem'}; // 「読む」にずれは無い：臨時に「覚える」へ（偏好には書かない。総指揮裁定 2026-10-14）
-    renderRxLecture(Lc.id,null,{page:'last'}); } // ずれは最後の頁（翻頁のとき）
-  const r=on(); if(!r) return;
-  window.scrollBy(0,r.getBoundingClientRect().top-rxRowTarget());
-  App.rxLand={card:null,gaps:true,prop:pid,until:Date.now()+(opts.hold?3000:1600),hold:!!opts.hold}; // gaps:true の落点は #rx-gaps 内の [data-prop] の行（S1 の検索語の色付けもこの行）
-  rxMarkLanding(); rxAlignLanding(null,sel,'rx-gaps',Lc.id); rxFocusLanding(r); } // #31
 function rxRowTarget(){ const tb=document.querySelector('.topbar'), b=tb?tb.getBoundingClientRect().bottom:52; return b+(window.innerHeight-b)/3; } // 行の落ち着き先：顶栏の下、残りの高さの 1/3
 let rxAlignOff=null;
-function rxAlignLanding(cardId,rowSel,rootId,lecId){ // rootId・lecId：カード以外の根（ずれ：rx-gaps） // rowSel：命題の行に合わせる（C-N01）。無ければカード頭 // 着地したカードを「要素」で錨止め：図の非同期読み込み・書き手確定後の描き直し・入場の変形で版面が動くあいだ、顶栏の下へ合わせ直す。
+function rxAlignLanding(cardId,rowSel,rootId,lecId){ // rootId・lecId：カード以外の根（用語表：rx-gloss） // rowSel：命題の行に合わせる（C-N01）。無ければカード頭 // 着地したカードを「要素」で錨止め：図の非同期読み込み・書き手確定後の描き直し・入場の変形で版面が動くあいだ、顶栏の下へ合わせ直す。
   // 利用者がスクロール・タップ・キーを使うまで（最長 10 秒）錨を保つ：その間に版面が伸び縮みしたら合わせ直す（收尾清单 U-10：数字の y で戻すと押し流されていた）
   if(rxAlignOff) rxAlignOff();
   const view=document.getElementById('view'), t0=Date.now(), evs=['wheel','touchstart','keydown','pointerdown']; // popstate では止めない：切課のときアプリ自身の履歴整理（見張りを外す history.back）が後から届き、新しい落点の対齐まで止めていた（U-10b）
@@ -514,7 +526,7 @@ function rxAlignLanding(cardId,rowSel,rootId,lecId){ // rootId・lecId：カー�
 }
 function rxMarkLanding(){ // 着いたカード（命題）を一瞬示す。直後の描き直し（書き手の交代など）で DOM が替わっても残りの時間だけ付け直す
   const L=App.rxLand; if(!L || Date.now()>=L.until) return;
-  const rid=L.gaps?'rx-gaps':L.gloss!=null?'rx-gloss':'rxc-'+L.card, n=document.getElementById(rid); if(!n) return; // L.gloss：用語表の行への着地（検索：CR433-5）
+  const rid=L.gloss!=null?'rx-gloss':'rxc-'+L.card, n=document.getElementById(rid); if(!n) return; // L.gloss：用語表の行への着地（検索：CR433-5）
   if(L.gloss!=null && n.tagName==='DETAILS') n.open=true; // 用語表は畳んで描かれる：描き直しても開いたまま
   const pl=(L.prop&&n.querySelector('[data-prop="'+L.prop+'"]'))||(L.row&&n.querySelector(L.row)), tgt=pl||n, cls=pl?'rx-hl':'rc-flash'; // L.row：讲解块・用語表など命題以外の行（4.3.3 #1）
   tgt.classList.add(cls); setTimeout(function(){ tgt.classList.remove(cls); },Math.max(0,L.until-Date.now()));
@@ -530,8 +542,10 @@ function rxTocRows(Lc,root){
   const ix=App.rx.ix, rows=[];
   const sec=function(id,label){ if(root.querySelector('#'+id)) rows.push({id:id,label:label}); };
   sec('rx-sum',t('rxSummary')); sec('rx-prac',t('rxPractice'));
-  RX.orderOf(Lc).forEach(function(id){ const c=ix.cards[id]&&ix.cards[id].card; if(c && c.kind!=='deep') rows.push({card:id,label:c.title||''}); });
-  sec('rx-deep',t('rxDeep')); sec('rx-gaps',t('rxGaps'));
+  let of=false; RX.orderOf(Lc).forEach(function(id){ const c=ix.cards[id]&&ix.cards[id].card; if(!c || c.kind==='deep') return;
+    if(c.outside_final===true && !of){ of=true; rows.push({card:id,label:t('rxOutsideH'),sec:true}); } // 国試向けの補足の節行（009 D-8）：節見出しは別の頁にあり得るので、行き先は節の最初のカード
+    rows.push({card:id,label:c.title||''}); });
+  sec('rx-deep',t('rxDeep'));
   return rows;
 }
 function rxTocGo(r){
@@ -540,15 +554,25 @@ function rxTocGo(r){
   const n=document.getElementById(r.id); if(n){ if(n.tagName==='DETAILS') n.open=true; n.scrollIntoView({block:'start'}); if(typeof rxFocusLanding==='function') rxFocusLanding(n); } // 節（要点・演習・発展・ずれ・用語）へも焦点（#31・CR433-38d で確定）
 }
 function rxOpenToc(Lc){
-  const rows=rxTocRows(Lc,document);
-  openModal(modalShell(t('rdrToc'),[ el('div',{class:'rx-toc'},rows.map(function(r){
-    return el('button',{class:'rx-toc-i jp'+(r.card?'':' rx-toc-sec'),'data-target':r.card?('rxc-'+r.card):r.id,text:r.label,onclick:function(){ closeModal(false,{noReturn:true}); rxTocGo(r); }}); })) ])); // noReturn：着地先（カード／節）に置いた焦点を #tocBtn へ戻さない（#31・S4 実測） // data-target：左目次（rxSideToc）と同じ印（契約が押した項の目標を直接読む）
+  const rows=rxTocRows(Lc,document), cur=rxCurUpdate(), curId=cur&&cur.card; // 今読んでいるカード：続き読みの錨と同じ取り方（009 D-2）
+  const head={}; let n=0; // 窄幅（頁送り）：各頁の最初のカードの前に「n/m」の区切り。宽幅は一頁なので出さない
+  if(!readWide()){ const ix=App.rx.ix, pages=rxPages(Lc,RX.orderOf(Lc).map(function(id){ return ix.cards[id]&&ix.cards[id].card; }).filter(function(c){ return c&&c.kind!=='deep'; }));
+    n=pages.length; if(n>1) pages.forEach(function(pg,k){ if(pg[0]) head[pg[0]]=k+1; }); }
+  const kids=[], sep={}; let on=null;
+  rows.forEach(function(r){
+    if(r.card && head[r.card] && !sep[r.card]){ sep[r.card]=1; kids.push(el('div',{class:'rx-toc-pg','aria-hidden':'true',text:head[r.card]+'/'+n})); } // 節行（D-8）と同じカードを指すときは節行の前に一度だけ
+    const b=el('button',{class:'rx-toc-i jp'+(r.card&&!r.sec?'':' rx-toc-sec'),'data-target':r.card?('rxc-'+r.card):r.id,text:r.label,onclick:function(){ closeModal(false,{noReturn:true}); rxTocGo(r); }}); // noReturn：着地先（カード／節）に置いた焦点を #tocBtn へ戻さない（#31・S4 実測） // data-target：左目次（rxSideToc）と同じ印（契約が押した項の目標を直接読む）
+    if(r.card && !r.sec && r.card===curId){ b.classList.add('on'); b.setAttribute('aria-current','location'); on=b; }
+    kids.push(b); });
+  const box=el('div',{class:'rx-toc'},kids);
+  openModal(modalShell(t('rdrToc'),[ box ]));
+  if(on) box.scrollTop=Math.max(0,on.offsetTop-(box.clientHeight-on.offsetHeight)/2); // 今のカードを面板の見える範囲の中ほどへ
 }
 /* 宽屏の左目次（≥1200 で表示・sticky）：読んでいる所を追って強調（scrollspy：U-39 後半の样张） */
 function rxSideToc(Lc,mainCol){
   const rows=rxTocRows(Lc,mainCol);
   const list=el('div',{class:'rx-stoc-l'},rows.map(function(r){ // 条目は最大 2 行で省略（総指挥 2026-10-12）。全名はマウスなら title、タッチなら長押しで一時的に全部出す
-    const b=el('button',{class:'rx-stoc-i jp'+(r.card?'':' rx-stoc-sec'),'data-target':r.card?('rxc-'+r.card):r.id,title:r.label,onclick:function(e){ if(b._lp){ b._lp=false; e.preventDefault(); return; } rxTocGo(r); }},[
+    const b=el('button',{class:'rx-stoc-i jp'+(r.card&&!r.sec?'':' rx-stoc-sec'),'data-target':r.card?('rxc-'+r.card):r.id,title:r.label,onclick:function(e){ if(b._lp){ b._lp=false; e.preventDefault(); return; } rxTocGo(r); }},[
       el('span',{class:'rx-stoc-t',text:r.label}) ]);
     let tm=null;
     b.addEventListener('pointerdown',function(e){ if(e.pointerType!=='touch') return; tm=setTimeout(function(){ tm=null; b._lp=true; b.classList.add('full'); setTimeout(function(){ b.classList.remove('full'); },2500); },500); });
@@ -565,7 +589,7 @@ function rxSpy(){
     const items=[].slice.call(nav.querySelectorAll('.rx-stoc-i')), line=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'))||52)+96;
     let cur=null;
     items.forEach(function(b){ const n=document.getElementById(b.dataset.target); if(n && n.offsetParent && n.getBoundingClientRect().top<=line) cur=b; });
-    const L=App.rxLand; if(L && Date.now()<L.until){ const lb=items.filter(function(b){ return b.dataset.target===(L.gaps?'rx-gaps':'rxc-'+L.card); })[0]; if(lb) cur=lb; } // 落点の強調中は落点のカードを今の項目に（命題行を 1/3 に置くと、卡頭が判定線より下に残って上のカードを指していた：复验 N-C）
+    const L=App.rxLand; if(L && Date.now()<L.until){ const lb=items.filter(function(b){ return b.dataset.target===('rxc-'+L.card); })[0]; if(lb) cur=lb; } // 落点の強調中は落点のカードを今の項目に（命題行を 1/3 に置くと、卡頭が判定線より下に残って上のカードを指していた：复验 N-C）
     if(!cur) cur=items[0];
     items.forEach(function(b){ const on=(b===cur); b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','location'); else b.removeAttribute('aria-current'); });
     const box=nav.querySelector('.rx-stoc-in'); if(cur && box){ const br=box.getBoundingClientRect(), cr=cur.getBoundingClientRect();
@@ -577,8 +601,8 @@ window.addEventListener('scroll',rxSpy,{passive:true});
 function rxRail(Lc){
   const m=RX.mastery(Lc,lsGet(nk('rx:sched'),null)), tot=Math.max(1,m.mastered+m.learning+m.new);
   const seg=function(cls,n){ return el('i',{class:cls,style:'flex-grow:'+n+';flex-basis:'+(n?'0':'0')}); };
-  const kids=[ el('div',{class:'rx-rail-card'},[ el('p',{class:'rx-rail-m jp',text:rxMasteryLine(Lc)}),
-    el('div',{class:'rx-rail-bar','aria-hidden':'true'},[ seg('ma',m.mastered), seg('le',m.learning), seg('ne',m.new||(tot===1?1:0)) ]) ]) ];
+  const kids=(m.mastered+m.learning+m.new)?[ el('div',{class:'rx-rail-card'},[ el('p',{class:'rx-rail-m jp',text:rxMasteryLine(Lc)}),
+    el('div',{class:'rx-rail-bar','aria-hidden':'true'},[ seg('ma',m.mastered), seg('le',m.learning), seg('ne',m.new||(tot===1?1:0)) ]) ]) ]:[]; // 011 Q-4：数える命題が 0 の回は進度の卡を出さない
   const prac=rxPracticeBar(Lc); if(prac){ prac.classList.add('rx-prac-rail'); kids.push(prac); }
   const q=rxQueue();
   kids.push(rxReviewNode(q));
@@ -610,10 +634,11 @@ function rxResume(rd){
 }
 
 /* ---------- カード ---------- */
+function rxCardH3(c){ return el('h3',{class:'jp'},[ c.title||'', c.outside_final===true?el('span',{class:'rx-of-tag',text:t('rxOutsideTag')}):null ]); } // 期末範囲外のカード（009 D-8）：標題の文字の後ろに小標。小標自体は折り返さず、入りきらなければ小標ごと次の行頭へ（標題の末尾と絡めない：S6 11-17）
 function rxCard(c){
   if(RXR && RXR.view==='read') return rxCardRead(c);
   const ix=App.rx.ix, opt={cardId:c.id};
-  const head=el('div',{class:'rx-card-hd'},[ el('h3',{class:'jp',text:c.title||''}) ]);
+  const head=el('div',{class:'rx-card-hd'},[ rxCardH3(c) ]);
   const body=el('div',{class:'rx-card-bd'});
   const card=el('article',{class:'rx-card rx-k-'+c.kind,id:'rxc-'+c.id},[head,body]);
   const P=function(pid){ return rxPL(pid,c.id,opt); };
@@ -645,16 +670,34 @@ function rxCard(c){
   return card;
 }
 
+function rxExamStr(x){ return typeof x==='string'?x:''; } // 考試行の文字：配布では常に字串。壊れたデータ（字串でない）は無い扱い（String() が投げると答後の一段と次の題の鈕が出ない：CR4333-9 #2）
+function rxExamSegs(ex){ const s=rxExamStr(ex); if(!s.trim()) return []; if(s.indexOf('\n')<0) return s.split('／').filter(function(x){ return x.trim(); });
+  const out=[]; s.split(/\r?\n/).forEach(function(l){ if(!l.trim()) return; if(!out.length || /^(期末|国試)：/.test(l)) out.push(l); else out[out.length-1]+='\n'+l; }); return out; } // 改行の形：「期末：」「国試：」で始まる行だけが新しい段。ほかの行（閘門 break_before_reminder が提醒句の前に入れた改行）は前の段の中の改行（CR4333-9 S4 追記）
+function rxNlKids(x){ if(typeof x!=='string' || x.indexOf('\n')<0) return [x]; const o=[]; x.split('\n').forEach(function(t,i){ if(i) o.push(el('br')); if(t) o.push(t); }); return o; } // 段の中の改行は br（「／」は付けない） // 期末段・国試段に分ける。閘門 27273e4a 起の配布は段の間が改行（gate EXAM_SEP）、それより前は「／」。改行があれば改行だけで分ける（段の中の「／」を割らない）。表示はどちらでも同じ（CR4333-9 一）
+function rxExamLec(p){ // 期末は講義側か：配布の印 triple.exam_lec だけを見る（S6 11-22：短句の分類と後備は外した）。考試行の字が無ければ露さない
+  return !!(p && p.triple && p.triple.exam_lec===true && rxExamSegs(p.triple.exam).length); }
+function rxKimLec(p){ if(!rxExamLec(p)) return null; return {differs:p.triple.exam_differs===true}; } // differs：読んだ説法と期末の答えが違う（triple.exam_differs）→ 期末框。それ以外は普通の考試行で露すだけ（S6 二層）
+function rxKimShow(p,k,opt,withProp){ const ex=k.differs?rxKimBox(p,false,opt):rxTriExamLine(p); return withProp?el('div',{class:'rx-kim-unit'},[ rxPropLine(p,Object.assign({},opt,{noTriple:true})), ex ]):ex; } // 考試行は必ず自分の命題文のすぐ下（S6 11-21 必改：t09 で上下どちらの命題のものか分からない行が浮いていた）
+function rxKimBox(p,withProp,opt){ // 期末框：「試験では」の整組を一試験一行で。原文は変えない
+  const lines=rxExamRows(p.triple.exam).map(function(r){ return el('div',{class:'rx-kim-l jp'},(r.label?[ el('b',{text:r.label+'：'}) ]:[]).concat(rxNlKids(r.text))); });
+  return el('div',{class:'rx-kim','data-tri-for':p.id},[ withProp?rxPropLine(p,Object.assign({},opt,{noTriple:true})):null, null ].concat(lines).filter(Boolean)); }
 function rxCardRead(c){ // 「読む」：讲解块・図・表・症例・症状を前に、命題は「根拠を見る（n）」に畳む。讲解块の無いカードは ★★★ だけ全文（降級）
-  const ix=App.rx.ix, head=el('div',{class:'rx-card-hd'},[ el('h3',{class:'jp',text:c.title||''}) ]), body=el('div',{class:'rx-card-bd'});
+  const ix=App.rx.ix, head=el('div',{class:'rx-card-hd'},[ rxCardH3(c) ]), body=el('div',{class:'rx-card-bd'});
   const card=el('article',{class:'rx-card rx-read rx-k-'+c.kind,id:'rxc-'+c.id},[head,body]);
-  const ex=(ix.explain&&ix.explain[c.id])||[], seenTri={}, first=[];
+  const ex=(ix.explain&&ix.explain[c.id])||[], seenTri={}, first=[], kimDone={}, kimWithProp={}, optK={cardId:c.id};
+  const isDeep=c.kind==='deep', away=function(pid){ return isDeep && RXR && RXR.home && RXR.home[pid] && RXR.home[pid]!==c.id; }; // 発展卡（読む）：本拠が正規カードの命題は短い参照だけ、考試行・框は出さない（S6・S2 11-21）
+  const isHome=function(pid){ return !RXR || !RXR.home || RXR.home[pid]===c.id; }, kH=function(pid,k){ return k?Object.assign({},k,{differs:k.differs&&isHome(pid)}):k; }; // 框は本拠のカードだけ（S6 11-21）：他の正規カードでは淡灰行
+  const kimRest=function(shown){ const out=[]; if(isDeep) return null; RX.cardProps(c).forEach(function(pid){ const e=ix.props[pid]; if(!e || kimDone[pid] || seenTri[pid]) return; const k=rxKimLec(e.prop); if(!k) return; kimDone[pid]=1; seenTri[pid]=1; kimWithProp[pid]=1; out.push(rxKimShow(e.prop,kH(pid,k),optK,true)); }); return out.length?el('div',{class:'rx-tprops rx-xtri rx-kim-rest'},out):null; }; // 期末照講義（設計単 v1）：讲解块に挂かっていない分はカードの読む流れの中に（讲解の後／表・要点の後）
   const pr=rxPrereqRow(c); if(pr) body.appendChild(pr); // 「読む」でも先修行はカード本文の頭（塊級の先修は 4.3.3）
+  (c.fields||[]).forEach(function(f){ // 欄の文字（S6 G-1）：「覚える」と同じ部品（欄名＋.rx-f-tx）で、先修行のあと・讲解块の前に。欄の命題は従来どおり「根拠を見る」に畳む（ここでは重ねない）。遮りは .rx-f-b 単位で「覚える」と同じ
+    if(f.text) body.appendChild(el('div',{class:'rx-f'},[ el('div',{class:'rx-f-l jp',text:f.label||''}), el('div',{class:'rx-f-b'},[ el('p',{class:'rx-f-tx jp',text:f.text}) ]) ]));
+  });
   ex.forEach(function(b){ // 讲解块：一段ずつ。直下に、挂かる命題のうち三栏のあるものの「試験では」を一行ずつ（カード内で重ねない：M8）
     const bp=b.prereq?rxPrereqRow(c,b.prereq,{blk:b.id}):null; if(bp) body.appendChild(bp); // 塊級の先修（#13）：その塊の本文の直前に「先に確認」
     body.appendChild(el('div',{class:'rx-explain jp','data-explain':b.id,text:b.text||''}));
-    const tl=[]; (b.props||[]).forEach(function(pid){ const e=ix.props[pid]; if(first.indexOf(pid)<0) first.push(pid); if(!e || !e.prop.triple || seenTri[pid]) return; seenTri[pid]=1; tl.push(rxTriExamLine(e.prop)); });
+    const tl=[]; (b.props||[]).forEach(function(pid){ const e=ix.props[pid]; if(first.indexOf(pid)<0) first.push(pid); if(!e || !e.prop.triple || seenTri[pid]) return; seenTri[pid]=1; const k=rxKimLec(e.prop); if(k){ kimDone[pid]=1; tl.push(rxKimShow(e.prop,kH(pid,k),optK,false)); } else tl.push(rxTriExamLine(e.prop)); });
     if(tl.length) body.appendChild(el('div',{class:'rx-tprops rx-xtri'},tl)); });
+  if(ex.length){ const kr=kimRest(null); if(kr) body.appendChild(kr); }
   if(c.names) body.appendChild(el('p',{class:'rx-names jp',text:c.names}));
   if(c.kind==='figure') body.appendChild(rxFigure(c,{noAns:true}));
   if(c.kind==='photo') body.appendChild(rxPhoto(c,{noAns:true}));
@@ -664,11 +707,13 @@ function rxCardRead(c){ // 「読む」：讲解块・図・表・症例・症�
   const all=RX.cardProps(c).filter(function(pid){ return ix.props[pid]; }), opt={cardId:c.id};
   let folded=all;
   if(!ex.length){ const top=all.filter(function(pid){ return ix.props[pid].prop.imp>=3; }); // 降級：このカードでいちばん要る数句
-    if(top.length) body.appendChild(el('div',{class:'rx-tprops rx-top3'},top.map(function(pid){ return rxPropLine(ix.props[pid].prop,opt); })));
-    folded=all.filter(function(pid){ return top.indexOf(pid)<0; }); }
+    if(top.length) body.appendChild(el('div',{class:'rx-tprops rx-top3'},top.map(function(pid){ const pp=ix.props[pid].prop, k=rxKimLec(pp); if(away(pid)) return rxPropRef(pp); if(!k) return rxPropLine(pp,opt); kimDone[pid]=1; seenTri[pid]=1; return rxKimShow(pp,kH(pid,k),optK,true); }))); // 期末照講義：要点の行のすぐ下に考試行
+    folded=all.filter(function(pid){ return top.indexOf(pid)<0; });
+    const kr=kimRest(top); if(kr) body.appendChild(kr); }
   else folded=first.concat(all.filter(function(pid){ return first.indexOf(pid)<0; })).filter(function(pid){ return ix.props[pid]; });
+  folded=folded.filter(function(pid){ return !kimWithProp[pid]; }); // 期末框に命題本文を出した分は「根拠を見る」で重ねない
   if(folded.length){ const d=el('details',{class:'rx-basis'},[ el('summary',{class:'jp',text:tf('rxBasisN',{n:folded.length})}) ]);
-    folded.forEach(function(pid){ d.appendChild(rxPropLine(ix.props[pid].prop,opt)); }); body.appendChild(d); }
+    folded.forEach(function(pid){ if(away(pid)){ d.appendChild(rxPropRef(ix.props[pid].prop)); return; } d.appendChild(rxPropLine(ix.props[pid].prop,Object.assign({},opt,{examShown:!!(kimDone[pid]||seenTri[pid])}))); }); body.appendChild(d); }
   if(c.kind!=='deep' && c.kind!=='figure' && c.kind!=='photo') head.appendChild(rxHideToggle(card));
   const links=rxCardLinks(c); if(links) body.appendChild(links);
   return card;
@@ -685,10 +730,17 @@ function rxTable(c){
   const thead=el('thead',null,[ el('tr',null,c.cols.map(function(h){ return el('th',{class:'jp',text:h||''}); })) ]);
   const tbody=el('tbody',null,c.rows.map(function(r){
     const cells=r.cells||[r.label].concat(r.cells||[]);
-    return el('tr',null,cells.map(function(x,i){ const tx=x==null?'':String(x); return el(i===0?'th':'td',{class:'jp'+(tx.length<=8?' rx-nw':tx.length>=16?' rx-long':''),text:tx}); }));
+    return el('tr',null,cells.map(function(x,i){ const tx=x==null?'':String(x); return el(i===0?'th':'td',{class:'jp'+(tx.length<=8?' rx-nw':tx.length>=16?' rx-long':'')+(i>0&&/^[\u2010-\u2015\u2212\uFF0D\-]$/.test(tx.trim())?' rx-dash':''),text:tx,'data-label':i>0?(c.cols[i]||''):null}); }));
   }));
-  return el('div',{class:'rx-tbl-w'},[ el('table',{class:'rx-tbl'},[thead,tbody]) ]);
+  return el('div',{class:'rx-tbl-w'},[ el('table',{class:'rx-tbl'},[thead,tbody]) ]); // 縦に積むかは描いた後に幅を測って決める（rxFitTables）
 }
+function rxFitTables(root){ // 読整屏第 2 条（S6 11-18 必改）：いまの幅で横に溢れる表だけ一行ずつ縦に積む（窄屏 ≤599 の CSS）。収まる表は横のまま（同じ表でも 320 は縦・393 は横があり得る）
+  if(!root) return;
+  [].forEach.call(root.querySelectorAll('.rx-tbl-w'),function(w){ const tb=w.querySelector('table'); if(!tb) return;
+    w.classList.remove('rx-stk-w'); tb.classList.remove('rx-stk');
+    if(window.innerWidth<600 && tb.scrollWidth>w.clientWidth+1){ w.classList.add('rx-stk-w'); tb.classList.add('rx-stk'); } });
+}
+window.addEventListener('resize',function(){ clearTimeout(rxFitTables.t); rxFitTables.t=setTimeout(function(){ rxFitTables(document.getElementById('view')); },120); });
 
 /* 遮挡回忆：遮住各栏正文（标题与栏名保留），点栏显示。遮りはカードごとに覚える（この起動の間だけ・保存しない）：{カード要素 id: 開けた欄の番号[]} */
 const RX_HID={};
@@ -718,16 +770,27 @@ function rxHideToggle(card){ // 隠しているあいだ、各欄・表の各セ
 }
 
 /* ---------- 図（原創 SVG を内联：脚本・事件属性を除き、id を卡片前缀で一意化し、<style> を本図に閉じ込める） ---------- */
+/* 図（SVG）の会話内キャッシュ（S6 009 第5条 C）：URL→取った文字列の Promise、（URL＋id 前置）→消毒済みの節点。重画（覚える⇄読む・翻頁・回の出入り）で取り直さず、解析し直さず複製で使う。
+ * 失敗した取得は残さない（次の描画で取り直す：オフラインから戻った時など）。頁を読み直せば消える（版の更新は読み直しを伴う）。進視口で取る方式は採らない（取る前に高さが分からず版面が跳ぶ）。 */
+const RX_SVG_TXT=new Map(), RX_SVG_NODE=new Map();
+function rxSvgText(url){
+  let p=RX_SVG_TXT.get(url);
+  if(!p){ p=fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }); RX_SVG_TXT.set(url,p);
+    p.catch(function(){ if(RX_SVG_TXT.get(url)===p) RX_SVG_TXT.delete(url); }); }
+  return p;
+}
+function rxSvgNode(url,txt,pre){ const k=url+'\n'+pre; if(!RX_SVG_NODE.has(k)) RX_SVG_NODE.set(k,rxSafeSvg(txt,pre)); const n=RX_SVG_NODE.get(k); return n?n.cloneNode(true):null; } // 解析に失敗した図は null を覚える（同じ文字列なら何度やっても同じ）
 function rxFigure(c,fo){ fo=fo||{};
   const holder=el('div',{class:'rx-fig',role:'group','aria-label':c.alt||c.title||''});
   const cap=el('div',{class:'rx-fig-ans'});
-  fetch(App.course.dir+'/figures/'+c.svg,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function(txt){ const svg=rxSafeSvg(txt,'rxf-'+c.id); if(!svg){ holder.appendChild(el('p',{class:'rx-alt jp',text:c.alt||''})); return; }
+  const url=App.course.dir+'/figures/'+c.svg;
+  rxSvgText(url)
+    .then(function(txt){ const svg=rxSvgNode(url,txt,'rxf-'+c.id); if(!svg){ holder.appendChild(el('p',{class:'rx-alt jp',text:c.alt||''})); return; }
       holder.appendChild(svg);
       holder.appendChild(el('button',{class:'rc-zoom','aria-label':t('figZoom'),title:t('figZoom'),onclick:function(){ openViewer({svg:svg.cloneNode(true),title:c.title||c.alt||t('figTitle'),alt:c.alt||''}); }},[ el('span',{html:NEW_ICONS.search}) ])); })
     .catch(function(){ holder.appendChild(figIsOffline()?figOfflineNode():el('p',{class:'rx-alt jp',text:c.alt||''})); }); // オフラインで取れない図は占位（K2-13）
   const ans=fo.noAns?[]:(c.answers||[]).map(function(pid){ if(RXR) return rxPL(pid,c.id,{cardId:c.id}); const e=App.rx.ix.props[pid]; return e?rxPropLine(e.prop,{noTriple:true}):null; }).filter(Boolean);
-  if(ans.length){ cap.appendChild(el('div',{class:'rx-f-l jp',text:t('rxFigAns')})); ans.forEach(function(x){ cap.appendChild(x); }); }
+  ans.forEach(function(x){ cap.appendChild(x); }); // 欄名「この図で答えられる問い」は外す（S6 11-23：下は陳述の短参照で「問い」ではない）
   return el('div',null,[holder,cap]);
 }
 function rxSafeSvg(txt,pre){
@@ -755,15 +818,34 @@ function rxSafeSvg(txt,pre){
   return document.importNode(svg,true);
 }
 
-/* 外部実図：図の傍に署名（credit）を必ず表示。画像が無いときは alt、署名は残す。 */
+/* 外部実図：図の傍に署名（credit）を必ず表示。画像が無いときは alt、署名は残す。
+ * T17（積压 二-21）：図注 caption（カードの任意欄・日本語一句）は図の下・署名の上に見える字で（alt は読屏だけのまま）；拡大ボタンと図を押すと全画面ビューア（openViewer の位図路）；
+ * 画素寸法（images の width／height）があれば img に width／height と縦横比を与え、読み込み前から枠を確保（版面が跳ばない）。
+ * 無ければ T17 前の排法に戻す（図注・署名だけ新しい形）：拡大ボタン・60vh の上限は出ない。寸法の無いデータを新しい引擎で読む窓で、続きから読むの落点がずれたため（U39n・総指挥 11-17）。
+ * 縦長の図は高さ 60vh まで（幅を縮めて縦横比を保つ）、横長は従来どおり幅いっぱい。 */
+function rxPhotoDims(im){ const w=+(im&&im.width), h=+(im&&im.height); return (w>0 && h>0 && isFinite(w) && isFinite(h))?{w:Math.round(w),h:Math.round(h)}:null; }
 function rxPhoto(c,fo){ fo=fo||{};
   const im=((App.rx.content.images||[]).filter(function(x){ return x.id===c.image; })[0])||null;
-  const kids=[];
-  if(im && im.file){ const ph=el('img',{class:'rx-photo',src:App.course.dir+'/images/'+im.file,alt:c.alt||'',loading:'lazy'}), pw=el('div',{class:'rx-photo-w'},[ ph ]); figImgFallback(ph,pw); kids.push(pw); }
+  const kids=[], cap=(typeof c.caption==='string')?c.caption.trim():'';
+  const d=im&&im.file?rxPhotoDims(im):null;
+  if(im && im.file && !d){ // 寸法（width／height）の無い図は T17 前の排法そのまま（拡大ボタンも 60vh の上限も出さない）：古い缓存のデータ（寸法の再配布より前）を新しい引擎が読む窓で、
+    // 続きから読むの落点が図の高さぶんずれた（chromium 153px：U39）。T17 前の版面はこの窓でずれないことが確かめてある。見た目の改善は寸法のある図だけ
+    const ph=el('img',{class:'rx-photo',src:App.course.dir+'/images/'+im.file,alt:c.alt||'',loading:'lazy'}), pw=el('div',{class:'rx-photo-w'},[ ph ]); figImgFallback(ph,pw); kids.push(pw); }
+  else if(im && im.file){ const tall=d.h>d.w, src=App.course.dir+'/images/'+im.file;
+    const ph=el('img',{class:'rx-photo'+(tall?' rx-photo-tall':''),src:src,alt:c.alt||'',loading:'lazy',decoding:'async',width:d.w,height:d.h,
+      style:'aspect-ratio:'+d.w+'/'+d.h});
+    const open=function(){ if(ph.complete && !ph.naturalWidth) return; openViewer({src:src,w:d.w,h:d.h,alt:c.alt||'',title:c.title||c.alt||t('figTitle'),cap:[cap,(im.credit||'')].filter(Boolean).join('\n')}); };
+    const zb=el('button',{class:'rc-zoom','aria-label':t('figZoom'),title:t('figZoom'),onclick:open},[ el('span',{html:NEW_ICONS.search}) ]);
+    ph.addEventListener('click',function(){ zb.focus({preventScroll:true}); open(); }); // 図そのものを押しても開く（焦点はボタンに置いてから：閉じたら戻る先）
+    const pw=el('div',{class:'rx-photo-w rx-ph-box',style:'width:min(100%,'+d.w+'px'+(tall?',calc(60vh * '+d.w+' / '+d.h+')':'')+')'},[ ph, zb ]); figImgFallback(ph,pw); // 枠の幅＝図の幅（拡大ボタンが図の右下に来る）。縦長は高さ 60vh になる幅まで
+    ph.addEventListener('error',function(){ pw.classList.add('ph-err'); }); // 取れない図（在線の 404 も）は拡大ボタンを出さない
+    const shown=function(){ if(ph.naturalWidth) pw.classList.add('ph-ok'); }; ph.addEventListener('load',shown); if(ph.complete) shown(); // 011 P-2：図が届くまでは淡い占位だけ（「可放大」の記号は届いてから）
+    kids.push(pw); }
   else kids.push(el('p',{class:'rx-alt jp',text:c.alt||''}));
+  if(cap) kids.push(el('p',{class:'rx-ph-cap jp',text:cap}));
   if(im && im.credit) kids.push(el('p',{class:'rx-credit',text:im.credit}));
   const ans=fo.noAns?[]:(c.answers||[]).map(function(pid){ if(RXR) return rxPL(pid,c.id,{cardId:c.id}); const e=App.rx.ix.props[pid]; return e?rxPropLine(e.prop,{noTriple:true}):null; }).filter(Boolean);
-  if(ans.length){ kids.push(el('div',{class:'rx-f-l jp',text:t('rxFigAns')})); ans.forEach(function(x){ kids.push(x); }); }
+  ans.forEach(function(x){ kids.push(x); }); // 欄名は外す（同上）
   return el('div',{class:'rx-photo-w'},kids);
 }
 
@@ -774,20 +856,6 @@ function rxTriHome(pid){ // 三栏を印すカード：欄か表の一覧にこ�
     const inF=(c.fields||[]).some(function(f){ return (f.props||[]).indexOf(pid)>=0; }), inR=!!(c.rows && c.cols) && c.rows.some(function(r){ return (r.props||[]).indexOf(pid)>=0; });
     if(inF || inR) return l[i]; }
   return null; }
-function rxGapsBlock(Lc){
-  const ix=App.rx.ix, ps=(Lc.gaps||[]).map(function(pid){ return ix.props[pid]&&ix.props[pid].prop; }).filter(function(p){ return p && p.triple; });
-  if(!ps.length) return null;
-  const box=el('section',{class:'rx-gaps'},[ el('h2',{class:'rx-bh jp',text:t('rxGaps')}) ]);
-  ps.forEach(function(p){
-    if(RXR){ const n=rxPL(p.id,'gaps',{}); box.appendChild(el('div',{class:'rx-gap'},(n && n.matches && n.matches('.rx-pref'))?[ el('div',{class:'rx-prop-w'},[n].concat(rxTriTog(p.triple))) ]:[n])); return; } // 本拠でなければ短参照＋その場の比較
-    const first=rxTriHome(p.id);
-    if(!first){ box.appendChild(el('div',{class:'rx-gap'},[ el('div',{class:'rx-prop-w'},[ rxPropLine(p,{noTriple:true}), rxTriple(p.triple) ]) ])); return; } // 三栏を印すカードが無い：ここで開いて見せる
-    box.appendChild(el('div',{class:'rx-gap'},[ rxPropLine(p,{noTriple:true}),
-      el('button',{class:'rx-tri-go jp',text:t('rxTriSee'),onclick:function(){ rxGoCard(first,p.id); }}) ]));
-  });
-  return box;
-}
-
 /* ---------- 学习状态（本课命名空间 quiz:<id>:rx:*）。写入一律经 lsSet（单写者守卫）；
  * 每次都从存储重读再写，不持有内存副本（避免旧内存覆盖他处的新写入）。 ---------- */
 const RX_KEYS=['rx:sched','rx:stats','rx:log'];
@@ -861,10 +929,10 @@ function rxQueue(){ // 个人重点即使没练过也当天进队列（E-44）
 }
 const RX_REVIEW_BATCH=20; // 今日の復習の一轮（ホームの「{k} 件ずつ」と同じ値）
 /* 今日の復習の入口（U-52）：あれば全幅の主ボタン、なければ押せない「完了」の一行（灰色の禁用ボタンは押せそうに見える） */
-function reviewDoneNode(){ return el('div',{class:'rx-done jp'},[ el('span',{class:'rx-done-i','aria-hidden':'true',html:NEW_ICONS.check}), el('span',{text:t('rxReviewNone')}) ]); } // 旧課の首页も同じ行（総指揮 2026-10-13）
+function reviewDoneNode(key){ return el('div',{class:'rx-done jp'},[ el('span',{class:'rx-done-i','aria-hidden':'true',html:NEW_ICONS.check}), el('span',{text:t(key||'rxReviewNone')}) ]); } // key：新課は rxDailyNone（V-7）、旧課は引数なし // 旧課の首页も同じ行（総指揮 2026-10-13）
 function rxReviewNode(q){
-  if(!q.list.length) return reviewDoneNode();
-  return el('button',{class:'btn rx-review',onclick:rxReviewRun,text:t('rxReviewToday')+'　'+t('rxReviewN').replace('{n}',q.list.length)});
+  if(!q.list.length) return reviewDoneNode('rxDailyNone');
+  return el('button',{class:'btn rx-review',onclick:rxReviewRun,text:t('rxDailyTitle')+'　'+tf('rxDailyN',{n:q.list.length})});
 }
 function rxReviewRun(){
   const q=rxQueue(), ix=App.rx.ix;
@@ -872,7 +940,7 @@ function rxReviewRun(){
     const p=ix.props[pid].prop, vs=(p.variants||[]).filter(function(v){ return v.text && v.wrong; });
     return rxTFItem(p, vs.length && App.rng()<0.5 ? vs[Math.floor(App.rng()*vs.length)] : null);
   });
-  rxRun('rxReviewToday',items,null);
+  rxRun('rxDailyTitle',items,null,{kind:'daily'}); // kind：この一轮が今日のおさらいか（結果ページの分岐。題名の鍵では判断しない：V-7）
 }
 
 /* ---------- ホームの付加部（今日の復習・週の流れ・回ごとの掌握度・よく引っかかる型） ---------- */
@@ -881,9 +949,10 @@ function rxMasteryBar(Lc){
   const seg=function(cls,n){ return el('i',{class:cls,style:'flex-grow:'+n}); };
   return el('span',{class:'rx-rail-bar rx-lec-bar','aria-hidden':'true'},[ seg('ma',m.mastered), seg('le',m.learning), seg('ne',m.new) ]);
 }
+function rxMasteryTot(Lc){ const m=RX.mastery(Lc,lsGet(nk('rx:sched'),null)); return m.mastered+m.learning+m.new; } // 数える命題の総数（questions_none の回は 0：011 Q-4）
 function rxMasteryLine(Lc){
   const m=RX.mastery(Lc,lsGet(nk('rx:sched'),null));
-  return t('rxMastery').replace('{a}',m.mastered).replace('{b}',m.learning).replace('{c}',m.new);
+  return t('rxMastery').replace('{n}',m.mastered+m.learning+m.new).replace('{a}',m.mastered).replace('{b}',m.learning).replace('{c}',m.new); // {n}＝その回の学習項目の総数（012 第15批 K-25）
 }
 
 /* ---------- 書き出し・取り込み（本課の rx:* と試験日だけ。X7-05 の教訓：取り消し用バックアップを先に書いて確認、
@@ -997,17 +1066,6 @@ function rxConceptsOfCard(c){
   RX.cardProps(c).forEach(function(pid){ const e=ix.props[pid]; ((e&&e.prop.concepts)||[]).forEach(function(g){ if(out.indexOf(g)<0) out.push(g); }); });
   return out;
 }
-/* 他の新課で同じ概念を挂く回：[{meta, lec}] */
-function rxRelatedLectures(concepts){
-  const out=[];
-  rxOthers().forEach(function(o){
-    o.ix.lectures.forEach(function(Lc){
-      const p=(Lc.props||[]).find(function(p){ return (p.concepts||[]).some(function(g){ return concepts.indexOf(g)>=0; }); });
-      if(p) out.push({meta:o.meta,lec:Lc,prop:p.id,card:RX.firstCardOf(o.ix,p.id)});
-    });
-  });
-  return out;
-}
 function rxRefreshLinks(){
   document.querySelectorAll('#view .rx-card').forEach(function(a){
     const e=App.rx.ix.cards[a.id.replace(/^rxc-/,'')], bd=a.querySelector('.rx-card-bd'); if(!e || !bd) return;
@@ -1027,12 +1085,14 @@ function rxReturnTo(src){ enterCourse(src.meta,function(){ baseHome(); renderRxL
 function rxCardLinks(c){
   const gs=rxConceptsOfCard(c); if(!gs.length) return null;
   const kids=[];
-  const rel=rxRelatedLectures(gs);
-  if(rel.length) kids.push(el('div',{class:'rx-rel'},[ el('span',{class:'rx-rel-lb jp',text:t('rxRelated')}) ].concat(rel.map(function(r){
-    return el('button',{class:'rx-chip jp',text:L(r.meta.title)+'・'+t('rxKaiN').replace('{n}',r.lec.kai),onclick:function(){ const ce=App.rx.ix.cards[c.id]; rxGoOther(r.meta,r.lec.id,r.card,r.prop,ce?ce.lec:null); }}); }))));
-  const named=gs.filter(rxConceptLabel).slice(0,6);
-  if(named.length) kids.push(el('div',{class:'rx-rel'},[ el('span',{class:'rx-rel-lb jp',text:t('rxConcepts')}) ].concat(named.map(function(g){
-    return el('button',{class:'rx-chip jp',text:rxConceptLabel(g),onclick:function(){ renderRxConcept(g); }}); }))));
+  // 「関連」（他の課の回）は外す（S6 11-22：概念の重なりで自動に出ていた一列、選んだものではない）
+  const named=gs.filter(rxConceptLabel);
+  const chip=function(g){ return el('button',{class:'rx-chip jp',text:rxConceptLabel(g),onclick:function(){ renderRxConcept(g); }}); };
+  if(named.length){ const row=el('div',{class:'rx-rel'},[ el('span',{class:'rx-rel-lb jp',text:t('rxConcepts')}) ].concat(named.slice(0,6).map(chip)));
+    if(named.length>6){ const rest=named.slice(6), more=el('button',{class:'rx-chip jp','aria-expanded':'false',text:tf('rxConceptMore',{n:rest.length}),onclick:function(){ // 7 個目の位置に「ほか n 件」：押すとその場で残りを全部出し、この札は消える（畳み直しはしない：前端计划 009 追加 7）
+        const ns=rest.map(chip); ns.forEach(function(n){ row.insertBefore(n,more); }); more.remove(); ns[0].focus(); }});
+      row.appendChild(more); }
+    kids.push(row); }
   return kids.length?el('div',{class:'rx-links'},kids):null;
 }
 /* 概念页：本课与其他新课里挂这个概念的命题与卡片；旧课映射（单向） */
@@ -1063,41 +1123,3 @@ function renderRxConcept(slug){
   setView(el('div',{class:'rx-lecture'},kids));
 }
 
-/* ---------- 答法规则：課ページに一度だけ全文、回の先頭から一行の短链（内容形式 v3 定稿・Q-032 A）。形＝数据规格 §2.2 answer_rules・§2.4 answer_preamble。
- * 桥接期は配布に出ない（キーが無い＝入口も短链も出さない）。形の崩れた項目は黙って飛ばす（表示側の降級）。データの文字は日本語：中文界面でも lang=ja。 */
-const RX_APPLIES=['期末','国試'], RX_APPLIES_KEY={'期末':'rxRulesFinal','国試':'rxRulesKokushi'}; // 組の順と見出し。知らない値は原値のまま後ろに
-function rxStr(v){ return typeof v==='string' && v.trim()?v:null; }
-function rxRules(){ const c=App.rx&&App.rx.course, a=c&&Array.isArray(c.answer_rules)?c.answer_rules:[];
-  return a.filter(function(r){ return r && typeof r==='object' && rxStr(r.short) && rxStr(r.text); }); }
-function rxRulesLink(cls){ return rxRules().length?el('button',{class:cls+' jp',onclick:function(){ renderRxRules(); }},[ el('span',{class:'rx-rules-l',text:t('rxRulesH')}), el('span',{class:'rx-rules-a','aria-hidden':'true',text:'›'}) ]):null; }
-function rxRulesPre(pre){ // 前言：優先順位（有序列表・括弧の中の順は文字のまま）→ 注（items は子の列表）→ 標準の一行
-  const box=el('section',{class:'rx-rule-pre'}), od=(pre.order&&typeof pre.order==='object')?pre.order:{};
-  const steps=(Array.isArray(od.steps)?od.steps:[]).filter(rxStr);
-  if(rxStr(od.label)) box.appendChild(el('h2',{class:'rx-bh jp',lang:'ja',text:od.label}));
-  if(steps.length) box.appendChild(el('ol',{class:'rx-rule-order jp',lang:'ja'},steps.map(function(s){ return el('li',{text:s}); })));
-  const notes=(Array.isArray(pre.notes)?pre.notes:[]).filter(function(n){ return n && typeof n==='object' && rxStr(n.text); });
-  if(notes.length) box.appendChild(el('ul',{class:'rx-rule-notes jp',lang:'ja'},notes.map(function(n){
-    const items=(Array.isArray(n.items)?n.items:[]).filter(rxStr);
-    return el('li',null,[ n.text, items.length?el('ul',null,items.map(function(x){ return el('li',{text:x}); })):null ]); })));
-  const sd=pre.standard; if(sd && typeof sd==='object' && rxStr(sd.label) && rxStr(sd.text)) box.appendChild(el('p',{class:'rx-rule-std jp',lang:'ja'},[ el('b',{text:sd.label}), '：'+sd.text ]));
-  return box.childNodes.length?box:null;
-}
-function renderRxRules(focus){
-  const rules=rxRules(); if(!rules.length){ goHome(); return; }
-  registerFrame(function(){ renderRxRules(); },'rx-rules');
-  const pre=App.rx.course.answer_preamble, hasPre=!!(pre && typeof pre==='object' && !Array.isArray(pre));
-  const kids=[ sectionHead('',goBack), el('h1',{class:'rx-h jp',text:t('rxRulesH')}) ];
-  const pb=hasPre?rxRulesPre(pre):null; if(pb) kids.push(pb);
-  const keys=[], by={};
-  rules.forEach(function(r){ const k=rxStr(r.applies)||''; if(!by[k]){ by[k]=[]; keys.push(k); } by[k].push(r); });
-  keys.sort(function(a,b){ const ia=RX_APPLIES.indexOf(a), ib=RX_APPLIES.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); }); // 安定：知らない値は出た順
-  keys.forEach(function(k){
-    const g=el('section',{class:'rx-rule-g'},[ RX_APPLIES_KEY[k]?el('h2',{class:'rx-bh jp',text:t(RX_APPLIES_KEY[k])}):(k?el('h2',{class:'rx-bh jp',lang:'ja',text:k}):null) ]);
-    by[k].forEach(function(r){ g.appendChild(el('div',{class:'rx-rule','data-rule':rxStr(r.id)||''},[ el('h3',{class:'rx-rule-h jp',lang:'ja',text:r.short}), el('p',{class:'rx-rule-t jp',lang:'ja',text:r.text}) ])); });
-    kids.push(g);
-  });
-  const cn=hasPre&&rxStr(pre.course_notes_label)?(Array.isArray(pre.course_notes)?pre.course_notes:[]).filter(function(n){ return n && typeof n==='object' && rxStr(n.text); }):[];
-  if(cn.length) kids.push(el('section',{class:'rx-rule-cn'},[ el('h2',{class:'rx-bh jp',lang:'ja',text:pre.course_notes_label}), el('ul',{class:'rx-rule-notes jp',lang:'ja'},cn.map(function(n){ return el('li',{text:n.text}); })) ]));
-  setView(el('div',{class:'rx-lecture rx-rules'},kids)); document.body.classList.add('rx-wide');
-  if(focus){ const n=[].slice.call(document.querySelectorAll('.rx-rules .rx-rule')).filter(function(x){ return x.getAttribute('data-rule')===focus; })[0]; if(n) n.scrollIntoView({block:'start'}); } // 比較の短句から一条へ（後で繋ぐ）
-}

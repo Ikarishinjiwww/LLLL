@@ -520,7 +520,7 @@ function showUpdateGate(oldHolder){ // oldHolder＝並んでいる間に、ロ�
   openModal(modalShell(t('updateGateTitle'),[ el('div',{'data-update-gate':'1'},[ el('p',{class:'jp',text:t('updateGateBody')}),
     el('div',{class:'row',style:'margin-top:14px;gap:10px'},[ el('button',{class:'btn',text:t('updateGateOk'),onclick:function(){ if(oldHolder) closeModal(true); else { const okLp=ackLpMark(), okAck=ackCovers(lsGet(ACK_KEY,null)) || lsSet(ACK_KEY,APP_VERSION); if(!(okLp && okAck)) toast(t('updateGateAckFail')); openUpdateGate(); } }}) ]) ]) ],{noClose:true})); // 門は × を描かない（押しても閉じない＝closeModal が門を拒むのに見えていると、固まったと思われる：S8 模擬器冒烟 10-25）。oldHolder は確認ではない：ack も ackLp も書かない。どちらかが書けなければ一度だけ知らせ、この標籤は開く（DS433c-c 必修 3） // 門はこのボタンでしか閉じない（外側の押下・Esc・戻るでは閉じない：三-8）。確かめた版が書けなくても、このタブは開けて知らせる
 }
-function openUpdateGate(){ if(!updateGateOn) return; updateGateOn=false; if(document.querySelector('#modalRoot [data-update-gate]')) closeModal(true); if(App.course) requestWriter(); }
+function openUpdateGate(){ if(!updateGateOn) return; updateGateOn=false; if(document.querySelector('#modalRoot [data-update-gate]')) closeModal(true); if(App.course) requestWriter(); if(typeof swUpgBar==='function') swUpgBar(); } // 門が開いたら、首页なら升版後の条（門＞条の順）
 function requestWriter(){ // ロックの待ち行列に並ぶ（強奪はしない：合成稿 v3.3 決定 2＝B）
   if(!App.course) return;
   if(updateGateOn){ if(!writerOk) setWriter(false); showUpdateGate(false); return; } // 更新後の確認がまだ：書き込みは閉じたまま
@@ -908,6 +908,7 @@ async function boot(){
   App.rng=C.makeProdRng();
   lsScan(); quotaWarn(); // 容量の閘：起動時に使用量を数える
   updateGateInit(); // 更新後の確認門（最初の requestWriter の前）
+  if(typeof swUpgInit==='function') swUpgInit(); // 升版後の一度きりの条：学習データを書く前に判定（offline.js）
   if(typeof installErrorBoundary==='function') installErrorBoundary(); // dev 部件（?dev=1）だけが持つ
   document.addEventListener('keydown',onKey);
   if(typeof noteFocusKey==='function'){ document.addEventListener('keydown',noteFocusKey,true); document.addEventListener('pointerdown',noteFocusPointer,true); } // 焦点を動かしたのが Tab か指か（B-041：Enter をボタンへ任せるのは Tab で来たときだけ）
@@ -974,6 +975,7 @@ async function loadCourse(meta){
   renderHome();
   requestWriter(false); // 書き手の待ち行列へ。空いていればすぐ書き手になる（becomeWriter が読み直す）
   showImportSkipped();
+  if(typeof swPackNudge==='function') swPackNudge(meta); // 離線包：保存したことのある課が新しい内容で欠けていれば一度だけ再保存を促す（offline.js）
   return true;
 }
 async function loadManual(meta,qMd5,cMd5){ // 存在すれば厳格核対、缺失は null(course を止めない)

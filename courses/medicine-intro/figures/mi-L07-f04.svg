@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 670" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">発作が起きたときの対応（模式図）</title>
+  <desc id="d">発作が起きたら、あわてずに衣服をゆるめ、静かに危険でない場所に寝かせる。吐くことがあるので顔を横向きにし、口に物を入れない。発作の様子、持続時間、意識があるかどうかをよく観察し、あとで主治医に報告する。けいれんが5分以上続いて止まらないとき、意識が戻らないまま発作を繰り返すとき、意識の曇る発作を短い間隔で繰り返すとき、子どもに初めての発作やふだんと違う発作が起きたときは、救急車を呼ぶ。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">発作が起きたとき</text>
+  <rect class="box" x="8" y="40" width="186" height="230" rx="8"/>
+  <circle class="fill1" cx="30" cy="62" r="13"/>
+  <text class="sm" x="30" y="67" text-anchor="middle">1</text>
+  <text class="sm" x="101" y="200" text-anchor="middle">衣服をゆるめ、</text>
+  <text class="sm" x="101" y="221" text-anchor="middle">危険でない場所に</text>
+  <text class="sm" x="101" y="242" text-anchor="middle">静かに寝かせる</text>
+  <rect class="box" x="206" y="40" width="186" height="230" rx="8"/>
+  <circle class="fill1" cx="228" cy="62" r="13"/>
+  <text class="sm" x="228" y="67" text-anchor="middle">2</text>
+  <text class="sm" x="299" y="200" text-anchor="middle">吐くことがあるので、</text>
+  <text class="sm" x="299" y="221" text-anchor="middle">顔を横向きにする</text>
+  <rect class="box" x="8" y="282" width="186" height="230" rx="8"/>
+  <circle class="fill1" cx="30" cy="304" r="13"/>
+  <text class="sm" x="30" y="309" text-anchor="middle">3</text>
+  <text class="sm" x="101" y="442" text-anchor="middle">口に物を入れない</text>
+  <text class="sm" x="101" y="463" text-anchor="middle">（かえって危険）</text>
+  <rect class="box" x="206" y="282" width="186" height="230" rx="8"/>
+  <circle class="fill1" cx="228" cy="304" r="13"/>
+  <text class="sm" x="228" y="309" text-anchor="middle">4</text>
+  <text class="sm" x="299" y="442" text-anchor="middle">様子・持続時間・意識を</text>
+  <text class="sm" x="299" y="463" text-anchor="middle">よく観察し、あとで</text>
+  <text class="sm" x="299" y="484" text-anchor="middle">主治医に報告する</text>
+  <path class="thin" d="M20 166 L180 166"/>
+  <circle class="fill1" cx="46" cy="148" r="13"/>
+  <path class="line" d="M60 152 L126 154 M126 154 L170 148 M126 154 L170 160 M78 153 L108 162"/>
+  <path class="thin" d="M218 166 L378 166"/>
+  <circle class="fill1" cx="244" cy="148" r="13"/>
+  <path class="line" d="M258 152 L324 154 M324 154 L368 148 M324 154 L368 160 M276 153 L306 162"/>
+  <path class="arr" marker-end="url(#ah)" d="M230 124 C226 102 256 96 264 120"/>
+  <text class="lab" x="306" y="116" text-anchor="middle">横向き</text>
+  <circle class="fill1" cx="74" cy="374" r="30"/>
+  <rect class="fill2" x="108" y="368" width="66" height="12" rx="3"/>
+  <path class="cross" d="M112 346 L160 402 M160 346 L112 402"/>
+  <circle class="fill1" cx="268" cy="374" r="32"/>
+  <path class="thin" d="M268.0 347.0 L268.0 343.0"/>
+  <path class="thin" d="M281.5 350.6 L283.5 347.2"/>
+  <path class="thin" d="M291.4 360.5 L294.8 358.5"/>
+  <path class="thin" d="M295.0 374.0 L299.0 374.0"/>
+  <path class="thin" d="M291.4 387.5 L294.8 389.5"/>
+  <path class="thin" d="M281.5 397.4 L283.5 400.8"/>
+  <path class="thin" d="M268.0 401.0 L268.0 405.0"/>
+  <path class="thin" d="M254.5 397.4 L252.5 400.8"/>
+  <path class="thin" d="M244.6 387.5 L241.2 389.5"/>
+  <path class="thin" d="M241.0 374.0 L237.0 374.0"/>
+  <path class="thin" d="M244.6 360.5 L241.2 358.5"/>
+  <path class="thin" d="M254.5 350.6 L252.5 347.2"/>
+  <path class="line" d="M268 374 L268 352 M268 374 L284 380"/>
+  <rect class="fill1" x="318" y="344" width="54" height="64" rx="4"/>
+  <path class="thin" d="M326 360 L364 360"/>
+  <path class="thin" d="M326 372 L364 372"/>
+  <path class="thin" d="M326 384 L364 384"/>
+  <path class="thin" d="M326 396 L364 396"/>
+  <rect class="box" x="8" y="524" width="384" height="136" rx="8"/>
+  <circle class="fill1" cx="30" cy="546" r="13"/>
+  <text class="sm" x="30" y="551" text-anchor="middle">5</text>
+  <text class="h" x="52" y="552">救急車を呼ぶとき</text>
+  <text class="sm" x="30" y="580">・けいれんが5分以上続いて止まらない</text>
+  <text class="sm" x="30" y="602">・意識が戻らないまま繰り返す</text>
+  <text class="sm" x="30" y="624">・意識の曇る発作を短い間隔で繰り返す</text>
+  <text class="sm" x="30" y="646">・子どもの初めての発作・ふだんと違う発作</text>
+</svg>

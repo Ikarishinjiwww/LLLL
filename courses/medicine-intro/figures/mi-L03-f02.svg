@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">C型肝炎から肝硬変・肝がんへ</title>
-  <desc id="d">C型肝炎ウイルスに感染したあとの経過を示す流れ図。約30%は自然にウイルスが排除され、約70%は慢性肝炎になる。慢性肝炎の一部は長い年月をかけて肝硬変に進む。肝がんは肝硬変から発生することが多いが、肝硬変を経ずに発生することもある。図中の割合・年数（約20年・約10年）・肝臓の重さは、配布資料の経過図に示された例である。肝硬変は一般に元の肝臓には戻らない。</desc>
+  <desc id="d">C型肝炎ウイルスに感染したあとの経過を示す流れ図。約30%は自然にウイルスが排除され、約70%は慢性肝炎になる。慢性肝炎の一部は長い年月をかけて肝硬変に進む。肝がんは肝硬変から発生することが多いが、肝硬変を経ずに発生することもある。図中の割合・年数（約20年・約10年）・肝臓の重さは一例である。肝硬変は一般に元の肝臓には戻らない。</desc>
   <style>
     .box{fill:none;stroke:currentColor;stroke-width:1.8}
     .key{fill:none;stroke:currentColor;stroke-width:2.8}
@@ -35,5 +35,5 @@
   <text class="sm" x="20" y="258">・肝硬変では黄疸・腹水・食道静脈瘤がみられる</text>
   <text class="sm" x="20" y="280">・肝硬変を経ずに肝がんが発生することもある（右の矢印）</text>
   <text class="sm" x="20" y="392">現在は飲み薬の抗ウイルス薬で、多くの人がウイルスを排除できる。</text>
-  <text class="sm" x="20" y="416">割合・年数・肝臓の重さは、配布資料の経過図に示された例である。</text>
+  <text class="sm" x="20" y="416">割合・年数・肝臓の重さは一例である。</text>
 </svg>

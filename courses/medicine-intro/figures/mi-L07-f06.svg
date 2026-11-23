@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">ダウン症：運動ぎらいへの流れ（模式図）</title>
+  <desc id="d">低緊張で運動の発達が妨げられると、運動ぎらいになり、ますます運動しなくなる。この流れを断つために、運動を課す工夫が要る。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">ダウン症：運動ぎらいへの流れ</text>
+  <rect class="fill2" x="130" y="42" width="140" height="42" rx="8"/>
+  <text class="h" x="200" y="69" text-anchor="middle">低緊張</text>
+  <path class="arr" marker-end="url(#ah)" d="M200 86 L200 124"/>
+  <rect class="box" x="90" y="128" width="220" height="44" rx="8"/>
+  <text class="h" x="200" y="156" text-anchor="middle">運動の発達が妨げられる</text>
+  <rect class="box" x="228" y="254" width="152" height="44" rx="8"/>
+  <text class="h" x="304" y="282" text-anchor="middle">運動ぎらい</text>
+  <rect class="box" x="16" y="254" width="168" height="44" rx="8"/>
+  <text class="h" x="100" y="282" text-anchor="middle">ますます運動しない</text>
+  <path class="arr" marker-end="url(#ah)" d="M270 174 Q316 204 308 250"/>
+  <path class="arr" marker-end="url(#ah)" d="M250 300 Q200 340 150 302"/>
+  <path class="cross" d="M190 306 L200 334 M202 306 L212 334"/>
+  <path class="lead" d="M201 336 L201 352"/>
+  <rect class="boxd" x="110" y="354" width="182" height="40" rx="8"/>
+  <text class="h" x="201" y="380" text-anchor="middle">運動を課す工夫</text>
+</svg>

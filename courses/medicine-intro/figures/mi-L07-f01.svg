@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 554" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">神経細胞とシナプス（模式図）</title>
+  <desc id="d">神経細胞は、細胞体・軸索・樹状突起からなる。電気信号が神経細胞の末端に届くと、化学物質がシナプスの隙間に放出され、次の細胞の受容体がそれを受け取る。神経細胞の間では、電気信号と化学的な信号を交互に用いて情報が伝えられる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <text class="ttl" x="200" y="26" text-anchor="middle">神経細胞とシナプス</text>
+  <g>
+  <path class="line" d="M46 90 L26 74 L12 70 M26 74 L22 60 M46 110 L26 124 L12 130 M26 124 L24 138 M56 82 L52 62 M62 120 L60 140"/>
+  <circle class="fill2" cx="62" cy="100" r="18"/>
+  <path class="thick" d="M80 100 L220 100"/>
+  <circle class="fill3" cx="224" cy="100" r="6"/>
+  <path class="line" d="M292 100 L240 100 M298 86 L282 64 L270 58 M298 114 L282 134 L270 140 M310 82 L312 60"/>
+  <circle class="fill2" cx="310" cy="100" r="18"/>
+  <path class="thick" d="M328 100 L392 100"/>
+  </g>
+  <text class="sm" x="62" y="54" text-anchor="middle">樹状突起</text>
+  <text class="sm" x="70" y="158" text-anchor="middle">細胞体</text>
+  <text class="sm" x="150" y="90" text-anchor="middle">軸索</text>
+  <text class="sm" x="330" y="158" text-anchor="middle">次の神経細胞</text>
+  <circle class="boxd" cx="232" cy="100" r="17"/>
+  <path class="lead" d="M218 110 L40 184 M246 110 L360 184"/>
+  <rect class="box" x="8" y="184" width="384" height="212" rx="8"/>
+  <text class="sm" x="20" y="206">つなぎ目の拡大</text>
+  <text class="h" x="16" y="240">電気信号</text>
+  <path class="arr" marker-end="url(#ah)" d="M16 252 L100 252"/>
+  <path class="fill1" d="M8 274 L80 274 C108 274 118 236 156 236 C186 236 194 262 194 292 C194 322 186 348 156 348 C118 348 108 310 80 310 L8 310"/>
+  <circle class="fill1" cx="150" cy="268" r="6"/>
+  <circle class="fill1" cx="172" cy="286" r="6"/>
+  <circle class="fill1" cx="150" cy="306" r="6"/>
+  <circle class="fill1" cx="174" cy="316" r="6"/>
+  <circle class="fill1" cx="164" cy="260" r="6"/>
+  <circle class="dot" cx="206" cy="268" r="3.5"/>
+  <circle class="dot" cx="214" cy="288" r="3.5"/>
+  <circle class="dot" cx="204" cy="306" r="3.5"/>
+  <circle class="dot" cx="220" cy="316" r="3.5"/>
+  <circle class="dot" cx="218" cy="262" r="3.5"/>
+  <path class="fill1" d="M392 236 L250 236 Q236 236 236 250 L236 334 Q236 348 250 348 L392 348"/>
+  <path class="thick" d="M228 255 L240 255 L240 269 L228 269"/>
+  <path class="thick" d="M228 283 L240 283 L240 297 L228 297"/>
+  <path class="thick" d="M228 311 L240 311 L240 325 L228 325"/>
+  <text class="sm" x="212" y="228" text-anchor="middle">シナプスの隙間</text>
+  <text class="sm" x="318" y="270" text-anchor="middle">次の細胞</text>
+  <text class="h" x="318" y="312" text-anchor="middle">受容体</text>
+  <path class="lead" d="M288 306 L246 290"/>
+  <path class="lead" d="M212 324 L212 366"/>
+  <text class="h" x="212" y="384" text-anchor="middle">化学物質</text>
+  <text class="lab" x="16" y="428">① 電気信号が神経細胞の末端に届く</text>
+  <text class="lab" x="16" y="454">② 化学物質がシナプスの隙間に放出される</text>
+  <text class="lab" x="16" y="480">③ 次の細胞の受容体がそれを受け取る</text>
+  <text class="sm" x="200" y="520" text-anchor="middle">電気信号と化学的な信号を交互に用いて、</text>
+  <text class="sm" x="200" y="540" text-anchor="middle">情報が伝えられる</text>
+</svg>

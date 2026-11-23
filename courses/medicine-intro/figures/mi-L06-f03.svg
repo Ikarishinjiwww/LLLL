@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">酵素の連鎖と、酵素が働かないときの物質の変化（模式図）</title>
+  <desc id="d">物質Aは酵素の働きでB、C、Dへと順に作り変えられる。酵素2が働かないとBがたまり、CとDが足りなくなる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .sub{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.8}
+    .big{fill:currentColor;fill-opacity:.45;stroke:currentColor;stroke-width:2.6}
+    .lack{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .stop{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:4 3;opacity:.6}
+    .x{fill:none;stroke:currentColor;stroke-width:3}
+    .sec{fill:currentColor;font-size:15px;font-weight:700}
+    .ch{fill:currentColor;font-size:20px;font-weight:700}
+    .chf{fill:currentColor;font-size:20px;font-weight:700;opacity:.55}
+    .enz{fill:currentColor;font-size:14px}
+    .note{fill:currentColor;font-size:16px;font-weight:700}
+    .sep{stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+  </style>
+
+  <!-- 上段：正常 -->
+  <text class="sec" x="16" y="24">正常</text>
+  <circle class="sub" cx="45" cy="78" r="22"/><text class="ch" x="45" y="85" text-anchor="middle">A</text>
+  <circle class="sub" cx="150" cy="78" r="22"/><text class="ch" x="150" y="85" text-anchor="middle">B</text>
+  <circle class="sub" cx="255" cy="78" r="22"/><text class="ch" x="255" y="85" text-anchor="middle">C</text>
+  <circle class="sub" cx="360" cy="78" r="22"/><text class="ch" x="360" y="85" text-anchor="middle">D</text>
+  <path class="arr" marker-end="url(#ah)" d="M70 78 L124 78"/>
+  <path class="arr" marker-end="url(#ah)" d="M175 78 L229 78"/>
+  <path class="arr" marker-end="url(#ah)" d="M280 78 L334 78"/>
+  <text class="enz" x="97" y="62" text-anchor="middle">酵素1</text>
+  <text class="enz" x="202" y="62" text-anchor="middle">酵素2</text>
+  <text class="enz" x="307" y="62" text-anchor="middle">酵素3</text>
+
+  <line class="sep" x1="10" y1="122" x2="390" y2="122"/>
+
+  <!-- 下段：酵素2 が働かない -->
+  <text class="sec" x="16" y="148">酵素2が働かない</text>
+  <circle class="sub" cx="45" cy="206" r="22"/><text class="ch" x="45" y="213" text-anchor="middle">A</text>
+  <circle class="big" cx="150" cy="206" r="34"/><text class="ch" x="150" y="213" text-anchor="middle">B</text>
+  <circle class="lack" cx="265" cy="206" r="22"/><text class="chf" x="265" y="213" text-anchor="middle">C</text>
+  <circle class="lack" cx="360" cy="206" r="22"/><text class="chf" x="360" y="213" text-anchor="middle">D</text>
+  <path class="arr" marker-end="url(#ah)" d="M70 206 L112 206"/>
+  <path class="stop" d="M187 206 L240 206"/>
+  <path class="x" d="M204 194 L224 218 M224 194 L204 218"/>
+  <path class="stop" d="M290 206 L335 206"/>
+  <text class="enz" x="92" y="190" text-anchor="middle">酵素1</text>
+  <text class="enz" x="214" y="184" text-anchor="middle">酵素2</text>
+  <text class="enz" x="312" y="190" text-anchor="middle">酵素3</text>
+  <text class="note" x="150" y="270" text-anchor="middle">たまる</text>
+  <text class="note" x="312" y="270" text-anchor="middle">足りない</text>
+  <path class="stop" d="M265 246 L265 232 M360 246 L360 232 M265 246 L360 246"/>
+  <path class="stop" d="M150 252 L150 242"/>
+</svg>

@@ -78,7 +78,7 @@ var RX = (function () {
    * props が配列でない块、このカードに無い・存在しない命題を挂けた块。role が四値にない・hashes は、diag だけ記して照常表示（hashes は見ない）。
    * 残缺データは致命にしない（HF1-01・03）：kind・role・id・props の要素は own property／文字列として扱い、オブジェクトの toString に頼らない；
    * 収めるのは正規化した写し {id, role, text, props[, prereq]}（prereq は 4.3.3 #13：あるときだけ。描画側 rx-views が読むのはこれだけ）。 */
-  var EXPLAIN_KINDS = { disease: 1, body: 1, topic: 1 };
+  var EXPLAIN_KINDS = { disease: 1, body: 1, topic: 1, contrast: 1 }; // contrast：表卡も讲解块を持てる（S3・S2 11-21：主題卡＋同内容の表卡を一枚の表卡に並べ、表の上に二三句。図卡は不可のまま）。描画（rxCardRead）は kind を見ない＝讲解が表の上
   var EXPLAIN_ROLES = { '機序': 1, '症状のつながり': 1, '臨床の筋道': 1, '心理職': 1 };
   function own(map, key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key); }
   function strOf(x) { return typeof x === 'string' ? x : (typeof x === 'number' && isFinite(x)) ? String(x) : ''; }
@@ -233,15 +233,21 @@ var RX = (function () {
   function status(s) { return !s ? 'new' : (s.mastered ? 'mastered' : 'learning'); }
 
   /* 今日该复习的命题：到期（due≤today）且仍在索引中的（退役命题不进队列，状态保留）。
-   * 期末前 14 天起冲刺排序：★★★ ＞ 真题陈述 ＞ 个人重点 ＞ 其余；平时按到期日、再按重要度。 */
+   * 期末前 14 天起冲刺排序：★★★ ＞ 真题陈述 ＞ 个人重点 ＞ 其余 ＞ 期末范围外；平时按到期日、再按重要度。
+   * 期末范围外＝命题所在卡（firstCardOf）带 outside_final:true（標準の補い卡）：平时照常复习，冲刺中排到最后（总指挥 11-17；闸门保证这类命题不同时挂在范围内的卡上）。 */
+  /* 回級の questions_none（本回は過去問のほかに演習なし：S6 011 第十三之四・総指揮 11-17）。真のときだけ（===true）。
+   * その回の命題は掌握度に数えず（mastery）、今日の復習にも出さない（dueQueue：改錯の変体が無く ○× が全部「○」になる）。排程の記録は書いたまま触らない（鍵を外せば元どおり） */
+  function qnone(L) { return !!L && L.questions_none === true; }
   function dueQueue(ix, sched, today, opt) {
     opt = opt || {};
     var props = (sched && sched.props) || {}, out = [];
-    Object.keys(props).forEach(function (pid) { var st = props[pid]; if (ix.props[pid] && st && st.due <= today) out.push(pid); });
+    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !qnone(ix.lecById[pe.lec])) out.push(pid); });
     var sprint = typeof opt.examDay === 'number' && opt.examDay - today <= 14 && opt.examDay >= today;
     var quiz = opt.quizStmts || {}, mine = opt.personal || {};
+    function outside(pid) { var cid = firstCardOf(ix, pid), e = cid && ix.cards[cid]; return !!(e && e.card && e.card.outside_final === true); }
     function rank(pid) {
       if (!sprint) return 0;
+      if (outside(pid)) return 4;
       if ((ix.props[pid].prop.imp | 0) >= 3) return 0;
       if (quiz[pid]) return 1;
       if (mine[pid]) return 2;
@@ -256,6 +262,7 @@ var RX = (function () {
   /* 每回掌握度：覚えた・学習中・未着手 */
   function mastery(L, sched) {
     var props = (sched && sched.props) || {}, m = { mastered: 0, learning: 0, new: 0 };
+    if (qnone(L)) return m; // 過去問のほかに演習の無い回は数えない（総数 0：回格の徽標・「a / b 命題」・進度条を出さない）
     arr(L.props).forEach(function (p) { if (p && p.id) m[status(props[p.id])]++; });
     return m;
   }
@@ -269,7 +276,7 @@ var RX = (function () {
 
   return { CONTRACT: CONTRACT, validate: validate, buildIndex: buildIndex, orderOf: orderOf,
            INTERVALS: INTERVALS, dayIndex: dayIndex, schedUpdate: schedUpdate, status: status,
-           dueQueue: dueQueue, mastery: mastery, topTamper: topTamper, wrongSpans: wrongSpans,
+           dueQueue: dueQueue, mastery: mastery, qnone: qnone, topTamper: topTamper, wrongSpans: wrongSpans,
            cardProps: cardProps, firstCardOf: firstCardOf,
            shuffledOrder: shuffledOrder, correctIdx: correctIdx, judge: judge,
            optionFeedback: optionFeedback, questionParts: questionParts };

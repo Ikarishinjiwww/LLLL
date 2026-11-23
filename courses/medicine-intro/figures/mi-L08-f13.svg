@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">ハチに2回刺されるとき（模式図）</title>
+  <desc id="d">この図は、ハチに1回目に刺されてできた抗体が体に残り、2回目に刺されたときにその抗体が過剰に反応して、アナフィラキシーショックが起こることを示す。ハチに刺されたときの3つの場面を、順に並べた図である。1回目では、ハチ毒と抗体があり、抗体からハチ毒へ矢印がある。次の「かゆみ・腫れがなくなる」では、ハチ毒が点線になって消え、抗体は残っている。2回目では、新しいハチ毒が入り、残っていた抗体からそのハチ毒へ矢印が向かう。矢印の途中には、1回目のハチ毒の跡が点線で残っている。そこに「過剰な反応」と「アナフィラキシーショック」と書かれている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
+    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
+    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
+    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
+    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
+    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
+    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
+    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
+    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
+    .dot{fill:currentColor}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:14px}
+    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+  </style>
+  <rect class="box" x="4" y="8" width="392" height="92" rx="10"/>
+  <text class="smb" x="16" y="32">1回目</text>
+  <rect class="box" x="4" y="124" width="392" height="92" rx="10"/>
+  <text class="smb" x="16" y="148">かゆみ・腫れがなくなる</text>
+  <rect class="box" x="4" y="240" width="392" height="138" rx="10"/>
+  <text class="smb" x="16" y="264">2回目</text>
+  <rect class="fill1" x="24" y="48" width="64" height="34" rx="6"/>
+  <text class="sm" x="56.0" y="70" text-anchor="middle">抗体</text>
+  <rect class="fill1" x="170" y="48" width="72" height="34" rx="6"/>
+  <text class="sm" x="206.0" y="70" text-anchor="middle">ハチ毒</text>
+  <path class="arr" marker-end="url(#ah)" d="M96 65 L162 65"/>
+  <rect class="fill1" x="24" y="164" width="64" height="34" rx="6"/>
+  <text class="sm" x="56.0" y="186" text-anchor="middle">抗体</text>
+  <rect class="boxd" x="170" y="164" width="72" height="34" rx="6"/>
+  <text class="sm" x="206.0" y="186" text-anchor="middle" fill-opacity=".45">ハチ毒</text>
+  <rect class="fill1" x="20" y="278" width="56" height="34" rx="6"/>
+  <text class="sm" x="48.0" y="300" text-anchor="middle">抗体</text>
+  <path class="arr" marker-end="url(#ah)" d="M82 295 L103 295"/>
+  <rect class="boxd" x="110" y="278" width="68" height="34" rx="6"/>
+  <text class="sm" x="144.0" y="300" text-anchor="middle" fill-opacity=".45">ハチ毒</text>
+  <path class="arr" marker-end="url(#ah)" d="M184 295 L205 295"/>
+  <rect class="fill1" x="212" y="278" width="68" height="34" rx="6"/>
+  <text class="sm" x="246.0" y="300" text-anchor="middle">ハチ毒</text>
+  <rect class="fill3" x="288" y="278" width="104" height="34" rx="6"/>
+  <text class="smb" x="340.0" y="300" text-anchor="middle">過剰な反応</text>
+  <rect class="box" x="268" y="322" width="124" height="46"/>
+  <text class="sm" x="330.0" y="341" text-anchor="middle">アナフィラキシー</text>
+  <text class="sm" x="330.0" y="360" text-anchor="middle">ショック</text>
+  <path class="thick" marker-end="url(#ah)" d="M200 102 L200 118"/>
+  <path class="thick" marker-end="url(#ah)" d="M200 218 L200 234"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">フラッシュバックの経過の一例</title>
+  <desc id="d">症状が再燃し、固定する経過の一例を示す。縦軸の上側は症状の程度、下側は症状の発現・再燃しやすさ、横軸は時間の経過を示す。破線の高さ（症状発現レベル）を越えると症状が出る。薬物の乱用で症状が出たあと、治療で治まっても、少量の再使用や疲労・飲酒で再燃する。治療のたびの谷はだんだん浅くなり、覚醒剤使用前のレベルには戻らない。この例では、最後にストレスで再燃し、症状が出たまま続く。図では、この最後の再燃に「自然再燃」と記してある。</desc>
+  <style>
+    .ax{fill:none;stroke:currentColor;stroke-width:1.4}
+    .ah{fill:currentColor;stroke:none}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:6 4;opacity:.75}
+    .bs{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:2 4;opacity:.75}
+    .ln{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+    .lab{fill:currentColor;font-size:13px;font-weight:600}
+    .sm{fill:currentColor;font-size:12px}
+  </style>
+  <!-- この図は一つの例（一本の経路）であることを図の中に書く -->
+  <text class="sm" x="230" y="15" text-anchor="middle">症状が固定する経過の一例</text>
+  <!-- 軸：縦の上側＝症状の程度、下側＝症状の発現・再燃しやすさ（スライド18 の軸の標示どおり）、横＝時間の経過 -->
+  <path class="ax" d="M56 262 L56 30"/>
+  <polygon class="ah" points="56,22 51,32 61,32"/>
+  <text class="sm" transform="translate(40 72) rotate(-90)" text-anchor="middle">症状の程度</text>
+  <text class="sm" transform="translate(40 196) rotate(-90)" text-anchor="middle" style="font-size:11px">症状の発現・再燃しやすさ</text>
+  <path class="ax" d="M56 262 L404 262"/>
+  <polygon class="ah" points="412,262 402,257 402,267"/>
+  <text class="sm" x="230" y="288" text-anchor="middle">時間の経過</text>
+  <!-- 症状発現レベル（一定の高さの破線）と使用前のレベル（点線） -->
+  <path class="th" d="M56 112 L404 112"/>
+  <text class="sm" x="404" y="128" text-anchor="end">症状発現レベル</text>
+  <path class="bs" d="M56 244 L404 244"/>
+  <text class="sm" x="404" y="238" text-anchor="end">覚醒剤使用前のレベル</text>
+  <!-- 曲線：乱用→治療→少量再使用で再燃→治療→疲労・飲酒で再燃→治療→ストレスで再燃し症状固定。谷はだんだん浅く、使用前のレベルに戻らない -->
+  <path class="ln" d="M60 244 L100 70 L138 204 L176 80 L214 176 L252 84 L290 148 L322 94 L404 94"/>
+  <text class="lab" x="100" y="58" text-anchor="middle">乱用</text>
+  <text class="lab" x="176" y="50" text-anchor="middle">少量の</text>
+  <text class="lab" x="176" y="66" text-anchor="middle">再使用</text>
+  <text class="lab" x="252" y="56" text-anchor="middle">疲労・</text>
+  <text class="lab" x="252" y="72" text-anchor="middle">飲酒</text>
+  <!-- 「自然再燃」：スライド18 の図の上段、最後の欄（ストレス・症状固定の上）の標示 -->
+  <text class="lab" x="356" y="44" text-anchor="middle">自然再燃</text>
+  <text class="lab" x="330" y="66" text-anchor="middle">ストレス</text>
+  <text class="lab" x="372" y="86" text-anchor="middle">症状固定</text>
+  <text class="sm" x="194" y="98">再燃</text>
+  <text class="sm" x="270" y="102">再燃</text>
+  <text class="sm" x="138" y="222" text-anchor="middle">治療</text>
+  <text class="sm" x="214" y="194" text-anchor="middle">治療</text>
+  <text class="sm" x="290" y="166" text-anchor="middle">治療</text>
+</svg>

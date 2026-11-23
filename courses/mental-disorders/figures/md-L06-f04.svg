@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 314" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">人類史の中のSNS</title>
+  <desc id="d">現生人類の歴史を約20万年として、SNSが広がった時期の短さを帯の長さで示した図。帯の右端の100分の1が最後の約2000年にあたる。その右端の10分の1が最後の約200年で、SNSが広がったのはそのうち最後の約20年である。</desc>
+  <style>
+    .bd{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .sl{fill:currentColor;fill-opacity:.85;stroke:none}
+    .sn{fill:currentColor;fill-opacity:.85;stroke:currentColor;stroke-width:1.4}
+    .zm{fill:none;stroke:currentColor;stroke-width:1.1;stroke-dasharray:4 3;opacity:.7}
+    .lab{fill:currentColor;font-size:15px;font-weight:600}
+    .sm{fill:currentColor;font-size:14px}
+  </style>
+  <!-- 帯1：現生人類の歴史 約20万年（幅 368）。右端 1% を濃く。ラベルは三本とも帯の下に置く -->
+  <text class="sm" x="384" y="22" text-anchor="end">今</text>
+  <rect class="bd" x="16" y="30" width="368" height="28" rx="2"/>
+  <rect class="sl" x="380.3" y="30" width="3.7" height="28"/>
+  <text class="lab" x="16" y="78">現生人類の歴史を約20万年とすると</text>
+  <path class="zm" d="M380.3 58 L380.3 86 L16 142 M384 58 L384 142"/>
+  <!-- 帯2：最後の約2000年（帯1の右端 1% を拡大）。右端 10%＝約200年を濃く -->
+  <rect class="bd" x="16" y="142" width="368" height="28" rx="2"/>
+  <rect class="sl" x="347.2" y="142" width="36.8" height="28"/>
+  <text class="lab" x="16" y="190">最後の約2000年</text>
+  <path class="zm" d="M347.2 170 L347.2 198 L16 254 M384 170 L384 254"/>
+  <!-- 帯3：最後の約200年（帯2の右端 10% を拡大）。右端 10%＝約20年が SNS -->
+  <rect class="bd" x="16" y="254" width="368" height="28" rx="2"/>
+  <rect class="sn" x="347.2" y="254" width="36.8" height="28"/>
+  <text class="lab" x="16" y="302">最後の約200年</text>
+  <text class="lab" x="384" y="302" text-anchor="end">SNSが広がった約20年</text>
+</svg>
