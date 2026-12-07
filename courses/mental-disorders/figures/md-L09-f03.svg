@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 552" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">前頭葉の働きが落ちたときに犯罪に関係しうる三つの力</title>
+  <desc id="d">上に、脳を横から見た図があり、前の部分（前頭葉）に色が付いている。その下に「前頭葉の働きが落ちたときに犯罪に関係しうる三つの力」という見出しがあり、三つの力が並ぶ。それぞれの下に、どんな力かが一行で書いてある。社会脳（共感する力、内省する力）は、その人の個性につながる。計画を立てる力は、「お金を手に入れるには？」と、どうするかを考える力である。ブレーキをかける力は、やりたいけど、やってはいけないことを止める力で、この力を調べた研究がマシュマロ・テストである。いちばん下に、前頭葉の働きが落ちると、とくにブレーキがかけられなくなり、犯罪につながる可能性がある、という流れが、矢印でつないで書いてある。</desc>
+  <style>
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .sub{fill:currentColor;font-size:15px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+    .sm{fill:currentColor;font-size:15px;opacity:.9}
+    .brain{fill:none;stroke:currentColor;stroke-width:1.6}
+    .front{fill:currentColor;fill-opacity:.22;stroke:none}
+    .gy{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.5}
+    .ah{fill:currentColor}
+    .rule{stroke:currentColor;stroke-width:1;opacity:.35}
+    .box{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.8}
+    .acc{fill:var(--fig-alt,#7E9AB8);fill-opacity:.28;stroke:var(--fig-alt,#7E9AB8);stroke-width:1.2}
+  </style>
+  <g transform="translate(110 14)">
+    <path class="front" d="M120 18 C 150 14, 178 32, 178 62 C 182 80, 172 96, 150 100 L 118 92 C 112 70, 112 40, 120 18 Z"/>
+    <path class="brain" d="M20 70 C 14 36, 50 10, 96 12 C 130 4, 174 22, 178 58 C 184 84, 166 104, 138 104 C 130 118, 104 122, 92 112 C 60 118, 36 112, 30 98 C 14 96, 10 82, 20 70 Z"/>
+    <path class="gy" d="M118 18 C 112 44, 112 70, 118 92"/>
+    <path class="gy" d="M44 54 C 58 44, 72 52, 86 42 M 52 82 C 68 74, 84 84, 100 74 M 140 50 C 152 56, 162 52, 170 64"/>
+  </g>
+  <text class="lab" x="306" y="28">前頭葉</text>
+  <path class="ar" d="M302 24 L 282 40"/>
+  <line class="rule" x1="16" y1="150" x2="384" y2="150"/>
+  <text class="hd" x="200" y="168" text-anchor="middle">前頭葉の働きが落ちたときに</text>
+  <text class="hd" x="200" y="188" text-anchor="middle">犯罪に関係しうる三つの力</text>
+
+  <text class="sub" x="20" y="220">社会脳</text>
+  <text class="sm" x="20" y="242">（共感する力、内省する力）</text>
+  <text class="lab" x="36" y="264">その人の個性につながる</text>
+
+  <text class="sub" x="20" y="300">計画を立てる力</text>
+  <text class="lab" x="36" y="322">「お金を手に入れるには？」と、</text>
+  <text class="lab" x="36" y="344">どうするかを考える</text>
+
+  <rect class="acc" x="14" y="364" width="152" height="24" rx="5"/>
+  <text class="sub" x="20" y="381">ブレーキをかける力</text>
+  <text class="lab" x="36" y="406">やりたいけど、やってはいけないことを止める</text>
+  <text class="lab" x="36" y="428">この力を調べた研究（マシュマロ・テスト）</text>
+
+  <line class="rule" x1="16" y1="440" x2="384" y2="440"/>
+  <rect class="box" x="14" y="464" width="76" height="74" rx="7"/>
+  <text class="lab" x="52" y="487" text-anchor="middle">前頭葉の</text>
+  <text class="lab" x="52" y="507" text-anchor="middle">働きが</text>
+  <text class="lab" x="52" y="527" text-anchor="middle">落ちると</text>
+  <path class="ar" d="M 94 501 L 124 501"/><path class="ah" d="M132 493 L 124 488 L 124 498 Z"/>
+  <rect class="acc" x="136" y="464" width="128" height="74" rx="7"/>
+  <text class="lab" x="200" y="487" text-anchor="middle">とくに</text>
+  <text class="lab" x="200" y="507" text-anchor="middle">ブレーキが</text>
+  <text class="lab" x="200" y="527" text-anchor="middle">かけられなくなる</text>
+  <path class="ar" d="M 268 501 L 298 501"/><path class="ah" d="M306 493 L 298 488 L 298 498 Z"/>
+  <rect class="box" x="310" y="464" width="76" height="74" rx="7"/>
+  <text class="lab" x="348" y="487" text-anchor="middle">犯罪に</text>
+  <text class="lab" x="348" y="507" text-anchor="middle">つながる</text>
+  <text class="lab" x="348" y="527" text-anchor="middle">可能性</text>
+</svg>

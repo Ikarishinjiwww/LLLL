@@ -238,10 +238,19 @@ var RX = (function () {
   /* 回級の questions_none（本回は過去問のほかに演習なし：S6 011 第十三之四・総指揮 11-17）。真のときだけ（===true）。
    * その回の命題は掌握度に数えず（mastery）、今日の復習にも出さない（dueQueue：改錯の変体が無く ○× が全部「○」になる）。排程の記録は書いたまま触らない（鍵を外せば元どおり） */
   function qnone(L) { return !!L && L.questions_none === true; }
+  /* 回の命題に使える誤文（変体の text と wrong が揃うもの：rxBuildTF・rxReviewRun と同じ判法）が一つも無い回（S6 12-06：両課第9・10回）。
+   * ○× を作ると全部「○」になり ○ を押すだけで満点・覚えた が増えるので、questions_none と同じく ○× の入口を出さず（rxModesFor）・掌握度に数えず（mastery）・
+   * 今日の復習に出さない（dueQueue）。排程の記録は書いたまま。誤文が補われれば元どおり。選択式・訂正などは各自のデータ条件のまま */
+  function nowrong(L) {
+    if (!L) return false;
+    return !arr(L.props).some(function (p) { return !!p && arr(p.variants).some(function (v) { return !!v && !!v.text && !!v.wrong; }); });
+  }
+  function uncounted(L) { return qnone(L) || nowrong(L); }
   function dueQueue(ix, sched, today, opt) {
     opt = opt || {};
-    var props = (sched && sched.props) || {}, out = [];
-    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !qnone(ix.lecById[pe.lec])) out.push(pid); });
+    var props = (sched && sched.props) || {}, out = [], off = {};
+    function skip(lid) { if (!(lid in off)) off[lid] = uncounted(ix.lecById[lid]); return off[lid]; }
+    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !skip(pe.lec)) out.push(pid); });
     var sprint = typeof opt.examDay === 'number' && opt.examDay - today <= 14 && opt.examDay >= today;
     var quiz = opt.quizStmts || {}, mine = opt.personal || {};
     function outside(pid) { var cid = firstCardOf(ix, pid), e = cid && ix.cards[cid]; return !!(e && e.card && e.card.outside_final === true); }
@@ -262,7 +271,7 @@ var RX = (function () {
   /* 每回掌握度：覚えた・学習中・未着手 */
   function mastery(L, sched) {
     var props = (sched && sched.props) || {}, m = { mastered: 0, learning: 0, new: 0 };
-    if (qnone(L)) return m; // 過去問のほかに演習の無い回は数えない（総数 0：回格の徽標・「a / b 命題」・進度条を出さない）
+    if (uncounted(L)) return m; // 過去問のほかに演習の無い回・誤文が一つも無い回は数えない（総数 0：回格の徽標・「a / b 命題」・進度条を出さない）
     arr(L.props).forEach(function (p) { if (p && p.id) m[status(props[p.id])]++; });
     return m;
   }
@@ -276,7 +285,7 @@ var RX = (function () {
 
   return { CONTRACT: CONTRACT, validate: validate, buildIndex: buildIndex, orderOf: orderOf,
            INTERVALS: INTERVALS, dayIndex: dayIndex, schedUpdate: schedUpdate, status: status,
-           dueQueue: dueQueue, mastery: mastery, qnone: qnone, topTamper: topTamper, wrongSpans: wrongSpans,
+           dueQueue: dueQueue, mastery: mastery, qnone: qnone, nowrong: nowrong, topTamper: topTamper, wrongSpans: wrongSpans,
            cardProps: cardProps, firstCardOf: firstCardOf,
            shuffledOrder: shuffledOrder, correctIdx: correctIdx, judge: judge,
            optionFeedback: optionFeedback, questionParts: questionParts };

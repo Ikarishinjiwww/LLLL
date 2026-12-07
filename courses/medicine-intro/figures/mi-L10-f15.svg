@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 446" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">拍動の信号の通り道</title>
+  <desc id="d">心臓を前から見て縦に切った図に、拍動の信号の通り道が線で描かれている。体の右が図の左にくる。右心房の上のほうに「発電所」の洞結節があり、そこから出た信号は心房の中を通って、心房と心室の境の真ん中にある「関所」の房室結節に集まる。そこから先の通り道は、心室のあいだの壁を下りながら右脚（うきゃく）と左脚（さきゃく）に分かれ、その先はプルキンエ線維となって、左右の心室の壁全体に広がっている。信号は、この通り道をたどって心室全体に伝わる。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .sub{fill:currentColor;font-size:15px;font-weight:bold}
+    .wall{fill:currentColor;fill-opacity:.12;fill-rule:evenodd;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .cp{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .tw{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+    .node{fill:var(--fig-alt,#7E9AB8);fill-opacity:.85;stroke:currentColor;stroke-width:1.5}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .ld2{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .ah{fill:currentColor}
+  </style>
+  <path class="wall" d="M70 66 C120 50 220 46 268 62 C300 74 308 130 302 182 C294 262 268 332 246 388 C196 362 100 318 52 270 C24 238 22 150 34 110 C40 86 52 72 70 66 Z M52 104 C60 88 110 82 146 92 C152 116 152 150 148 170 L56 170 C44 150 44 120 52 104 Z M176 92 C210 80 260 80 280 92 C290 116 290 146 282 168 L178 168 C172 142 172 116 176 92 Z M50 190 L146 190 C158 240 184 300 212 348 C160 322 98 292 64 264 C48 248 44 216 50 190 Z M190 190 L276 190 C280 240 268 300 238 356 C230 300 210 240 190 190 Z"/>
+  <path class="cp" d="M94 74 C116 102 140 136 157 166"/>
+  <path class="cp" d="M162 175 L168 204"/>
+  <path class="cp" d="M168 204 C167.3 207.8 162.7 217.6 164.1 226.8 C165.4 235.9 171.7 248.2 176.1 258.9 C180.5 269.7 185.6 281.4 190.2 291.2 C194.7 301 199.5 310.4 203.4 317.8 C207.2 325.2 211.5 332.8 213.1 335.8"/>
+  <path class="cp" d="M168 204 C173 208.6 191.3 221.4 198.2 231.5 C205.1 241.6 205.8 253.3 209.2 264.4 C212.7 275.5 216.2 287.7 218.9 298.1 C221.7 308.5 224 318.7 225.7 326.9 C227.5 335 228.9 343.7 229.5 347"/>
+  <path class="cp" d="M213.1 335.8 C214.6 340.2 226 360.2 222 362 C218 363.8 199.3 351.6 188.9 346.5 C178.5 341.5 168.4 336.3 159.4 331.7 C150.4 327.1 143 323.2 135 319 C126.9 314.7 119 310.3 111.4 306 C103.8 301.7 96.3 297.3 89.4 292.9 C82.4 288.5 74.7 283.3 69.7 279.7 C64.7 276.2 61.1 273.1 59.4 271.8"/>
+  <path class="cp" d="M229.5 347 C230.9 350.5 233.4 369.2 238 368 C242.6 366.8 251.9 349.8 257.1 339.8 C262.4 329.8 266.3 317.8 269.7 308.1 C273 298.4 275.2 290.4 277.4 281.7 C279.6 272.9 281.4 264.1 282.9 255.5 C284.3 246.9 285.3 237.8 285.9 229.9 C286.6 222.1 286.6 212 286.7 208.4"/>
+  <path class="tw" d="M172.6 338.4 L157.4 339.7 M143.1 323.2 L128 324.3 M114.4 307.7 L99.8 308.5 M88 292 L74.1 292.5 M263.1 325.8 L278.2 317.1 M274.1 294 L288.1 284.3 M281.6 262.4 L294.5 251.9 M285.8 231.6 L297.5 220.3 "/>
+  <path class="ah" d="M131.3 124.9 L121.3 119.6 L129.9 113.7 Z"/><path class="ah" d="M167.6 198 L161.8 188.3 L172.2 187.7 Z"/><path class="ah" d="M190.2 291.2 L181.4 284.1 L190.9 279.9 Z"/><path class="ah" d="M218.9 298.1 L211.2 289.9 L221.2 287.1 Z"/><path class="ah" d="M89.4 292.9 L100.6 293.6 L95.3 302.5 Z"/><path class="ah" d="M285.9 229.9 L289.9 240.5 L279.6 239.2 Z"/>
+  <ellipse class="node" cx="94" cy="74" rx="10" ry="7"/>
+  <ellipse class="node" cx="162" cy="175" rx="10" ry="7"/>
+  <path class="ld" d="M62 36 L87 67"/>
+  <text class="sub" x="8" y="30">発電所〔洞結節〕</text>
+  <path class="ld2" d="M162 40 L162 170"/><circle class="ah" cx="162" cy="170" r="2.4"/>
+  <text class="sub" x="150" y="30">関所〔房室結節〕</text>
+  <text class="lab" x="58" y="152">右心房</text>
+  <text class="lab" x="248" y="140" text-anchor="middle">左心房</text>
+  <text class="lab" x="62" y="226">右心室</text>
+  <text class="lab" x="244" y="230" text-anchor="middle">左心室</text>
+  <text class="sub" x="134" y="276">右脚</text>
+  <text class="sub" x="228" y="292">左脚</text>
+  <path class="ld" d="M178 401 L135.2 319.6"/><circle class="ah" cx="135.2" cy="319.6" r="2.4"/>
+  <path class="ld" d="M258 401 L298 330 L280.4 282.7"/><circle class="ah" cx="280.4" cy="282.7" r="2.4"/>
+  <text class="sub" x="214" y="418" text-anchor="middle">プルキンエ線維</text>
+  <text class="lab" x="8" y="440">体の右</text>
+  <text class="lab" x="392" y="440" text-anchor="end">体の左</text>
+</svg>

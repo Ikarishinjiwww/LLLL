@@ -1,17 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 456" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 498" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">知的障害・境界知能と発達障害の2つの軸</title>
-  <desc id="d">縦軸をIQ、横軸を発達障害の特性の強さとして、知的障害・境界知能と発達障害の位置を示した図。IQの軸では、知的障害（ID）はIQ70未満、境界知能（BIF）はIQ70〜85の範囲に置かれる。正規分布でIQ70未満に当たる人は約2%で、境界知能は約14%を占める。発達障害は、それとは別の、特性の強さの軸で捉えられる。枠の左端の破線は、特性の強さにはっきりした境目がなく、正常から異常までの間にグレーゾーンがあることを示す。知的障害（または境界知能）と発達障害の両方がある人もいれば、どちらか一方だけの人もいる。発達障害は知的障害の一種ではなく、知的障害とは別の概念である。なお、知的障害は、IQ70未満を目安とし、社会性などの適応の障害もあるときに診断される。</desc>
+  <desc id="d">縦軸をIQ、横軸を「発達障害としての特性」の強さとして、知的障害・境界知能と発達障害の位置を示した図。IQの軸には70と85に線があり、70未満が知的障害（ID）、70〜85（70以上85未満）が境界知能（BIF）、その上が正常域である。知的障害（IQ70未満）は約2%で、境界知能は約14%を占める。発達障害は、特性が強い側にある縦長の枠で表され、IQの高さに関係なく上から下まで広がっている。枠の左端の破線は、特性の強さにはっきりした境目がなく、正常から異常までの間にグレーゾーンがあることを示す。知的障害（または境界知能）と発達障害の両方がある人もいれば、どちらか一方だけの人もいる。発達障害は知的障害の一種ではなく、知的障害とは別の概念である。図の下の※には、「知的障害・境界知能の帯は、IQの範囲を示す。知的障害と診断されるのは、IQ70未満を目安に、日常生活に必要な適応機能（社会性など）にも障害があるときである」と書いてある。</desc>
   <style>
     .ax{fill:none;stroke:currentColor;stroke-width:1.4}
-    .lvl{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:5 4;opacity:.6}
+    .lvl{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
     .key{fill:none;stroke:currentColor;stroke-width:2.6}
-    .keyd{fill:none;stroke:currentColor;stroke-width:2.6;stroke-dasharray:7 5}
-    .f1{fill:currentColor;fill-opacity:.10;stroke:none}
-    .f2{fill:currentColor;fill-opacity:.24;stroke:none}
+    .keyd{fill:none;stroke:currentColor;stroke-width:2.6;stroke-dasharray:13 11}
+    .f1{fill:var(--fig-alt,#7E9AB8);fill-opacity:.18;stroke:none}
+    .f2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.38;stroke:none}
     .ah{fill:currentColor;stroke:none}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.6}
     .lab{fill:currentColor;font-size:16px;font-weight:600}
     .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.6px}
   </style>
   <!-- IQ の帯 -->
   <rect class="f1" x="56" y="200" width="328" height="60"/>
@@ -33,8 +34,11 @@
   <!-- 発達障害の枠：IQ のどの高さにも伸びる。左端（特性の強さの境）は破線 -->
   <path class="key" d="M264 66 L384 66 L384 320 L264 320"/>
   <path class="keyd" d="M264 66 L264 320"/>
-  <text class="sm" x="256" y="122" text-anchor="end">境目ははっきりしない</text>
-  <text class="sm" x="256" y="142" text-anchor="end">（グレーゾーン）</text>
+  <!-- 破線の横の二行（右そろえ）と、破線を指す短い矢印 -->
+  <text class="sm" x="240" y="116" text-anchor="end">破線＝特性の強さの境目</text>
+  <text class="sm" x="240" y="140" text-anchor="end">境目ははっきりしない<tspan x="240" y="159">（グレーゾーン）</tspan></text>
+  <path class="ar" d="M245 111 L253 111"/>
+  <polygon class="ah" points="261,111 253,106.5 253,115.5"/>
   <text class="lab" x="324" y="92" text-anchor="middle">発達障害</text>
   <text class="it" x="324" y="150" text-anchor="middle">発達障害だけ</text>
   <text class="it" x="324" y="235" text-anchor="middle">両方ある</text>
@@ -42,6 +46,5 @@
   <!-- 結論と限定 -->
   <text class="it" x="16" y="380">発達障害は知的障害の一種ではなく、</text>
   <text class="it" x="16" y="402">別の概念である。</text>
-  <text class="sm" x="16" y="428">※知的障害は、IQ70未満を目安とし、社会性などの</text>
-  <text class="sm" x="30" y="448">適応の障害もあるときに診断される。</text>
+  <text class="sm" x="16" y="428">※知的障害・境界知能の帯は、IQの範囲を示す。<tspan x="30" y="448">知的障害と診断されるのは、IQ70未満を目安に、</tspan><tspan x="30" y="468">日常生活に必要な適応機能（社会性など）にも</tspan><tspan x="30" y="488">障害があるときである。</tspan></text>
 </svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">テロメアの短縮</title>
+  <desc id="d">X字形の染色体が三つ、左から右へ矢印でつながって並ぶ。それぞれの腕の先の部分がテロメアで、左の若い細胞ではテロメアが長い。細胞分裂をくり返すと、真ん中のようにテロメアが短くなり、右のようにテロメアが短くなると、細胞分裂が止まる。</desc>
+  <style>
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+    .sub{fill:currentColor;font-size:15px;font-weight:bold}
+    .chr{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
+    .tel{fill:var(--fig-alt,#7E9AB8);fill-opacity:.75;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+    .cen{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.4}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.8}
+    .ah{fill:currentColor}
+    .ld{fill:none;stroke:currentColor;stroke-width:1.2}
+  </style>
+  <text class="hd" x="200" y="26" text-anchor="middle">老化とともにテロメアは短くなる</text>
+  <g transform="translate(67 150) rotate(-120)"><rect class="chr" x="7.0" y="-7.0" width="59.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H59 A7.0 7.0 0 0 1 59 7.0 H44 Z"/></g><g transform="translate(67 150) rotate(-60)"><rect class="chr" x="7.0" y="-7.0" width="59.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H59 A7.0 7.0 0 0 1 59 7.0 H44 Z"/></g><g transform="translate(67 150) rotate(60)"><rect class="chr" x="7.0" y="-7.0" width="59.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H59 A7.0 7.0 0 0 1 59 7.0 H44 Z"/></g><g transform="translate(67 150) rotate(120)"><rect class="chr" x="7.0" y="-7.0" width="59.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H59 A7.0 7.0 0 0 1 59 7.0 H44 Z"/></g><ellipse class="cen" cx="67" cy="150" rx="8" ry="10"/>
+  <g transform="translate(200 150) rotate(-120)"><rect class="chr" x="7.0" y="-7.0" width="50.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H50 A7.0 7.0 0 0 1 50 7.0 H44 Z"/></g><g transform="translate(200 150) rotate(-60)"><rect class="chr" x="7.0" y="-7.0" width="50.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H50 A7.0 7.0 0 0 1 50 7.0 H44 Z"/></g><g transform="translate(200 150) rotate(60)"><rect class="chr" x="7.0" y="-7.0" width="50.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H50 A7.0 7.0 0 0 1 50 7.0 H44 Z"/></g><g transform="translate(200 150) rotate(120)"><rect class="chr" x="7.0" y="-7.0" width="50.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H50 A7.0 7.0 0 0 1 50 7.0 H44 Z"/></g><ellipse class="cen" cx="200" cy="150" rx="8" ry="10"/>
+  <g transform="translate(333 150) rotate(-120)"><rect class="chr" x="7.0" y="-7.0" width="45.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H45 A7.0 7.0 0 0 1 45 7.0 H44 Z"/></g><g transform="translate(333 150) rotate(-60)"><rect class="chr" x="7.0" y="-7.0" width="45.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H45 A7.0 7.0 0 0 1 45 7.0 H44 Z"/></g><g transform="translate(333 150) rotate(60)"><rect class="chr" x="7.0" y="-7.0" width="45.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H45 A7.0 7.0 0 0 1 45 7.0 H44 Z"/></g><g transform="translate(333 150) rotate(120)"><rect class="chr" x="7.0" y="-7.0" width="45.0" height="14" rx="7.0"/><path class="tel" d="M44 -7.0 H45 A7.0 7.0 0 0 1 45 7.0 H44 Z"/></g><ellipse class="cen" cx="333" cy="150" rx="8" ry="10"/>
+  <path class="ld" d="M100 95 L118 76"/>
+  <text class="lab" x="4" y="155">染色体</text>
+  <path class="ld" d="M51 153 L53.5 173"/><circle class="ah" cx="53.5" cy="173.4" r="2.4"/>
+  <text class="sub" x="120" y="74">テロメア</text>
+  <path class="ar" d="M114 150 H148"/><path class="ah" d="M157 150 L147 144 V156 Z"/>
+  <path class="ar" d="M245 150 H279"/><path class="ah" d="M288 150 L278 144 V156 Z"/>
+  <text class="lab" x="67" y="244" text-anchor="middle"><tspan x="67">若い細胞は</tspan><tspan x="67" dy="20">テロメアが長い</tspan></text>
+  <text class="lab" x="200" y="244" text-anchor="middle"><tspan x="200">細胞分裂する</tspan><tspan x="200" dy="20">ごとにテロメアは</tspan><tspan x="200" dy="20">短くなる</tspan></text>
+  <text class="lab" x="333" y="244" text-anchor="middle"><tspan x="333">テロメアが</tspan><tspan x="333" dy="20">短くなると</tspan><tspan x="333" dy="20">細胞分裂が止まる</tspan></text>
+</svg>

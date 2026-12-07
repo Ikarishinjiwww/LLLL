@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 296" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">髄膜</title>
+  <desc id="d">頭蓋骨から脳までの重なりを、切り口で見た図である。外側から頭蓋骨、硬膜、クモ膜と重なり、その下のすきまがクモ膜下腔である。いちばん内側の軟膜は、大脳の表面にぴったりとついている。硬膜・クモ膜・軟膜の三枚をまとめて、髄膜という。図の「髄膜」の括弧は、硬膜・クモ膜・軟膜の三つの名前だけをまとめている。すきまのクモ膜下腔の名前は、その括弧に入れず、別の所に書いてある。クモ膜下腔には太い血管が通っていて、その切り口の丸に「血管」と名前が付いている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .bone{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:1.2}
+    .dura{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1.2}
+    .ara{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.1}
+    .sas{fill:var(--fig-alt,#7E9AB8);fill-opacity:.26;stroke:none}
+    .brain{fill:currentColor;fill-opacity:.07;stroke:none}
+    .pia{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
+    .ves{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.4}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .dt{fill:currentColor}
+    .br{fill:none;stroke:currentColor;stroke-width:1.5}
+  </style>
+  <rect class="bone" x="72" y="14" width="224" height="60"/>
+  <rect class="dura" x="72" y="74" width="224" height="26"/>
+  <rect class="ara" x="72" y="100" width="224" height="10"/>
+  <path class="sas" d="M72 110 H296 V176 C288 172, 274 170, 262 178 C254 184, 252 212, 246 232 C240 212, 238 184, 230 178 C214 168, 184 168, 166 178 C158 184, 156 214, 150 238 C144 214, 142 184, 134 178 C118 170, 90 172, 72 182 Z"/>
+  <path class="brain" d="M72 182 C90 172, 118 170, 134 178 C142 184, 144 214, 150 238 C156 214, 158 184, 166 178 C184 168, 214 168, 230 178 C238 184, 240 212, 246 232 C252 212, 254 184, 262 178 C274 170, 288 172, 296 176 V286 H72 Z"/>
+  <circle class="ves" cx="104" cy="142" r="11"/>
+  <circle class="ves" cx="200" cy="140" r="12"/>
+  <circle class="ves" cx="262" cy="143" r="10"/>
+  <path class="pia" d="M72 182 C90 172, 118 170, 134 178 C142 184, 144 214, 150 238 C156 214, 158 184, 166 178 C184 168, 214 168, 230 178 C238 184, 240 212, 246 232 C252 212, 254 184, 262 178 C274 170, 288 172, 296 176"/>
+
+  <path class="br" d="M66 74 Q58 74, 58 82 V102 Q58 110, 66 110 M58 92 L 46 114"/><path class="br" d="M66 174 Q58 174, 58 182 V184 Q58 190, 66 190 M58 182 L 46 150"/>
+  <text class="hd" x="45" y="134" text-anchor="end">髄膜</text>
+
+  <path class="ld" d="M298 44 H308 M298 87 H308 M298 105 L308 108"/>
+  <path class="ld" d="M286 125 L308 128 M270 148 L308 168 M298 177 L308 190"/>
+  <path class="ld" d="M298 240 H308"/>
+  <circle class="dt" cx="286" cy="125" r="2"/><circle class="dt" cx="270" cy="148" r="2"/>
+  <text class="lab" x="312" y="49">頭蓋骨</text>
+  <text class="lab" x="312" y="92">硬膜</text>
+  <text class="lab" x="312" y="113">クモ膜</text>
+  <text class="lab" x="312" y="133">クモ膜下腔</text>
+  <text class="lab" x="312" y="150">（すきま）</text>
+  <text class="lab" x="312" y="173">血管</text>
+  <text class="lab" x="312" y="195">軟膜</text>
+  <text class="lab" x="312" y="245">大脳</text>
+</svg>

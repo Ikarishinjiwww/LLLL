@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">脳室と髄液の流れ</title>
+  <desc id="d">頭を真ん中で縦に切って横から見た図に、脳室と髄液の流れを矢印で示したものである。髄液は、側脳室の中の脈絡叢でつくられる。大脳の中に左右の側脳室があり、そこから真ん中の第三脳室、細い中脳水道を通って、小脳の前にある第四脳室へと髄液が下りていく。第四脳室から脳の外へ出た髄液は、小脳と脊髄のまわりに広がり、脳の表面に沿って上へ流れて、頭のてっぺんのあたりで吸収される。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .csf{fill:var(--fig-alt,#7E9AB8);fill-opacity:.3;fill-rule:evenodd;stroke:none}
+    .dura{fill:none;stroke:currentColor;stroke-width:1.2;stroke-opacity:.6}
+    .brain{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .brainf{fill:currentColor;fill-opacity:.06;stroke:none}
+    .brains{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .ven{fill:var(--fig-alt,#7E9AB8);fill-opacity:.4;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round}
+    .venf{fill:var(--fig-alt,#7E9AB8);fill-opacity:.4;stroke:none}
+    .vens{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+    .ah{fill:currentColor}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .cp{fill:currentColor;fill-opacity:.42;stroke:currentColor;stroke-width:.9;stroke-linejoin:round}
+  </style>
+  <!-- 髄液のすきま（脳・脊髄のまわり） -->
+  <path class="csf" d="M193 448 L193 332 C193 316, 186 304, 182 298 C170 288, 168 268, 172 252 C172 240, 166 230, 150 229 C120 229, 96 230, 74 220 C46 208, 32 182, 33 150 C34 92, 84 40, 160 29 C224 18, 300 28, 340 64 C370 90, 380 140, 372 172 C376 200, 374 240, 370 272 C362 302, 330 320, 290 318 C266 317, 254 318, 250 330 L248 448 Z
+    M206 448 L206 330 C206 315, 200 305, 197 296 C186 288, 182 270, 186 254 C189 242, 196 236, 204 232 C196 228, 186 220, 176 216 C150 214, 110 216, 80 206 C56 198, 44 176, 46 150 C48 100, 90 54, 160 42 C220 32, 290 40, 330 74 C356 98, 364 140, 356 168 C350 186, 336 196, 316 200 C296 204, 272 208, 258 212 C252 214, 250 218, 250 224 C246 236, 244 248, 243 262 C242 276, 240 290, 238 300 C237 312, 235 322, 234 330 L234 448 Z
+    M250 224 C266 220, 300 214, 332 222 C352 228, 362 252, 356 272 C348 294, 318 306, 290 304 C270 302, 250 300, 238 300 C240 290, 242 276, 243 262 C244 248, 246 236, 250 224 Z"/>
+  <path class="dura" d="M193 448 L193 332 C193 316, 186 304, 182 298 C170 288, 168 268, 172 252 C172 240, 166 230, 150 229 C120 229, 96 230, 74 220 C46 208, 32 182, 33 150 C34 92, 84 40, 160 29 C224 18, 300 28, 340 64 C370 90, 380 140, 372 172 C376 200, 374 240, 370 272 C362 302, 330 320, 290 318 C266 317, 254 318, 250 330 L248 448"/>
+  <!-- 大脳・脳幹・脊髄 -->
+  <path class="brain" d="M206 448 L206 330 C206 315, 200 305, 197 296 C186 288, 182 270, 186 254 C189 242, 196 236, 204 232 C196 228, 186 220, 176 216 C150 214, 110 216, 80 206 C56 198, 44 176, 46 150 C48 100, 90 54, 160 42 C220 32, 290 40, 330 74 C356 98, 364 140, 356 168 C350 186, 336 196, 316 200 C296 204, 272 208, 258 212 C252 214, 250 218, 250 224 C246 236, 244 248, 243 262 C242 276, 240 290, 238 300 C237 312, 235 322, 234 330 L234 448"/>
+  <!-- 小脳 -->
+  <path class="brainf" d="M250 224 C266 220, 300 214, 332 222 C352 228, 362 252, 356 272 C348 294, 318 306, 290 304 C270 302, 250 300, 238 300 C240 290, 242 276, 243 262 C244 248, 246 236, 250 224 Z"/>
+  <path class="brains" d="M250 224 C266 220, 300 214, 332 222 C352 228, 362 252, 356 272 C348 294, 318 306, 290 304 C274.8 302.5, 259.7 301.0, 248.0 300.3"/>
+  <!-- 脳室 -->
+  <path class="ven" d="M118 160 C116 130, 150 104, 200 102 C250 100, 284 118, 290 146 C292 160, 288 170, 280 174 C274 166, 272 150, 266 142 C254 126, 230 120, 200 121 C160 122, 138 140, 134 162 Z"/>
+  <path class="ven" d="M196 120 H206 V140 C216 144, 224 156, 224 172 V192 C224 202, 218 206, 212 204 L196 196 C190 192, 188 180, 189 168 C190 154, 194 146, 196 140 Z"/>
+  <!-- 第四脳室：小脳の前・脳幹の後ろ。下の小さな出口から脳の外へ -->
+  <path class="venf" d="M250 224 C258 234, 266 248, 272 260 C266 270, 258 282, 252 290 L248 300.3 L238 300 C240 290, 242 276, 243 262 C244 248, 246 236, 250 224 Z"/>
+  <path class="vens" d="M250 224 C258 234, 266 248, 272 260 C266 270, 258 282, 252 290 L248 300.3"/>
+  <!-- 中脳水道 -->
+  <path class="venf" d="M219 204.5 C228 208, 239 215, 246.5 230 L251.6 226.6 C245 211, 234 202, 224 196 Z"/>
+  <path class="vens" d="M219 204.5 C228 208, 239 215, 246.5 230 M224 196 C234 202, 245 211, 251.6 226.6"/>
+
+  <!-- 脈絡叢：側脳室の弓の底。流れの矢印はそのそばから -->
+  <g class="cp"><circle cx="245.5" cy="119.5" r="3.4"/><circle cx="251.5" cy="122.3" r="3.4"/><circle cx="257.5" cy="126.1" r="3.4"/><circle cx="241.5" cy="122.6" r="3.4"/><circle cx="247.5" cy="124.9" r="3.4"/><circle cx="253.5" cy="128.0" r="3.4"/><circle cx="259.5" cy="132.2" r="3.4"/></g>
+
+  <!-- 流れ -->
+  <path class="ar" d="M237 113.5 C226 109, 211 109, 201 114 V148"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(201 159) rotate(90)"/>
+  <path class="ar" d="M207 170 C210 188, 222 198, 234 209 C244 218, 252 232, 256 244"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(258.8 252.5) rotate(72)"/>
+  <path class="ar" d="M259 262 C256 280, 246 290, 243 301 C243 307, 247 311, 254 311"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(264 311) rotate(0)"/>
+  <path class="ar" d="M241 338 V400"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(241 412) rotate(90)"/>
+  <path class="ar" d="M199.5 412 V350"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(199.5 338) rotate(-90)"/>
+  <path class="ar" d="M300 311 C330 311, 358 296, 363 264"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(364 252) rotate(-86)"/>
+  <path class="ar" d="M366.1 158.6 C369.6 129.3, 359.6 91.0, 335.0 69.0 C323.8 59.2, 310.0 51.4, 294.6 45.6"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(286.2 42.6) rotate(-162)"/>
+  <path class="ar" d="M49.9 191.8 C42.2 180.4, 38.7 165.9, 39.5 150.0 C40.0 133.8, 44.4 118.1, 52.4 103.6"/>
+  <path class="ah" d="M0 0 L-10 -5 L-10 5 Z" transform="translate(56.7 96.5) rotate(-57)"/>
+
+  <!-- 名前 -->
+  <text class="lab" x="108" y="140" text-anchor="end">側脳室</text>
+  <path class="ld" d="M111 135 H126"/>
+  <text class="lab" x="180" y="200" text-anchor="end">第三脳室</text>
+  <path class="ld" d="M183 195 L192 190"/>
+  <text class="lab" x="264" y="192">中脳水道</text>
+  <path class="ld" d="M262 190 L240 207"/>
+  <text class="lab" x="160" y="276" text-anchor="end">第四脳室</text>
+  <path class="ld" d="M164 272 L249 270"/>
+  <text class="lab" x="318" y="272" text-anchor="middle">小脳</text>
+  <text class="lab" x="290" y="67" text-anchor="end">脈絡叢（髄液をつくる）</text>
+  <path class="ld" d="M282 71 L262.6 124"/>
+  <text class="lab" x="215" y="6" text-anchor="middle">吸収される</text>
+  <path class="ld" d="M215 10 V31"/>
+</svg>

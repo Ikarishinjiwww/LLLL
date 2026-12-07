@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
-  <title id="t">肺塞栓が起こる様子（模式図）</title>
-  <desc id="d">肺塞栓症の図。足の静脈にできた血の塊（静脈血栓）が剥がれ、血流に乗って心臓を通り、肺に移動する。肺の血管がつまり、その先の肺の一部が「肺塞栓症」として黒く示されている。静脈の中の矢印は上向きである。肺、肺動脈、心臓も示されている。</desc>
+  <title id="t">肺塞栓症が起こる様子（模式図）</title>
+  <desc id="d">肺塞栓症が起こる様子の図。足の静脈にできた血の塊（静脈血栓）が剥がれ、血流に乗って静脈を上り、心臓を通って肺動脈から肺に移動する。その塊が肺の血管をつまらせる。図では、つまった先の肺の一部（血が届かなくなった所）を濃い色で塗っている。静脈の中の矢印は上向きである。肺、肺動脈、心臓、静脈も示されている。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -28,8 +28,10 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.6px}
     .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .pa{fill:none;stroke:currentColor;stroke-opacity:.75;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+    .vn{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:8;stroke-linecap:round}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
   <circle class="body" cx="205" cy="34" r="24"/>
@@ -37,10 +39,12 @@
   <ellipse class="fill1" cx="170" cy="150" rx="34" ry="66"/>
   <ellipse class="fill1" cx="242" cy="150" rx="34" ry="66"/>
   <path class="fill3" d="M226 92 C240 86 262 90 270 104 L242 116 Z"/>
-  <path d="M205 172 L205 132 M205 132 L180 114 M205 132 L238 112" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+  <!-- 肺動脈：心臓の上の短い管（静脈より細く濃く描き分ける） -->
+  <path class="pa" d="M205 172 L205 132 M205 132 L180 114 M205 132 L238 112"/>
   <path class="cross" d="M234 108 L244 116"/>
   <ellipse class="fill3" cx="207" cy="192" rx="24" ry="22"/>
-  <path d="M205 214 L205 330 M205 330 L176 420 M205 330 L234 420" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+  <!-- 静脈：心臓の下の長い管（足の血が心臓へ戻る道） -->
+  <path class="vn" d="M205 214 L205 330 M205 330 L176 420 M205 330 L234 420"/>
   <path class="cross" d="M183 392 L186 382"/>
   <ellipse class="fill3" cx="205" cy="300" rx="4" ry="6"/>
   <path class="thin" marker-end="url(#ah)" d="M205.0 262.0 L205.0 246.0"/>
@@ -51,14 +55,18 @@
   <path class="lead" d="M56 138 L200 138"/>
   <text class="sm" x="8.0" y="194.0">心臓</text>
   <path class="lead" d="M40 190 L184 190"/>
-  <text class="sm" x="8.0" y="272.0">剥がれた血栓が血流に</text>
-  <text class="sm" x="8.0" y="290.0">乗って肺に移動</text>
-  <path class="lead" d="M112 286 L200 300"/>
+  <text class="sm" x="8.0" y="240.0">静脈</text>
+  <path class="lead" d="M42 235 L199 235"/>
+  <text class="sm" x="8.0" y="264.0">剥がれた血栓が</text>
+  <text class="sm" x="8.0" y="282.0">血流に乗って</text>
+  <text class="sm" x="8.0" y="300.0">肺に移動</text>
+  <path class="lead" d="M72 296 L200 300"/>
   <text class="sm" x="8.0" y="370.0">足の静脈にできた</text>
   <text class="sm" x="8.0" y="388.0">血の塊（静脈血栓）</text>
-  <path class="lead" d="M136 384 L182 388"/>
-  <text class="sm" x="300.0" y="84.0">肺塞栓症</text>
-  <path class="lead" d="M298 80 L262 96"/>
-  <text class="sm" x="284.0" y="132.0">肺の血管がつまる</text>
-  <path class="lead" d="M282 128 L246 114"/>
+  <path class="lead" d="M144 384 L182 388"/>
+  <text class="sm" x="276.0" y="38.0">つまった先の<tspan x="276.0" y="56.0">肺の一部</tspan></text>
+  <text class="sm" x="276.0" y="74.0">（血が届かない）</text>
+  <path class="lead" d="M272 50 L256 97"/>
+  <text class="sm" x="287.0" y="122.0">肺の血管が<tspan x="287.0" y="140.0">つまる</tspan></text>
+  <path class="lead" d="M284 117 L246 114"/>
 </svg>

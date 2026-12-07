@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 268" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">離脱症状の時間経過</title>
-  <desc id="d">断酒後の経過（時間）を横軸にとると、20時間前後に早期の小さな山、70時間前後に後期の大きな山がある。後期の山が振戦せん妄で、生命の危険がある。</desc>
+  <desc id="d">断酒後の経過（時間）を横軸にとると、早期の小さな山と、後期の大きな山がある。早期の山は断酒後まもなく立ち上がり、20時間前後で頂点になって、2日ほどで消える。後期の山は、早期の山が下がっていく35時間ごろから立ち上がり、70時間前後で頂点になったあと、ゆっくり下がり、5日ほどで消える。横軸の時間の目盛りの下には、1日後から5日後までの日数も書いてあり、断酒から3〜4日後は、後期の山の頂点からその少しあとの、症状が強い時期に当たる。後期の山が振戦せん妄で、生命の危険がある。</desc>
   <style>
     .ax{fill:none;stroke:currentColor;stroke-width:1.4}
     .tk{fill:none;stroke:currentColor;stroke-width:1.2}
@@ -10,28 +10,34 @@
     .ah{fill:currentColor;stroke:none}
     .lab{fill:currentColor;font-size:15px;font-weight:600}
     .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.6px}
   </style>
   <path class="ax" d="M48 220 L48 38"/>
   <polygon class="ah" points="48,30 43,40 53,40"/>
   <text class="sm" x="56" y="34">症状の強さ</text>
   <path class="ax" d="M48 220 L384 220"/>
-  <path class="tk" d="M48.0 220 L48.0 226 M122.7 220 L122.7 226 M197.3 220 L197.3 226 M272.0 220 L272.0 226 M346.7 220 L346.7 226"/>
+  <path class="tk" d="M48.0 220 L48.0 226 M110.0 220 L110.0 226 M172.1 220 L172.1 226 M234.1 220 L234.1 226 M296.1 220 L296.1 226 M358.2 220 L358.2 226"/>
   <text class="sm" x="48.0" y="241" text-anchor="middle">0</text>
-  <text class="sm" x="122.7" y="241" text-anchor="middle">24</text>
-  <text class="sm" x="197.3" y="241" text-anchor="middle">48</text>
-  <text class="sm" x="272.0" y="241" text-anchor="middle">72</text>
-  <text class="sm" x="346.7" y="241" text-anchor="middle">96</text>
-  <text class="sm" x="216" y="262" text-anchor="middle">断酒後の経過（時間）</text>
-  <!-- 早期（小離脱）：頂点 20 時間前後 -->
-  <path class="c1" d="M48.0 220 L48.0 214.1 L54.2 210.5 L60.4 205.6 L66.7 199.1 L72.9 191.2 L79.1 182.2 L85.3 172.8 L91.6 163.9 L97.8 156.6 L104.0 151.7 L110.2 150.0 L116.4 151.7 L122.7 156.6 L128.9 163.9 L135.1 172.8 L141.3 182.2 L147.6 191.2 L153.8 199.1 L160.0 205.6 L166.2 210.5 L172.4 214.1 L178.7 216.5 L184.9 218.0 L191.1 218.9 L197.3 219.4 L203.6 219.7 L209.8 219.9 L216.0 219.9 L216.0 220 Z"/>
-  <path class="pk" d="M110.2 150 L110.2 220"/>
-  <text class="lab" x="116.2" y="118" text-anchor="middle">早期（小離脱）</text>
-  <text class="it" x="116.2" y="140" text-anchor="middle">20時間前後</text>
-  <!-- 後期（大離脱＝振戦せん妄）：頂点 70 時間前後 -->
-  <path class="c2" d="M128.9 220 L128.9 217.9 L135.1 216.9 L141.3 215.5 L147.6 213.7 L153.8 211.2 L160.0 208.0 L166.2 204.0 L172.4 198.9 L178.7 192.7 L184.9 185.3 L191.1 176.6 L197.3 166.8 L203.6 155.9 L209.8 144.1 L216.0 131.7 L222.2 119.1 L228.4 106.7 L234.7 95.1 L240.9 84.7 L247.1 76.0 L253.3 69.4 L259.6 65.4 L265.8 64.0 L272.0 65.4 L278.2 69.4 L284.4 76.0 L290.7 84.7 L296.9 95.1 L303.1 106.7 L309.3 119.1 L315.6 131.7 L321.8 144.1 L328.0 155.9 L334.2 166.8 L340.4 176.6 L346.7 185.3 L352.9 192.7 L359.1 198.9 L365.3 204.0 L371.6 208.0 L377.8 211.2 L384.0 213.7 L384.0 220 Z"/>
-  <path class="pk" d="M265.8 64 L265.8 220"/>
-  <text class="lab" x="265.8" y="34" text-anchor="middle">後期（大離脱＝振戦せん妄）</text>
-  <text class="it" x="265.8" y="56" text-anchor="middle">70時間前後</text>
-  <text class="lab" x="313.8" y="114">生命の危険</text>
+  <text class="sm" x="110.0" y="241" text-anchor="middle">24</text>
+  <text class="sm" x="172.1" y="241" text-anchor="middle">48</text>
+  <text class="sm" x="234.1" y="241" text-anchor="middle">72</text>
+  <text class="sm" x="296.1" y="241" text-anchor="middle">96</text>
+  <text class="sm" x="358.2" y="241" text-anchor="middle">120</text>
+  <text class="sm" x="110.0" y="259" text-anchor="middle">1日後</text>
+  <text class="sm" x="172.1" y="259" text-anchor="middle">2日後</text>
+  <text class="sm" x="234.1" y="259" text-anchor="middle">3日後</text>
+  <text class="sm" x="296.1" y="259" text-anchor="middle">4日後</text>
+  <text class="sm" x="358.2" y="259" text-anchor="middle">5日後</text>
+  <text class="sm" x="216" y="282" text-anchor="middle">断酒後の経過（時間）</text>
+  <!-- 早期（小離脱）：頂点 20 時間前後。横軸 1 時間＝336/130 -->
+  <path class="c1" d="M48.0 220 L48.0 214.1 L53.2 210.5 L58.3 205.6 L63.5 199.1 L68.7 191.2 L73.8 182.2 L79.0 172.8 L84.2 163.9 L89.4 156.6 L94.5 151.7 L99.7 150.0 L104.8 151.7 L110.1 156.6 L115.2 163.9 L120.4 172.8 L125.5 182.2 L130.7 191.2 L135.9 199.1 L141.0 205.6 L146.2 210.5 L151.3 214.1 L156.6 216.5 L161.7 218.0 L166.9 218.9 L172.0 219.4 L177.3 219.7 L182.4 219.9 L187.6 219.9 L187.6 220 Z"/>
+  <path class="pk" d="M99.7 150 L99.7 220"/>
+  <text class="lab" x="110" y="118" text-anchor="middle">早期（小離脱）</text>
+  <text class="it" x="110" y="140" text-anchor="middle">20時間前後</text>
+  <!-- 後期（大離脱＝振戦せん妄）：35 時間ごろ立ち上がり、70 時間前後で頂点、130 時間ごろ消える（右に裾の長い山） -->
+  <path class="c2" d="M135.9 220 L135.9 220.0 L141.0 217.5 L146.2 212.9 L151.4 206.0 L156.6 195.7 L161.7 182.8 L166.9 169.8 L172.1 156.0 L177.2 142.0 L182.4 127.9 L187.6 114.1 L192.7 101.4 L197.9 89.0 L203.1 79.6 L208.2 73.2 L213.4 68.5 L218.6 66.2 L223.8 64.6 L228.9 64.0 L234.1 64.8 L239.3 66.8 L244.4 69.3 L249.6 73.1 L254.8 78.0 L259.9 84.5 L265.1 92.5 L270.3 101.3 L275.4 111.4 L280.6 121.7 L285.8 132.0 L291.0 142.0 L296.1 151.1 L301.3 159.4 L306.5 167.0 L311.6 173.7 L316.8 179.8 L322.0 185.2 L327.1 190.0 L332.3 194.3 L337.5 198.0 L342.6 201.3 L347.8 204.2 L353.0 206.7 L358.2 209.1 L363.3 211.3 L368.5 213.5 L373.7 215.8 L378.8 218.6 L384.0 220.0 L384.0 220 Z"/>
+  <path class="pk" d="M228.9 64 L228.9 220"/>
+  <text class="lab" x="244" y="34" text-anchor="middle">後期（大離脱＝振戦せん妄）</text>
+  <text class="it" x="228.9" y="56" text-anchor="middle">70時間前後</text>
+  <text class="lab" x="274" y="192" text-anchor="middle">生命の危険</text>
 </svg>

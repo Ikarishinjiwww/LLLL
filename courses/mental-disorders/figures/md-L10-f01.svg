@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 432" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">支持的精神療法と、その上に立つ二つの精神療法</title>
+  <desc id="d">大きな「Y」の字の図である。Yの幹の下に支持的精神療法、左上の枝に認知行動療法、右上の枝に精神力動的精神療法と書いてある。幹の支持的精神療法が土台で、そこから二つの枝が上へ伸びる形であり、二つの療法が下で一つにまとまるという意味ではない。幹から出た吹き出しには、精神療法の基本要素として、面接スキル、フォーミュレーション（定式化）、治療計画、治療同盟、治療構造と境界、傾聴、内省、介入技法の八つが並ぶ。</desc>
+  <style>
+    .y{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;opacity:.24}
+    .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .base{fill:currentColor;font-size:16px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+    .bub{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .dot{fill:currentColor;opacity:.7}
+  </style>
+  <path class="y" d="M110 168 L 54 50 M110 168 L 184 50 M110 168 L 110 378"/>
+  <text class="hd" x="16" y="30">認知行動療法</text>
+  <text class="hd" x="196" y="30" text-anchor="middle">精神力動的精神療法</text>
+  <text class="base" x="110" y="418" text-anchor="middle">支持的精神療法</text>
+  <path class="bub" d="M162 116 H382 Q394 116 394 128 V384 Q394 396 382 396 H162 Q150 396 150 384 V270 L126 256 L150 242 V128 Q150 116 162 116 Z"/>
+  <text class="hd" x="164" y="142">精神療法の基本要素</text>
+  <circle class="dot" cx="169" cy="166" r="2.2"/><text class="lab" x="178" y="171">面接スキル</text>
+  <circle class="dot" cx="169" cy="194" r="2.2"/><text class="lab" x="178" y="199">フォーミュレーション</text>
+  <text class="lab" x="178" y="219">（定式化）</text>
+  <circle class="dot" cx="169" cy="242" r="2.2"/><text class="lab" x="178" y="247">治療計画</text>
+  <circle class="dot" cx="169" cy="266" r="2.2"/><text class="lab" x="178" y="271">治療同盟</text>
+  <circle class="dot" cx="169" cy="290" r="2.2"/><text class="lab" x="178" y="295">治療構造と境界</text>
+  <circle class="dot" cx="169" cy="314" r="2.2"/><text class="lab" x="178" y="319">傾聴</text>
+  <circle class="dot" cx="169" cy="338" r="2.2"/><text class="lab" x="178" y="343">内省</text>
+  <circle class="dot" cx="169" cy="362" r="2.2"/><text class="lab" x="178" y="367">介入技法</text>
+</svg>

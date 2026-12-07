@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">膝蓋腱反射</title>
+  <desc id="d">膝を曲げて座った脚と、脊髄の切り口を、神経の線でつないだ図である。膝のお皿（膝蓋骨）の下の膝蓋靭帯（膝蓋腱）をたたくと、太ももの大腿四頭筋の中にある筋紡錘から、感覚の信号が一次感覚ニューロンを通り、後根から脊髄に入る。脊髄の中で運動ニューロンに伝わり、前根から出た運動の信号が、脊髄神経を通って大腿四頭筋に戻る。脊髄に入る信号の道は点線、脊髄から出る信号の道は実線で描かれ、凡例がある。脳への線はない。</desc>
+  <style>
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+    .cord{fill:var(--fig-alt,#7E9AB8);fill-opacity:.22;stroke:currentColor;stroke-width:1.5}
+    .gray{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1;stroke-opacity:.6}
+    .nv{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.1}
+    .gang{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.1}
+    .sen{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:6 4;stroke-linejoin:round}
+    .mot{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+    .soma{fill:currentColor}
+    .ah{fill:currentColor}
+    .skin{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-width:1.2;stroke-opacity:.5;stroke-linejoin:round}
+    .mus{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1.2}
+    .pat{fill:currentColor;fill-opacity:.35;stroke:currentColor;stroke-width:1.2}
+    .spd{fill:currentColor;fill-opacity:.5;stroke:currentColor;stroke-width:1}
+    .ham{fill:currentColor;fill-opacity:.25;stroke:currentColor;stroke-width:1.2}
+    .hh{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:.55}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+  </style>
+  <text class="hd" x="200" y="26" text-anchor="middle">自動的な調整（無意識下）</text>
+
+  <!-- 脊髄の切り口 -->
+  <ellipse class="cord" cx="100" cy="132" rx="52" ry="42"/>
+  <path class="gray" d="M100 127 C96 124, 92 118, 88 108 C86 102, 84 97, 80 95 C76 98, 78 106, 80 112 C82 120, 84 126, 82 132 C74 138, 68 148, 70 158 C72 164, 84 164, 90 158 C94 152, 96 144, 100 141 C104 144, 106 152, 110 158 C116 164, 128 164, 130 158 C132 148, 126 138, 118 132 C116 126, 118 120, 120 112 C122 106, 124 98, 120 95 C116 97, 114 102, 112 108 C108 118, 104 124, 100 127 Z"/>
+
+  <!-- 根と脊髄神経（束） -->
+  <path class="nv" d="M146 110 L184 110 L224 126 M146 154 L184 152 L218 136 M221 131 L234 236"/>
+  <ellipse class="gang" cx="184" cy="110" rx="14" ry="9"/>
+
+  <!-- 脚 -->
+  <path class="skin" d="M24 230 L262 232 C288 232, 304 248, 304 268 C304 284, 298 296, 296 310 L292 412 C294 422, 318 424, 340 430 C350 433, 350 444, 340 444 L272 444 C260 444, 256 434, 256 422 L256 360 C246 342, 244 318, 250 300 L24 298 Z"/>
+  <path class="mus" d="M36 237 C100 228, 210 228, 272 240 C282 243, 288 248, 292 254 C282 256, 274 258, 266 260 C190 267, 100 267, 36 262 Z"/>
+  <ellipse class="pat" cx="297" cy="266" rx="6" ry="12"/>
+  <path class="pat" d="M292 277 L300 277 L296 318 L289 318 Z"/>
+  <path class="spd" d="M240 251 C246 245, 258 245, 264 251 C258 257, 246 257, 240 251 Z"/>
+
+  <!-- 一次感覚ニューロン（破線）：筋紡錘 → 脊髄神経 → 後根 → 脊髄 -->
+  <path class="sen" d="M252 251 C244 250, 238 246, 237 236 L224 126 C212 116, 198 110, 184 110 L146 110 L120 106 C110 118, 106 134, 110 146"/>
+  <circle class="soma" cx="184" cy="110" r="3.5"/>
+  <!-- 運動ニューロン（実線）：脊髄 → 前根 → 脊髄神経 → 大腿四頭筋 -->
+  <circle class="soma" cx="114" cy="152" r="5"/>
+  <path class="mot" d="M114 152 L146 154 L184 152 L218 136 L230 236 C228 246, 222 250, 214 252"/>
+  <path class="mot" d="M213 245 L215 259"/>
+  <!-- 向き -->
+  <path class="ah" d="M0 0 L-11 -5 L-11 5 Z" transform="translate(229.8 175) rotate(-96.7)"/>
+  <path class="ah" d="M0 0 L-11 -5 L-11 5 Z" transform="translate(156 110) rotate(180)"/>
+  <path class="ah" d="M0 0 L-11 -5 L-11 5 Z" transform="translate(172 153) rotate(-3)"/>
+  <path class="ah" d="M0 0 L-11 -5 L-11 5 Z" transform="translate(226.3 205) rotate(83.2)"/>
+
+  <!-- たたく -->
+  <path class="hh" d="M318 322 L374 372"/>
+  <rect class="ham" x="300" y="309" width="26" height="14" rx="4" transform="rotate(-48 313 316)"/>
+
+  <!-- 名前 -->
+  <text class="lab" x="8" y="137">脊髄</text>
+  <text class="lab" x="140" y="99">後根</text>
+  <text class="lab" x="206" y="74">一次感覚ニューロン</text>
+  <path class="ld" d="M214 78 L192 101"/>
+  <text class="lab" x="140" y="179">前根</text>
+  <text class="lab" x="22" y="198">運動ニューロン</text>
+  <path class="ld" d="M96 184 L111 158"/>
+  <text class="lab" x="244" y="176">脊髄神経</text>
+  <text class="lab" x="36" y="222">大腿四頭筋</text>
+  <path class="ld" d="M72 226 L80 238"/>
+  <text class="lab" x="268" y="222">筋紡錘</text>
+  <path class="ld" d="M274 226 L258 246"/>
+  <text class="lab" x="316" y="262">膝蓋骨</text>
+  <path class="ld" d="M313 258 L304 263"/>
+  <text class="lab" x="278" y="289" text-anchor="end">膝蓋靭帯（膝蓋腱）</text>
+  <path class="ld" d="M282 286 L293 294"/><circle class="soma" cx="293" cy="294" r="2.2"/>
+
+  <!-- 凡例 -->
+  <path class="sen" d="M12 404 H44"/>
+  <text class="lab" x="52" y="409">点線：脊髄に入る信号</text>
+  <path class="mot" d="M12 430 H44"/>
+  <text class="lab" x="52" y="435">実線：脊髄から出る信号</text>
+</svg>

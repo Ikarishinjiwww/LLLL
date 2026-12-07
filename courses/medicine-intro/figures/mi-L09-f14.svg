@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 392" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">生理機能の加齢変化</title>
+  <desc id="d">横軸が年齢（30〜90歳）、縦軸が、30歳のときを100%とした機能の割合のグラフ。五本の線は、どれも30歳の100%から右下がりになる。いちばん上の神経伝導速度は、80代でも約85%を保つ。基礎代謝は、50代の前半までは神経伝導速度とほぼ重なり、そのあと少し下に分かれて、80代の終わりでも約80%を保つ。腎糸球体濾過率は、80代で約55%になる。最大呼吸量と腎血漿流量は大きく下がり、80代で約40%になる。腎血漿流量は、50代ですでに約60%まで下がっている。図の下に、「濾過」と「血漿」の読みと意味を書いた注がある。</desc>
+  <style>
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+    .sub{fill:currentColor;font-size:15px;font-weight:bold}
+    .ax{fill:none;stroke:currentColor;stroke-width:1.3}
+    .num{fill:currentColor;font-size:15px}
+    .tk{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.6}
+    .grid{fill:none;stroke:currentColor;stroke-width:1;opacity:.13}
+    .ln{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+    .neu{stroke-width:1.5}
+    .gfr{stroke-width:2.2;stroke-dasharray:8 5;stroke-linecap:butt}
+    .mrv{stroke-width:2.8;stroke-dasharray:0 5.5}
+    .bmr{stroke-width:2.6;stroke-dasharray:9 3.5 1.5 3.5;stroke-linecap:butt}
+    .rpf{stroke-width:3.4}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
+    .ah{fill:currentColor}
+  </style>
+  <text class="hd" x="200" y="24" text-anchor="middle">生理機能の加齢変化</text>
+  <text class="lab" x="12" y="56">30歳を100%とした相対的機能（%）</text>
+  <path class="grid" d="M44 258 H262 M44 202 H262 M44 146 H262 M44 90 H262 "/>
+  <path class="tk" d="M40 314 H44 M40 258 H44 M40 202 H44 M40 146 H44 M40 90 H44 M80 314 V318 M116 314 V318 M152 314 V318 M188 314 V318 M224 314 V318 M260 314 V318 "/>
+  <text class="num" x="37" y="319" text-anchor="end">20</text><text class="num" x="37" y="263" text-anchor="end">40</text><text class="num" x="37" y="207" text-anchor="end">60</text><text class="num" x="37" y="151" text-anchor="end">80</text><text class="num" x="37" y="95" text-anchor="end">100</text>
+  <text class="num" x="44" y="335" text-anchor="middle">30</text><text class="num" x="80" y="335" text-anchor="middle">40</text><text class="num" x="116" y="335" text-anchor="middle">50</text><text class="num" x="152" y="335" text-anchor="middle">60</text><text class="num" x="188" y="335" text-anchor="middle">70</text><text class="num" x="224" y="335" text-anchor="middle">80</text><text class="num" x="260" y="335" text-anchor="middle">90</text>
+  <path class="ax" d="M44 70 V314 H266"/>
+  <path class="ah" d="M44 64 L39.5 73 H48.5 Z"/>
+  <path class="ah" d="M272 314 L263 309.5 V318.5 Z"/>
+  <polyline class="ln neu" points="44.0,90 126.8,106.8 166.4,115.2 206.0,118 238.4,134.8"/>
+  <polyline class="ln bmr" points="44.0,90 130.4,109.6 152.0,118 188.0,132 224.0,140.4 256.4,148.8"/>
+  <polyline class="ln gfr" points="44.0,90 94.4,87.2 123.2,137.6 166.4,143.2 191.6,165.6 238.4,218.8"/>
+  <polyline class="ln mrv" points="44.0,90 65.6,87.2 101.6,123.6 130.4,143.2 166.4,157.2 195.2,216 234.8,263.6"/>
+  <polyline class="ln rpf" points="44.0,90 94.4,126.4 130.4,199.2 166.4,202 206.0,252.4 242.0,258"/>
+  <circle class="ah" cx="44" cy="90" r="3.6"/>
+  <path class="ld" d="M241.4 134.8 L263 134.8"/>
+  <path class="ln neu" d="M266 134.8 H286"/>
+  <text class="sub" x="290" y="139.8">神経伝導速度</text>
+  <path class="ld" d="M258.8 148.8 L263 160"/>
+  <path class="ln bmr" d="M266 160 H286"/>
+  <text class="sub" x="290" y="165">基礎代謝</text>
+  <path class="ld" d="M241.4 218.8 L263 218.8"/>
+  <path class="ln gfr" d="M266 218.8 H286"/>
+  <text class="sub" x="290" y="223.8">腎糸球体濾過率</text>
+  <path class="ld" d="M245.0 258 L263 244"/>
+  <path class="ln rpf" d="M266 244 H286"/>
+  <text class="sub" x="290" y="249">腎血漿流量</text>
+  <path class="ld" d="M237.8 263.6 L263 280"/>
+  <path class="ln mrv" d="M266 280 H286"/>
+  <text class="sub" x="290" y="285">最大呼吸量</text>
+  <text class="lab" x="280" y="319">年齢（歳）</text>
+  <text class="lab" x="12" y="364">濾過（ろか）は、ろ過と同じ。血漿（けっしょう）は、<tspan x="12" dy="21">血液から血球を除いた液体の部分。</tspan></text>
+</svg>

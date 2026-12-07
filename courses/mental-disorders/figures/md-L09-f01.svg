@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">中核症状と周辺症状</title>
+  <desc id="d">真ん中に「中核症状」の四角い枠があり、中に、記憶障害、判断力低下、話している言葉が理解できない、時間や場所がわからない、の四つが書いてある。その外側を、すき間をあけて輪のように囲む部分が周辺症状である。輪の中には札が四つあり、中核症状の枠をはさんで、上に「一人で歩きまわる（徘徊）」「不安・幻覚」、下に「怒りっぽくなる」「意欲がなくなる」が並ぶ。中核症状の枠からこの四つの札に向かって、短い矢印が一本ずつ出ている。周辺症状が中核症状をもとに生じることを示す矢印である。輪のいちばん下に「周辺症状」の見出しがあり、その下に、その他の周辺症状が書いてある。中核症状の枠は、周辺症状の輪には含まれない。徘徊は、周りから見ると目的もなく歩きまわっていることをいう。その他のうち「自発性低下」は、やる気がなくなり、自分から何かをしようとしなくなることで、「意欲がなくなる」と重なる。</desc>
+  <style>
+    .ring{fill:var(--fig-alt,#7E9AB8);fill-opacity:.2;fill-rule:evenodd;stroke:currentColor;stroke-width:1.2;stroke-opacity:.6}
+    .core{fill:#FFFFFF;stroke:currentColor;stroke-width:1.8}
+    .pill{fill:#FFFFFF;stroke:currentColor;stroke-width:1.1;stroke-opacity:.85}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.6}
+    .ah{fill:currentColor}
+    .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15px}
+  </style>
+  <!-- 周辺症状の輪：外の縁と内の縁（中核症状の枠とのあいだは色のないすき間） -->
+  <path class="ring" d="M28 6 H372 A22 22 0 0 1 394 28 V442 A22 22 0 0 1 372 464 H28 A22 22 0 0 1 6 442 V28 A22 22 0 0 1 28 6 Z M68 76 H332 A26 26 0 0 1 358 102 V250 A26 26 0 0 1 332 276 H68 A26 26 0 0 1 42 250 V102 A26 26 0 0 1 68 76 Z"/>
+  <rect class="pill" x="12" y="24" width="200" height="36" rx="18"/>
+  <text class="lab" x="112" y="47" text-anchor="middle">一人で歩きまわる（徘徊）</text>
+  <rect class="pill" x="222" y="24" width="166" height="36" rx="18"/>
+  <text class="lab" x="305" y="47" text-anchor="middle">不安・幻覚</text>
+
+  <rect class="core" x="60" y="94" width="280" height="164" rx="8"/>
+  <text class="hd" x="200" y="124" text-anchor="middle">中核症状</text>
+  <text class="lab" x="200" y="154" text-anchor="middle">記憶障害</text>
+  <text class="lab" x="200" y="180" text-anchor="middle">判断力低下</text>
+  <text class="lab" x="200" y="206" text-anchor="middle">話している言葉が理解できない</text>
+  <text class="lab" x="200" y="232" text-anchor="middle">時間や場所がわからない</text>
+
+  <!-- 中核症状の枠から四つの札へ（中核症状をもとに生じる） -->
+  <path class="ar" d="M112 94 L112 71 M305 94 L305 71 M112 258 L112 281 M305 258 L305 281"/>
+  <path class="ah" d="M112 62 L107 71 L117 71 Z M305 62 L300 71 L310 71 Z M112 290 L107 281 L117 281 Z M305 290 L300 281 L310 281 Z"/>
+
+  <rect class="pill" x="12" y="292" width="200" height="36" rx="18"/>
+  <text class="lab" x="112" y="315" text-anchor="middle">怒りっぽくなる</text>
+  <rect class="pill" x="222" y="292" width="166" height="36" rx="18"/>
+  <text class="lab" x="305" y="315" text-anchor="middle">意欲がなくなる</text>
+
+  <text class="hd" x="200" y="366" text-anchor="middle">周辺症状</text>
+  <text class="lab" x="200" y="402" text-anchor="middle">その他：イライラ、興奮、暴力行為、妄想、</text>
+  <text class="lab" x="200" y="426" text-anchor="middle">うつ状態、自発性低下 など</text>
+</svg>

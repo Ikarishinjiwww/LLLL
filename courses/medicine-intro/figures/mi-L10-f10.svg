@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 424" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">肘の曲げ伸ばし</title>
+  <desc id="d">腕を横から見た図が二つ並んでいる。左は肘を曲げたところで、腕の前側の上腕二頭筋が縮んで盛り上がり、後ろ側の上腕三頭筋がゆるんでいる。右は肘を伸ばしたところで、上腕三頭筋が縮み、上腕二頭筋がゆるんでいる。図の下に、「弛緩」の読みと意味が書き添えてある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .skin{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-width:1.2;stroke-opacity:.45;stroke-linejoin:round}
+    .bone{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.1;stroke-opacity:.6}
+    .con{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1.4}
+    .rel{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.2}
+    .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .ar{fill:none;stroke:currentColor;stroke-width:2}
+    .ah{fill:currentColor}
+    .rule{stroke:currentColor;stroke-width:1;opacity:.25}
+  </style>
+  <line class="rule" x1="200" y1="8" x2="200" y2="388"/>
+
+  <!-- 左：肘関節の屈曲 -->
+  <g>
+    <path class="skin" d="M42 64 C48 44, 92 40, 98 64 C114 88, 118 130, 96 151 L151.6 123.3 C158 114, 170 108, 180 108 C190 108, 194 118, 188 124 C182 130, 172 136, 161.6 140.7 L86 190 C82 198, 70 202, 62 194 C48 178, 42 130, 42 64 Z"/>
+    <rect class="bone" x="65.5" y="56" width="9" height="124" rx="4"/>
+    <circle class="bone" cx="70" cy="57" r="9"/>
+    <path class="bone" d="M73.2 175.5 L151.1 130.5 L155.1 137.5 L77.2 182.5 Z"/>
+    <path class="con" d="M76 66 C112 90, 112 146, 83 169 C80 140, 78 100, 76 66 Z"/>
+    <path class="rel" d="M64 68 C52 100, 52 160, 70 190 C62 160, 62 100, 64 68 Z"/>
+    <path class="ar" d="M187.4 206.9 A120 120 0 0 0 188.2 161.2"/>
+    <path class="ah" d="M186.5 151.4 L182.3 162.2 L194.1 160.2 Z"/>
+    <text class="lab" x="4" y="22">上腕三頭筋</text>
+    <path class="ld" d="M40 28 L56 104"/>
+    <text class="lab" x="104" y="22">上腕二頭筋</text>
+    <path class="ld" d="M118 28 L100 100"/>
+    <text class="lab" x="10" y="336">上腕二頭筋：収縮</text>
+    <text class="lab" x="10" y="358">上腕三頭筋：弛緩</text>
+    <text class="hd" x="10" y="382">→肘関節の屈曲</text>
+  </g>
+  <!-- 右：肘関節の伸展 -->
+  <g transform="translate(200 0)">
+    <path class="skin" d="M42 64 C48 44, 92 40, 98 64 C100 100, 99 150, 93 178 C91 183, 89 185, 87 186 L121.4 268.4 C127 274, 133 283, 133 293 C133 304, 126 310, 118 308 C110 306, 105 297, 103.2 286 L103.2 276.8 L60 196 C56 192, 54 186, 53 178 C38 158, 32 110, 42 64 Z"/>
+    <rect class="bone" x="65.5" y="56" width="9" height="124" rx="4"/>
+    <circle class="bone" cx="70" cy="57" r="9"/>
+    <path class="bone" d="M68.9 189.1 L107 270.7 L114.2 267.3 L76.1 185.7 Z"/>
+    <path class="rel" d="M76 66 C90 96, 90 160, 82 196 C80 160, 78 100, 76 66 Z"/>
+    <path class="con" d="M64 68 C34 92, 34 160, 62 186 C60 150, 60 100, 64 68 Z"/>
+    <path class="ar" d="M192.7 264.8 A148 148 0 0 1 157 301.7"/>
+    <path class="ah" d="M148.9 307.6 L153.5 296.8 L160.5 306.6 Z"/>
+    <text class="lab" x="4" y="22">上腕三頭筋</text>
+    <path class="ld" d="M40 28 L48 104"/>
+    <text class="lab" x="104" y="22">上腕二頭筋</text>
+    <path class="ld" d="M118 28 L88 110"/>
+    <text class="lab" x="10" y="336">上腕二頭筋：弛緩</text>
+    <text class="lab" x="10" y="358">上腕三頭筋：収縮</text>
+    <text class="hd" x="10" y="382">→肘関節の伸展</text>
+  </g>
+
+  <text class="lab" x="10" y="414">弛緩（しかん）は、筋肉がゆるむことである。</text>
+</svg>

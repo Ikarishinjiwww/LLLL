@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">眠りの深さ</title>
+  <desc id="d">横軸を時間、縦軸を眠りの深さ（下ほど深い）とした図。上の細い帯がレム睡眠、下の広い帯がノンレム睡眠である。波の始まりは、ノンレム睡眠の帯のいちばん上、レム睡眠の帯のすぐ下に書かれた「眠りはじめ」である。波はレム睡眠の帯を通らずに、そこからノンレム睡眠の深い所まで落ちこむ。そのあと、波のように浅くなったり深くなったりをくり返す。波の山（レム睡眠）は、およそ90分ごとにあらわれる。谷の深さは、朝に近づくほど浅くなる。図の下には、ノンレム睡眠の中にも浅いところから深いところまであることを書いた注がある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .sub{fill:currentColor;font-size:15px;font-weight:bold}
+    .rem{fill:currentColor;fill-opacity:.05;stroke:none}
+    .nrem{fill:currentColor;fill-opacity:.15;stroke:none}
+    .edge{fill:none;stroke:currentColor;stroke-width:1;opacity:.45}
+    .ax{fill:none;stroke:currentColor;stroke-width:1.3}
+    .wave{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.5}
+    .ah{fill:currentColor}
+    .bub{fill:var(--fig-alt,#7E9AB8);fill-opacity:.16;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+  </style>
+  <rect class="rem" x="34" y="122" width="362" height="44"/>
+  <rect class="nrem" x="34" y="166" width="362" height="232"/>
+  <path class="edge" d="M34 122 H396 M34 166 H396"/>
+  <path class="ax" d="M34 122 V400"/><path class="ah" d="M34 408 L29.5 399 H38.5 Z"/>
+  <text class="lab" x="17" y="190" text-anchor="middle"><tspan x="17" dy="0">睡</tspan><tspan x="17" dy="18">眠</tspan><tspan x="17" dy="18">の</tspan><tspan x="17" dy="18">深</tspan><tspan x="17" dy="18">さ</tspan></text>
+  <text class="lab" x="42" y="141">浅い睡眠</text>
+  <text class="sub" x="42" y="160">レム睡眠</text>
+  <text class="lab" x="42" y="220">深い睡眠</text>
+  <text class="sub" x="42" y="240">ノンレム睡眠</text>
+  <text class="lab" x="215" y="370" text-anchor="middle">血流が少なくなり、呼吸の回数が</text>
+  <text class="lab" x="215" y="390" text-anchor="middle">減って、体温が下がる</text>
+  <path class="wave" d="M140 166 C150 230 164 338 176 338 C189.3 338 202.7 134 216 134 C228.7 134 241.3 300 254 300 C266.7 300 279.3 134 292 134 C304.7 134 317.3 264 330 264 C342 264 354 134 366 134 C375.3 134 384.7 147.3 394 154"/>
+  <circle class="ah" cx="140" cy="166" r="3.6"/>
+  <text class="lab" x="134" y="188" text-anchor="end">眠りはじめ</text>
+  <text class="lab" x="40" y="24"><tspan x="40">だいたい90分ごとに</tspan><tspan x="40" dy="20">眠りが浅くなる</tspan></text>
+  <path class="ar" d="M100 52 V74 H366"/>
+  <path class="ar" d="M216 74 V122"/><path class="ah" d="M216 130 L211 121 H221 Z"/><path class="ar" d="M292 74 V122"/><path class="ah" d="M292 130 L287 121 H297 Z"/><path class="ar" d="M366 74 V122"/><path class="ah" d="M366 130 L361 121 H371 Z"/>
+  <path class="bub" d="M206 6 H384 Q394 6 394 16 V48 Q394 58 384 58 H390 L384 140 L368 58 H206 Q196 58 196 48 V16 Q196 6 206 6 Z"/>
+  <text class="lab" x="206" y="27"><tspan x="206">浅いレム睡眠で起きると</tspan><tspan x="206" dy="20">すっきり起きられる</tspan></text>
+  <text class="lab" x="214" y="427" text-anchor="middle">時間</text>
+  <path class="ar" d="M34 435 H380"/><path class="ah" d="M390 435 L380 430 V440 Z"/>
+  <text class="lab" x="200" y="468" text-anchor="middle"><tspan x="200">下の帯のノンレム睡眠の中にも、</tspan><tspan x="200" dy="20">眠りの浅いところから深いところまである。</tspan></text>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 670" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 686" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">発作が起きたときの対応（模式図）</title>
-  <desc id="d">発作が起きたら、あわてずに衣服をゆるめ、静かに危険でない場所に寝かせる。吐くことがあるので顔を横向きにし、口に物を入れない。発作の様子、持続時間、意識があるかどうかをよく観察し、あとで主治医に報告する。けいれんが5分以上続いて止まらないとき、意識が戻らないまま発作を繰り返すとき、意識の曇る発作を短い間隔で繰り返すとき、子どもに初めての発作やふだんと違う発作が起きたときは、救急車を呼ぶ。</desc>
+  <desc id="d">発作が起きたときの対応を、1から4の番号を付けた四つの枠で示す。1の枠には「衣服をゆるめ、危険でない場所に静かに寝かせる」、2の枠には「吐くことがあるので、顔を横向きにする」、3の枠には「口に物を入れない（かえって危険）」、4の枠には「様子・持続時間・意識をよく観察し、あとで主治医に報告する」と書いてある。その下の、番号のない横長の枠には、「様子を見ながら、こんなときは救急車を呼ぶ」という見出しの下に、けいれんが5分以上続いて止まらないとき、意識が戻らないまま発作を繰り返すとき、意識の曇る発作を短い間隔で繰り返すとき、子どもの初めての発作やふだんと違う発作のときの四つが挙げてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -23,7 +23,8 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.6px}
+    .cond{fill:var(--fig-alt,#7E9AB8);fill-opacity:.16;stroke:currentColor;stroke-width:3}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
   <text class="ttl" x="200" y="26" text-anchor="middle">発作が起きたとき</text>
@@ -58,8 +59,11 @@
   <path class="arr" marker-end="url(#ah)" d="M230 124 C226 102 256 96 264 120"/>
   <text class="lab" x="306" y="116" text-anchor="middle">横向き</text>
   <circle class="fill1" cx="74" cy="374" r="30"/>
-  <rect class="fill2" x="108" y="368" width="66" height="12" rx="3"/>
-  <path class="cross" d="M112 346 L160 402 M160 346 L112 402"/>
+  <circle class="dot" cx="63" cy="364" r="2.8"/><circle class="dot" cx="85" cy="364" r="2.8"/>
+  <path class="line" d="M60 357 L67 355 M81 355 L88 357"/>
+  <ellipse class="dot" cx="74" cy="387" rx="9" ry="6"/>
+  <rect class="fill2" x="86" y="381" width="88" height="12" rx="3"/>
+  <path class="cross" d="M114 360 L162 416 M162 360 L114 416"/>
   <circle class="fill1" cx="268" cy="374" r="32"/>
   <path class="thin" d="M268.0 347.0 L268.0 343.0"/>
   <path class="thin" d="M281.5 350.6 L283.5 347.2"/>
@@ -79,12 +83,11 @@
   <path class="thin" d="M326 372 L364 372"/>
   <path class="thin" d="M326 384 L364 384"/>
   <path class="thin" d="M326 396 L364 396"/>
-  <rect class="box" x="8" y="524" width="384" height="136" rx="8"/>
-  <circle class="fill1" cx="30" cy="546" r="13"/>
-  <text class="sm" x="30" y="551" text-anchor="middle">5</text>
-  <text class="h" x="52" y="552">救急車を呼ぶとき</text>
-  <text class="sm" x="30" y="580">・けいれんが5分以上続いて止まらない</text>
-  <text class="sm" x="30" y="602">・意識が戻らないまま繰り返す</text>
-  <text class="sm" x="30" y="624">・意識の曇る発作を短い間隔で繰り返す</text>
-  <text class="sm" x="30" y="646">・子どもの初めての発作・ふだんと違う発作</text>
+  <!-- 1〜4 の手順の続きではなく、見守るあいだの条件：番号なし・太い枠・薄い色 -->
+  <rect class="cond" x="9.5" y="538" width="381" height="138" rx="2"/>
+  <text class="h" x="24" y="566">様子を見ながら、こんなときは救急車を呼ぶ</text>
+  <text class="sm" x="24" y="594">・けいれんが5分以上続いて止まらない</text>
+  <text class="sm" x="24" y="616">・意識が戻らないまま繰り返す</text>
+  <text class="sm" x="24" y="638">・意識の曇る発作を短い間隔で繰り返す</text>
+  <text class="sm" x="24" y="660">・子どもの初めての発作・ふだんと違う発作</text>
 </svg>
