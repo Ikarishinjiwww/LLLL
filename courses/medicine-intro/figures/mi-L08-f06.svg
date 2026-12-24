@@ -37,10 +37,8 @@
   <path class="fill1" d="M48 30 L84 30 L84 70 C116 80 116 140 84 150 L84 190 L48 190 Z"/>
   <text class="sm" x="66.0" y="216.0" text-anchor="middle">真性大動脈瘤</text>
   <path class="line" d="M181 30 L181 190 M177 30 L177 190"/>
-  <path class="fill1" d="M181 30 L217 30 L217 190 L181 190 Z"/>
+  <path class="fill1" d="M181 30 L217 30 L217 98 L221 98 C262 86 262 144 221 132 L217 132 L217 190 L181 190 Z"/>
   <path class="line" d="M217 30 L217 98 M221 30 L221 98 M217 132 L217 190 M221 132 L221 190"/>
-  <path class="thin" d="M221 98 C262 86 262 144 221 132"/>
-  <path class="fill1" d="M221 98 C262 86 262 144 221 132 Z"/>
   <text class="sm" x="200.0" y="216.0" text-anchor="middle">仮性大動脈瘤</text>
   <path class="line" d="M316 30 L316 66 C286 78 286 146 316 156 L316 190 M352 30 L352 66 C386 78 386 146 352 156 L352 190"/>
   <path class="fill1" d="M316 66 C286 78 286 146 316 156 L352 156 C386 146 386 78 352 66 Z"/>
@@ -58,12 +56,12 @@
   <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(0 0)" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="34"/>
   <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(150 0)" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="34"/>
   <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="24"/>
-  <path class="arr" d="M196 330 L193 372" marker-end="url(#ah)"/>
+  <path class="arr" d="M209.6 330 L204.8 372" marker-end="url(#ah)"/>
   <path class="fill3" d="M236.0 354.0 L252.0 354.0 L252.0 358.0 L262.0 350.0 L252.0 342.0 L252.0 346.0 L236.0 346.0 Z"/>
   <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(146 4)" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="16"/>
   <path d="M126 300 C150 300 170 284 190 290 C210 296 212 320 208 345 L200 412" transform="translate(157 -6)" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="10"/>
   <path class="thin" d="M328 286 L332 280 L336 287 L340 281"/>
   <path class="arr" d="M300 294 C316 288 326 284 332 286" marker-end="url(#ah)"/>
-  <path class="arr" d="M356 300 C362 320 362 350 358 380" marker-end="url(#ah)"/>
-  <path class="arr" d="M342 330 L339 372" marker-end="url(#ah)"/>
+  <path class="arr" d="M364 300 C367 315 366.8 330 365.4 340 L363.4 356" marker-end="url(#ah)"/>
+  <path class="arr" d="M355.6 334 L350.8 376" marker-end="url(#ah)"/>
 </svg>

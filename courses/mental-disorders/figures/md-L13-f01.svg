@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 275" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">認知機能という土台</title>
+  <desc id="d">土台の上にほかのものを積み重ねた形の図が、二つ並んでいる。一つは運動の図で、下の段の「基礎体力」（筋力、持久力、敏捷性、柔軟性、集中力など）が、上の段の「跳び箱」と「鉄棒」を支えている。もう一つは学習と社会性の図で、下の段の「認知機能」（記憶、言語理解、注意、知覚、推論・判断）が、上の段の二つのまとまりを支えている。「学習」のまとまりには「国語」「算数」「理科」「社会」「英語」が、「社会性」のまとまりには「表情認知」「人の気持ちを考える」「問題解決力」が入っている。二つの図は、下の段どうし、上の段どうしが、それぞれ横の点線で結ばれていて、たがいに対応していることを表す。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+    .ds{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:4 4}
+  </style>
+  <rect class="bx" x="161" y="4" width="98" height="150" rx="8"/>
+  <text class="hd" x="210" y="28" text-anchor="middle">学習</text>
+  <rect class="bx" x="264" y="4" width="145" height="150" rx="8"/>
+  <text class="hd" x="336.5" y="28" text-anchor="middle">社会性</text>
+  <text class="lab" x="188" y="62" text-anchor="middle">国語</text>
+  <text class="lab" x="232" y="62" text-anchor="middle">算数</text>
+  <text class="lab" x="188" y="94" text-anchor="middle">理科</text>
+  <text class="lab" x="232" y="94" text-anchor="middle">社会</text>
+  <text class="lab" x="210" y="126" text-anchor="middle">英語</text>
+  <text class="lab" x="336.5" y="62" text-anchor="middle">表情認知</text>
+  <text class="lab" x="336.5" y="94" text-anchor="middle">人の気持ちを考える</text>
+  <text class="lab" x="336.5" y="126" text-anchor="middle">問題解決力</text>
+  <rect class="bx" x="3" y="4" width="58.5" height="150" rx="8"/>
+  <text class="lab" x="32.25" y="84.4" text-anchor="middle">跳び箱</text>
+  <rect class="bx" x="66.5" y="4" width="58.5" height="150" rx="8"/>
+  <text class="lab" x="95.75" y="84.4" text-anchor="middle">鉄棒</text>
+  <rect class="b2" x="3" y="159" width="122" height="112" rx="8"/>
+  <text class="hd" x="64" y="184" text-anchor="middle">基礎体力</text>
+  <rect class="b2" x="161" y="159" width="248" height="112" rx="8"/>
+  <text class="hd" x="285" y="184" text-anchor="middle">認知機能</text>
+  <text class="lab" x="33.5" y="211" text-anchor="middle">筋力</text>
+  <text class="lab" x="87" y="211" text-anchor="middle">持久力</text>
+  <text class="lab" x="33.5" y="233" text-anchor="middle">敏捷性</text>
+  <text class="lab" x="94.5" y="233" text-anchor="middle">柔軟性</text>
+  <text class="lab" x="64" y="255" text-anchor="middle">集中力など</text>
+  <text class="lab" x="224" y="217" text-anchor="middle">記憶</text>
+  <text class="lab" x="285" y="217" text-anchor="middle">言語理解</text>
+  <text class="lab" x="346" y="217" text-anchor="middle">注意</text>
+  <text class="lab" x="239.5" y="245" text-anchor="middle">知覚</text>
+  <text class="lab" x="308" y="245" text-anchor="middle">推論・判断</text>
+  <path class="ds" d="M125 79 H161"/>
+  <path class="ds" d="M125 215 H161"/>
+</svg>

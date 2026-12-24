@@ -56,10 +56,10 @@
   <path class="fill1" d="M274 40 L308 40 L308 190 L274 190 Z"/>
   <path class="fill2" d="M276 40 L306 40 L300 88 L291 110 L282 88 Z"/>
   </g>
-  <path class="thick" d="M214 138 L292 133"/>
+  <path class="thick" d="M214 155 L292 150"/>
   <rect class="box" x="204" y="10" width="42" height="24"/>
   <text class="sm" x="225.0" y="27.0" text-anchor="middle">皮膚</text>
-  <path class="lead" d="M225 34 L227 62"/>
+  <path class="lead" d="M225 34 L228 110"/>
   <rect class="box" x="268" y="10" width="42" height="24"/>
   <text class="sm" x="289.0" y="27.0" text-anchor="middle">脊髄</text>
   <path class="lead" d="M289 34 L291 70"/>

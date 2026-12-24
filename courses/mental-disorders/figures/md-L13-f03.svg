@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 350" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">学校コンサルテーションの三者の関係</title>
+  <desc id="d">三つの枠が矢印でつながった図である。「コンサルティ（教師）」から「コンサルタント（外部の専門家）」へ、「相談・情報」と書かれた矢印が向かい、「コンサルタント（外部の専門家）」から「コンサルティ（教師）」へ、「見立て・助言」と書かれた矢印が返ってくる。「コンサルティ（教師）」からは、「困っている子ども」へ、「理解・指導」と書かれた矢印が向かう。「コンサルタント（外部の専門家）」と「困っている子ども」の間には、矢印がない。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+  </style>
+  <rect class="b2" x="118" y="4" width="176" height="58" rx="8"/>
+  <text class="lab" text-anchor="middle"><tspan x="206" y="28.9">コンサルタント</tspan><tspan x="206" y="47.9">（外部の専門家）</tspan></text>
+  <rect class="b3" x="118" y="146" width="176" height="58" rx="8"/>
+  <text class="lab" text-anchor="middle"><tspan x="206" y="170.9">コンサルティ</tspan><tspan x="206" y="189.9">（教師）</tspan></text>
+  <rect class="bx" x="118" y="288" width="176" height="58" rx="8"/>
+  <text class="lab" x="206" y="322.4" text-anchor="middle">困っている子ども</text>
+  <path class="ln" d="M172 143 L172 73"/><path class="ah" d="M172 65 L178 74 L166 74 Z"/>
+  <path class="ln" d="M240 65 L240 135"/><path class="ah" d="M240 143 L234 134 L246 134 Z"/>
+  <text class="lab" x="160" y="109" text-anchor="end">相談・情報</text>
+  <text class="lab" x="252" y="109" text-anchor="start">見立て・助言</text>
+  <path class="ln" d="M206 207 L206 277"/><path class="ah" d="M206 285 L200 276 L212 276 Z"/>
+  <text class="lab" x="218" y="251" text-anchor="start">理解・指導</text>
+</svg>

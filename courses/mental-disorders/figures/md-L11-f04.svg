@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 336" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">サイコパスの仮説に出てくる脳の場所</title>
+  <desc id="d">脳を左右に分けるように、まん中で切った断面の図である。図の左が額の側（脳の前）、右が後頭部の側（脳の後ろ）にあたる。脳の前のほうが前頭葉である。前頭葉の範囲は、脳の外側に沿う細い弧で示してある。弧は、頭のてっぺん付近から額の側を回り、脳の下の面にある眼窩前頭皮質（OFC）の後ろまでのびている。弧のそばに「前頭葉」と書いてある。前頭葉のうち前のほうの部分が前頭前野で、そこから線がのび、その先に「前頭前野」と書いてある。前頭葉の下の面、目のくぼみの上のあたりに、眼窩前頭皮質（OFC）がある。前頭葉の内側の面の前のほうに、前頭前野内側皮質（MPFC）がある。脳の内側には、脳梁と視床を取り囲むように、大脳辺縁系がある。大脳辺縁系は、帯状回、海馬、海馬傍回、扁桃体などからなり、その名前は四角で囲んである。扁桃体は、視床の前の部分の真下にある。海馬は、扁桃体のすぐ後ろから始まり、視床の下を弓なりに後ろへのびて、視床の後ろ側で上へ回り込んでいる。海馬傍回は、海馬の下の縁に沿って、同じように弓なりにのびている。外側を大脳新皮質（大脳皮質）がおおい、後ろの下には小脳、下には脳幹がある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .cer{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.4}
+    .cb{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.2}
+    .stem{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-width:1.2}
+    .ofc{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1}
+    .cing{fill:var(--fig-alt,#7E9AB8);fill-opacity:.45;stroke:currentColor;stroke-width:1}
+    .hip{fill:var(--fig-alt,#7E9AB8);fill-opacity:.85;stroke:currentColor;stroke-width:1}
+    .phg{fill:var(--fig-alt,#7E9AB8);fill-opacity:.35;stroke:currentColor;stroke-width:1}
+    .amy{fill:var(--fig-alt,#7E9AB8);fill-opacity:.85;stroke:currentColor;stroke-width:1.1}
+    .cc{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.6}
+    .th{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.6}
+    .tag{fill:none;stroke:currentColor;stroke-width:1.2}
+    .rg{fill:none;stroke:var(--fig-muted,#977E8D);stroke-width:1.6}
+    .ld{fill:none;stroke:currentColor;stroke-width:1}
+    .dot{fill:currentColor}
+  </style>
+  <g transform="translate(40 0)">
+    <path class="stem" d="M 227 235 C 229 264 232 294 236 324 L 262 324 C 256 296 250 264 245 230.5 C 239 232 233 234 227 235 Z"/>
+    <path class="cb" d="M 262 238 C 276 224 318 220 344 234 C 362 246 358 276 336 286 C 312 296 280 290 268 274 C 260 262 258 248 262 238 Z"/>
+    <path class="cer" d="M 76 230 C 46 210 42 152 76 118 C 108 86 170 70 228 74 C 292 78 348 112 358 170 C 364 206 350 228 328 234 C 302 238 282 224 266 210 C 260 228 236 238 206 236 C 170 240 120 238 76 230 Z"/>
+    <path class="ofc" d="M 58 202 C 66 220 90 232 124 236 L 126 226 C 96 222 76 214 66 196 Z"/>
+    <path class="cing" d="M 134 188 C 128 128 194 102 248 108 C 294 114 310 152 298 186 L 280 184 C 290 156 278 132 246 130 C 204 126 156 144 156 188 Z"/>
+    <path class="cc" d="M 158 188 C 158 146 204 132 244 136 C 272 140 284 162 278 184 L 264 184 C 270 170 260 162 240 160 C 208 156 180 166 180 190 Z"/>
+    <ellipse class="th" cx="208" cy="190" rx="26" ry="15"/>
+    <path class="phg" d="M 266 210 C 260 228 236 238 206 236 C 192 235 182 230 178 224 L 184 220 C 190 226 204 229 220 228 C 244 226 256 218 260 206 Z"/>
+    <path class="hip" d="M 262 200 C 258 216 236 224 210 224 C 196 224 186 220 182 214 L 190 208 C 196 214 206 216 220 214 C 238 212 250 206 254 196 Z"/>
+    <circle class="amy" cx="192" cy="218" r="8"/>
+  </g>
+  <text class="lab" x="254" y="125" text-anchor="middle">帯状回</text>
+  <text class="lab" x="252" y="152" text-anchor="middle">脳梁</text>
+  <text class="lab" x="248" y="195" text-anchor="middle">視床</text>
+  <rect class="tag" x="300" y="6" width="86" height="26" rx="3"/><text class="lab" x="343" y="25" text-anchor="middle">大脳辺縁系</text>
+  <path class="ld" d="M336 32 L330 164"/>
+  <text class="lab" x="200" y="25" text-anchor="middle">大脳新皮質（大脳皮質）</text>
+  <path class="ld" d="M268 30 L303 79.3"/>
+  <path class="rg" transform="translate(40 24)" d="M126 216 V221.5 C100 221 80 217 68 211 C34 190 28 124 69 85 C101 55 159 39.1 221 40.6 V46.1"/><text class="lab" x="58" y="68">前頭葉</text>
+  <text class="lab" x="2" y="126">前頭前野</text>
+  <path class="ld" d="M64 124 L106 150"/><circle class="dot" cx="106" cy="150" r="2.2"/>
+  <text class="lab"><tspan x="2" y="168">前頭前野</tspan><tspan x="2" y="186">内側皮質</tspan><tspan x="2" y="204">（MPFC）</tspan></text>
+  <path class="ld" d="M66 176 L140 160"/><circle class="dot" cx="140" cy="160" r="2.2"/>
+  <text class="lab" x="2" y="276">眼窩前頭皮質（OFC）</text>
+  <path class="ld" d="M52 262 L116 220"/>
+  <text class="lab" x="136" y="302">扁桃体</text>
+  <path class="ld" d="M180 290 L232 224"/>
+  <text class="lab" x="150" y="328">海馬傍回</text>
+  <path class="ld" d="M210 316 L254 231.5"/>
+  <text class="lab" x="310" y="202">海馬</text>
+  <path class="ld" d="M308 198 L284 212"/>
+  <text class="lab" x="316" y="322">脳幹</text>
+  <path class="ld" d="M314 316 L290 306"/>
+  <text class="lab" x="366" y="322">小脳</text>
+  <path class="ld" d="M374 307 L366 278"/>
+</svg>

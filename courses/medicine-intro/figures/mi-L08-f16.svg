@@ -33,12 +33,13 @@
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
   <path class="line" d="M318 196 L392 206 M318 228 L392 236"/>
-  <ellipse class="body" cx="206" cy="176" rx="120" ry="112"/>
-  <ellipse class="faint" cx="206" cy="176" rx="110" ry="102"/>
+  <ellipse cx="206" cy="176" rx="120" ry="112" fill="currentColor" fill-opacity=".05"/>
+  <path class="thin" style="stroke-width:1.4" d="M98.1 127 A120 112 0 1 1 98.1 225"/>
+  <path class="faint" d="M109.5 127 A110 102 0 1 1 109.5 225"/>
   <path class="line" d="M100 112 C70 128 62 160 64 176 C62 196 70 226 100 240"/>
   <path class="thin" d="M96 108 C110 74 140 56 172 50 L172 58 C146 64 122 80 108 110"/>
   <ellipse class="fill1" cx="104" cy="176" rx="12" ry="30"/>
-  <path class="thick" d="M96 128 C104 132 108 140 104 146 M96 224 C104 220 108 212 104 206"/>
+  <path class="thick" d="M98 127 L87.5 158 M98 225 L87.5 194"/>
   <text class="ttl" x="206.0" y="184.0" text-anchor="middle">眼圧</text>
   <path class="fill2" d="M188.2 146.0 L176.3 130.3 L179.1 128.2 L168.1 125.2 L167.9 136.6 L170.7 134.5 L182.6 150.2 Z"/>
   <path class="fill2" d="M227.0 148.4 L237.2 131.8 L240.2 133.6 L239.0 122.3 L228.3 126.3 L231.3 128.1 L221.0 144.7 Z"/>
@@ -54,7 +55,7 @@
   <text class="sm" x="250.0" y="40.0" text-anchor="middle">強膜</text>
   <path class="lead" d="M250 44 L246 66"/>
   <text class="sm" x="356.0" y="72.0" text-anchor="middle">網膜</text>
-  <path class="lead" d="M350 78 L308 120"/>
+  <path class="lead" d="M350 78 L298 120"/>
   <text class="sm" x="366.0" y="124.0" text-anchor="middle">黄斑</text>
   <path class="lead" d="M356 130 L318 186"/>
   <text class="sm" x="350.0" y="284.0" text-anchor="middle">視神経</text>
@@ -64,7 +65,7 @@
   <text class="sm" x="40.0" y="318.0" text-anchor="middle">水晶体</text>
   <path class="lead" d="M52 304 L104 196"/>
   <text class="sm" x="36.0" y="270.0" text-anchor="middle">虹彩</text>
-  <path class="lead" d="M48 258 L98 224"/>
+  <path class="lead" d="M48 258 L91.5 206"/>
   <text class="sm" x="36.0" y="104.0" text-anchor="middle">角膜</text>
   <path class="lead" d="M44 110 L68 150"/>
 </svg>

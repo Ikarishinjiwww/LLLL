@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 402" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">脳機能のレベルと検査</title>
+  <desc id="d">9つの段が下から上へ積み重なったピラミッドの図である。下から、リハビリテーションに取り組む意欲、覚醒・警戒態勢・心的エネルギー、制御・発動性、注意と集中、コミュニケーションと情報処理、記憶、論理的思考力・実行機能、受容、自己同一性の順に並ぶ。左には、下の「基礎レベル」から上の「高次レベル」へ向かう矢印がある。右側には、どの検査がどの段を測るかを示す括弧がついている。「性格検査」はいちばん上の2段（自己同一性・受容）、「神経心理学的検査」は制御・発動性の段から論理的思考力・実行機能の段まで、「生理検査」は覚醒の段にかかる。左側には「知能検査」の括弧があり、注意と集中の段から記憶の段までと、論理的思考力・実行機能の段のごく一部にかかる。神経心理学的検査は、知能検査より一つ下の段から始まり、論理的思考力・実行機能の段の全体にかかる点が違う。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .lv{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-opacity:.5;stroke-width:1}
+    .lv.hi{fill-opacity:.06}
+    .br{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .ln{fill:none;stroke:currentColor;stroke-width:2}
+    .ah{fill:currentColor}
+  </style>
+  <path class="lv" d="M85.0 398 L317.0 398 L310.7 358 L91.3 358 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="201" y="375.0">リハビリテーションに</tspan><tspan x="201" y="392.0">取り組む意欲</tspan></text>
+  <path class="lv" d="M92.0 354 L310.0 354 L303.7 314 L98.3 314 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="201" y="331.0">覚醒、警戒態勢、</tspan><tspan x="201" y="348.0">心的エネルギー</tspan></text>
+  <path class="lv" d="M98.9 310 L303.1 310 L296.8 270 L105.2 270 Z"/>
+  <text class="lab" x="201" y="295.0" text-anchor="middle">制御、発動性</text>
+  <path class="lv" d="M105.9 266 L296.1 266 L289.8 226 L112.2 226 Z"/>
+  <text class="lab" x="201" y="251.0" text-anchor="middle">注意と集中</text>
+  <path class="lv" d="M112.8 222 L289.2 222 L282.8 182 L119.2 182 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="201" y="199.0">コミュニケーションと</tspan><tspan x="201" y="216.0">情報処理</tspan></text>
+  <path class="lv" d="M119.8 178 L282.2 178 L275.9 138 L126.1 138 Z"/>
+  <text class="lab" x="201" y="163.0" text-anchor="middle">記憶</text>
+  <path class="lv" d="M126.8 134 L275.2 134 L268.9 94 L133.1 94 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="201" y="111.0">論理的思考力、</tspan><tspan x="201" y="128.0">実行機能</tspan></text>
+  <path class="lv hi" d="M133.7 90 L268.3 90 L262.0 50 L140.0 50 Z"/>
+  <text class="lab" x="201" y="75.0" text-anchor="middle">受容</text>
+  <path class="lv hi" d="M140.7 46 L261.3 46 L255.0 6 L147.0 6 Z"/>
+  <text class="lab" x="201" y="31.0" text-anchor="middle">自己同一性</text>
+  <path class="br" d="M322 8.0 H326 V88.0 H322 M326 48.0 H331"/>
+  <text class="lab" x="334" y="53.0">性格検査</text>
+  <path class="br" d="M322 96.0 H326 V308.0 H322 M326 202.0 H331"/>
+  <text class="lab"><tspan x="334" y="199.0">神経心理学</tspan><tspan x="334" y="216.0">的検査</tspan></text>
+  <path class="br" d="M322 316.0 H326 V352.0 H322 M326 334.0 H331"/>
+  <text class="lab" x="334" y="339.0">生理検査</text>
+  <path class="br" d="M78 124.0 H74 V264.0 H78 M74 194.0 H69"/>
+  <text class="lab" text-anchor="end"><tspan x="66" y="191.0">知能</tspan><tspan x="66" y="208.0">検査</tspan></text>
+  <text class="lab" x="2" y="18">高次レベル</text>
+  <text class="lab" x="2" y="397">基礎レベル</text>
+  <path class="ln" d="M14 376 V36"/><path class="ah" d="M14 28 l-5 9 h10 z"/>
+</svg>

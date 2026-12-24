@@ -268,7 +268,7 @@ function rxVaultSettingsBlock(){
 /* ---------- 真題の練習・まとめのテスト模擬 ---------- */
 function rxQuizQ(it){ // 真题条目→出题对象（正解＝answer.no；选项每次乱序）
   const a=(it.answer||{}).no;
-  return { id:it.id, type:'choice', layer:'quiz', stem:it.stem||'', select:1, case:null,
+  return { id:it.id, type:'choice', layer:'quiz', stem:it.stem||'', select:1, case:null, polarity:it.polarity==='negative'?'negative':null, // 選錯句（正しくない文を選ぶ題）：答えの肢は誤りの文（S6 12-19 甲）
     options:(it.options||[]).map(function(o){ return {text:o.text,correct:o.no===a,prop:o.prop||null,variant:o.variant||null}; }) };
 }
 function rxQuizOf(lecId){ return ((App.rx.quiz&&App.rx.quiz.items)||[]).filter(function(q){ return q.id && q.id.indexOf(lecId+'-')===0; }); }

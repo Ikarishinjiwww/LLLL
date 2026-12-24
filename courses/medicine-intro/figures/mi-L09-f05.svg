@@ -40,14 +40,14 @@
   <path class="dia" d="M32 276 C 44 238, 98 224, 122 242 L 122 249 C 98 231, 44 245, 32 283 Z"/>
   <path class="ar" d="M76 252 V 284"/><path class="ah" d="M76 294 L 69 281 L 83 281 Z"/>
   <text class="lab" x="68" y="174" text-anchor="middle">肺</text>
-  <path class="ld" d="M136 114 L 116 128"/>
+  <path class="ld" d="M136 114 L 110 144"/><circle class="ah" cx="110" cy="144" r="1.8"/>
   <text class="lab" x="138" y="118">胸骨</text>
   <path class="ar" d="M128 158 H 148"/><path class="ah" d="M158 158 L 146 151 L 146 165 Z"/>
   <text class="lab" x="132" y="184">胸部が</text>
   <text class="lab" x="132" y="203">広がる</text>
-  <path class="ld" d="M136 232 L 117 222"/>
+  <path class="ld" d="M136 232 L 107 223.3"/><circle class="ah" cx="107" cy="223.3" r="1.8"/>
   <text class="lab" x="138" y="238">肋骨</text>
-  <path class="ld" d="M136 264 L 112 246"/>
+  <path class="ld" d="M136 264 L 107 239.4"/><circle class="ah" cx="107" cy="239.4" r="1.8"/>
   <text class="lab" x="138" y="270">横隔膜</text>
   <text class="lab" x="100" y="334" text-anchor="middle">横隔膜が収縮する</text>
   <path class="old" d="M8 362 H 38"/>

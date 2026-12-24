@@ -57,10 +57,9 @@
   <path class="faint" d="M118 50 L118 282"/>
   <path class="faint" d="M124 50 L124 282"/>
   <path class="faint" d="M130 50 L130 282"/>
-  <rect class="fill3" x="140" y="64" width="5" height="22"/>
-  <rect class="fill3" x="140" y="124" width="5" height="22"/>
-  <rect class="fill3" x="140" y="184" width="5" height="22"/>
-  <rect class="fill3" x="140" y="244" width="5" height="22"/>
+  <rect class="fill3" x="140" y="90.5" width="5" height="33"/>
+  <rect class="fill3" x="140" y="150.5" width="5" height="33"/>
+  <rect class="fill3" x="140" y="210.5" width="5" height="33"/>
   <text class="sm" x="121.0" y="44.0" text-anchor="middle">脊柱管</text>
   <path class="lead" d="M121 48 L121 62"/>
   <text class="sm" x="4.0" y="84.0">馬尾</text>
@@ -72,7 +71,7 @@
   <text class="sm" x="4.0" y="260.0">靱帯</text>
   <path class="lead" d="M34 250 L110 250"/>
   <text class="sm" x="142.0" y="304.0" text-anchor="middle">黄色靱帯</text>
-  <path class="lead" d="M142 290 L142 268"/>
+  <path class="lead" d="M142 290 L142.5 230"/><circle class="dot" cx="142.5" cy="230" r="1.8"/>
   <path class="fill2" d="M184.0 166.0 L200.0 166.0 L200.0 172.0 L212.0 160.0 L200.0 148.0 L200.0 154.0 L184.0 154.0 Z"/>
   <rect class="fill1" x="238" y="52" width="46" height="50" rx="5"/>
   <rect class="body" x="320" y="58" width="28" height="38" rx="8"/>
@@ -96,7 +95,7 @@
   <text class="sm" x="394.0" y="320.0" text-anchor="end">骨・関節の変形</text>
   <path class="lead" d="M350 306 L334 172"/>
   <text class="sm" x="222.0" y="304.0">脊椎骨のずれ</text>
-  <path class="lead" d="M244 290 L264 200 M262 290 L270 258"/>
+  <path class="lead" d="M232 290 L245 140 M262 290 L264 200"/><circle class="dot" cx="245" cy="140" r="1.8"/><circle class="dot" cx="264" cy="200" r="1.8"/>
   <path class="faint" d="M0 336 L400 336"/>
   <text class="h" x="200.0" y="360.0" text-anchor="middle">頸椎横断図</text>
   <ellipse class="body" cx="236" cy="414" rx="56" ry="30"/>

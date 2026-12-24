@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 310" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">筋肉を動かす命令の通り道とALS</title>
+  <desc id="d">筋肉を動かす命令が、大脳から筋肉まで伝わる道すじを、順につないだ図。「大脳」「脊髄」「筋肉」の三つが並び、大脳と脊髄のあいだを「上位運動ニューロン」が、脊髄と筋肉のあいだを「下位運動ニューロン」がつないでいる。上位運動ニューロンは、大脳の箱の下にある淡い青の丸から脊髄の箱までのびる点線、下位運動ニューロンは、脊髄の箱の下にある淡い青の丸から筋肉の箱までのびる点線で描かれている。丸は運動ニューロンの細胞体で、線と同じように点線で縁取ってある。右下の凡例には、点線の輪郭の小さな青い丸と、短い点線、「ALSで侵されるところ」という字がある。図の下の注で、二つの運動ニューロンの役目と、ALSでは命令が筋肉まで届かなくなることを説明している。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .bx{fill:currentColor;font-size:18px}
+    .box{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-width:1.4} .bf{fill:currentColor;fill-opacity:.08} .bl{fill:none;stroke:currentColor;stroke-width:1.4}
+    .nr{fill:none;stroke:var(--fig-alt,#7E9AB8);stroke-width:3.4;stroke-dasharray:6 5;stroke-linecap:round}
+    .ah{fill:var(--fig-alt,#7E9AB8)}
+    .cb{fill:var(--fig-alt,#7E9AB8);fill-opacity:.3;stroke:var(--fig-alt,#7E9AB8);stroke-width:2.4;stroke-dasharray:4.5 3}
+  </style>
+  <path class="bf" d="M70 4 H170 A10 10 0 0 1 180 14 V38 A10 10 0 0 1 170 48 H128.0 A8 8 0 0 0 112.0 48 H70 A10 10 0 0 1 60 38 V14 A10 10 0 0 1 70 4 Z"/>
+  <path class="bl" d="M131.2 48 H170 A10 10 0 0 0 180 38 V14 A10 10 0 0 0 170 4 H70 A10 10 0 0 0 60 14 V38 A10 10 0 0 0 70 48 H108.8"/>
+  <text class="bx" x="120.0" y="33" text-anchor="middle">大脳</text>
+  <path class="bf" d="M70 132 H170 A10 10 0 0 1 180 142 V166 A10 10 0 0 1 170 176 H128.0 A8 8 0 0 0 112.0 176 H70 A10 10 0 0 1 60 166 V142 A10 10 0 0 1 70 132 Z"/>
+  <path class="bl" d="M131.2 176 H170 A10 10 0 0 0 180 166 V142 A10 10 0 0 0 170 132 H70 A10 10 0 0 0 60 142 V166 A10 10 0 0 0 70 176 H108.8"/>
+  <text class="bx" x="120.0" y="161" text-anchor="middle">脊髄</text>
+  <rect class="box" x="60" y="260" width="120" height="44" rx="10"/>
+  <text class="bx" x="120.0" y="289" text-anchor="middle">筋肉</text>
+  <path class="nr" d="M120.0 59 V118"/><path class="ah" d="M120.0 129 l-7 -12 h14 z"/>
+  <circle class="cb" cx="120.0" cy="48" r="8"/>
+  <text class="bx" x="138.0" y="96.0">上位運動ニューロン</text>
+  <path class="nr" d="M120.0 187 V246"/><path class="ah" d="M120.0 257 l-7 -12 h14 z"/>
+  <circle class="cb" cx="120.0" cy="176" r="8"/>
+  <text class="bx" x="138.0" y="224.0">下位運動ニューロン</text>
+  <circle class="cb" cx="206" cy="277.0" r="8"/><path class="nr" d="M220 277.0 H246"/><text class="lab" x="254" y="282.0">ALSで侵されるところ</text>
+</svg>

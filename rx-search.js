@@ -27,12 +27,12 @@ function rxsCorpus(){
     RX.orderOf(Lc).forEach(function(cid){
       const c=ix.cards[cid]&&ix.cards[cid].card; if(!c) return;
       const parts=[c.title], alias=[];
-      (c.fields||[]).forEach(function(f){ if(f){ const sl=f.label?rxFLabel(f.label):f.label; parts.push(sl); if(sl!==f.label) alias.push([f.label,sl]); parts.push(f.text); } });
+      (c.fields||[]).forEach(function(f){ if(f){ if(f.label && rxFLabel(f.label)!==(c.title||'')){ const sl=rxFLabel(f.label); parts.push(sl); if(sl!==f.label) alias.push([f.label,sl]); } parts.push(f.text); } }); // 栏名＝卡題の栏（回末「理解を深める」卡など；比べるのは画面の字 rxFLabel：「覚える」の DUPT1 と同じ判法）は栏名を収めない：卡題は上で収めてあり、結果の説明行が見出しと同じ字になる（S6 12-18 甲：「覚える」も画かない）
       parts.push(c.names);
       (c.symptoms||[]).forEach(function(s){ parts.push(s); });
       (c.cols||[]).forEach(function(s){ parts.push(s); });
       (c.rows||[]).forEach(function(r){ ((r&&r.cells)||[]).forEach(function(s){ parts.push(s); }); });
-      parts.push(c.alt);
+      // 図の alt は収めない：読み上げ・図が出ないときの代わりの字で、頁には出ない（S6 12-18 B、11-22「頁に出ない字は当てない」と同じ）。図卡は卡題で当たる
       (c.blocks||[]).forEach(function(b){ if(b) parts.push(b.text); });
       row({g:'card',lec:Lc.id,kai:Lc.kai,card:cid,title:c.title||'',name:c.title||'',tbl:!!((c.cols||[]).length && (c.rows||[]).length)},parts,alias); // tbl：表のカード（結果の下に表の字を並べない）
     });
@@ -78,7 +78,7 @@ function rxSearchOpen(q){
   registerFrame(function(){ rxSearchOpen(App.rxSearchQ||''); },'rx-search');
   App.rxSearchQ=q!=null?q:(App.rxSearchQ||'');
   const back=(navDir==='back'); // 戻ってきたときは入力欄に焦点を入れない（キーボードが結果を隠さない）
-  const input=el('input',{class:'searchinput jp',type:'search',enterkeyhint:'search',placeholder:t('rxSearchPh'),'aria-label':t('rxSearchPh')});
+  const input=el('input',{class:'searchinput rx-srch jp',type:'search',enterkeyhint:'search',placeholder:t('rxSearchPh'),'aria-label':t('rxSearchPh')});
   input.value=App.rxSearchQ;
   const out=el('div',{class:'searchout'});
   const run=function(){

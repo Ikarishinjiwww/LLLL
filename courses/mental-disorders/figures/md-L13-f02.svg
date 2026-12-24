@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 471" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">天秤の傾きの変わり方</title>
+  <desc id="d">同じ天秤を、時間の順に、上から下へ三つ並べた図である。どの天秤にも、一方の皿に「お酒を飲み続ける」、もう一方の皿に「お酒をやめる」がのっている。一つめは、「お酒を飲み続ける」の皿が下がっていて、そばに「アルコール依存症」と書いてある。二つめは、二つの皿がつり合っていて、真ん中に「一緒に悩む」と書いてある。三つめは、「お酒をやめる」の皿が下がっていて、「本人に決めてもらう」と書いてある。一つめから二つめ、二つめから三つめへ矢印がつながっている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+    .fl{fill:var(--fig-muted,#977E8D);fill-opacity:.75}
+  </style>
+  <text class="hd" x="120" y="19" text-anchor="middle">アルコール依存症</text>
+  <path class="ln" d="M206 43 V127 M182 127 H230"/><path class="ln" d="M94 70 L318 16"/><circle class="ah" cx="206" cy="43" r="4.5"/>
+  <path class="th" d="M94 70 V90"/>
+  <rect class="b3" x="27" y="90" width="134" height="30" rx="5"/>
+  <text class="lab" x="94" y="110.4" text-anchor="middle">お酒を飲み続ける</text>
+  <path class="ln" d="M21.0 122 H167.0"/>
+  <path class="th" d="M318 16 V36"/>
+  <rect class="b2" x="265" y="36" width="106" height="30" rx="5"/>
+  <text class="lab" x="318" y="56.4" text-anchor="middle">お酒をやめる</text>
+  <path class="ln" d="M259.0 68 H377.0"/>
+  <text class="hd" x="206" y="189" text-anchor="middle">一緒に悩む</text>
+  <path class="ln" d="M206 213 V297 M182 297 H230"/><path class="ln" d="M94 213 L318 213"/><circle class="ah" cx="206" cy="213" r="4.5"/>
+  <path class="th" d="M94 213 V233"/>
+  <rect class="b3" x="27" y="233" width="134" height="30" rx="5"/>
+  <text class="lab" x="94" y="253.4" text-anchor="middle">お酒を飲み続ける</text>
+  <path class="ln" d="M21.0 265 H167.0"/>
+  <path class="th" d="M318 213 V233"/>
+  <rect class="b2" x="265" y="233" width="106" height="30" rx="5"/>
+  <text class="lab" x="318" y="253.4" text-anchor="middle">お酒をやめる</text>
+  <path class="ln" d="M259.0 265 H377.0"/>
+  <text class="hd" x="294" y="359" text-anchor="middle">本人に決めてもらう</text>
+  <path class="ln" d="M206 383 V467 M182 467 H230"/><path class="ln" d="M94 356 L318 410"/><circle class="ah" cx="206" cy="383" r="4.5"/>
+  <path class="th" d="M94 356 V376"/>
+  <rect class="b3" x="27" y="376" width="134" height="30" rx="5"/>
+  <text class="lab" x="94" y="396.4" text-anchor="middle">お酒を飲み続ける</text>
+  <path class="ln" d="M21.0 408 H167.0"/>
+  <path class="th" d="M318 410 V430"/>
+  <rect class="b2" x="265" y="430" width="106" height="30" rx="5"/>
+  <text class="lab" x="318" y="450.4" text-anchor="middle">お酒をやめる</text>
+  <path class="ln" d="M259.0 462 H377.0"/>
+  <path class="fl" d="M201 139 H211 V153 H219 L206 166 L193 153 H201 Z"/>
+  <path class="fl" d="M201 309 H211 V323 H219 L206 336 L193 323 H201 Z"/>
+</svg>

@@ -58,7 +58,7 @@
   <text class="lab" x="107" y="196" text-anchor="middle">軸索</text>
   <path class="ld" d="M107 180 V153"/>
   <text class="lab" x="270" y="214" text-anchor="middle">軸索終末</text>
-  <path class="ld" d="M282 199 L291 161"/>
+  <path class="ld" d="M282 199 L315.2 174.7"/>
 
   <!-- 興奮の伝わる方向 -->
   <path class="ar" d="M60 248 H330"/>

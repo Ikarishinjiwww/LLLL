@@ -22,20 +22,50 @@ function swInit(){
     if(SW.mine){ location.reload(); return; }       // 点了「更新」的这个标签
     SW.waiting=null; SW.reloadOnly=true; swPrompt(); // 别的标签：继续用旧版，到首页时提示重新载入
   });
+  window.addEventListener('pageshow',function(e){ if(e.persisted) swSync(); }); // bfcache から戻った：凍結中の切り替えを拾う
   document.addEventListener('visibilitychange',function(){ // 长开着的主屏幕形态也能发现新版（至多 30 分钟一次）
+    if(document.visibilityState==='visible') swSync(); // 回前台のたびに登録の実状と突き合わせる（通信なし）
     if(document.visibilityState!=='visible' || !SW.reg || navigator.onLine===false) return;
     const now=Date.now(); if(now-(SW.checked||0)<30*60*1000) return;
     SW.checked=now; SW.reg.update().catch(function(){});
   });
 }
+const SW_WATCHED=(typeof WeakSet!=='undefined')?new WeakSet():null; // 同じ worker に statechange を二度掛けない（swSync が installing を拾うたびに掛けると、一度の変化で二度動く）
 function swWatch(w){
   if(!w) return;
+  if(SW_WATCHED){ if(SW_WATCHED.has(w)) return; SW_WATCHED.add(w); }
   w.addEventListener('statechange',function(){
     if(w.state==='installed' && navigator.serviceWorker.controller) swSetWaiting(w);
+    if(w.state==='activated' && !navigator.serviceWorker.controller) swSync(); // 不受控のページ（新しい来源で初めて開き、再読み込みしないまま）：新版は waiting を経ずに換わる。本ページより新しければ「再読み込み」（S4 12-18 が 8232 を桌面 WebKit で再現）。初回の取り付けは同じ版なので出ない
     if(w.state==='redundant' && SW.waiting===w){ SW.waiting=(SW.reg&&SW.reg.waiting)||null; swPrompt(); }
   });
 }
 function swSetWaiting(w){ SW.waiting=w; SW.reloadOnly=false; swPrompt(); } // 新しい waiting が来たら「再読み込みだけ」より優先
+/* 事件に頼らない突き合わせ：登録上の waiting・active と本ページの版を比べる（回前台・bfcache 復帰）。
+ * iOS は後台のページを凍結し、その間に新版が waiting→active まで済むと、このページには statechange・controllerchange が届かないことがある
+ * （4.3.3.4 冒烟 8232：条が出ず、設定の確認は「見つかりませんでした」、再読み込みで新版）。届かなくても、ここで waiting なら「更新する」、
+ * active が本ページより新しければ「再読み込み」の条を安全点で出す（押す＝swApply：waiting が無いので再読み込み）。本ページ以下の版・同じ版・版の読めない応答では何もしない */
+function swSync(){ // 戻り値（Promise）：true＝新版がある（waiting か、本ページより新しい active）／false＝無い／null＝確かめられない（登録・active が無い・版が読めない・答えない）
+  const reg=SW.reg; if(!reg) return Promise.resolve(null);
+  if(reg.installing) swWatch(reg.installing); // 凍結中に updatefound を取りこぼし、戻った時にまだ装っている新版：以後の状態の変化を追う（S4 CR1218-2 1.2）
+  if(reg.waiting && navigator.serviceWorker.controller && SW.waiting!==reg.waiting){ swSetWaiting(reg.waiting); return Promise.resolve(true); }
+  if(SW.waiting || SW.reloadOnly) return Promise.resolve(true);
+  return swActiveVer(reg).then(function(v){
+    if(!swVerOk(v)) return null;
+    let newer=false; try{ newer=verCmp(v,APP_VERSION)>0; }catch(_){ return null; }
+    if(newer && !SW.waiting && !SW.reloadOnly){ SW.reloadOnly=true; swPrompt(); }
+    return newer || !!(SW.waiting || SW.reloadOnly);
+  });
+}
+function swActiveVer(reg){ // 登録の active の版（rx-version）。無い・答えない（1.5 秒）・送れないときは null
+  return new Promise(function(res){
+    const a=reg&&reg.active; if(!a || typeof MessageChannel==='undefined'){ res(null); return; }
+    let ch; try{ ch=new MessageChannel(); }catch(_){ res(null); return; } // 構築で投げても拒否を残さない（S4 CR1218-2 4.2）
+    const tm=setTimeout(function(){ res(null); },1500);
+    ch.port1.onmessage=function(e){ clearTimeout(tm); res((e.data&&e.data.version)||null); };
+    try{ a.postMessage({type:'rx-version'},[ch.port2]); }catch(_){ clearTimeout(tm); res(null); }
+  });
+}
 
 /* registerFrame 每次渲染时告知当前画面；新版提示只在安全点出（4.3.3 #9・F9-2：原来只有首页）。
  * 安全点＝只读的画面：首页・旧课读本（含目次）・新课的回页・概念页（新旧）。按下＝重新载入，这些画面都能经网址（navRoute）或 lastRead 回到原处。
@@ -269,9 +299,10 @@ function swSettingsBlock(){
     try{
       await SW.reg.update();
       const w=SW.reg.installing||SW.reg.waiting;
-      msg.textContent=w?t('swFound'):t('swLatest');
+      const r=await swSync(); // 一律に突き合わせる：装っている新版を追い始め、installing・waiting が無くても本ページより新しい active を拾う（不受控のページ：S4 12-18・CR1218-2 1.2）
+      msg.textContent=(w || r===true)?t('swFound'):(r===false?t('swLatest'):t('swCheckFail')); // 版が確かめられないときは「最新」と言わない（CR1218-2 1.3）
       if(w && w===SW.reg.installing) w.addEventListener('statechange',function(){ if(w.state==='redundant') msg.textContent=t('swCheckFail'); });
-    }catch(e){ msg.textContent=t('swCheckFail'); }
+    }catch(e){ const r=await swSync(); msg.textContent=(r===true)?t('swFound'):t('swCheckFail'); } // update() が失敗しても（オフライン）、手元に来ている新版は拾う（CR1218-2 1.4）
     check.disabled=false;
   }});
   kids.push(el('div',{class:'row'},[save,check]));

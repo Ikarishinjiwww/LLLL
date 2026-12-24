@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 410" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">水頭症</title>
+  <desc id="d">頭を正面から見た断面の図が、上下に二つ並び、あいだに下向きの矢印が一本ある。上は「ふだん」で、頭蓋骨の内側を脳の実質が満たし、その中ほどに、髄液の入った細い脳室がある。下は「水頭症のとき」で、頭蓋骨の大きさは上と同じまま、脳室が大きく広がり、まわりの脳の実質は外側へ押されて薄くなっている。下の図には、脳室の縁から外へ向かう小さな矢印が何本かあり、脳が内側から押されていることを示している。上の図の右側には、「頭蓋骨」「脳の実質」「脳室（中は髄液）」の名前が一列に並び、それぞれの線が、頭蓋骨の輪、脳の実質、脳室を指している。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:16px;font-weight:bold}
+    .sk{fill:none;stroke:currentColor;stroke-width:6;stroke-opacity:.55}
+    .br{fill:currentColor;fill-opacity:.14;stroke:none}
+    .vt{fill:var(--fig-alt,#7E9AB8);stroke:currentColor;stroke-width:1.2}
+    .pr{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .ar{fill:none;stroke:currentColor;stroke-width:2} .ah{fill:currentColor}
+    .ld{fill:none;stroke:currentColor;stroke-width:1.1} .dt{fill:currentColor}
+  </style>
+  <ellipse class="sk" cx="120" cy="92" rx="78" ry="86"/>
+  <ellipse class="br" cx="120" cy="92" rx="72" ry="80"/>
+  <path class="vt" d="M115.4 82.4 C103.9 75.2 92.3 84.8 94.3 95.6 C98.1 101.6 109.6 94.4 115.4 96.8 Z"/>
+  <path class="vt" d="M124.6 82.4 C136.1 75.2 147.7 84.8 145.7 95.6 C141.9 101.6 130.4 94.4 124.6 96.8 Z"/>
+  <ellipse class="sk" cx="120" cy="318" rx="78" ry="86"/>
+  <ellipse class="br" cx="120" cy="318" rx="72" ry="80"/>
+  <path class="vt" d="M110.0 297.2 C85.0 281.6 60.1 302.4 64.2 325.8 C72.6 338.8 97.5 323.2 110.0 328.4 Z"/>
+  <path class="vt" d="M130.0 297.2 C155.0 281.6 179.9 302.4 175.8 325.8 C167.4 338.8 142.5 323.2 130.0 328.4 Z"/>
+  <path class="pr" d="M62.7 301.7 L54.2 298.7 M59.0 297.2 L54.2 298.7 L57.0 302.8"/>
+  <path class="pr" d="M87.7 286.6 L82.9 278.9 M87.6 280.7 L82.9 278.9 L82.5 283.9"/>
+  <path class="pr" d="M152.3 286.6 L157.1 278.9 M157.5 283.9 L157.1 278.9 L152.4 280.7"/>
+  <path class="pr" d="M177.3 301.7 L185.8 298.7 M183.0 302.8 L185.8 298.7 L181.0 297.2"/>
+  <path class="pr" d="M62.7 322.3 L54.2 325.3 M57.0 321.2 L54.2 325.3 L59.0 326.8"/>
+  <path class="pr" d="M177.3 322.3 L185.8 325.3 M181.0 326.8 L185.8 325.3 L183.0 321.2"/>
+  <text class="hd" x="220" y="24">ふだん</text>
+  <text class="hd" x="220" y="250">水頭症のとき</text>
+  <path class="ar" d="M120 186 V212"/><path class="ah" d="M120 224 l-7 -12 h14 z"/>
+  <path class="ld" d="M217 69 L195.0 68.3"/><circle class="dt" cx="195.0" cy="68.3" r="1.8"/>
+  <text class="lab" x="220" y="74">頭蓋骨</text>
+  <path class="ld" d="M217 101 L176.0 100.0"/><circle class="dt" cx="176.0" cy="100.0" r="1.8"/>
+  <text class="lab" x="220" y="106">脳の実質</text>
+  <path class="ld" d="M217 133 L135.2 89.6"/><circle class="dt" cx="135.2" cy="89.6" r="1.8"/>
+  <text class="lab" x="220" y="138">脳室（中は髄液）</text>
+</svg>

@@ -37,7 +37,7 @@
   <path class="aq" d="M118 99 L104 91" marker-end="url(#ah)"/>
 
   <!-- 名前 -->
-  <path class="lead" d="M108 58 L119 98 M172 60 L146 90 M76 113 L115 110 M76 139 L89 139 M76 165 L132 158 M76 191 L106 178 M76 217 L132 184 M162 174 L174 247"/>
+  <path class="lead" d="M108 58 L121 102 M172 60 L146 90 M76 139 L89 139 M76 191 L106 178 M76 217 L132 184 M162 174 L174 247"/>
   <text class="it" x="16" y="36">シュレム管</text>
   <text class="sm" x="16" y="55">（房水の出口）</text>
   <text class="sm" x="96" y="96" text-anchor="end">眼の外へ</text>

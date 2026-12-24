@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 431" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">実行機能</title>
+  <desc id="d">上下2段の流れ図である。上の段は「実行機能（計画を立て効果的に成し遂げる力）」で、「問題の表象」「計画する」「実行する」「評価する」の4つの箱が左から右へ矢印でつながり、「評価する」から「計画する」へ戻る矢印がある。下の段は、お金が必要になったときの例を、左右に二つ並べている。どちらも、箱が上から下へ矢印でつながる。左の「通常の実行機能」では、「お金が必要」「仕事を探そう」「働く」「足りない、違う仕事にしよう」と進み、最後の箱から「仕事を探そう」へ戻る矢印の横に「やり方を見直す」と書いてある。右の「実行機能に障害があると」では、「お金が必要」「銀行を襲おう」「銀行強盗」「失敗した、違う銀行にしよう」と進み、最後の箱から「銀行を襲おう」へ戻る矢印の横に「同じやり方をくり返す」と書いてある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .bx{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.55;stroke-width:1.1}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+    .ah{fill:currentColor}
+    .sep{fill:none;stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;stroke-dasharray:4 4}
+  </style>
+  <text class="lab" text-anchor="middle"><tspan x="206" y="18">実行機能（計画を立て</tspan><tspan x="206" y="37">効果的に成し遂げる力）</tspan></text>
+  <g transform="translate(0 19)">
+  <rect class="bx" x="17.0" y="30" width="84" height="46" rx="5"/><text class="lab" x="59.0" y="58.0" text-anchor="middle">問題の表象</text>
+    <rect class="bx" x="131.0" y="30" width="68" height="46" rx="5"/><text class="lab" x="165.0" y="58.0" text-anchor="middle">計画する</text>
+    <rect class="bx" x="229.0" y="30" width="68" height="46" rx="5"/><text class="lab" x="263.0" y="58.0" text-anchor="middle">実行する</text>
+    <rect class="bx" x="327.0" y="30" width="68" height="46" rx="5"/><text class="lab" x="361.0" y="58.0" text-anchor="middle">評価する</text>
+    <path class="ln" d="M104.0 53.0 L122.0 53.0"/><path class="ah" d="M129.0 53.0 L122.0 56.9 L122.0 49.1 Z"/>
+    <path class="ln" d="M202.0 53.0 L220.0 53.0"/><path class="ah" d="M227.0 53.0 L220.0 56.9 L220.0 49.1 Z"/>
+    <path class="ln" d="M300.0 53.0 L318.0 53.0"/><path class="ah" d="M325.0 53.0 L318.0 56.9 L318.0 49.1 Z"/>
+    <path class="ln" d="M361.0 78 V96 H165.0 V87"/><path class="ah" d="M165.0 78 l-5.5 9 h11 z"/>
+    <text class="lab" text-anchor="middle"><tspan x="140" y="130">通常の</tspan><tspan x="140" y="149">実行機能</tspan></text>
+    <rect class="bx" x="90" y="160" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="140" y="182.4">お金が必要</tspan></text>
+    <rect class="bx" x="90" y="218" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="140" y="240.4">仕事を探そう</tspan></text>
+    <rect class="bx" x="90" y="276" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="140" y="298.4">働く</tspan></text>
+    <rect class="bx" x="90" y="334" width="100" height="72" rx="5"/><text class="lab" text-anchor="middle"><tspan x="140" y="356.4">足りない、</tspan><tspan x="140" y="375.4">違う仕事に</tspan><tspan x="140" y="394.4">しよう</tspan></text>
+    <path class="ln" d="M140 197 V209"/><path class="ah" d="M140 216 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M140 255 V267"/><path class="ah" d="M140 274 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M140 313 V325"/><path class="ah" d="M140 332 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M88 370 H78 V235 H80"/><path class="ah" d="M88 235 l-9 -5.5 v11 z"/>
+    <text class="lab" text-anchor="middle"><tspan x="39" y="298.4">やり方を</tspan><tspan x="39" y="317.4">見直す</tspan></text>
+    <text class="lab" text-anchor="middle"><tspan x="272" y="130">実行機能に</tspan><tspan x="272" y="149">障害があると</tspan></text>
+    <rect class="bx" x="222" y="160" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="272" y="182.4">お金が必要</tspan></text>
+    <rect class="bx" x="222" y="218" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="272" y="240.4">銀行を襲おう</tspan></text>
+    <rect class="bx" x="222" y="276" width="100" height="34" rx="5"/><text class="lab" text-anchor="middle"><tspan x="272" y="298.4">銀行強盗</tspan></text>
+    <rect class="bx" x="222" y="334" width="100" height="72" rx="5"/><text class="lab" text-anchor="middle"><tspan x="272" y="356.4">失敗した、</tspan><tspan x="272" y="375.4">違う銀行に</tspan><tspan x="272" y="394.4">しよう</tspan></text>
+    <path class="ln" d="M272 197 V209"/><path class="ah" d="M272 216 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M272 255 V267"/><path class="ah" d="M272 274 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M272 313 V325"/><path class="ah" d="M272 332 l-5.5 -9 h11 z"/>
+    <path class="ln" d="M324 370 H334 V235 H332"/><path class="ah" d="M324 235 l9 -5.5 v11 z"/>
+    <text class="lab" text-anchor="middle"><tspan x="373" y="288.9">同じ</tspan><tspan x="373" y="307.9">やり方を</tspan><tspan x="373" y="326.9">くり返す</tspan></text>
+    <path class="sep" d="M206 112 V406"/>
+  </g>
+</svg>

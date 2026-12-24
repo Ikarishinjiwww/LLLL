@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 332" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">問題行動が起こる流れ</title>
+  <desc id="d">上から下へ、矢印でつながる流れ図である。一段目の箱は「相手と自分を分けて考えられない」で、その右に雲の形の「未分化な自分」がある。二段目の箱は「相手が自分の思い通りにならない」で、左の楕円「ラインの返事がこない」と右の楕円「頼んだ本と違う」から、この箱に向かって矢印が出ている。三段目の箱は「相手と自分は違う・・その違いが不安・・」で、左の楕円「意見が違う」と右の楕円「口論」から、この箱に向かって矢印が出ている。三段目からは太い矢印が下へのび、下の大きな楕円の上の縁で止まる。楕円の中の上のほうに「思いどおりに　したい！！」と一行で書いてあり、その下のとげの形の中に「苛立ち、混乱し　暴力」と書いてある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .b{font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-width:1.2}
+    .ov{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-width:1.1}
+    .ln{fill:none;stroke:currentColor;stroke-width:1.4}
+    .big{fill:none;stroke:currentColor;stroke-width:5}
+    .ah{fill:currentColor}
+    .el{fill:var(--fig-alt,#7E9AB8);fill-opacity:.22;stroke:currentColor;stroke-width:1.2}
+    .sp{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:1.2}
+    .bub{fill:var(--fig-alt,#7E9AB8);fill-opacity:.14;stroke:currentColor;stroke-width:1}
+    .cl{fill:var(--fig-alt,#7E9AB8);fill-opacity:.14;stroke:currentColor;stroke-width:1.1}
+  </style>
+  <rect class="bx" x="126" y="8" width="160" height="44"/><text class="lab" text-anchor="middle"><tspan x="206.0" y="27">相手と自分を</tspan><tspan x="206.0" y="46">分けて考えられない</tspan></text>
+  <circle class="bub" cx="292" cy="34" r="2.4"/><circle class="bub" cx="300" cy="29" r="3.1"/><circle class="bub" cx="309" cy="24" r="3.8"/>
+  <path class="cl" d="M406.0 34.0 A6.8 6.8 0 0 1 400.1 45.5 A9.5 9.5 0 0 1 384.0 53.9 A11.7 11.7 0 0 1 362.0 57.0 A11.7 11.7 0 0 1 340.0 53.9 A9.5 9.5 0 0 1 323.9 45.5 A6.8 6.8 0 0 1 318.0 34.0 A6.8 6.8 0 0 1 323.9 22.5 A9.5 9.5 0 0 1 340.0 14.1 A11.7 11.7 0 0 1 362.0 11.0 A11.7 11.7 0 0 1 384.0 14.1 A9.5 9.5 0 0 1 400.1 22.5 A6.8 6.8 0 0 1 406.0 34.0 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="362" y="31">未分化</tspan><tspan x="362" y="49">な自分</tspan></text>
+  <path class="ln" d="M206 52 V64"/><path class="ah" d="M206 72 l-5 -9 h10 z"/>
+  <rect class="bx" x="126" y="72" width="160" height="44"/><text class="lab" text-anchor="middle"><tspan x="206.0" y="91">相手が自分の</tspan><tspan x="206.0" y="110">思い通りにならない</tspan></text>
+  <ellipse class="ov" cx="62" cy="94" rx="56" ry="26"/><text class="lab" text-anchor="middle"><tspan x="62" y="90">ラインの</tspan><tspan x="62" y="108">返事がこない</tspan></text>
+  <ellipse class="ov" cx="350" cy="94" rx="56" ry="26"/><text class="lab" text-anchor="middle"><tspan x="350" y="90">頼んだ本と</tspan><tspan x="350" y="108">違う</tspan></text>
+  <path class="ah" d="M126 94 l-9 -5 v10 z M286 94 l9 -5 v10 z"/>
+  <path class="ln" d="M206 116 V128"/><path class="ah" d="M206 136 l-5 -9 h10 z"/>
+  <rect class="bx" x="126" y="136" width="160" height="44"/><text class="lab" text-anchor="middle"><tspan x="206.0" y="155">相手と自分は違う・・</tspan><tspan x="206.0" y="174">その違いが不安・・</tspan></text>
+  <ellipse class="ov" cx="62" cy="158" rx="56" ry="18"/><text class="lab" text-anchor="middle"><tspan x="62" y="163">意見が違う</tspan></text>
+  <ellipse class="ov" cx="350" cy="158" rx="56" ry="18"/><text class="lab" text-anchor="middle"><tspan x="350" y="163">口論</tspan></text>
+  <path class="ah" d="M126 158 l-9 -5 v10 z M286 158 l9 -5 v10 z"/>
+  <path class="big" d="M206 180 V200"/><path class="ah" d="M206 212 l-9 -14 h18 z"/>
+  <ellipse class="el" cx="206" cy="270" rx="202" ry="58"/>
+  <path class="sp" d="M306.0 288.0 L280.8 292.0 L300.0 298.3 L271.8 299.4 L282.6 307.3 L254.9 305.5 L256.0 314.0 L232.0 309.4 L223.4 317.5 L206.0 310.8 L188.6 317.5 L180.0 309.4 L156.0 314.0 L157.1 305.5 L129.4 307.3 L140.2 299.4 L112.0 298.3 L131.2 292.0 L106.0 288.0 L131.2 284.0 L112.0 277.7 L140.2 276.6 L129.4 268.7 L157.1 270.5 L156.0 262.0 L180.0 266.6 L188.6 258.5 L206.0 265.2 L223.4 258.5 L232.0 266.6 L256.0 262.0 L254.9 270.5 L282.6 268.7 L271.8 276.6 L300.0 277.7 L280.8 284.0 Z"/>
+  <text class="lab" x="206" y="242" text-anchor="middle">思いどおりに　したい！！</text>
+  <text class="lab b" text-anchor="middle"><tspan x="206" y="285">苛立ち、混乱し</tspan><tspan x="206" y="303">暴力</tspan></text>
+</svg>

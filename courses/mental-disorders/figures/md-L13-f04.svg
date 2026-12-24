@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 404" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">ミラクル・クエスチョンで思い描くところ</title>
+  <desc id="d">「現状」から「解決後」へ上がっていく曲線の図である。曲線の下の端に「現状」、上の端に「解決後」とあり、曲線が上がり始めてから上がりきるまでの全体に、「この過程は考えない」という括弧がつき、同じところに「天使が解決してくれる」という矢印が向けられている。「現状」のそばには「水が怖くて泳げない」「就職が決まらず不安」、「解決後」のそばには「次の水泳大会では、あの人に勝てるかな」「商談では、どんなスーツを着ようかな」と書いてある。「解決後」のところには「ここを思い描いてもらう」という印がついている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+    .cv{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round} .pk{fill:none;stroke:var(--fig-alt,#7E9AB8);stroke-width:2;stroke-dasharray:6 4}
+  </style>
+  <rect class="pk" x="90" y="14" width="318" height="116" rx="10"/>
+  <text class="hd" x="250" y="34" text-anchor="middle">ここを思い描いてもらう</text>
+  <rect class="b2" x="100" y="44" width="146" height="48" rx="6"/>
+  <text class="lab" text-anchor="middle"><tspan x="173" y="63.9">次の水泳大会では、</tspan><tspan x="173" y="82.9">あの人に勝てるかな</tspan></text>
+  <rect class="b3" x="254" y="44" width="146" height="48" rx="6"/>
+  <text class="lab" text-anchor="middle"><tspan x="327" y="63.9">商談では、どんな</tspan><tspan x="327" y="82.9">スーツを着ようかな</tspan></text>
+  <text class="hd" x="330" y="117" text-anchor="middle">解決後</text>
+  <path class="cv" d="M52 330 C150 330 150 318 196 246 C242 174 250 146 372 146"/><circle class="ah" cx="52" cy="330" r="4.5"/><circle class="ah" cx="372" cy="146" r="4.5"/>
+  <path class="th" d="M97.6 321.5 L91 317 L208 144 L214.6 148.5 M149.5 230.5 L142.9 226.0"/>
+  <text class="lab" text-anchor="end"><tspan x="136.873" y="225.018">この過程は</tspan><tspan x="136.873" y="244.018">考えない</tspan></text>
+  <path class="ln" d="M292 246 L216 246"/><path class="ah" d="M208 246 L217 240 L217 252 Z"/>
+  <text class="lab" text-anchor="start"><tspan x="299" y="233">天使が</tspan><tspan x="299" y="252">解決してくれる</tspan></text>
+  <text class="hd" x="52" y="356" text-anchor="middle">現状</text>
+  <rect class="b2" x="4" y="368" width="146" height="32" rx="6"/>
+  <text class="lab" x="77" y="389.4" text-anchor="middle">水が怖くて泳げない</text>
+  <rect class="b3" x="158" y="368" width="146" height="32" rx="6"/>
+  <text class="lab" x="231" y="389.4" text-anchor="middle">就職が決まらず不安</text>
+</svg>

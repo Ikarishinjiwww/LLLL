@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 236" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">二分脊椎</title>
+  <desc id="d">背骨と脊髄を横から見た断面の図。上が背中の側である。四角い骨（椎骨の前の部分）が横一列に並び、そのすぐ上を、脊髄が帯のように通っている。ふつうは、脊髄の上側も骨でおおわれているが、図の真ん中の一か所だけ、骨が閉じていない。そこから、脊髄と、脊髄を包む膜（髄膜）が、背中の側へ丸い袋のように飛び出している。袋の中は髄液で満たされ、脊髄の一部も袋の中に入りこんでいる。「脊髄髄膜瘤」の名前は袋全体を、「髄膜」は袋の壁を、「髄液」は袋の中を指している。「椎骨の前の部分」は、脊髄の下に並ぶ四角い骨を、「椎骨の後ろの部分」は、脊髄を背中の側からおおう骨を、「閉じていない所」は、その骨が真ん中でとぎれている所を指している。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .vb{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.2}
+    .csf{fill:var(--fig-alt,#7E9AB8);fill-opacity:.4;stroke:none}
+    .cord{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:13;stroke-linejoin:round}
+    .mb{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+    .ld{fill:none;stroke:currentColor;stroke-width:1.1}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.3}
+    .br{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .dt{fill:currentColor}
+  </style>
+  <g transform="translate(20 0)">
+  <rect class="vb" x="8" y="136" width="36" height="24" rx="5"/>
+    <rect class="vb" x="50" y="136" width="36" height="24" rx="5"/>
+    <rect class="vb" x="146" y="136" width="36" height="24" rx="5"/>
+    <rect class="vb" x="188" y="136" width="36" height="24" rx="5"/>
+    <rect class="vb" x="8" y="202" width="40" height="26" rx="4"/>
+    <rect class="vb" x="52" y="202" width="40" height="26" rx="4"/>
+    <rect class="vb" x="96" y="202" width="40" height="26" rx="4"/>
+    <rect class="vb" x="140" y="202" width="40" height="26" rx="4"/>
+    <rect class="vb" x="184" y="202" width="40" height="26" rx="4"/>
+    <path class="csf" d="M6 166 H96 V132.6 A40 40 0 1 1 136 132.6 V166 H226 V196 H6 Z"/>
+    <path class="cord" d="M6 181 H92 C101 181 106 172 106 160 V128 C106 114 110 106 116 106 C122 106 126 114 126 128 V160 C126 172 131 181 140 181 H226"/>
+    <path class="mb" d="M6 166 H96 V132.6 A40 40 0 1 1 136 132.6 V166 H226 M6 196 H226"/>
+    <path class="br" d="M72 58 H68 V126 H72 M68 92 H63"/>
+    <text class="lab" x="60" y="97" text-anchor="end">脊髄髄膜瘤</text>
+    <path class="ld" d="M47 126 V176"/><circle class="dt" cx="47" cy="176" r="1.8"/>
+    <text class="lab" x="47" y="121" text-anchor="middle">脊髄</text>
+    <path class="ar" d="M172 34 V8 M167 14 L172 8 L177 14"/>
+    <text class="lab" x="182" y="26">背中の側</text>
+    <path class="ld" d="M166 49 L136 74"/><circle class="dt" cx="136" cy="74" r="1.8"/>
+    <text class="lab" x="169" y="54">髄液</text>
+    <path class="ld" d="M166 84 L155.0 84"/><circle class="dt" cx="153.5" cy="84" r="1.8"/>
+    <text class="lab" x="169" y="89">髄膜</text>
+    <path class="ld" d="M170 121 L143.5 137.5"/><circle class="dt" cx="143.5" cy="137.5" r="1.8"/>
+    <text class="lab" x="172" y="117">閉じていない所</text>
+    <path class="ld" d="M231 148 H226"/>
+    <text class="lab"><tspan x="234" y="143">椎骨の</tspan><tspan x="234" y="161">後ろの部分</tspan></text>
+    <path class="ld" d="M231 215 H226"/>
+    <text class="lab"><tspan x="234" y="211">椎骨の</tspan><tspan x="234" y="229">前の部分</tspan></text>
+  </g>
+</svg>

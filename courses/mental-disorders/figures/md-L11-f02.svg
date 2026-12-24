@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 380" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">両極端な自分</title>
+  <desc id="d">上下2段の図である。上の段の左に「悪い自分像（どうせ自分は見捨てられるような悪い人間だ）」、右に「よい自分像（誰からも愛されてる。なんでもうまくいく）」の箱があり、二つの箱は両向きの矢印でつながる。上の段の二つの箱の下には、左右のまん中に「自分像が統一されていない」と書いた枠がある。そこから小さな泡が下へ続き、その先の雲の形の吹き出しに「未分化」と書いてある。上の段から下の段へ、縦の矢印が2本ある（左：悪い自分像から周りは悪い人へ、右：よい自分像から周りはよい人へ）。下の段の左に「周りは悪い人（自分を見捨てる悪い人間だ）」、右に「周りはよい人（みんな愛してくれる）」の箱があり、二つの箱は両向きの矢印でつながる。下の段の二つの箱の下にも、左右のまん中に「対人像も統一されていない」と書いた枠がある。「周りは悪い人」の箱の左下には、ぎざぎざの形の吹き出しが付いていて、中に「こき下ろし・攻撃」と書いてある。「周りはよい人」の箱の下からは小さな泡が続き、その先の雲の形の吹き出しに「理想化・依存」と書いてある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .bx{fill:currentColor;font-size:16.2px}
+    .b{font-weight:bold}
+    .bad{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:1.2}
+    .good{fill:var(--fig-alt,#7E9AB8);fill-opacity:.26;stroke:currentColor;stroke-width:1.2}
+    .mid{fill:none;stroke:currentColor;stroke-width:1.1}
+    .ln{fill:none;stroke:currentColor;stroke-width:2.2}
+    .ah{fill:currentColor}
+    .sp{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.2;stroke-linejoin:miter}
+    .bub{fill:var(--fig-alt,#7E9AB8);fill-opacity:.14;stroke:currentColor;stroke-width:1}
+    .cl{fill:var(--fig-alt,#7E9AB8);fill-opacity:.14;stroke:currentColor;stroke-width:1.1}
+  </style>
+  <rect class="bad" x="2" y="4" width="186" height="98" rx="18"/><text class="bx" text-anchor="middle"><tspan class="b" x="95.0" y="27">悪い自分像</tspan><tspan x="95.0" y="49">（どうせ自分は</tspan><tspan x="95.0" y="70">見捨てられるような</tspan><tspan x="95.0" y="91">悪い人間だ）</tspan></text>
+  <rect class="good" x="224" y="4" width="186" height="98" rx="18"/><text class="bx" text-anchor="middle"><tspan class="b" x="317.0" y="27">よい自分像</tspan><tspan x="317.0" y="49">（誰からも愛されてる。</tspan><tspan x="317.0" y="70">なんでもうまくいく）</tspan></text>
+  <path class="ln" d="M198 53.0 H214"/><path class="ah" d="M189 53.0 l10 -5 v10 z M223 53.0 l-10 -5 v10 z"/>
+  <rect class="mid" x="112" y="110" width="188" height="26"/><text class="lab" x="206" y="128" text-anchor="middle">自分像が統一されていない</text>
+  <circle class="bub" cx="224" cy="142" r="2.4"/><circle class="bub" cx="230" cy="149" r="3.1"/><circle class="bub" cx="238" cy="157" r="3.8"/>
+  <path class="cl" d="M304.0 178.0 A6.3 6.3 0 0 1 296.0 186.8 A11.4 11.4 0 0 1 275.0 192.3 A13.6 13.6 0 0 1 249.0 192.3 A11.4 11.4 0 0 1 228.0 186.8 A6.3 6.3 0 0 1 220.0 178.0 A6.3 6.3 0 0 1 228.0 169.2 A11.4 11.4 0 0 1 249.0 163.7 A13.6 13.6 0 0 1 275.0 163.7 A11.4 11.4 0 0 1 296.0 169.2 A6.3 6.3 0 0 1 304.0 178.0 Z"/>
+  <text class="lab" x="262" y="183" text-anchor="middle">未分化</text>
+  <path class="ln" d="M40 104 V202"/><path class="ah" d="M40 214 l-6 -12 h12 z"/>
+  <path class="ln" d="M372 104 V202"/><path class="ah" d="M372 214 l-6 -12 h12 z"/>
+  <rect class="bad" x="2" y="216" width="186" height="80" rx="18"/><text class="bx" text-anchor="middle"><tspan class="b" x="95.0" y="239">周りは悪い人</tspan><tspan x="95.0" y="261">（自分を見捨てる</tspan><tspan x="95.0" y="282">悪い人間だ）</tspan></text>
+  <rect class="good" x="224" y="216" width="186" height="80" rx="18"/><text class="bx" text-anchor="middle"><tspan class="b" x="317.0" y="239">周りはよい人</tspan><tspan x="317.0" y="261">（みんな愛してくれる）</tspan></text>
+  <path class="ln" d="M198 256 H214"/><path class="ah" d="M189 256 l10 -5 v10 z M223 256 l-10 -5 v10 z"/>
+  <rect class="mid" x="138" y="304" width="136" height="44"/><text class="lab" text-anchor="middle"><tspan x="206" y="322">対人像も</tspan><tspan x="206" y="340">統一されていない</tspan></text>
+  <path class="sp" d="M130.0 331.0 L111.5 337.1 L123.9 347.5 L102.9 348.1 L106.7 360.7 L87.4 355.7 L81.8 368.0 L68.0 358.4 L54.2 368.0 L48.6 355.7 L29.3 360.7 L33.1 348.1 L12.1 347.5 L24.5 337.1 L6.0 331.0 L24.5 324.9 L12.1 314.5 L33.1 313.9 L29.3 301.3 L48.6 306.3 L54.2 294.0 L68.0 303.6 L81.8 294.0 L87.4 306.3 L106.7 301.3 L102.9 313.9 L123.9 314.5 L111.5 324.9 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="68" y="328">こき下ろし</tspan><tspan x="68" y="346">・攻撃</tspan></text>
+  <circle class="bub" cx="330" cy="302" r="2.4"/><circle class="bub" cx="336" cy="309" r="3.1"/><circle class="bub" cx="343" cy="317" r="3.8"/>
+  <path class="cl" d="M401.0 348.0 A7.4 7.4 0 0 1 394.4 360.5 A10.6 10.6 0 0 1 376.5 369.7 A13.0 13.0 0 0 1 352.0 373.0 A13.0 13.0 0 0 1 327.5 369.7 A10.6 10.6 0 0 1 309.6 360.5 A7.4 7.4 0 0 1 303.0 348.0 A7.4 7.4 0 0 1 309.6 335.5 A10.6 10.6 0 0 1 327.5 326.3 A13.0 13.0 0 0 1 352.0 323.0 A13.0 13.0 0 0 1 376.5 326.3 A10.6 10.6 0 0 1 394.4 335.5 A7.4 7.4 0 0 1 401.0 348.0 Z"/>
+  <text class="lab" text-anchor="middle"><tspan x="352" y="345">理想化</tspan><tspan x="352" y="363">・依存</tspan></text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 291" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">精神科診察のながれ</title>
+  <desc id="d">精神科の診察の流れの一例を、左から右へ矢印でつないだ図である。左端の「予約・紹介」から「問診」を経て「初回診察」に進む。初回診察からは、「処方」「検査」「入院」「終結」の4つに矢印が分かれる。処方と検査からは「次回診察」に進み、次回診察からは「継続」と「終結」に分かれる。入院と、初回診察のあとの終結からは、先に進む矢印はない。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .bx{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.55;stroke-width:1.1}
+    .ln{fill:none;stroke:currentColor;stroke-width:2}
+    .ah{fill:currentColor}
+  </style>
+  <rect class="bx" x="22" y="79.5" width="30" height="97.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="37.0" y="99.5">予</tspan><tspan x="37.0" y="116.5">約</tspan><tspan x="37.0" y="133.5">・</tspan><tspan x="37.0" y="150.5">紹</tspan><tspan x="37.0" y="167.5">介</tspan></text>
+  <rect class="bx" x="80" y="105.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="95.0" y="125.0">問</tspan><tspan x="95.0" y="142.0">診</tspan></text>
+  <rect class="bx" x="140" y="88.0" width="30" height="80.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="155.0" y="108.0">初</tspan><tspan x="155.0" y="125.0">回</tspan><tspan x="155.0" y="142.0">診</tspan><tspan x="155.0" y="159.0">察</tspan></text>
+  <rect class="bx" x="210" y="17.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="225.0" y="37.0">処</tspan><tspan x="225.0" y="54.0">方</tspan></text>
+  <rect class="bx" x="210" y="105.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="225.0" y="125.0">検</tspan><tspan x="225.0" y="142.0">査</tspan></text>
+  <rect class="bx" x="210" y="191.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="225.0" y="211.0">入</tspan><tspan x="225.0" y="228.0">院</tspan></text>
+  <rect class="bx" x="140" y="239.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="155.0" y="259.0">終</tspan><tspan x="155.0" y="276.0">結</tspan></text>
+  <rect class="bx" x="282" y="52.0" width="30" height="80.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="297.0" y="72.0">次</tspan><tspan x="297.0" y="89.0">回</tspan><tspan x="297.0" y="106.0">診</tspan><tspan x="297.0" y="123.0">察</tspan></text>
+  <rect class="bx" x="354" y="69.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="369.0" y="89.0">継</tspan><tspan x="369.0" y="106.0">続</tspan></text>
+  <rect class="bx" x="354" y="177.0" width="30" height="46.0" rx="5"/><text class="lab" text-anchor="middle"><tspan x="369.0" y="197.0">終</tspan><tspan x="369.0" y="214.0">結</tspan></text>
+  <path class="ln" d="M55.0 128.0 L71.0 128.0"/><path class="ah" d="M78.0 128.0 L71.0 131.8 L71.0 124.2 Z"/>
+  <path class="ln" d="M113.0 128.0 L131.0 128.0"/><path class="ah" d="M138.0 128.0 L131.0 131.8 L131.0 124.2 Z"/>
+  <path class="ln" d="M173.0 100.0 L204.9 53.4"/><path class="ah" d="M208.9 47.6 L208.1 55.6 L201.7 51.2 Z"/>
+  <path class="ln" d="M173.0 128.0 L201.0 128.0"/><path class="ah" d="M208.0 128.0 L201.0 131.8 L201.0 124.2 Z"/>
+  <path class="ln" d="M173.0 156.0 L204.8 200.7"/><path class="ah" d="M208.8 206.4 L201.6 202.9 L207.9 198.4 Z"/>
+  <path class="ln" d="M155.0 171.0 L155.0 230.0"/><path class="ah" d="M155.0 237.0 L151.2 230.0 L158.8 230.0 Z"/>
+  <path class="ln" d="M243.0 40.0 L274.5 61.0"/><path class="ah" d="M280.3 64.9 L272.4 64.2 L276.6 57.8 Z"/>
+  <path class="ln" d="M243.0 128.0 L273.3 120.2"/><path class="ah" d="M280.1 118.5 L274.2 124.0 L272.3 116.5 Z"/>
+  <path class="ln" d="M315.0 92.0 L345.0 92.0"/><path class="ah" d="M352.0 92.0 L345.0 95.8 L345.0 88.2 Z"/>
+  <path class="ln" d="M315.0 124.0 L349.6 186.1"/><path class="ah" d="M353.0 192.3 L346.3 188.0 L353.0 184.3 Z"/>
+</svg>

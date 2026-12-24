@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 494" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">人工透析のしくみ</title>
+  <desc id="d">左に、手のひらを上にした片方の腕がある。腕には「動脈」と「静脈」の二本の血管が通っていて、手首の近くで、この二本が一か所でつながっている。そこに「シャント」と名前がついている。シャントの先の血管に二本の針が刺さり、それぞれから管がのびる。一本目の管は、「ポンプ」を通って、右にある縦長の筒「ダイアライザー」の下から入る。ダイアライザーの上から出た管は、二本目の針につながり、腕の血管に戻る。管には、血液の流れる向きを示す矢印がある。ダイアライザーの中は、真ん中が血液、その外側が透析液で、真ん中から外側へ向かう短い矢印に「老廃物と余分な水分」と名前がついている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+    .arm{fill:#F6E7DB;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round} .fg{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round} .cr{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1;stroke-linecap:round}
+    .art{fill:none;stroke:#C4574B;stroke-width:6;stroke-linecap:round} .vei{fill:none;stroke:#5B7FA8;stroke-width:9;stroke-linecap:round} .tb0{fill:none;stroke:currentColor;stroke-width:9} .tb1{fill:none;stroke:#EDB9AF;stroke-width:6.6} .nd{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+    .cap{fill:#D9D3CC;stroke:currentColor;stroke-width:1.2} .dz{fill:#D6E4F0;stroke:currentColor;stroke-width:1.4} .bl{fill:#EDB9AF;stroke:currentColor;stroke-width:1;stroke-dasharray:4 3} .pm{fill:#EFEAE4;stroke:currentColor;stroke-width:1.6} .ld{fill:none;stroke:currentColor;stroke-width:1}
+  </style>
+  <path class="arm" d="M114 -12 C110 90 101 210 95 300 C95 316 98 326 104 336 C113 350 121 368 125 388 C128 402 116 409 110 398 C107 391 104 385 100 381 C101 396 101 416 100 438 C99 449 86 450 85 440 L85 446 C84 458 70 458 69 446 L69 441 C68 452 55 452 54 440 L53 426 C52 436 40 435 39 424 C38 404 33 384 34 360 C34 340 41 322 41 300 C34 210 24 90 22 -12 Z"/>
+  <path class="cr" d="M46 306 C58 311 78 311 91 306"/>
+  <path class="cr" d="M97 350 C84 354 76 366 77 386"/>
+  <path class="cr" d="M43 376 C54 382 70 383 84 378"/>
+  <path class="fg" d="M85.4 402 C86 416 86 430 85 442"/>
+  <path class="fg" d="M69.4 403 C70 418 70 432 69 443"/>
+  <path class="fg" d="M53.6 401 C54 412 54 420 53.4 428"/>
+  <path class="art" d="M52 -8 C54 90 58 190 62 330"/>
+  <path class="vei" d="M91 -8 C89 90 85 170 83 262"/>
+  <path class="vei" style="stroke-width:5" d="M83 258 C82 290 82 306 81 330"/>
+  <path class="art" d="M60.2 281 C68 283 76 276 83 262"/>
+  <path class="tb0" d="M116 212 H193 Q205 212 205 224 V398 Q205 410 217 410 H308 Q320 410 320 398 V362"/>
+  <path class="tb1" d="M116 212 H193 Q205 212 205 224 V398 Q205 410 217 410 H308 Q320 410 320 398 V362"/>
+  <path class="tb0" d="M320 84 V74 Q320 62 308 62 H177 Q165 62 165 74 V94 Q165 106 153 106 H118"/>
+  <path class="tb1" d="M320 84 V74 Q320 62 308 62 H177 Q165 62 165 74 V94 Q165 106 153 106 H118"/>
+  <path class="nd" d="M118 212 L87 222"/>
+  <path class="nd" d="M120 106 L90 116"/>
+  <rect class="cap" x="288" y="84" width="64" height="14" rx="4"/>
+  <rect class="cap" x="288" y="350" width="64" height="14" rx="4"/>
+  <rect class="dz" x="278" y="98" width="84" height="252" rx="6"/>
+  <rect class="bl" x="306" y="98" width="28" height="252"/>
+  <path class="ln" d="M311 130 L293 130"/><path class="ah" d="M285 130 L294 125.4 L294 134.6 Z"/>
+  <path class="ln" d="M329 130 L347 130"/><path class="ah" d="M355 130 L346 134.6 L346 125.4 Z"/>
+  <path class="ln" d="M311 178 L293 178"/><path class="ah" d="M285 178 L294 173.4 L294 182.6 Z"/>
+  <path class="ln" d="M329 178 L347 178"/><path class="ah" d="M355 178 L346 182.6 L346 173.4 Z"/>
+  <path class="ln" d="M311 226 L293 226"/><path class="ah" d="M285 226 L294 221.4 L294 230.6 Z"/>
+  <path class="ln" d="M329 226 L347 226"/><path class="ah" d="M355 226 L346 230.6 L346 221.4 Z"/>
+  <path class="ln" d="M311 274 L293 274"/><path class="ah" d="M285 274 L294 269.4 L294 278.6 Z"/>
+  <path class="ln" d="M329 274 L347 274"/><path class="ah" d="M355 274 L346 278.6 L346 269.4 Z"/>
+  <path class="ln" d="M311 322 L293 322"/><path class="ah" d="M285 322 L294 317.4 L294 326.6 Z"/>
+  <path class="ln" d="M329 322 L347 322"/><path class="ah" d="M355 322 L346 326.6 L346 317.4 Z"/>
+  <path class="ah" d="M175.5 212 L160.5 204.5 L160.5 219.5 Z"/>
+  <path class="ah" d="M205 337.5 L197.5 322.5 L212.5 322.5 Z"/>
+  <path class="ah" d="M307.5 410 L292.5 402.5 L292.5 417.5 Z"/>
+  <path class="ah" d="M228.5 62 L243.5 54.5 L243.5 69.5 Z"/>
+  <path class="ah" d="M135.5 106 L150.5 98.5 L150.5 113.5 Z"/>
+  <circle class="pm" cx="252" cy="410" r="21"/>
+  <path class="ah" d="M261.5 410 L244.5 401.5 L244.5 418.5 Z"/>
+  <text class="hd" x="320" y="38" text-anchor="middle">ダイアライザー</text>
+  <text class="lab" x="252" y="450" text-anchor="middle">ポンプ</text>
+  <text class="lab" text-anchor="middle"><tspan x="222" y="172">老廃物と</tspan><tspan x="222" y="191">余分な水分</tspan></text>
+  <path class="ld" d="M262 178 L289 178"/>
+  <text class="lab" x="238" y="279.4" text-anchor="middle">透析液</text>
+  <path class="ld" d="M262 274 L290 252"/><circle class="ah" cx="290" cy="252" r="2.2"/>
+  <text class="hd" x="122" y="294" text-anchor="start">シャント</text>
+  <path class="ld" d="M119 289 L74 280"/><circle class="ah" cx="74" cy="279.6" r="2.4"/>
+  <text class="lab" x="120" y="27" text-anchor="start">静脈</text>
+  <path class="ld" d="M117 21.6 H91"/><circle class="ah" cx="90.5" cy="21.6" r="2.2"/>
+  <text class="lab" x="120" y="53" text-anchor="start">動脈</text>
+  <path class="ld" d="M117 47.6 H54"/><circle class="ah" cx="53.6" cy="47.6" r="2.2"/>
+  <path class="tb0" d="M196 480 H232"/><path class="tb1" d="M196 480 H232"/>
+  <path class="ah" d="M222.5 480 L207.5 472.5 L207.5 487.5 Z"/>
+  <text class="lab" x="242" y="485.4" text-anchor="start">血液の流れる向き</text>
+</svg>

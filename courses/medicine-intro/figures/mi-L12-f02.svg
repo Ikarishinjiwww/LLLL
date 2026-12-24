@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 356" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">シャントの3つのやり方</title>
+  <desc id="d">子どもの上半身を横から見た図が、三つ並ぶ。胴は腰の下まで描いてある。左は、頭の中の脳室から出た細い管が、首から胸の皮膚の下を通って、おなかの中（腹腔）まで延び、先がおなかの中で丸まっている。左の図では、脳室の下に「脳室」、丸まった管の先の下に「おなかの中（腹腔）」と書いてある。真ん中は、脳室から出た管が、首を通って心臓（右心房）に入っている。真ん中の図では、心臓の下に「心臓（右心房）」と書いてある。右は、頭の中の脳室から背骨に沿って腰まで、髄液の通り道が細く描かれている。腰の背骨（腰椎）の高さで、この通り道から出た管が、わき腹の皮膚の下を通って、おなかの中に入っている。右の図では、髄液の通り道の右に「髄液の通り道」、腰の背骨の上に「腰の背骨（腰椎）」と書いてある。三つの図の下には、それぞれ手術の名前が三行に分けて書いてある。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .bd{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.55;stroke-width:1.2;stroke-linejoin:round}
+    .vt{fill:var(--fig-alt,#7E9AB8);stroke:currentColor;stroke-width:1}
+    .ht{fill:var(--fig-alt,#7E9AB8);fill-opacity:.35;stroke:currentColor;stroke-width:1.2}
+    .vb{fill:currentColor;fill-opacity:.18;stroke:currentColor;stroke-width:1}
+    .csf{fill:none;stroke:var(--fig-alt,#7E9AB8);stroke-opacity:.55;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+    .tb{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .end{fill:var(--fig-alt,#7E9AB8);stroke:currentColor;stroke-width:1.5}
+  </style>
+  <path class="bd" d="M 62 14 C 82 14 96 30 96 48 C 97 50 100 54 102 58 C 100 60 98 61 96 62 C 94 72 88 79 80 82 L 80 96 C 88 100 96 110 100 126 C 104 150 106 180 104 210 L 104 286 L 24 286 L 24 122 C 26 108 38 100 48 96 L 48 80 C 36 74 28 62 28 48 C 28 30 42 14 62 14 Z"/>
+  <path class="vt" d="M49 44 A11 7 0 0 1 71 44 A11 2.9 0 0 0 49 44 Z"/>
+  <path class="tb" d="M 58 40 C 58 28 44 24 38 34 C 33 44 36 62 46 78 C 56 92 76 100 86 114 C 94 126 96 150 96 186 C 96 204 92 216 84 222 C 74 230 62 226 64 216 C 66 206 78 208 78 216"/>
+  <circle class="end" cx="58" cy="40" r="4.2"/>
+  <circle class="end" cx="78" cy="216" r="4.2"/>
+  <text class="lab" text-anchor="middle"><tspan x="68" y="66">脳室</tspan></text>
+  <text class="lab" text-anchor="middle"><tspan x="64" y="252">おなかの中</tspan><tspan x="64" y="271">（腹腔）</tspan></text>
+  <text class="lab" text-anchor="middle"><tspan x="66.0" y="310">脳室腹腔</tspan><tspan x="66.0" y="329">シャント術</tspan><tspan x="66.0" y="348">（V-P）</tspan></text>
+  <path class="bd" d="M 202 14 C 222 14 236 30 236 48 C 237 50 240 54 242 58 C 240 60 238 61 236 62 C 234 72 228 79 220 82 L 220 96 C 228 100 236 110 240 126 C 244 150 246 180 244 210 L 244 286 L 164 286 L 164 122 C 166 108 178 100 188 96 L 188 80 C 176 74 168 62 168 48 C 168 30 182 14 202 14 Z"/>
+  <path class="vt" d="M189 44 A11 7 0 0 1 211 44 A11 2.9 0 0 0 189 44 Z"/>
+  <path class="ht" d="M202 128 C212 120 230 124 232 140 C234 156 224 170 204 176 C196 166 190 152 192 142 C193 134 196 130 202 128 Z"/>
+  <path class="tb" d="M 198 40 C 198 28 184 24 178 34 C 173 44 176 62 186 78 C 196 92 206 106 212 136"/>
+  <circle class="end" cx="198" cy="40" r="4.2"/>
+  <circle class="end" cx="212" cy="136" r="4.2"/>
+  <text class="lab" text-anchor="middle"><tspan x="204" y="196">心臓</tspan><tspan x="204" y="215">（右心房）</tspan></text>
+  <text class="lab" text-anchor="middle"><tspan x="206.0" y="310">脳室心房</tspan><tspan x="206.0" y="329">シャント術</tspan><tspan x="206.0" y="348">（V-A）</tspan></text>
+  <path class="bd" d="M 342 14 C 362 14 376 30 376 48 C 377 50 380 54 382 58 C 380 60 378 61 376 62 C 374 72 368 79 360 82 L 360 96 C 368 100 376 110 380 126 C 384 150 386 180 384 210 L 384 286 L 304 286 L 304 122 C 306 108 318 100 328 96 L 328 80 C 316 74 308 62 308 48 C 308 30 322 14 342 14 Z"/>
+  <path class="vt" d="M329 44 A11 7 0 0 1 351 44 A11 2.9 0 0 0 329 44 Z"/>
+  <path class="csf" d="M 334 48 C 333 58 333 70 334 84 C 334 104 311 112 310 130 L 310 246"/>
+  <rect class="vb" x="314" y="194" width="16" height="12" rx="3"/><rect class="vb" x="314" y="209" width="16" height="12" rx="3"/><rect class="vb" x="314" y="224" width="16" height="12" rx="3"/><rect class="vb" x="314" y="239" width="16" height="12" rx="3"/>
+  <path class="tb" d="M 310 232 C 320 246 344 242 358 232 C 370 222 378 214 372 206 C 366 198 354 206 360 214"/>
+  <circle class="end" cx="310" cy="232" r="4.2"/>
+  <circle class="end" cx="360" cy="214" r="4.2"/>
+  <text class="lab" text-anchor="start"><tspan x="328" y="122">髄液の</tspan><tspan x="328" y="141">通り道</tspan></text>
+  <text class="lab" text-anchor="start"><tspan x="317" y="172">腰の背骨</tspan><tspan x="317" y="191">（腰椎）</tspan></text>
+  <text class="lab" text-anchor="middle"><tspan x="346.0" y="310">腰椎腹腔</tspan><tspan x="346.0" y="329">シャント術</tspan><tspan x="346.0" y="348">（L-P）</tspan></text>
+</svg>

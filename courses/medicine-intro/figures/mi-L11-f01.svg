@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 252" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">切れ目のないケア</title>
+  <desc id="d">上下二段の図。上段の「かつての、がんの治療と緩和ケアの関係」は、横長の帯が縦の線で左右に区切られ、左が「抗がん治療」、右が「緩和ケア」になっている。ある時点で、治療から緩和ケアに切り替わる。下段の「現在の、がんの治療と緩和ケアの関係」は、左端の「がんの診断」から右の「死亡」までの帯が、左下から右上への斜めの線で上下に分けられ、上が「抗がん治療」、下が「緩和ケア」になっている。右へ進むほど、「抗がん治療」の帯は細く、「緩和ケア」の帯は太くなっていく。「死亡」の右には、右へ向かって細くなる三角形の「遺族ケア」がある。「死別後」の目印は、三角形の下側で、「死亡」から少し右に寄った所にある。三角形は、この目印よりも右まで伸びている。患者が亡くなったあとも、遺族へのケアが続くことを示している。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .cure{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-width:1.2}
+    .pal{fill:var(--fig-alt,#7E9AB8);fill-opacity:.34;stroke:currentColor;stroke-width:1.2}
+    .grief{fill:var(--fig-alt,#7E9AB8);fill-opacity:.16;stroke:currentColor;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:1.4}
+    .ar{fill:none;stroke:currentColor;stroke-width:1.3}
+  </style>
+  <text class="hd" x="8" y="20">かつての、がんの治療と緩和ケアの関係</text>
+  <rect class="cure" x="16" y="30" width="225" height="46"/>
+  <rect class="pal" x="241" y="30" width="75" height="46"/>
+  <text class="lab" x="128.5" y="58" text-anchor="middle">抗がん治療</text>
+  <text class="lab" x="278.5" y="58" text-anchor="middle">緩和ケア</text>
+  <text class="hd" x="8" y="110">現在の、がんの治療と緩和ケアの関係</text>
+  <path class="cure" d="M16 206 V120 H316 Z"/>
+  <path class="pal" d="M16 206 L316 120 V206 Z"/>
+  <path class="grief" d="M316 120 L392 206 H316 Z"/>
+  <text class="lab" x="92" y="148" text-anchor="middle">抗がん治療</text>
+  <text class="lab" x="246" y="192" text-anchor="middle">緩和ケア</text>
+  <text class="lab" x="322"><tspan x="321" y="180">遺族</tspan><tspan x="321" y="198">ケア</tspan></text>
+  <path class="ar" d="M16 230 V212 M11 218 L16 212 L21 218"/>
+  <path class="ar" d="M316 230 V212 M311 218 L316 212 L321 218"/>
+  <path class="ar" d="M363 230 V212 M358 218 L363 212 L368 218"/>
+  <text class="lab" x="4" y="248">がんの診断</text>
+  <text class="lab" x="316" y="248" text-anchor="middle">死亡</text>
+  <text class="lab" x="363" y="248" text-anchor="middle">死別後</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">精神疾患とパーソナリティ障害</title>
+  <desc id="d">縦と横の2本の矢印が、十字に交わる図である。縦の矢印は、上の端が「精神の病気」、下の端が「健康」で、軸に「精神機能」と書いてある。横の矢印は、左の端が「平均」、右の端が「人格異常」で、軸に「人格」と書いてある。上のほうに横長の楕円「精神疾患」があり、右のほうに縦長の楕円「パーソナリティ障害」がある。二つの楕円は、右上で一部が重なっている。左下には円「健全な人」がある。この図では、上に行くほど精神の病気に近く、右に行くほど人格が平均から離れる（偏りが大きくなる）ように、2本の軸をとっている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px}
+    .axn{fill:currentColor;fill-opacity:.72;font-size:15px}
+    .ax{fill:none;stroke:currentColor;stroke-width:3}
+    .ah{fill:currentColor}
+    .dis{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.3}
+    .pd{fill:var(--fig-alt,#7E9AB8);fill-opacity:.32;stroke:currentColor;stroke-width:1.3}
+    .ok{fill:currentColor;fill-opacity:.18;stroke:currentColor;stroke-width:1.3}
+  </style>
+  <ellipse class="ok" cx="115" cy="222" rx="46" ry="44"/>
+  <text class="lab" x="115" y="227" text-anchor="middle">健全な人</text>
+  <ellipse class="dis" cx="186" cy="58" rx="140" ry="19"/>
+  <ellipse class="pd" cx="282" cy="148" rx="38" ry="114"/>
+  <path class="ax" d="M190 40 V262"/>
+  <path class="ah" d="M190 28 l-8 14 h16 z M190 274 l-8 -14 h16 z"/>
+  <path class="ax" d="M54 150 H322"/>
+  <path class="ah" d="M42 150 l14 -8 v16 z M334 150 l-14 -8 v16 z"/>
+  <text class="lab" x="136" y="63" text-anchor="middle">精神疾患</text>
+  <text class="lab" text-anchor="middle"><tspan x="282" y="180">パーソ</tspan><tspan x="282" y="198">ナリティ</tspan><tspan x="282" y="216">障害</tspan></text>
+  <text class="lab" x="190" y="20" text-anchor="middle">精神の病気</text>
+  <text class="lab" x="190" y="294" text-anchor="middle">健康</text>
+  <text class="lab" x="4" y="156">平均</text>
+  <text class="lab" x="396" y="156" text-anchor="end">人格異常</text>
+  <text class="axn" text-anchor="middle"><tspan x="176" y="95">精</tspan><tspan x="176" y="110.5">神</tspan><tspan x="176" y="126">機</tspan><tspan x="176" y="141.5">能</tspan></text>
+  <text class="axn" x="215" y="170" text-anchor="middle">人格</text>
+</svg>

@@ -1,10 +1,10 @@
 {
  "schema": "rx-dist-manifest/1",
- "built": "2026-12-07",
+ "built": "2026-12-24",
  "files": {
-  "content.json": "9a4c666c3b23c0535dfe913449f40a86244068b15e027f6e4ad929f2517d65cc",
-  "course.json": "a3b377b69feb4fcc99d243642424f22849b21d6d65902ecbf36ee001208aaf58",
-  "quiz.enc.json": "dd66cacb8cef307195684b3494ec06910ca1519e009b9c6e510fce7d42f03327",
+  "content.json": "4ee7c4719bf7d996f3a55627de93b3176ce8e0b0d465e6ce72c910a617a38e23",
+  "course.json": "d37c2ca05b874ba3ec308a0f04390a868faa80bd99a97fa7a4e27078d5c7a02e",
+  "quiz.enc.json": "c554766e3dd08cf87e34ca8e7de4b0863429ff24bb042b5a77b279381db196d7",
   "images/md-L01-i01.jpg": "ecb3f3536ada090a1f6d7f3892dd52a3d7443bcf2e8efc0bada41b2d0e2a3c8c",
   "images/md-L01-i02.jpg": "6e86be2fbfeb43429b65f5fb7c43dafeb8ab8536fecfffbf4c1f2e857bf7b944",
   "images/md-L01-i03.jpg": "42ccc257900909d7d3ee577103a159da962535c2376a04fe2ff29516ce55122e",
@@ -38,6 +38,18 @@
   "figures/md-L09-f02.svg": "95b7f40928ce3d3a9ad25e42620a1228d3509f5cee989233f449cec56b791d20",
   "figures/md-L09-f03.svg": "769862b9bafdc0e479a7e3fb67bbcbd34e8791a267731d78e80f43a579e322cb",
   "figures/md-L10-f01.svg": "dd83ba54162ef66e60aaf20e2dde1567e1b88b71a4d04f827e12b2e4ec098fd8",
-  "figures/md-L10-f02.svg": "dae101cb0dbb0429d2c7c82f2576c4a1f9bca14a9c7e8b9697916a1db1ee40dc"
+  "figures/md-L10-f02.svg": "dae101cb0dbb0429d2c7c82f2576c4a1f9bca14a9c7e8b9697916a1db1ee40dc",
+  "figures/md-L11-f01.svg": "d10c66bda27386bb6155c2fa9ce13fc4831d08d518df74956e9bc6cda2ae3d71",
+  "figures/md-L11-f02.svg": "3d510d286a66ffd0964062493ae423642331fe13d20af47ecbca854418ab8749",
+  "figures/md-L11-f03.svg": "fcd96adb6e7d091c9fdfbe8b45d8178ad558f0d9c29fdb1f1fecf928b416d492",
+  "figures/md-L11-f04.svg": "6343dc1eb0ebd25e184958a9e7983595fe008422605594d489a408ce540632dc",
+  "figures/md-L12-f01.svg": "ee3bf865218e9d71d6e9bbeb2ba424a117ed1a4224b819e8fdab5320e100661b",
+  "figures/md-L12-f02.svg": "eaf3db37c34195090dc51d541b3d19b8edfc15595e5b9c57828abd1d26cad0cd",
+  "figures/md-L12-f03.svg": "b0da9f076adf69d26776457c22a313260d63867067996dd80062ee8ce3120109",
+  "figures/md-L12-f04.svg": "fcdf0da4d360097c1bad08525cb437afc5a88991c3980e48e10e53ea0ee59098",
+  "figures/md-L13-f01.svg": "8eb3ba18fb259f0f03d970d6bf31a8ff9bc9467ebee85b20734833d85c2d33cf",
+  "figures/md-L13-f02.svg": "e38a2926576cf16a0bdc8169505102ef590a6bec371ee5d64f0c08e747d7f3fd",
+  "figures/md-L13-f03.svg": "d63e98238ca4c248cd45a501c78b1662713af0388c67364b3594d35c49219468",
+  "figures/md-L13-f04.svg": "ced388e681ba8173db8a1fdcabbc99627c09c3a96145cf30f5af29d466be308d"
  }
 }

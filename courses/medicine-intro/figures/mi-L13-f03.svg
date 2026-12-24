@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331 328" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">移植を受けた人の5年生存率</title>
+  <desc id="d">横向きの棒グラフである。縦に六つの臓器が、割合の高い順に、膵臓、心臓、腎臓、肝臓、小腸、肺と並び、それぞれから右へ棒がのびている。棒の右の端に割合が書かれていて、膵臓93.0％、心臓92.8％、腎臓91.3％、肝臓83.7％、小腸74.6％、肺73.5％である。横の軸は0％から100％までで、「5年後に生きている人の割合」と書かれている。</desc>
+  <style>
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:bold}
+    .bx{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.24;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .b3{fill:var(--fig-muted,#977E8D);fill-opacity:.2;stroke:currentColor;stroke-opacity:.6;stroke-width:1.2}
+    .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ah{fill:currentColor}
+    .th{fill:none;stroke:currentColor;stroke-width:1.2}
+    .trk{fill:currentColor;fill-opacity:.06}
+  </style>
+  <text class="lab" x="34" y="28.4" text-anchor="end">膵臓</text>
+  <rect class="trk" x="42" y="6" width="262" height="34"/>
+  <rect class="b2" x="42" y="6" width="243.7" height="34"/>
+  <text class="hd" x="278.66" y="28.4" text-anchor="end">93.0％</text>
+  <text class="lab" x="34" y="74.4" text-anchor="end">心臓</text>
+  <rect class="trk" x="42" y="52" width="262" height="34"/>
+  <rect class="b2" x="42" y="52" width="243.1" height="34"/>
+  <text class="hd" x="278.136" y="74.4" text-anchor="end">92.8％</text>
+  <text class="lab" x="34" y="120.4" text-anchor="end">腎臓</text>
+  <rect class="trk" x="42" y="98" width="262" height="34"/>
+  <rect class="b2" x="42" y="98" width="239.2" height="34"/>
+  <text class="hd" x="274.206" y="120.4" text-anchor="end">91.3％</text>
+  <text class="lab" x="34" y="166.4" text-anchor="end">肝臓</text>
+  <rect class="trk" x="42" y="144" width="262" height="34"/>
+  <rect class="b2" x="42" y="144" width="219.3" height="34"/>
+  <text class="hd" x="254.294" y="166.4" text-anchor="end">83.7％</text>
+  <text class="lab" x="34" y="212.4" text-anchor="end">小腸</text>
+  <rect class="trk" x="42" y="190" width="262" height="34"/>
+  <rect class="b2" x="42" y="190" width="195.5" height="34"/>
+  <text class="hd" x="230.452" y="212.4" text-anchor="end">74.6％</text>
+  <text class="lab" x="34" y="258.4" text-anchor="end">肺</text>
+  <rect class="trk" x="42" y="236" width="262" height="34"/>
+  <rect class="b2" x="42" y="236" width="192.6" height="34"/>
+  <text class="hd" x="227.57" y="258.4" text-anchor="end">73.5％</text>
+  <path class="ln" style="stroke-width:1.4" d="M42 0 V276 H304 M42 276 v6 M304 276 v6"/>
+  <text class="lab" x="42" y="298" text-anchor="middle">0％</text>
+  <text class="lab" x="304" y="298" text-anchor="middle">100％</text>
+  <text class="lab" x="173" y="320" text-anchor="middle">5年後に生きている人の割合</text>
+</svg>

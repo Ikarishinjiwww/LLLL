@@ -36,7 +36,7 @@
   <rect class="box" x="130" y="6" width="140" height="28"/>
   <text class="lab" x="200.0" y="26.0" text-anchor="middle">しびれ（感覚障害）</text>
   <path class="arr" marker-end="url(#ah)" d="M200.0 34.0 L200.0 48.0"/>
-  <text class="smb" x="200.0" y="66.0" text-anchor="middle">しびれの分布・病歴・身体所見から、障害部位を考える（6分類）</text>
+  <text class="smb" x="200.0" y="66.0" text-anchor="middle" textLength="390" lengthAdjust="spacingAndGlyphs">しびれの分布・病歴・身体所見から、障害部位を考える（6分類）</text>
   <path class="thin" d="M35 78 L365 78 M200 72 L200 78"/>
   <path class="arr" marker-end="url(#ah)" d="M35.0 78.0 L35.0 98.0"/>
   <path class="arr" marker-end="url(#ah)" d="M101.0 78.0 L101.0 98.0"/>
@@ -82,11 +82,12 @@
   <use href="#bd" class="body"/>
   </g>
   <g transform="translate(139 184)">
-  <clipPath id="k20"><rect x="0" y="64" width="58" height="60"/></clipPath>
+  <clipPath id="k20"><rect x="12.5" y="45" width="31" height="79"/></clipPath>
   <use href="#bd" class="shade" clip-path="url(#k20)"/>
   <use href="#bd" class="body"/>
   </g>
   <g transform="translate(205 184)">
+  <path class="shade" d="M12 26 L9 30 L4 58 L0 66 L2.4 66.7 L6.8 58.6 L11.6 31 L13.2 27 Z"/>
   <use href="#bd" class="body"/>
   </g>
   <g transform="translate(271 184)">

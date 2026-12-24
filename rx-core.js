@@ -127,6 +127,16 @@ var RX = (function () {
     return out;
   }
 
+  /* 表カードの「覚える」の一覧の順。解説のあるカード（稿から装ったもの）は c.props＝稿の★の順（手順の表で前後が入れ替わらない：S2 12-24）。
+     解説の無い早い回のカードと、c.props が行の命題を覆っていないカードは、これまでどおり行の順 */
+  function tableProps(c) {
+    var out = [], own = arr(c.props);
+    function add(list) { arr(list).forEach(function (p) { if (typeof p === 'string' && out.indexOf(p) < 0) out.push(p); }); }
+    arr(c.rows).forEach(function (r) { add(r && r.props); });
+    if (!arr(c.explain).length || !out.every(function (p) { return own.indexOf(p) >= 0; })) return out;
+    return own.filter(function (p, i) { return out.indexOf(p) >= 0 && own.indexOf(p) === i; });
+  }
+
   /* 命题首次出现的卡片（三栏只在这里展开，E-13）＝按 order 第一张挂着它的卡 */
   function firstCardOf(ix, pid) { var l = ix.propCards[pid]; return l && l.length ? l[0] : null; }
 
@@ -243,14 +253,48 @@ var RX = (function () {
    * 今日の復習に出さない（dueQueue）。排程の記録は書いたまま。誤文が補われれば元どおり。選択式・訂正などは各自のデータ条件のまま */
   function nowrong(L) {
     if (!L) return false;
-    return !arr(L.props).some(function (p) { return !!p && arr(p.variants).some(function (v) { return !!v && !!v.text && !!v.wrong; }); });
+    return !practiceProps(L).some(function (p) { return arr(p.variants).some(function (v) { return !!v && !!v.text && !!v.wrong; }); }); // 練習しない命題（no_practice のカード）は数えない：照常の命題に誤文が無ければ ○× は全部「○」
   }
-  function uncounted(L) { return qnone(L) || nowrong(L); }
+  /* カード級 no_practice（S1 設計 v1・S2 12-18：精神第8回のアミティのカード＝番組は大意まで、出題しない）。真のときだけ（===true）。
+   * そのカードに挂かる命題（cardProps：一枚でも挂かれば）は「練習しない」：内容から自動で作る練習（○×・訂正・今日の復習）に出さず、掌握度に数えない。
+   * 症状→疾患・人物と年代はそのカード自身を使わない（rx-practice）。閘門 NP が照常のカード・作者の題に同じ命題を挂けさせない。排程の記録は書いたまま（印を外せば元どおり） */
+  function noPractice(L) {
+    var out = {};
+    arr(L && L.cards).forEach(function (c) { if (c && c.no_practice === true) cardProps(c).forEach(function (pid) { out[pid] = 1; }); });
+    return out;
+  }
+  /* 考試行（triple.exam）を試験ごとの段に分ける：改行の形は「期末：」「国試：」で始まる行だけが新しい段（段の中の改行は残す）。改行の無い古い形は「／」区切り。字串でなければ無い扱い */
+  function examSegs(ex) {
+    var s = typeof ex === 'string' ? ex : '', out = [];
+    if (!s.trim()) return out;
+    if (s.indexOf('\n') < 0) return s.split('／').filter(function (x) { return x.trim(); });
+    s.split(/\r?\n/).forEach(function (l) { if (!l.trim()) return; if (!out.length || /^(期末|国試)：/.test(l)) out.push(l); else out[out.length - 1] += '\n' + l; });
+    return out;
+  }
+  /* 期末と国試で答え方が違う命題（S2・S6 12-23）：考試行に両方の段があり、字が違う。命題の文はどちらか一方の側に立っているので、そのまま「○」に出すと、
+   * もう一方のとおりに答えた学生が誤答になる（題にはどちらの試験かが出ない）。だから ○× に命題の文を出さない。誤文は両側で誤りなので出す。
+   * exam_differs の印は使わない（早い回には付いていない）。字だけで決まるので、新しい回も自動で入る */
+  function examSplit(p) {
+    var k = null, m = null;
+    examSegs(p && p.triple && p.triple.exam).forEach(function (sg) { var x = /^(期末|国試)：([\s\S]*)$/.exec(sg); if (!x) return; if (x[1] === '期末') { if (k === null) k = x[2].trim(); } else if (m === null) m = x[2].trim(); });
+    return k !== null && m !== null && k !== m;
+  }
+  function wrongOnes(p) { return arr(p && p.variants).filter(function (v) { return !!v && !!v.text && !!v.wrong; }); } // ○× に使える誤文
+  /* 練習に出せない命題（id→1）：no_practice のカードの命題と、○× に出せる文が一つも無い命題（examSplit で誤文も無い）。
+   * どちらも ○×・今日の復習・掌握度から外す。作者の選択式の題には出てよい。排程の記録は書いたまま触らない */
+  function unpracticed(L) {
+    var out = noPractice(L);
+    arr(L && L.props).forEach(function (p) { if (p && !out[p.id] && examSplit(p) && !wrongOnes(p).length) out[p.id] = 1; });
+    return out;
+  }
+  function practiceProps(L) { var np = unpracticed(L); return arr(L && L.props).filter(function (p) { return !!p && !np[p.id]; }); } // 練習に出す命題（回の props の順）
+  function uncounted(L) { return qnone(L) || nowrong(L); } // 照常の命題が一つも無い回も nowrong（誤文の有る照常命題が無い）で数えない
   function dueQueue(ix, sched, today, opt) {
     opt = opt || {};
-    var props = (sched && sched.props) || {}, out = [], off = {};
+    var props = (sched && sched.props) || {}, out = [], off = {}, npOf = {};
     function skip(lid) { if (!(lid in off)) off[lid] = uncounted(ix.lecById[lid]); return off[lid]; }
-    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !skip(pe.lec)) out.push(pid); });
+    function np(lid) { if (!(lid in npOf)) npOf[lid] = unpracticed(ix.lecById[lid]); return npOf[lid]; } // 練習に出せない命題も出さない（no_practice のカード、○× に出せる文の無い命題）
+    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !skip(pe.lec) && !np(pe.lec)[pid]) out.push(pid); });
     var sprint = typeof opt.examDay === 'number' && opt.examDay - today <= 14 && opt.examDay >= today;
     var quiz = opt.quizStmts || {}, mine = opt.personal || {};
     function outside(pid) { var cid = firstCardOf(ix, pid), e = cid && ix.cards[cid]; return !!(e && e.card && e.card.outside_final === true); }
@@ -272,7 +316,7 @@ var RX = (function () {
   function mastery(L, sched) {
     var props = (sched && sched.props) || {}, m = { mastered: 0, learning: 0, new: 0 };
     if (uncounted(L)) return m; // 過去問のほかに演習の無い回・誤文が一つも無い回は数えない（総数 0：回格の徽標・「a / b 命題」・進度条を出さない）
-    arr(L.props).forEach(function (p) { if (p && p.id) m[status(props[p.id])]++; });
+    practiceProps(L).forEach(function (p) { if (p.id) m[status(props[p.id])]++; }); // 練習しない命題（no_practice のカード）は数えない
     return m;
   }
 
@@ -285,8 +329,8 @@ var RX = (function () {
 
   return { CONTRACT: CONTRACT, validate: validate, buildIndex: buildIndex, orderOf: orderOf,
            INTERVALS: INTERVALS, dayIndex: dayIndex, schedUpdate: schedUpdate, status: status,
-           dueQueue: dueQueue, mastery: mastery, qnone: qnone, nowrong: nowrong, topTamper: topTamper, wrongSpans: wrongSpans,
-           cardProps: cardProps, firstCardOf: firstCardOf,
+           dueQueue: dueQueue, mastery: mastery, qnone: qnone, nowrong: nowrong, noPractice: noPractice, practiceProps: practiceProps, examSegs: examSegs, examSplit: examSplit, wrongOnes: wrongOnes, topTamper: topTamper, wrongSpans: wrongSpans,
+           cardProps: cardProps, tableProps: tableProps, firstCardOf: firstCardOf,
            shuffledOrder: shuffledOrder, correctIdx: correctIdx, judge: judge,
            optionFeedback: optionFeedback, questionParts: questionParts };
 })();
