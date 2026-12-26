@@ -1,39 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 352" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">精神科病院の在院患者：入院形態と在院期間（2022年度）</title>
   <desc id="d">2022年度の在院患者約26万人を、入院形態別と在院期間別に示した棒グラフ。医療保護入院と任意入院がほぼ同数で、措置入院はごく少ない。在院期間は1年以上が約16万人で、1年未満より多い。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
   <style>
-    .lab{fill:currentColor;font-size:14px}
-    .hd{fill:currentColor;font-size:15px;font-weight:bold}
-    .sm{fill:currentColor;font-size:12px;opacity:.85}
-    .bar{fill:currentColor;opacity:.22;stroke:currentColor;stroke-width:1.2}
-    .barL{fill:currentColor;opacity:.45;stroke:currentColor;stroke-width:1.2}
-    .ink{fill:none;stroke:currentColor;stroke-width:1.4}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.7}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .br{fill:#A9BCD1} .bl{fill:#5E7F9F}
   </style>
-  <text class="hd" x="20" y="28">入院形態（総数 258,920人）</text>
-  <text class="lab" x="140" y="59" text-anchor="end">医療保護入院</text>
-  <rect class="bar" x="150" y="44" width="373" height="20"/>
-  <text class="sm" x="531" y="59">130,490人</text>
-  <text class="lab" x="140" y="91" text-anchor="end">任意入院</text>
-  <rect class="bar" x="150" y="76" width="358" height="20"/>
-  <text class="sm" x="516" y="91">125,459人</text>
-  <text class="lab" x="140" y="123" text-anchor="end">措置入院</text>
-  <rect class="bar" x="150" y="108" width="4" height="20"/>
-  <text class="sm" x="162" y="123">1,546人</text>
-  <text class="hd" x="20" y="168">在院期間（総数 258,920人）</text>
-  <text class="lab" x="140" y="199" text-anchor="end">1年未満</text>
-  <rect class="bar" x="150" y="184" width="282" height="20"/>
-  <text class="sm" x="440" y="199">98,610人</text>
-  <text class="lab" x="140" y="231" text-anchor="end">1年以上5年未満</text>
-  <rect class="barL" x="150" y="216" width="232" height="20"/>
-  <text class="sm" x="390" y="231">81,251人</text>
-  <text class="lab" x="140" y="263" text-anchor="end">5年以上10年未満</text>
-  <rect class="barL" x="150" y="248" width="99" height="20"/>
-  <text class="sm" x="257" y="263">34,646人</text>
-  <text class="lab" x="140" y="295" text-anchor="end">10年以上</text>
-  <rect class="barL" x="150" y="280" width="127" height="20"/>
-  <text class="sm" x="285" y="295">44,412人</text>
-  <path class="ink" d="M560 215 L568 215 L568 309 L560 309"/>
-  <text class="sm" x="574" y="258">1年以上</text>
-  <text class="sm" x="574" y="274">160,309人</text>
-  <text class="sm" x="20" y="384">出典：厚生労働省「精神保健福祉資料（630調査）」（2022年度）</text>
+  <text class="h" x="4" y="20">入院形態（総数 258,920人）</text>
+  <text class="sm" x="124" y="49.5" text-anchor="end">医療保護入院</text>
+  <path class="br" d="M130 34 H283.0 Q286.0 34 286.0 37.0 V51.0 Q286.0 54 283.0 54 H130 Z"/>
+  <text class="sm" x="291" y="49.5">130,490人</text>
+  <text class="sm" x="124" y="77.5" text-anchor="end">任意入院</text>
+  <path class="br" d="M130 62 H277.0 Q280.0 62 280.0 65.0 V79.0 Q280.0 82 277.0 82 H130 Z"/>
+  <text class="sm" x="284.985" y="77.5">125,459人</text>
+  <text class="sm" x="124" y="105.5" text-anchor="end">措置入院</text>
+  <path class="br" d="M130 90 H130.9 Q131.8 90 131.8 90.9 V109.1 Q131.8 110 130.9 110 H130 Z"/>
+  <text class="sm" x="136.848" y="105.5">1,546人</text>
+  <path class="bs" d="M130 30 V114" style="fill:none;stroke:currentColor;stroke-width:1"/>
+  <text class="h" x="4" y="152">在院期間（総数 258,920人）</text>
+  <text class="sm" x="124" y="181.5" text-anchor="end">1年未満</text>
+  <path class="br" d="M130 166 H244.9 Q247.9 166 247.9 169.0 V183.0 Q247.9 186 244.9 186 H130 Z"/>
+  <text class="sm" x="252.888" y="181.5">98,610人</text>
+  <text class="sm" x="124" y="209.5" text-anchor="end">1年以上5年未満</text>
+  <path class="bl" d="M130 194 H224.1 Q227.1 194 227.1 197.0 V211.0 Q227.1 214 224.1 214 H130 Z"/>
+  <text class="sm" x="232.135" y="209.5">81,251人</text>
+  <text class="sm" x="124" y="237.5" text-anchor="end">5年以上10年未満</text>
+  <path class="bl" d="M130 222 H168.4 Q171.4 222 171.4 225.0 V239.0 Q171.4 242 168.4 242 H130 Z"/>
+  <text class="sm" x="176.419" y="237.5">34,646人</text>
+  <text class="sm" x="124" y="265.5" text-anchor="end">10年以上</text>
+  <path class="bl" d="M130 250 H180.1 Q183.1 250 183.1 253.0 V267.0 Q183.1 270 180.1 270 H130 Z"/>
+  <text class="sm" x="188.094" y="265.5">44,412人</text>
+  <path class="bs" d="M130 162 V274" style="fill:none;stroke:currentColor;stroke-width:1"/>
+  <path class="arr" d="M306 196 H312 V268 H306"/>
+  <text class="b" x="319" y="229">1年以上</text>
+  <text class="sm" x="319" y="248">160,309人</text>
+  <text class="sm" x="4" y="312">出典：厚生労働省「精神保健福祉資料</text>
+  <text class="sm" x="4" y="332">（630調査）」（2022年度）</text>
 </svg>

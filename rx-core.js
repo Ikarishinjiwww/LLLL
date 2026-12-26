@@ -74,11 +74,11 @@ var RX = (function () {
   }
 
   /* 讲解块（カード級 explain：呈现修复方案 §4-1 の宽松校验）。
-   * 跳过＝diag に記して表示しない：disease/body/topic 以外のカードの块、explain が配列でないカード全体、text が空の块、
+   * 跳过＝diag に記して表示しない：図・写真・発展のカードの块、explain が配列でないカード全体、text が空の块、
    * props が配列でない块、このカードに無い・存在しない命題を挂けた块。role が四値にない・hashes は、diag だけ記して照常表示（hashes は見ない）。
    * 残缺データは致命にしない（HF1-01・03）：kind・role・id・props の要素は own property／文字列として扱い、オブジェクトの toString に頼らない；
    * 収めるのは正規化した写し {id, role, text, props[, prereq]}（prereq は 4.3.3 #13：あるときだけ。描画側 rx-views が読むのはこれだけ）。 */
-  var EXPLAIN_KINDS = { disease: 1, body: 1, topic: 1, contrast: 1 }; // contrast：表卡も讲解块を持てる（S3・S2 11-21：主題卡＋同内容の表卡を一枚の表卡に並べ、表の上に二三句。図卡は不可のまま）。描画（rxCardRead）は kind を見ない＝讲解が表の上
+  var EXPLAIN_KINDS = { disease: 1, body: 1, topic: 1, contrast: 1, timeline: 1, drug: 1 }; // timeline・drug も表卡（第1〜3回の書き直しで、表の上に讲解を置く）。contrast：表卡も讲解块を持てる（S3・S2 11-21：主題卡＋同内容の表卡を一枚の表卡に並べ、表の上に二三句。図卡は不可のまま）。描画（rxCardRead）は kind を見ない＝讲解が表の上
   var EXPLAIN_ROLES = { '機序': 1, '症状のつながり': 1, '臨床の筋道': 1, '心理職': 1 };
   function own(map, key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key); }
   function strOf(x) { return typeof x === 'string' ? x : (typeof x === 'number' && isFinite(x)) ? String(x) : ''; }
@@ -289,12 +289,19 @@ var RX = (function () {
   }
   function practiceProps(L) { var np = unpracticed(L); return arr(L && L.props).filter(function (p) { return !!p && !np[p.id]; }); } // 練習に出す命題（回の props の順）
   function uncounted(L) { return qnone(L) || nowrong(L); } // 照常の命題が一つも無い回も nowrong（誤文の有る照常命題が無い）で数えない
+  /* 今日の復習に出る命題か（回・命題の側の条件だけ。期日は見ない）：dueQueue と、答えた後の「入れました」の一句（rx-practice.js rxInDaily）が同じ判断を使う */
+  function dailyCan(ix) {
+    var off = {}, npOf = {};
+    return function (pid) {
+      var pe = ix.props[pid], lid = pe && pe.lec; if (!pe) return false;
+      if (!(lid in off)) { off[lid] = uncounted(ix.lecById[lid]); npOf[lid] = unpracticed(ix.lecById[lid]); } // 練習に出せない命題も出さない（no_practice のカード、○× に出せる文の無い命題）
+      return !off[lid] && !npOf[lid][pid];
+    };
+  }
   function dueQueue(ix, sched, today, opt) {
     opt = opt || {};
-    var props = (sched && sched.props) || {}, out = [], off = {}, npOf = {};
-    function skip(lid) { if (!(lid in off)) off[lid] = uncounted(ix.lecById[lid]); return off[lid]; }
-    function np(lid) { if (!(lid in npOf)) npOf[lid] = unpracticed(ix.lecById[lid]); return npOf[lid]; } // 練習に出せない命題も出さない（no_practice のカード、○× に出せる文の無い命題）
-    Object.keys(props).forEach(function (pid) { var st = props[pid], pe = ix.props[pid]; if (pe && st && st.due <= today && !skip(pe.lec) && !np(pe.lec)[pid]) out.push(pid); });
+    var props = (sched && sched.props) || {}, out = [], can = dailyCan(ix);
+    Object.keys(props).forEach(function (pid) { var st = props[pid]; if (st && st.due <= today && can(pid)) out.push(pid); });
     var sprint = typeof opt.examDay === 'number' && opt.examDay - today <= 14 && opt.examDay >= today;
     var quiz = opt.quizStmts || {}, mine = opt.personal || {};
     function outside(pid) { var cid = firstCardOf(ix, pid), e = cid && ix.cards[cid]; return !!(e && e.card && e.card.outside_final === true); }
@@ -329,7 +336,7 @@ var RX = (function () {
 
   return { CONTRACT: CONTRACT, validate: validate, buildIndex: buildIndex, orderOf: orderOf,
            INTERVALS: INTERVALS, dayIndex: dayIndex, schedUpdate: schedUpdate, status: status,
-           dueQueue: dueQueue, mastery: mastery, qnone: qnone, nowrong: nowrong, noPractice: noPractice, practiceProps: practiceProps, examSegs: examSegs, examSplit: examSplit, wrongOnes: wrongOnes, topTamper: topTamper, wrongSpans: wrongSpans,
+           dueQueue: dueQueue, dailyCan: dailyCan, mastery: mastery, qnone: qnone, nowrong: nowrong, noPractice: noPractice, practiceProps: practiceProps, examSegs: examSegs, examSplit: examSplit, wrongOnes: wrongOnes, topTamper: topTamper, wrongSpans: wrongSpans,
            cardProps: cardProps, tableProps: tableProps, firstCardOf: firstCardOf,
            shuffledOrder: shuffledOrder, correctIdx: correctIdx, judge: judge,
            optionFeedback: optionFeedback, questionParts: questionParts };

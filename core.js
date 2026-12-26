@@ -82,16 +82,19 @@ function registerFrame(render,key){
   const samekey=!!(top && top.key===key);
   if(!samekey && navDir!=='back') navDir='fwd'; // 异 key = 前进; goBack/goHome 已置 'back' 时不覆盖
   if(samekey){ top.render=render; }
-  else { if(top){ top.y=window.scrollY; top.fi=viewFocusIndex(); } viewStack.push({key:key, render:render}); navGen++; } // 離れる画面の位置と焦点を覚える：戻ったときに元の所へ（S6 U-40）
+  else { if(top){ if(typeof rxLeave==='function') rxLeave(); top.y=window.scrollY; top.fi=viewFocusIndex(); top.pg=navLecPage(top.key); top.rx=navRxState(top.key); } viewStack.push({key:key, render:render}); navGen++; } // 離れる画面の位置と焦点（回の頁なら何頁目かも：清单 95）を覚える：戻ったときに元の所へ（S6 U-40）
   frameSeq++;
   if(typeof swOnFrame==='function') swOnFrame(key); // 离线：新版提示只在首页（安全点）出
   currentView=render;
 }
+function navLecPage(key,set){ // 回の頁が今何頁目か（窄幅の翻頁）。set があれば戻す：同じ回の別の頁へ跳んでから戻ると、跳んだ先の頁が開いていた（清单 95）
+  const k=String(key||''); if(k.indexOf('rx-lec:')!==0) return null; const id=k.slice(7), P=App.rxPage||(App.rxPage={}); if(set!=null) P[id]=set; return P[id]==null?null:P[id]; }
+function navRxState(key){ return (String(key||'').indexOf('rx-lec:')===0 && typeof rxFrameState==='function')?rxFrameState(String(key).slice(7)):null; } // 新課の回の頁：頁・読んでいた行・開いていた要点などの一組（rx-views.js）。戻る・再読み込みで同じ画面へ
 function baseHome(){ // 把栈重置成单一 home 帧(不绘制), 供会话/结果在其上压栈, 之后返回回首页
   viewStack=[{key:'home', render:renderHome}]; currentView=renderHome; navGen++;
 }
 function viewFocusIndex(){ const v=view(), a=document.activeElement; if(!v||!a||!v.contains(a)) return null; const i=viewFocusables(v).indexOf(a); return i>=0?i:null; }
-function viewFocusables(v){ return Array.prototype.filter.call(v.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])'),function(x){ return !x.disabled && x.getClientRects().length>0; }); }
+function viewFocusables(v){ return Array.prototype.filter.call(v.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])'),function(x){ return !x.disabled && x.getClientRects().length>0 && !x.closest('.rx-cont'); }); } // .rx-cont（「前に読んでいたところ」の行）は戻ったときには出ないので数えない
 function restoreFrame(f){ // 戻った画面を、離れたときの位置と焦点へ（描き終わってから）
   if(!f || f.noRestore || (f.y==null && f.fi==null)) return;
   const y=f.y, fi=f.fi;
@@ -103,6 +106,7 @@ function restoreFrame(f){ // 戻った画面を、離れたときの位置と焦
     setTimeout(tick,120); });
 }
 function goHome(){ // 显式回首页: どの経路(字標/読物戻る/其他)でも離脱手続きを必ず通す — 字標帰宅で data-mode が exam 滞留し浮動入口が永久消失した実機バグの根治
+  if(typeof rxLeave==='function') rxLeave();
   try{ if(App.session){ examDropClean(); pauseSessionClock(App.session); clearCareTimer(); clearRunnerTimer(); App.session=null; App.readerReturn=null; } }catch(e){}
   try{ if(App.rxRun){ if(typeof rxClearTimer==='function') rxClearTimer(); App.rxRun=null; } }catch(e){} // 新課の練習も離れる：限時の再試行が首页・別の課で走り続けていた（CR-23） // 捨てる前に定稿済み模試の残り記録を消し直す（X17b-01）
   const h=(viewStack[0]&&viewStack[0].key==='home')?viewStack[0]:null; // 首页に戻るときも、首页で離れた位置へ（回タイル→練習→ホーム）
@@ -159,21 +163,23 @@ window.addEventListener('popstate',function(e){
   if(navPopPending){ navPopPending=false; navSync(); return; }
   if(!navReady) return;
   const st=e.state||{};
-  if(st.rxNav){ if(!navDeep()){ navDir='fwd'; navOpenHash(); } navSync(); return; } // 「進む」で見張りに戻った：深い画面ならそのまま、首页にいたら hash の画面を開き直す（以前は navSync が「浅い」と見て弾き返し、進むが効かなかった：S8 V-05）
+  if(st.rxNav){ if(!navDeep()){ navDir='fwd'; navOpenHash(st); } navSync(); return; } // 「進む」で見張りに戻った：深い画面ならそのまま、首页にいたら hash の画面を開き直す（以前は navSync が「浅い」と見て弾き返し、進むが効かなかった：S8 V-05）
   navBack(); navSync();
 });
 window.addEventListener('scroll',function(){ // 位置を履歴に覚える（再読み込みで戻る）。Safari の replaceState 回数制限に掛からないよう間引く
   if(!navReady || navScrollT) return;
-  navScrollT=setTimeout(function(){ navScrollT=0; const top=viewStack[viewStack.length-1]; if(!top || !navRestorable(top.key) || navPopPending) return;
-    try{ history.replaceState(Object.assign({},history.state||{},{y:Math.round(window.scrollY),yk:top.key}), ''); }catch(e){} },700);
+  navScrollT=setTimeout(function(){ navScrollT=0; navStamp(); },700);
 },{passive:true});
-function navOpenHash(){ // hash が今の課の深い画面なら、その画面を描く（起動時の復元と「進む」で共用）。描いたら true
+function navStamp(){ // 今の画面と位置を履歴に記す（滚りの 0.7 秒後と、後ろへ回る前＝session.js onVisibility：iPhone は後ろにあるあいだに頁を読み込み直す）
+  const top=viewStack[viewStack.length-1]; if(!navReady || !top || !navRestorable(top.key) || navPopPending) return;
+  try{ history.replaceState(Object.assign({},history.state||{},{y:Math.round(window.scrollY),yk:top.key,rx:navRxState(top.key)}), ''); }catch(e){} }
+function navOpenHash(st){ // st＝その履歴の状態。同じ回の画面の記録があれば、頁・行ごとその画面へ（長回 1） // hash が今の課の深い画面なら、その画面を描く（起動時の復元と「進む」で共用）。描いたら true
   const m=/^#\/([^/]+)(?:\/(.*))?$/.exec(location.hash||'');
   if(!(m && App.course && m[1]===App.course.id && m[2])) return false;
   const before=viewStack.length;
     const r=m[2].split('/'), dec=function(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } };
     try{
-      if(r[0]==='lec' && r[1] && isRxCourse() && App.rx.ix.lecById[dec(r[1])]) renderRxLecture(dec(r[1]));
+      if(r[0]==='lec' && r[1] && isRxCourse() && App.rx.ix.lecById[dec(r[1])]){ const id=dec(r[1]), same=!!st && st.yk==='rx-lec:'+id; if(same && st.rx) rxReopen(id,st.rx); else if(same && st.y) renderRxLecture(id); else rxOpenLec(id); } // 記録の無い開き方（しおり・共有リンク）は一覧から開くのと同じ
       else if(r[0]==='reader' && App.manual && r[1]) renderReader(+r[1], +(r[2]||0));
       else if(r[0]==='reader' && App.manual) renderReaderIndex();
       else if(r[0]==='rx-concept' && r[1] && isRxCourse()) renderRxConcept(dec(r[1]));
@@ -187,9 +193,9 @@ function navOpenHash(){ // hash が今の課の深い画面なら、その画面
 function navRestore(){ // 起動時：hash が今の課の画面なら、そこへ（位置も）
   navReady=true;
   const st=history.state||{};
-  if(navOpenHash()){
+  if(navOpenHash(st)){
     const top=viewStack[viewStack.length-1];
-    if(top && st.y && st.yk===top.key) restoreFrame({y:st.y});
+    if(top && st.y && st.yk===top.key && !st.rx) restoreFrame({y:st.y});
   }
   navSync();
 }
@@ -197,13 +203,14 @@ function goBack(){ // 返回上一级: 先关浮层(与 Esc 统一); 栈底 no-o
   const root=document.getElementById('modalRoot');
   if(root && root.firstChild){ closeModal(); return; }
   if(viewStack.length<=1) return;
+  if(typeof rxLeave==='function') rxLeave();
   navDir='back';
   viewStack.pop(); navGen++;
   const top=viewStack[viewStack.length-1];
-  currentView=top.render;
+  currentView=top.render; if(top.pg!=null) navLecPage(top.key,top.pg); if(top.rx) rxFrameSet(top.rx);
   // 復元中（同期の作用域だけ）：読本の節首定位（readerAnchorSec）は譲る（CR432c-2）。2.5 秒の時間窓は使わない——後続の読本・跳節の錨合わせまで止めていた（CR432d-1）
   try{ App._navRestoring=true; if(typeof top.render==='function') top.render(); } finally { App._navRestoring=false; }
-  restoreFrame(top);
+  if(top.rx && top.rx.a && rxAnchorTo(top.rx.a,true)) restoreFrame({fi:top.fi}); else restoreFrame(top); // 回の頁は行で合わせる（離れたときと頁の高さが違っても同じ行）
 }
 function setView(node,wide){ try{ if(App.reader && typeof readerFlush==='function' && document.querySelector('#view .rdr') && !(node&&node.classList&&node.classList.contains('rdr'))) readerFlush(); }catch(e){} // 読本から別の画面へ：読んでいた位置を同期で持久化してから描く（ホームへ・戻る・練習へ、どの経路でも：CR433-3 第 4 条）
   try{ setViewInner(node,wide); } finally { try{ navSync(); }catch(e){} try{ if(writerPreparing) prepUI(true); }catch(e){} } } // 描いたあとに履歴・題名を合わせる（U-38）。書き手の準備中は準備の UI を描き直す（main 4132a59）
@@ -396,7 +403,7 @@ function hasUnsaved(key){ return key ? !!unsavedKeys[key] : Object.keys(unsavedK
 function noteSave(key,ok){ if(!isCourseKey(key)) return; const before=hasUnsaved(); if(ok) delete unsavedKeys[key]; else unsavedKeys[key]=1; if(before!==hasUnsaved()) renderWriterBanner(); } // 只読のタブが書かないのは数えない（呼ぶ側で書き手のときだけ）
 let replacingData=false; // 取り込み・取り消し・全消去のあとの再読み込み：離页で記憶の古い値を書き戻さない
 function dataReplaced(){ replacingData=true; clearUnsaved(); try{ if(App.session){ pauseSessionClock(App.session); App.session=null; } if(App.rxRun){ if(typeof rxClearTimer==='function') rxClearTimer(); App.rxRun=null; } }catch(e){} } // 記憶の会話も終える：visibilitychange・blur が pagehide より先に来ても古い模試を書かない（WLR1 合并裁定 三-7）。新課の限時の練習も止める：再読み込みまでに到点して置き換えたデータへ時間切れを書かない（WLR2 応修 7・WLR-B 四、軽重置と同じ） // 取り込み・取り消し・全消去で存档を置き換えた（続けて再読み込みする）：この文書は離页で記憶の古い値を書き戻さない（合成稿 v3.3「替换数据后不写回」）
-function onPageHide(){ if(!replacingData){ try{ if(typeof readerFlush==='function') readerFlush(); }catch(e){} if(writerOk && hasUnsaved(nk('progress'))) saveProgress(); if(App.session && App.session.mode==='exam' && writerOk) persistExam(); } leaveWriter(); navGen++; } // 閉じる・移る直前（pagehide）：4.2.0 と同じく書けずにいた進度と模試を書く
+function onPageHide(){ if(!replacingData){ try{ if(typeof readerFlush==='function') readerFlush(); if(typeof rxLeave==='function') rxLeave(); }catch(e){} if(writerOk && hasUnsaved(nk('progress'))) saveProgress(); if(App.session && App.session.mode==='exam' && writerOk) persistExam(); } leaveWriter(); navGen++; } // 閉じる・移る直前（pagehide）：4.2.0 と同じく書けずにいた進度と模試を書く
 function clearUnsaved(){ const had=hasUnsaved(); unsavedKeys={}; if(had) renderWriterBanner(); } // 記憶を捨てて読み直したとき
 function forgetUnsaved(key){ if(!unsavedKeys[key]) return; delete unsavedKeys[key]; if(!hasUnsaved()) renderWriterBanner(); } // 書けなかった操作そのものが取りやめになった：待つものが無いので印を外す（「書けた」ではない：X15e-01）
 let handoffReq=null; // 自分が出した「譲って」：{cid, id, superseded}（他の頼み手に先を越されたら、その書き手が決まってから頼み直す）
@@ -800,7 +807,7 @@ function applyLangButtons(){
   document.documentElement.lang=App.lang==='zh'?'zh-Hans':App.lang; // 簡体字の字形を選ばせる（S6 U-93）
   document.body.setAttribute('data-print-note',t('printOff')); // ブラウザの印刷では内容を出さずこの一行だけ（styles.css の @media print）
 }
-function setLang(l){ const y=window.scrollY; App.lang=l; lsSet('quiz:lang',l); applyLangButtons(); viewSwapFade=true; rerenderCurrent(); refreshChrome(); refreshWriterBanner(); window.scrollTo(0,y); }
+function setLang(l){ const y=window.scrollY; App.lang=l; lsSet('quiz:lang',l); applyLangButtons(); viewSwapFade=true; App.rxCont=null; rerenderCurrent(); refreshChrome(); refreshWriterBanner(); if(!document.querySelector('#view .rx-lecture')) window.scrollTo(0,y); } // 回の頁は rerenderCurrent が行で合わせる
 function refreshChrome(){
   try{ var _mf=document.getElementById('buddyFloat'); if(_mf) _mf.setAttribute('aria-label',t('chatOpen')); var _mx=document.querySelector('.mcX'); if(_mx) _mx.setAttribute('aria-label',t('back')); var _mchat=document.getElementById('buddyChat'); if(_mchat) _mchat.setAttribute('aria-label',t('chatOpen')); }catch(e){} // 入口/閉釦/ダイアログ名の読み上げ文案も言語に追随
   var hb=document.getElementById('helpBtn'); hb.title=t('helpTitle'); hb.setAttribute('aria-label',t('helpTitle'));

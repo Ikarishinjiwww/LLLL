@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 322" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">正常な関節と、関節リウマチの関節</title>
+  <desc id="d">関節を縦に切った断面が、左右に二つ並んでいる。どちらも、上の骨と下の骨が向かい合っている。左は「正常な関節」で、上下の骨の端がどちらも「軟骨」で厚く覆われ、そのまわりを薄い「滑膜」が袋のように包み、中に「関節液」がある。右は「関節リウマチの関節」で、滑膜が厚く腫れて関節の内側へ張り出し、軟骨がすり減って、骨の端が欠けている。右の滑膜には「腫れた滑膜」、欠けた所には「壊れた軟骨と骨」と書いてある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .bn{fill:#ECEAF0;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .ca{fill:#A9BCD1;stroke:#3F5268;stroke-width:1.2;stroke-linejoin:round}
+    .sy{fill:#C79BAF;stroke:#6A4759;stroke-width:1.4;stroke-linejoin:round}
+    .fl{fill:#F8EFCF;stroke:#6A4759;stroke-width:1;stroke-linejoin:round}
+  </style>
+  <text class="b" x="76" y="18" text-anchor="middle">正常な関節</text>
+  <text class="b" x="324" y="18" text-anchor="middle">関節リウマチの関節</text>
+  <g transform="translate(76 0)">
+  <path class="sy" d="M-44 100 C-62 112 -66 142 -66 166 C-66 192 -62 216 -44 230 L44 230 C62 216 66 192 66 166 C66 142 62 112 44 100 Z"/>
+  <path class="fl" d="M-42 106 C-57 116 -61 144 -61 166 C-61 190 -57 214 -42 224 L42 224 C57 214 61 190 61 166 C61 144 57 116 42 106 Z"/>
+  <path class="ca" d="M-45 112 C-48 134 -30 162 0 162 C30 162 48 134 45 112 L36 108 L-36 108 Z"/>
+  <path class="bn" d="M-25 32 V72 C-26 92 -44 96 -45 112 C-46 130 -28 148 0 148 C28 148 46 130 45 112 C44 96 26 92 25 72 V32"/>
+  <path class="ca" d="M-47 218 C-51 204 -50 190 -44 180 C-24 170 24 170 44 180 C50 190 51 204 47 218 L36 222 L-36 222 Z"/>
+  <path class="bn" d="M-25 306 V266 C-26 246 -46 238 -47 218 C-48 206 -46 198 -40 193 C-22 184 22 184 40 193 C46 198 48 206 47 218 C46 238 26 246 25 266 V306"/>
+  </g>
+  <g transform="translate(324 0)">
+  <path class="sy" d="M-44 96 C-68 106 -73 136 -73 162 C-73 190 -68 214 -44 226 L44 226 C68 214 73 190 73 162 C73 136 68 106 44 96 Z"/>
+  <path class="fl" d="M-42 157 C-32 151 -18 156 -6 155 C8 154 20 152 34 149 C43 148 43 157 36 161 C24 167 10 165 -4 166 C-18 167 -32 171 -41 166 C-46 163 -46 159 -42 157 Z"/>
+  <path class="ca" d="M-20 133 C-10 146 6 150 15 144 L19 149 C6 158 -12 153 -25 139 Z"/>
+  <path class="bn" d="M-25 32 V72 C-26 90 -43 94 -45 104 C-45 110 -40 111 -36 110 C-43 119 -36 129 -28 126 C-29 133 -24 137 -18 136 C-8 146 8 150 17 143 C21 141 21 136 19 131 C29 135 37 126 32 116 C38 116 45 112 45 104 C43 94 26 90 25 72 V32"/>
+  <path class="ca" d="M-26 180 C-14 171 0 173 6 175 L4 181 L-22 186 Z"/>
+  <path class="bn" d="M-25 306 V262 C-26 242 -46 234 -47 218 C-46 211 -40 211 -36 212 C-44 203 -38 192 -29 194 C-30 187 -26 183 -20 181 C-8 175 2 176 10 178 C17 180 19 184 18 189 C27 184 36 192 32 201 C38 200 46 206 47 218 C46 234 26 242 25 262 V306"/>
+  </g>
+  <text class="lab" x="200" y="62" text-anchor="middle">骨</text>
+  <path class="halo" d="M190 57 L92 60"/><circle class="dh" cx="92" cy="60" r="3.2"/><path class="lead" d="M190 57 L92 60"/><circle class="dot" cx="92" cy="60" r="2"/>
+  <path class="halo" d="M210 57 L308 60"/><circle class="dh" cx="308" cy="60" r="3.2"/><path class="lead" d="M210 57 L308 60"/><circle class="dot" cx="308" cy="60" r="2"/>
+  <text class="lab" x="152" y="100">滑膜</text>
+  <path class="halo" d="M160 104 L139 136"/><circle class="dh" cx="139" cy="136" r="3.2"/><path class="lead" d="M160 104 L139 136"/><circle class="dot" cx="139" cy="136" r="2"/>
+  <text class="lab" x="248" y="126" text-anchor="end">腫れた滑膜</text>
+  <path class="halo" d="M242 130 L258 150"/><circle class="dh" cx="258" cy="150" r="3.2"/><path class="lead" d="M242 130 L258 150"/><circle class="dot" cx="258" cy="150" r="2"/>
+  <text class="lab" x="152" y="158">軟骨</text>
+  <path class="halo" d="M150 153 L114 142"/><circle class="dh" cx="114" cy="142" r="3.2"/><path class="lead" d="M150 153 L114 142"/><circle class="dot" cx="114" cy="142" r="2"/>
+  <text class="lab" x="248" y="190" text-anchor="end">壊れた</text>
+  <text class="lab" x="248" y="209" text-anchor="end">軟骨と骨</text>
+  <path class="halo" d="M250 190 L299 184"/><circle class="dh" cx="299" cy="184" r="3.2"/><path class="lead" d="M250 190 L299 184"/><circle class="dot" cx="299" cy="184" r="2"/>
+  <text class="lab" x="152" y="240">関節液</text>
+  <path class="halo" d="M166 226 L131 196"/><circle class="dh" cx="131" cy="196" r="3.2"/><path class="lead" d="M166 226 L131 196"/><circle class="dot" cx="131" cy="196" r="2"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">骨粗鬆症で折れやすい所</title>
+  <desc id="d">左右に二つの絵が並んでいる。左は「背骨の圧迫骨折」で、縦に積み重なった椎骨を横から見た絵である。同じ高さの椎骨が並ぶ中で、一つだけが上下につぶれて低くなっている。つぶれた椎骨の上と下には、押す力を示す矢印がある。右は「大腿骨頸部骨折」で、太ももの骨の上の端を正面から見た絵である。丸い玉の部分が骨盤のくぼみにはまり、そのすぐ下の細くくびれた所に、ぎざぎざの折れ線が入っている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .bn{fill:#ECEAF0;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .cr{fill:#D9C6D0;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+    .dk{fill:#B4C4D6;stroke:#3F5268;stroke-width:1.1;stroke-linejoin:round}
+    .ck{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+    .pv{fill:#D3D0DB;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .fx{fill:none;stroke:#f6f4ef;stroke-width:7;stroke-linejoin:round}
+    .fr{fill:none;stroke:#B02A1E;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <text class="b" x="2" y="18">背骨の圧迫骨折</text>
+  <text class="b" x="206" y="18">大腿骨頸部骨折</text>
+  <line class="ru" x1="196" y1="4" x2="196" y2="324"/>
+  <rect class="dk" x="104" y="78" width="52" height="9" rx="4"/>
+  <rect class="dk" x="104" y="131" width="52" height="9" rx="4"/>
+  <rect class="dk" x="104" y="166" width="52" height="9" rx="4"/>
+  <rect class="dk" x="104" y="219" width="52" height="9" rx="4"/>
+  <rect class="dk" x="104" y="272" width="52" height="9" rx="4"/>
+  <path class="bn" d="M156 47 C164 46 170 49 172 54 L190 69 C191 74 186 76 182 74 L166 65 L156 63 Z"/>
+  <path class="bn" d="M102 36 Q102 34 104 34 C120 37 140 37 156 34 Q158 34 158 36 C155 49.4 155 62.6 158 76 Q158 78 156 78 C140 75 120 75 104 78 Q102 78 102 76 C105 62.6 105 49.4 102 36 Z"/>
+  <path class="bn" d="M156 100 C164 99 170 102 172 107 L190 122 C191 127 186 129 182 127 L166 118 L156 116 Z"/>
+  <path class="bn" d="M102 89 Q102 87 104 87 C120 90 140 90 156 87 Q158 87 158 89 C155 102.4 155 115.6 158 129 Q158 131 156 131 C140 128 120 128 104 131 Q102 131 102 129 C105 115.6 105 102.4 102 89 Z"/>
+  <path class="bn" d="M156 188 C164 187 170 190 172 195 L190 210 C191 215 186 217 182 215 L166 206 L156 204 Z"/>
+  <path class="bn" d="M102 177 Q102 175 104 175 C120 178 140 178 156 175 Q158 175 158 177 C155 190.4 155 203.6 158 217 Q158 219 156 219 C140 216 120 216 104 219 Q102 219 102 217 C105 203.6 105 190.4 102 177 Z"/>
+  <path class="bn" d="M156 241 C164 240 170 243 172 248 L190 263 C191 268 186 270 182 268 L166 259 L156 257 Z"/>
+  <path class="bn" d="M102 230 Q102 228 104 228 C120 231 140 231 156 228 Q158 228 158 230 C155 243.4 155 256.6 158 270 Q158 272 156 272 C140 269 120 269 104 272 Q102 272 102 270 C105 256.6 105 243.4 102 230 Z"/>
+  <path class="bn" d="M156 292 C164 291 170 294 172 299 L190 314 C191 319 186 321 182 319 L166 310 L156 308 Z"/>
+  <path class="bn" d="M102 283 Q102 281 104 281 C120 284 140 284 156 281 Q158 281 158 283 C155 295 155 307 158 319 Q158 321 156 321 C140 318 120 318 104 321 Q102 321 102 319 C105 307 105 295 102 283 Z"/>
+  <path class="bn" d="M156 144 C164 143 170 146 172 151 L190 166 C191 171 186 173 182 171 L166 162 L156 160 Z"/>
+  <path class="cr" d="M99 141 C116 147 144 147 160 141 C165 145 160 150 166 155 C167 161 163 165 159 165 C143 159 117 159 101 165 C95 164 92 159 96 153 C92 148 94 142 99 141 Z"/>
+  <path class="ck" d="M112 146 L117 152 L111 156 L115 160 M146 145 L142 151 L148 155 L145 160"/>
+  <path d="M130.0 92.0 L130.0 94.3 L130.0 96.7 L130.0 99.0 L130.0 101.4 L130.0 103.8 L130.0 106.1 L130.0 108.5 L130.0 110.8 L130.0 113.2 L130.0 115.5 L130.0 117.8 L130.0 120.2 L130.0 122.5 L130.0 124.9 L130.0 126.0" fill="none" stroke="#3F5268" stroke-width="7" stroke-linejoin="round"/><path d="M130.0 139.0 L121.5 125.0 L138.5 125.0 Z" fill="#3F5268"/>
+  <path d="M130.0 216.0 L130.0 213.6 L130.0 211.2 L130.0 208.8 L130.0 206.4 L130.0 204.0 L130.0 201.6 L130.0 199.2 L130.0 196.8 L130.0 194.4 L130.0 192.0 L130.0 189.6 L130.0 187.2 L130.0 184.8 L130.0 182.4 L130.0 181.0" fill="none" stroke="#3F5268" stroke-width="7" stroke-linejoin="round"/><path d="M130.0 168.0 L138.5 182.0 L121.5 182.0 Z" fill="#3F5268"/>
+  <text class="lab" x="2" y="114">上からの力</text>
+  <text class="lab" x="2" y="206">下からの力</text>
+  <path class="halo" d="M79 109 L125 109"/><circle class="dh" cx="125" cy="109" r="3.2"/><path class="lead" d="M79 109 L125 109"/><circle class="dot" cx="125" cy="109" r="2"/>
+  <path class="halo" d="M79 201 L125 201"/><circle class="dh" cx="125" cy="201" r="3.2"/><path class="lead" d="M79 201 L125 201"/><circle class="dot" cx="125" cy="201" r="2"/>
+  <text class="lab" x="2" y="160">つぶれた</text>
+  <text class="lab" x="2" y="179">椎骨</text>
+  <path class="halo" d="M64 155 L101 155"/><circle class="dh" cx="101" cy="155" r="3.2"/><path class="lead" d="M64 155 L101 155"/><circle class="dot" cx="101" cy="155" r="2"/>
+  <path class="pv" d="M204 62 C214 44 240 36 262 44 C286 52 300 64 304 84 C296 86 290 92 284 92 A32 32 0 0 0 244 138 C246 148 240 156 236 164 C230 184 236 206 226 216 C216 220 210 208 210 192 C212 172 204 160 204 144 Z"/>
+  <path class="bn" d="M250 118 A27 27 0 0 1 299 105 C308 118 318 122 326 118 C334 106 350 108 356 122 C362 136 356 150 354 166 C346 200 344 250 344 322 L308 322 C309 260 310 222 306 200 C304 192 298 190 298 182 C298 174 302 172 300 168 C292 158 286 150 276 146 A27 27 0 0 1 250 118 Z"/>
+  <path class="fr" d="M312.4 119.3 L306 126 L312 133 L299 140 L304 147 L290 153.8"/>
+  <text class="lab" x="216" y="80">骨盤</text>
+  <text class="lab" x="398" y="232" text-anchor="end">大腿骨</text>
+  <path class="halo" d="M351 227 L330 227"/><circle class="dh" cx="330" cy="227" r="3.2"/><path class="lead" d="M351 227 L330 227"/><circle class="dot" cx="330" cy="227" r="2"/>
+  <text class="lab" x="398" y="60" text-anchor="end">大腿骨頸部</text>
+  <path class="halo" d="M348 66 L300 117"/><circle class="dh" cx="300" cy="117" r="3.2"/><path class="lead" d="M348 66 L300 117"/><circle class="dot" cx="300" cy="117" r="2"/>
+  <text class="lab" x="238" y="250">折れた所</text>
+  <path class="halo" d="M272 235 L296 151.5"/><circle class="dh" cx="296" cy="151.5" r="3.2"/><path class="lead" d="M272 235 L296 151.5"/><circle class="dot" cx="296" cy="151.5" r="2"/>
+</svg>

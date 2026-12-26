@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 352" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">うつ病になるまでの流れと、治療が働きかけるところ</title>
+  <desc id="d">左から右へ流れる図。左に「心理的ストレス」「体の炎症」「食事の偏り」の3つの箱が縦に並ぶ。3つの箱からそれぞれ実線の矢印が出て、脳を横から見た形の中にある「脳内の炎症」に集まる。「脳内の炎症」から実線の矢印が「神経ネットワークの変化・萎縮」へ、そこから実線の矢印が「うつ病」へ続く。脳の輪郭の外の下側に「抗うつ薬」「脳を刺激する治療（rTMS・tDCS）」「カウンセリング（心理療法）」の3つの箱が並び、それぞれから点線の矢印が「神経ネットワークの変化・萎縮」へ伸びる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .br{fill:#E7E4EC;stroke:#8A8597;stroke-width:1.6;stroke-linejoin:round}
+    .gy{fill:none;stroke:#8A8597;stroke-width:1.2;stroke-linecap:round;opacity:.8}
+    .go{fill:#D9C6D0;stroke:currentColor;stroke-width:1.8}
+    .so{fill:none;stroke:currentColor;stroke-width:2.2}
+    .da{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:6 4}
+  </style>
+  <path class="br" d="M104 116 C92 84 104 44 142 26 C176 8 236 4 276 18 C314 30 332 64 328 98 C326 118 316 130 304 136 C308 156 292 172 266 170 C250 168 242 160 238 150 L236 186 C230 192 218 192 212 186 C212 170 208 158 198 150 C172 158 146 154 134 146 C118 144 108 132 104 116 Z"/>
+  <path class="gy" d="M150 40 C160 34 170 40 178 32 M206 26 C216 32 226 22 238 28 M276 40 C286 44 292 54 302 54 M130 132 C146 138 160 130 176 138"/>
+  <rect class="bx" x="1" y="22" width="72" height="44" rx="7"/>
+  <text class="sm" x="37" y="39.9" text-anchor="middle">心理的</text>
+  <text class="sm" x="37" y="58.9" text-anchor="middle">ストレス</text>
+  <rect class="bx" x="1" y="74" width="72" height="32" rx="7"/>
+  <text class="sm" x="37" y="95.4" text-anchor="middle">体の炎症</text>
+  <rect class="bx" x="1" y="114" width="72" height="44" rx="7"/>
+  <text class="sm" x="37" y="131.9" text-anchor="middle">食事の</text>
+  <text class="sm" x="37" y="150.9" text-anchor="middle">偏り</text>
+  <path class="so" d="M74 46 L112 74" marker-end="url(#ah)"/>
+  <path class="so" d="M74 90 H110" marker-end="url(#ah)"/>
+  <path class="so" d="M74 134 L112 106" marker-end="url(#ah)"/>
+  <rect class="bx" x="114" y="66" width="62" height="48" rx="7"/>
+  <text class="b" x="145" y="85.9" text-anchor="middle">脳内の</text>
+  <text class="b" x="145" y="104.9" text-anchor="middle">炎症</text>
+  <path class="so" d="M176 90 H196" marker-end="url(#ah)"/>
+  <rect class="bx" x="198" y="58" width="116" height="64" rx="7"/>
+  <text class="b" x="256" y="76.4" text-anchor="middle">神経</text>
+  <text class="b" x="256" y="95.4" text-anchor="middle">ネットワークの</text>
+  <text class="b" x="256" y="114.4" text-anchor="middle">変化・萎縮</text>
+  <path class="so" d="M314 90 H342" marker-end="url(#ah)"/>
+  <rect class="go" x="344" y="68" width="54" height="44" rx="7"/>
+  <text class="b" x="371" y="95.4" text-anchor="middle">うつ病</text>
+  <rect class="bx" x="1" y="232" width="82" height="50" rx="7"/>
+  <text class="sm" x="42" y="262.4" text-anchor="middle">抗うつ薬</text>
+  <path class="da" d="M42 232 L222 125" marker-end="url(#ah)"/>
+  <rect class="bx" x="92" y="232" width="140" height="50" rx="7"/>
+  <text class="sm" x="162" y="252.9" text-anchor="middle">脳を刺激する治療</text>
+  <text class="sm" x="162" y="271.9" text-anchor="middle">（rTMS・tDCS）</text>
+  <path class="da" d="M162 232 L254 125" marker-end="url(#ah)"/>
+  <rect class="bx" x="241" y="232" width="140" height="50" rx="7"/>
+  <text class="sm" x="311" y="252.9" text-anchor="middle">カウンセリング</text>
+  <text class="sm" x="311" y="271.9" text-anchor="middle">（心理療法）</text>
+  <path class="da" d="M311 232 L288 125" marker-end="url(#ah)"/>
+  <path class="so" d="M2 312 H44" marker-end="url(#ah)"/>
+  <text class="sm" x="54" y="317">実線：うつ病になるまでの流れ</text>
+  <path class="da" d="M2 338 H44" marker-end="url(#ah)"/>
+  <text class="sm" x="54" y="343">点線：治療の働きかけ</text>
+</svg>

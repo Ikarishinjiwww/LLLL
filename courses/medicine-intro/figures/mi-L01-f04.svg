@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 526" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">BPSモデルの二つの表し方</title>
+  <desc id="d">二つの図が並ぶ。「入れ子型」の図では、いちばん外側の大きな円に「社会」、その内側の円に「心理」、いちばん内側の小さな円に「生物」と書いてある。「3つの円を重ねた形」の図では、同じ大きさの円が3つ、少しずつ重なっている。「生物」の円には「脳・神経」「遺伝・細胞」、「心理」の円には「認知・感情」「信念・ストレス」、「社会」の円には「ソーシャルサポート」「組織・経済・文化」と書いてある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .c1{fill:#D3D0DB;fill-opacity:.55} .c2{fill:#B4C4D6;fill-opacity:.55} .c3{fill:#D9C6D0;fill-opacity:.75}
+    .ol{fill:none;stroke:currentColor;stroke-width:1.7}
+  </style>
+  <text class="h" x="2" y="18">入れ子型</text>
+  <circle class="c1" cx="200" cy="112" r="84"/>
+  <circle class="c2" cx="200" cy="132" r="58"/>
+  <circle class="c3" cx="200" cy="154" r="32"/>
+  <circle class="ol" cx="200" cy="112" r="84"/>
+  <circle class="ol" cx="200" cy="132" r="58"/>
+  <circle class="ol" cx="200" cy="154" r="32"/>
+  <text class="b" x="200" y="56" text-anchor="middle">社会</text>
+  <text class="b" x="200" y="102" text-anchor="middle">心理</text>
+  <text class="b" x="200" y="159.4" text-anchor="middle">生物</text>
+  <line class="ru" x1="0" y1="210" x2="400" y2="210"/>
+  <text class="h" x="2" y="236">3つの円を重ねた形</text>
+  <circle class="c2" cx="200" cy="346" r="96"/>
+  <circle class="c3" cx="125" cy="426" r="96"/>
+  <circle class="c1" cx="275" cy="426" r="96"/>
+  <circle class="ol" cx="200" cy="346" r="96"/>
+  <circle class="ol" cx="125" cy="426" r="96"/>
+  <circle class="ol" cx="275" cy="426" r="96"/>
+  <text class="b" x="200" y="282" text-anchor="middle">心理</text>
+  <text class="sm" x="200" y="304" text-anchor="middle">認知・感情</text>
+  <text class="sm" x="200" y="325" text-anchor="middle">信念・ストレス</text>
+  <text class="b" x="107" y="435" text-anchor="middle">生物</text>
+  <text class="sm" x="107" y="457" text-anchor="middle">脳・神経</text>
+  <text class="sm" x="107" y="478" text-anchor="middle">遺伝・細胞</text>
+  <text class="b" x="293" y="435" text-anchor="middle">社会</text>
+  <text class="sm" x="293" y="457" text-anchor="middle">ソーシャルサポート</text>
+  <text class="sm" x="293" y="478" text-anchor="middle">組織・経済・文化</text>
+</svg>

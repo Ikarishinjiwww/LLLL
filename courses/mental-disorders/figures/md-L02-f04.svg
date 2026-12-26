@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 446" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">カタレプシー：とらされた姿勢のまま動かない</title>
+  <desc id="d">二つの場面を、時間の順に並べた図である。はじめの場面では、椅子に座った人の片方の腕を、そばに立った人が手で持ち上げている。次の場面では、そばの人はもう手を離しているが、座った人の腕は、持ち上げられた高さのまま止まっている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-width:1.4}
+    .ch{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:.45}
+    .gr{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:2.4}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .lab{fill:currentColor;font-size:15.5px;font-weight:600}
+    .sm{fill:currentColor;font-size:14.8px}
+  </style>
+  <g transform="translate(0 4)">
+  <rect class="box" x="4" y="0" width="392" height="206" rx="8"/>
+  <text class="lab" x="18" y="26">腕を持ち上げられる</text>
+  <path class="gr" d="M30 196 L376 196"/>
+  <path class="ch" d="M62 74 L62 194 M62 146 L118 146 M116 146 L116 194"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M88 84 L88 134" stroke="currentColor" stroke-width="27.4"/><path d="M90 136 L136 136" stroke="currentColor" stroke-width="20.4"/><path d="M136 136 L137 186" stroke="currentColor" stroke-width="17.4"/><path d="M137 189 L152 189" stroke="currentColor" stroke-width="13.4"/><path d="M92 88 L130 87 L172 85" stroke="currentColor" stroke-width="14.4"/><circle cx="92" cy="56" r="17.7" fill="currentColor"/><path d="M88 84 L88 134" stroke="#A9BCD1" stroke-width="24"/><path d="M90 136 L136 136" stroke="#A9BCD1" stroke-width="17"/><path d="M136 136 L137 186" stroke="#A9BCD1" stroke-width="14"/><path d="M137 189 L152 189" stroke="#A9BCD1" stroke-width="10"/><path d="M92 88 L130 87 L172 85" stroke="#A9BCD1" stroke-width="11"/><circle cx="92" cy="56" r="16" fill="#A9BCD1"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M268 72 L268 122" stroke="currentColor" stroke-width="27.4"/><path d="M263 126 L259 186" stroke="currentColor" stroke-width="16.4"/><path d="M274 126 L278 186" stroke="currentColor" stroke-width="16.4"/><path d="M259 190 L247 190" stroke="currentColor" stroke-width="12.4"/><path d="M278 190 L267 190" stroke="currentColor" stroke-width="12.4"/><circle cx="268" cy="46" r="17.7" fill="currentColor"/><path d="M268 72 L268 122" stroke="#D9D5DB" stroke-width="24"/><path d="M263 126 L259 186" stroke="#D9D5DB" stroke-width="13"/><path d="M274 126 L278 186" stroke="#D9D5DB" stroke-width="13"/><path d="M259 190 L247 190" stroke="#D9D5DB" stroke-width="9"/><path d="M278 190 L267 190" stroke="#D9D5DB" stroke-width="9"/><circle cx="268" cy="46" r="16" fill="#D9D5DB"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M267 78 L222 103 L174 95" stroke="currentColor" stroke-width="13.4"/><path d="M267 78 L222 103 L174 95" stroke="#D9D5DB" stroke-width="10"/></g>
+  <path class="arr" d="M178 152 L178 116" marker-end="url(#ah)"/>
+  </g>
+  <path class="arr" d="M200 212 L200 232" marker-end="url(#ah)"/>
+  <g transform="translate(0 236)">
+  <rect class="box" x="4" y="0" width="392" height="206" rx="8"/>
+  <text class="lab" x="18" y="26">手を離される</text>
+  <path class="gr" d="M30 196 L376 196"/>
+  <path class="ch" d="M62 74 L62 194 M62 146 L118 146 M116 146 L116 194"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M344 72 L344 122" stroke="currentColor" stroke-width="27.4"/><path d="M339 126 L335 186" stroke="currentColor" stroke-width="16.4"/><path d="M350 126 L354 186" stroke="currentColor" stroke-width="16.4"/><path d="M335 190 L323 190" stroke="currentColor" stroke-width="12.4"/><path d="M354 190 L343 190" stroke="currentColor" stroke-width="12.4"/><circle cx="344" cy="46" r="17.7" fill="currentColor"/><path d="M344 72 L344 122" stroke="#D9D5DB" stroke-width="24"/><path d="M339 126 L335 186" stroke="#D9D5DB" stroke-width="13"/><path d="M350 126 L354 186" stroke="#D9D5DB" stroke-width="13"/><path d="M335 190 L323 190" stroke="#D9D5DB" stroke-width="9"/><path d="M354 190 L343 190" stroke="#D9D5DB" stroke-width="9"/><circle cx="344" cy="46" r="16" fill="#D9D5DB"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M345 78 L347 106 L341 132" stroke="currentColor" stroke-width="13.4"/><path d="M345 78 L347 106 L341 132" stroke="#D9D5DB" stroke-width="10"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M88 84 L88 134" stroke="currentColor" stroke-width="27.4"/><path d="M90 136 L136 136" stroke="currentColor" stroke-width="20.4"/><path d="M136 136 L137 186" stroke="currentColor" stroke-width="17.4"/><path d="M137 189 L152 189" stroke="currentColor" stroke-width="13.4"/><path d="M92 88 L130 87 L172 85" stroke="currentColor" stroke-width="14.4"/><circle cx="92" cy="56" r="17.7" fill="currentColor"/><path d="M88 84 L88 134" stroke="#A9BCD1" stroke-width="24"/><path d="M90 136 L136 136" stroke="#A9BCD1" stroke-width="17"/><path d="M136 136 L137 186" stroke="#A9BCD1" stroke-width="14"/><path d="M137 189 L152 189" stroke="#A9BCD1" stroke-width="10"/><path d="M92 88 L130 87 L172 85" stroke="#A9BCD1" stroke-width="11"/><circle cx="92" cy="56" r="16" fill="#A9BCD1"/></g>
+  <path class="lead" d="M206 62 L168 80"/>
+  <text class="sm" x="132" y="54">長い間、腕は上がったまま</text>
+  </g>
+</svg>

@@ -1,28 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
-  <title id="t">膵臓の位置：体の奥の背中側</title>
-  <desc id="d">おなかの上の方を輪切りにした模式図。前（おなか側）に胃があり、その裏側、背骨の前に膵臓がある。膵臓は体の奥の背中側にあるため、異常が見つかりにくい。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 306" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">膵臓の位置</title>
+  <desc id="d">おなかの上のほうを輪切りにした模式図。おなかの側に胃があり、その裏側、背骨の前に膵臓がある。背骨の左右に腎臓が一つずつある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
   <style>
-    .body{fill:none;stroke:currentColor;stroke-width:2.2}
-    .org{fill:currentColor;opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .key{fill:currentColor;opacity:.35;stroke:currentColor;stroke-width:2.4}
-    .bone{fill:none;stroke:currentColor;stroke-width:2.4}
-    .lab{fill:currentColor;font-size:16px}
-    .sm{fill:currentColor;font-size:13.5px;opacity:.9}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.7}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .bd{fill:#F4F2F7;stroke:currentColor;stroke-width:1.8}
+    .st{fill:#B4C4D6;stroke:#3F5268;stroke-width:1.3;stroke-linejoin:round}
+    .pn{fill:#D0A3B5;stroke:#6A4759;stroke-width:1.8;stroke-linejoin:round}
+    .kd{fill:#D3D0DB;stroke:currentColor;stroke-width:1.2}
+    .sp{fill:#FFFFFF;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
   </style>
-  <text class="sm" x="16" y="20">おなかの上の方を輪切りにした図（模式）</text>
-  <text class="sm" x="150" y="44">おなか側（前）</text>
-  <ellipse class="body" cx="200" cy="150" rx="170" ry="96"/>
-  <ellipse class="org" cx="236" cy="98" rx="70" ry="32"/>
-  <text class="lab" x="226" y="104">胃</text>
-  <path class="key" d="M124 158 Q160 142 210 148 Q250 152 272 140 Q284 148 272 162 Q240 172 200 168 Q160 170 130 174 Q116 168 124 158 Z"/>
-  <text class="lab" x="160" y="166">膵臓</text>
-  <ellipse class="org" cx="102" cy="204" rx="24" ry="26"/>
-  <ellipse class="org" cx="298" cy="204" rx="24" ry="26"/>
-  <text class="sm" x="82" y="209">腎臓</text>
-  <text class="sm" x="278" y="209">腎臓</text>
-  <circle class="bone" cx="200" cy="210" r="24"/>
-  <text class="sm" x="184" y="215">背骨</text>
-  <text class="sm" x="152" y="264">背中側（後ろ）</text>
-  <text class="sm" x="16" y="296">膵臓は胃の裏側、背骨の前にある</text>
-  <text class="sm" x="16" y="316">体の奥の背中側にあるため、異常が見つかりにくい</text>
+  <text class="sm" x="200" y="18" text-anchor="middle">おなかの側</text>
+  <path class="bd" d="M200 32 C300 32 384 84 384 160 C384 232 300 270 236 270 C220 270 212 264 200 264 C188 264 180 270 164 270 C100 270 16 232 16 160 C16 84 100 32 200 32 Z"/>
+  <path class="sp" d="M200 192 C218 192 230 202 230 216 C230 226 222 233 212 236 L206 256 H194 L188 236 C178 233 170 226 170 216 C170 202 182 192 200 192 Z"/>
+  <path class="st" d="M176 92 C186 70 226 58 270 62 C312 66 336 88 332 112 C328 134 296 138 268 130 C240 122 214 126 196 118 C182 112 172 104 176 92 Z"/>
+  <path class="pn" d="M116 164 C122 148 146 146 164 150 C184 146 214 144 236 150 C262 156 288 164 306 176 C314 184 308 194 296 192 C272 188 246 180 222 176 C202 173 184 176 168 184 C150 192 122 188 116 164 Z"/>
+  <ellipse class="kd" cx="112" cy="218" rx="27" ry="21"/><ellipse class="kd" cx="288" cy="222" rx="27" ry="21"/>
+  <text class="b" x="256" y="102" text-anchor="middle">胃</text>
+  <text class="b" x="204" y="167" text-anchor="middle">膵臓</text>
+  <text class="sm" x="200" y="221" text-anchor="middle">背骨</text>
+  <text class="sm" x="112" y="223.5" text-anchor="middle">腎臓</text>
+  <text class="sm" x="288" y="227.5" text-anchor="middle">腎臓</text>
+  <text class="sm" x="200" y="294" text-anchor="middle">背中の側</text>
 </svg>

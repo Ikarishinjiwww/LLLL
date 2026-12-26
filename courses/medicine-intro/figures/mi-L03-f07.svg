@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 322" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">飲み込むときの、のどのふた</title>
+  <desc id="d">のどを横から見た断面が、左右に二つ並んでいる。どちらも、口から続く通り道が、のどの下で前の気管と後ろの食道に分かれている。左は「正しく飲み込んだとき」で、気管の入口のふたが閉じ、食べ物が食道へ進んでいる。右は「誤嚥したとき」で、ふたが閉じきらず、食べ物と唾液、細菌が、開いたすき間から気管へ入り、肺へ向かっている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .sk{fill:#F1EFF4;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .lu{fill:#FBFAF8;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .tr{fill:#C9D5E2;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .es{fill:#E3D2DB;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .ep{fill:#6A4759;stroke:#3B2430;stroke-width:1.2;stroke-linejoin:round}
+    .rg{fill:none;stroke:#3F5268;stroke-width:2.4;stroke-linecap:round}
+    .fo{fill:#E3C25A;stroke:#7A6420;stroke-width:1.4}
+    .sv{fill:#7E9AB8;stroke:#3F5268;stroke-width:.9}
+    .ge{fill:none;stroke:#6A4759;stroke-width:3.6;stroke-linecap:round}
+  </style>
+  <text class="b" x="2" y="18">正しく飲み込んだとき</text>
+  <text class="b" x="206" y="18">誤嚥したとき</text>
+  <line class="ru" x1="200" y1="4" x2="200" y2="314"/>
+  <g transform="translate(0 0)">
+  <path class="sk" d="M46 30 L42 46 L22 66 Q22 72 32 73 L27 81 L37 86 L28 92 L33 102 C30 114 40 122 52 125 C66 128 72 136 71 150 L68 262 L146 262 L146 30"/>
+  <path d="M112 160 V262 H134 V160 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M78 166 V262 H102 V166 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M37 86 C54 78 84 70 108 76 C128 82 134 100 134 126 V172 H112 C112 164 102 164 102 172 H78 V166 C80 158 92 152 96 144 C102 128 104 112 96 102 C84 90 56 92 37 86 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M37 86 C54 78 84 70 108 76 C128 82 134 100 134 126 V172 H112 C112 164 102 164 102 172 H78 V166 C80 158 92 152 96 144 C102 128 104 112 96 102 C84 90 56 92 37 86 Z" fill="#FBFAF8"/><path d="M112 172 V262 H134 V172 Z" fill="#E3D2DB"/><path d="M78 172 V262 H102 V172 Z" fill="#C9D5E2"/>
+  <path class="rg" d="M79 188 H86"/>
+  <path class="rg" d="M79 201 H86"/>
+  <path class="rg" d="M79 214 H86"/>
+  <path class="rg" d="M79 227 H86"/>
+  <path class="rg" d="M79 240 H86"/>
+  <path class="rg" d="M79 253 H86"/>
+  <path class="ep" d="M84 155 C92 151 106 156 112 164 C113 168 109 170 105 169 C97 166 88 166 82 165 C79 161 80 157 84 155 Z"/>
+  <ellipse class="fo" cx="123" cy="146" rx="8.5" ry="11"/>
+  <path d="M123.0 186.0 L123.0 189.5 L123.0 193.0 L123.0 196.5 L123.0 200.0 L123.0 203.5 L123.0 207.0 L123.0 210.5 L123.0 214.0 L123.0 217.5 L123.0 221.0 L123.0 224.5 L123.0 228.0 L123.0 231.5 L123.0 235.0 L123.0 238.5 L123.0 242.0 L123.0 245.0" fill="none" stroke="#3F5268" stroke-width="5" stroke-linejoin="round"/><path d="M123.0 256.0 L116.0 244.0 L130.0 244.0 Z" fill="#3F5268"/>
+  </g>
+  <g transform="translate(202 0)">
+  <path class="sk" d="M46 30 L42 46 L22 66 Q22 72 32 73 L27 81 L37 86 L28 92 L33 102 C30 114 40 122 52 125 C66 128 72 136 71 150 L68 262 L146 262 L146 30"/>
+  <path d="M112 160 V262 H134 V160 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M78 166 V262 H102 V166 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M37 86 C54 78 84 70 108 76 C128 82 134 100 134 126 V172 H112 C112 164 102 164 102 172 H78 V166 C80 158 92 152 96 144 C102 128 104 112 96 102 C84 90 56 92 37 86 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M37 86 C54 78 84 70 108 76 C128 82 134 100 134 126 V172 H112 C112 164 102 164 102 172 H78 V166 C80 158 92 152 96 144 C102 128 104 112 96 102 C84 90 56 92 37 86 Z" fill="#FBFAF8"/><path d="M112 172 V262 H134 V172 Z" fill="#E3D2DB"/><path d="M78 172 V262 H102 V172 Z" fill="#C9D5E2"/>
+  <path class="rg" d="M79 188 H86"/>
+  <path class="rg" d="M79 201 H86"/>
+  <path class="rg" d="M79 214 H86"/>
+  <path class="rg" d="M79 227 H86"/>
+  <path class="rg" d="M79 240 H86"/>
+  <path class="rg" d="M79 253 H86"/>
+  <path class="ep" d="M84 158 C88 148 98 138 108 134 C112 134 113 138 111 141 C104 149 98 158 92 166 C87 169 81 164 84 158 Z"/>
+  <ellipse class="fo" cx="121" cy="112" rx="8" ry="10"/><ellipse class="fo" cx="104" cy="159" rx="5" ry="6" transform="rotate(35 104 159)"/><ellipse class="fo" cx="91" cy="206" rx="4.4" ry="5.4"/>
+  <path class="sv" d="M119 128 C125 135 124 142 119 142 C114 142 113 135 119 128 Z"/>
+  <path class="sv" d="M95 174 C101 181 100 188 95 188 C90 188 89 181 95 174 Z"/>
+  <path class="sv" d="M97 214 C103 221 102 228 97 228 C92 228 91 221 97 214 Z"/>
+  <path class="ge" d="M109 141 l5 4 M124 150 l3 5 M88 194 l5 2 M87 217 l2 5"/>
+  <path d="M90.0 238.0 L90.0 239.1 L90.0 240.2 L90.0 241.3 L90.0 242.4 L90.0 243.5 L90.0 244.6 L90.0 245.7 L90.0 246.8 L90.0 247.9 L90.0 249.0" fill="none" stroke="#3F5268" stroke-width="5" stroke-linejoin="round"/><path d="M90.0 260.0 L83.5 248.0 L96.5 248.0 Z" fill="#3F5268"/>
+  </g>
+  <text class="lab" x="123" y="284" text-anchor="middle">胃へ</text>
+  <text class="lab" x="292" y="284" text-anchor="middle">肺へ</text>
+  <text class="lab" x="2" y="150">気管の</text>
+  <text class="lab" x="2" y="169">入口の</text>
+  <text class="lab" x="2" y="188">ふた</text>
+  <path class="halo" d="M48 155 L88 160"/><circle class="dh" cx="88" cy="160" r="3.2"/><path class="lead" d="M48 155 L88 160"/><circle class="dot" cx="88" cy="160" r="2"/>
+  <text class="lab" x="2" y="232">気管</text>
+  <path class="halo" d="M34 227 L88 227"/><circle class="dh" cx="88" cy="227" r="3.2"/><path class="lead" d="M34 227 L88 227"/><circle class="dot" cx="88" cy="227" r="2"/>
+  <text class="lab" x="198" y="232" text-anchor="end">食道</text>
+  <path class="halo" d="M166 227 L130 227"/><circle class="dh" cx="130" cy="227" r="3.2"/><path class="lead" d="M166 227 L130 227"/><circle class="dot" cx="130" cy="227" r="2"/>
+  <text class="lab" x="198" y="128" text-anchor="end">食べ物</text>
+  <path class="halo" d="M156 132 L125 145"/><circle class="dh" cx="125" cy="145" r="3.2"/><path class="lead" d="M156 132 L125 145"/><circle class="dot" cx="125" cy="145" r="2"/>
+  <text class="lab" x="208" y="232">気管</text>
+  <path class="halo" d="M240 227 L285.5 233.5"/><circle class="dh" cx="285.5" cy="233.5" r="3.2"/><path class="lead" d="M240 227 L285.5 233.5"/><circle class="dot" cx="285.5" cy="233.5" r="2"/>
+  <text class="lab" x="398" y="232" text-anchor="end">食道</text>
+  <path class="halo" d="M366 227 L326 227"/><circle class="dh" cx="326" cy="227" r="3.2"/><path class="lead" d="M366 227 L326 227"/><circle class="dot" cx="326" cy="227" r="2"/>
+  <text class="lab" x="398" y="92" text-anchor="end">食べ物</text>
+  <path class="halo" d="M364 97 L324 112"/><circle class="dh" cx="324" cy="112" r="3.2"/><path class="lead" d="M364 97 L324 112"/><circle class="dot" cx="324" cy="112" r="2"/>
+  <text class="lab" x="208" y="166">唾液と</text>
+  <text class="lab" x="208" y="185">細菌</text>
+  <path class="halo" d="M254 180 L288 184"/><circle class="dh" cx="288" cy="184" r="3.2"/><path class="lead" d="M254 180 L288 184"/><circle class="dot" cx="288" cy="184" r="2"/>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 400 374" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">ダウン症：運動ぎらいへの流れ（模式図）</title>
-  <desc id="d">低緊張で運動の発達が妨げられると、運動ぎらいになり、ますます運動しなくなる。この流れを断つために、運動を課す工夫が要る。</desc>
+  <desc id="d">低緊張で運動の発達が妨げられると、運動ぎらいになり、ますます運動しなくなる。この流れを断つために、運動を課す工夫が要る。「運動ぎらい」から「ますます運動しない」へ向かう矢印の二本線は、運動を課す工夫でこの流れを断つところを示す。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -23,10 +23,9 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.8px}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="ttl" x="200" y="26" text-anchor="middle">ダウン症：運動ぎらいへの流れ</text>
   <rect class="fill2" x="130" y="42" width="140" height="42" rx="8"/>
   <text class="h" x="200" y="69" text-anchor="middle">低緊張</text>
   <path class="arr" marker-end="url(#ah)" d="M200 86 L200 124"/>

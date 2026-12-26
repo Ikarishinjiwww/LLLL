@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 322" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">白鳥の首フラスコの実験</title>
+  <desc id="d">煮た肉汁の入った丸いフラスコが二つ並ぶ。「まっすぐな首」のフラスコは、口が上を向いて開いていて、微生物の粒が口から肉汁まで落ちている。肉汁は濁り、「腐る」と書いてある。「白鳥の首のように曲がった首」のフラスコは、首が細長く、いったん下がってからまた上がる形に曲がっている。微生物の粒は、首の低く曲がったところにたまり、「ここで止まる」と書いてある。肉汁は澄んだままで、「腐らない」と書いてある。どちらのフラスコにも、口から中へ「空気」の矢印が入っている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .gl{fill:#F9F8FB;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+    .go{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round} .gs{fill:#F9F8FB}
+    .cl{fill:#EBD9B4} .cd{fill:#C9AE7C}
+    .mb{fill:#6A4759}
+    .hb{fill:currentColor;font-size:15px;font-weight:700;paint-order:stroke;stroke:#f1e6cc;stroke-width:4;stroke-linejoin:round}
+  </style>
+  <text class="b" x="92" y="18" text-anchor="middle">まっすぐな首</text>
+  <text class="b" x="298" y="18" text-anchor="middle">白鳥の首のように</text>
+  <text class="b" x="298" y="38" text-anchor="middle">曲がった首</text>
+  <path class="gs" d="M80 74 V167.2 A60 60 0 1 0 104 167.2 V74"/>
+  <path class="cd" d="M33.2 214 A60 60 0 1 0 150.8 214 Z"/>
+  <path class="go" d="M80 74 V167.2 A60 60 0 1 0 104 167.2 V74"/>
+  <circle class="mb" cx="106.1" cy="222.2" r="1.9"/>
+  <circle class="mb" cx="65.0" cy="233.0" r="1.9"/>
+  <circle class="mb" cx="129.7" cy="248.5" r="1.9"/>
+  <circle class="mb" cx="107.6" cy="227.6" r="1.9"/>
+  <circle class="mb" cx="107.1" cy="273.6" r="1.9"/>
+  <circle class="mb" cx="94.6" cy="265.4" r="1.9"/>
+  <circle class="mb" cx="111.2" cy="222.1" r="1.9"/>
+  <circle class="mb" cx="69.7" cy="220.0" r="1.9"/>
+  <circle class="mb" cx="132.9" cy="248.3" r="1.9"/>
+  <circle class="mb" cx="80.2" cy="269.3" r="1.9"/>
+  <circle class="mb" cx="85.8" cy="277.9" r="1.9"/>
+  <circle class="mb" cx="134.4" cy="224.2" r="1.9"/>
+  <circle class="mb" cx="51.2" cy="231.9" r="1.9"/>
+  <circle class="mb" cx="101.4" cy="275.9" r="1.9"/>
+  <circle class="mb" cx="111.2" cy="228.4" r="1.9"/>
+  <circle class="mb" cx="137.3" cy="254.4" r="1.9"/>
+  <circle class="mb" cx="115.9" cy="231.5" r="1.9"/>
+  <circle class="mb" cx="129.1" cy="254.7" r="1.9"/>
+  <circle class="mb" cx="67.9" cy="222.1" r="1.9"/>
+  <circle class="mb" cx="82.0" cy="227.6" r="1.9"/>
+  <circle class="mb" cx="68.9" cy="267.2" r="1.9"/>
+  <circle class="mb" cx="133.7" cy="220.8" r="1.9"/>
+  <circle class="mb" cx="104.8" cy="220.9" r="1.9"/>
+  <circle class="mb" cx="70.7" cy="222.9" r="1.9"/>
+  <circle class="mb" cx="103.2" cy="220.0" r="1.9"/>
+  <circle class="mb" cx="104.4" cy="228.0" r="1.9"/>
+  <circle class="mb" cx="136.4" cy="242.2" r="1.9"/>
+  <circle class="mb" cx="84.3" cy="264.1" r="1.9"/>
+  <circle class="mb" cx="97.4" cy="218.7" r="1.9"/>
+  <circle class="mb" cx="106.8" cy="221.8" r="1.9"/>
+  <circle class="mb" cx="115.2" cy="265.2" r="1.9"/>
+  <circle class="mb" cx="38.5" cy="221.9" r="1.9"/>
+  <circle class="mb" cx="122.5" cy="219.7" r="1.9"/>
+  <circle class="mb" cx="99.8" cy="265.1" r="1.9"/>
+  <path d="M258.0 170.0 L258.0 168.2 L257.9 166.0 L257.9 163.4 L257.8 160.4 L257.8 157.2 L257.7 153.9 L257.7 150.4 L257.7 146.9 L257.8 143.4 L258.0 140.0 L258.1 136.6 L258.2 132.9 L258.3 129.1 L258.4 125.3 L258.5 121.4 L258.8 117.5 L259.2 113.8 L259.9 110.3 L260.8 107.0 L262.0 104.0 L263.6 101.2 L265.6 98.4 L267.8 95.7 L270.3 93.1 L272.9 90.8 L275.6 88.6 L278.3 86.8 L281.0 85.4 L283.6 84.5 L286.0 84.0 L288.3 84.0 L290.7 84.5 L293.1 85.4 L295.5 86.7 L297.9 88.2 L300.2 90.1 L302.3 92.3 L304.4 94.7 L306.3 97.3 L308.0 100.0 L309.4 103.1 L310.6 106.7 L311.6 110.7 L312.5 114.9 L313.2 119.4 L314.0 123.9 L314.8 128.3 L315.7 132.5 L316.7 136.5 L318.0 140.0 L319.5 143.3 L321.1 146.6 L322.7 149.8 L324.5 152.9 L326.4 155.9 L328.3 158.6 L330.2 161.0 L332.1 163.1 L334.1 164.8 L336.0 166.0 L338.0 166.8 L340.0 167.2 L342.1 167.3 L344.2 167.1 L346.4 166.5 L348.5 165.7 L350.5 164.6 L352.5 163.2 L354.3 161.7 L356.0 160.0 L357.6 158.0 L359.1 155.7 L360.5 153.0 L361.9 150.1 L363.1 147.0 L364.3 143.7 L365.4 140.3 L366.4 136.9 L367.2 133.4 L368.0 130.0 L368.6 126.4 L369.1 122.3 L369.4 118.0 L369.6 113.6 L369.8 109.1 L369.8 104.8 L369.9 100.9 L369.9 97.3 L369.9 94.3 L370.0 92.0" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round"/>
+  <circle cx="258" cy="226" r="61" fill="currentColor"/>
+  <path d="M258.0 170.0 L258.0 168.2 L257.9 166.0 L257.9 163.4 L257.8 160.4 L257.8 157.2 L257.7 153.9 L257.7 150.4 L257.7 146.9 L257.8 143.4 L258.0 140.0 L258.1 136.6 L258.2 132.9 L258.3 129.1 L258.4 125.3 L258.5 121.4 L258.8 117.5 L259.2 113.8 L259.9 110.3 L260.8 107.0 L262.0 104.0 L263.6 101.2 L265.6 98.4 L267.8 95.7 L270.3 93.1 L272.9 90.8 L275.6 88.6 L278.3 86.8 L281.0 85.4 L283.6 84.5 L286.0 84.0 L288.3 84.0 L290.7 84.5 L293.1 85.4 L295.5 86.7 L297.9 88.2 L300.2 90.1 L302.3 92.3 L304.4 94.7 L306.3 97.3 L308.0 100.0 L309.4 103.1 L310.6 106.7 L311.6 110.7 L312.5 114.9 L313.2 119.4 L314.0 123.9 L314.8 128.3 L315.7 132.5 L316.7 136.5 L318.0 140.0 L319.5 143.3 L321.1 146.6 L322.7 149.8 L324.5 152.9 L326.4 155.9 L328.3 158.6 L330.2 161.0 L332.1 163.1 L334.1 164.8 L336.0 166.0 L338.0 166.8 L340.0 167.2 L342.1 167.3 L344.2 167.1 L346.4 166.5 L348.5 165.7 L350.5 164.6 L352.5 163.2 L354.3 161.7 L356.0 160.0 L357.6 158.0 L359.1 155.7 L360.5 153.0 L361.9 150.1 L363.1 147.0 L364.3 143.7 L365.4 140.3 L366.4 136.9 L367.2 133.4 L368.0 130.0 L368.6 126.4 L369.1 122.3 L369.4 118.0 L369.6 113.6 L369.8 109.1 L369.8 104.8 L369.9 100.9 L369.9 97.3 L369.9 94.3 L370.0 92.0" fill="none" stroke="#F9F8FB" stroke-width="16" stroke-linejoin="round"/><circle cx="258" cy="226" r="59" fill="#F9F8FB"/>
+  <path class="cl" d="M200.2 214 A59 59 0 1 0 315.8 214 Z"/>
+  <circle class="mb" cx="330" cy="161" r="3.1"/>
+  <circle class="mb" cx="335.5" cy="167" r="3.1"/>
+  <circle class="mb" cx="342" cy="163" r="3.1"/>
+  <circle class="mb" cx="343" cy="169.5" r="3.1"/>
+  <circle class="mb" cx="349" cy="165" r="3.1"/>
+  <circle class="mb" cx="354.5" cy="158.5" r="3.1"/>
+  <circle class="mb" cx="87" cy="96" r="3.1"/>
+  <circle class="mb" cx="98" cy="106" r="3.1"/>
+  <circle class="mb" cx="95" cy="122" r="3.1"/>
+  <circle class="mb" cx="88" cy="139" r="3.1"/>
+  <circle class="mb" cx="97" cy="153" r="3.1"/>
+  <circle class="mb" cx="87" cy="168" r="3.1"/>
+  <circle class="mb" cx="98" cy="181" r="3.1"/>
+  <circle class="mb" cx="84" cy="194" r="3.1"/>
+  <circle class="mb" cx="104" cy="200" r="3.1"/>
+  <circle class="mb" cx="94" cy="206" r="3.1"/>
+  <path d="M92.0 40.0 L92.0 42.2 L92.0 44.4 L92.0 46.6 L92.0 48.8 L92.0 51.0 L92.0 53.2 L92.0 55.4 L92.0 57.6 L92.0 59.8 L92.0 62.0 L92.0 64.2 L92.0 66.4 L92.0 68.6 L92.0 70.8 L92.0 73.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M92.0 84.0 L85.0 72.0 L99.0 72.0 Z" fill="#3F5268"/>
+  <text class="sm" x="104" y="58">空気</text>
+  <path d="M370.0 58.0 L370.0 60.5 L370.0 63.0 L370.0 65.5 L370.0 68.0 L370.0 70.5 L370.0 73.0 L370.0 75.5 L370.0 78.0 L370.0 80.5 L370.0 83.0 L370.0 85.5 L370.0 88.0 L370.0 90.5 L370.0 93.0 L370.0 95.5 L370.0 97.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M370.0 108.0 L363.0 96.0 L377.0 96.0 Z" fill="#3F5268"/>
+  <text class="sm" x="362" y="74" text-anchor="end">空気</text>
+  <text class="sm" x="2" y="126">微生物</text>
+  <path class="halo" d="M48 121 L86.5 122"/><circle class="dh" cx="86.5" cy="122" r="3.2"/><path class="lead" d="M48 121 L86.5 122"/><circle class="dot" cx="86.5" cy="122" r="2"/>
+  <text class="sm" x="330" y="206">ここで</text>
+  <text class="sm" x="330" y="225">止まる</text>
+  <path class="halo" d="M344 192 L341 180"/><circle class="dh" cx="341" cy="180" r="3.2"/><path class="lead" d="M344 192 L341 180"/><circle class="dot" cx="341" cy="180" r="2"/>
+  <text class="hb" x="92" y="252" text-anchor="middle">煮た肉汁</text>
+  <text class="hb" x="258" y="252" text-anchor="middle">煮た肉汁</text>
+  <text class="h" x="92" y="312" text-anchor="middle">腐る</text>
+  <text class="h" x="258" y="312" text-anchor="middle">腐らない</text>
+</svg>

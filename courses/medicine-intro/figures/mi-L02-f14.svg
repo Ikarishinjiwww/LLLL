@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">ホルモンを出す臓器の位置</title>
+  <desc id="d">正面から見た人の頭から腰までの輪郭に、三つの臓器の位置を示した模式図。下垂体は、頭の中、脳の下にある。甲状腺は、首の前側、喉ぼとけの下にある。副腎は、左右の腎臓の上に一つずつ乗っている。それぞれの臓器から線が引いてあり、名前が書いてある。副腎だけは、切った面を大きく描いた絵がそえてあり、外側の皮質と内側の髄質が見える。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+    <pattern id="pd" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#E3D2DB"/><circle cx="2.2" cy="2.2" r="1.3" fill="#6A4759"/><circle cx="6.7" cy="6.7" r="1.3" fill="#6A4759"/></pattern>
+    <pattern id="pl" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#B4C4D6"/><path d="M0 0 V7" stroke="#3F5268" stroke-width="2.4"/></pattern>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .bo{fill:#ECEAF0;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .br{fill:#D3D0DB;stroke:currentColor;stroke-width:1.2}
+    .ho{fill:#977E8D;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+    .ki{fill:#B4C4D6;stroke:currentColor;stroke-width:1.3}
+    .fo{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+    .co{stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .me{stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+    .el{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:4 3}
+  </style>
+  <path class="bo" d="M149 118 V164 C156 178 194 184 218 196 C236 206 242 226 244 252 L246 288 L218 288 L210 262 C204 300 202 330 206 366 C208 400 212 420 214 440 H42 C44 420 48 400 50 366 C54 330 52 300 46 262 L38 288 L10 288 L12 252 C14 226 20 206 38 196 C62 184 100 178 107 164 V118"/>
+  <path class="bo" d="M128 12 C156 12 172 36 171 68 C170 98 156 135 128 135 C100 135 86 98 85 68 C84 36 100 12 128 12 Z"/>
+  <path class="br" d="M128 24 C108 22 94 38 94 58 C94 70 102 76 112 74 C118 73 122 76 128 76 C134 76 138 73 144 74 C154 76 162 70 162 58 C162 38 148 22 128 24 Z"/>
+  <path class="fo" d="M128 26 V74 M104 44 C110 40 114 46 120 42 M102 58 C110 54 112 62 120 58 M152 44 C146 40 142 46 136 42 M154 58 C146 54 144 62 136 58"/>
+  <path class="fo" d="M128 76 V82"/>
+  <ellipse class="ho" cx="128" cy="87" rx="7" ry="5.6"/>
+  <path class="ho" d="M128 166 C124 166 122 160 119 155 C115 150 109 153 109 161 C109 171 114 178 119 175 C123 172 124 170 128 170 C132 170 133 172 137 175 C142 178 147 171 147 161 C147 153 141 150 137 155 C134 160 132 166 128 166 Z"/>
+  <path class="ki" d="M100 352 C86 344 72 354 71 374 C70 396 82 410 95 404 C104 399 102 390 98 384 C95 378 97 372 102 366 C106 360 105 355 100 352 Z"/>
+  <path class="ki" d="M156 352 C170 344 184 354 185 374 C186 396 174 410 161 404 C152 399 154 390 158 384 C161 378 159 372 154 366 C150 360 151 355 156 352 Z"/>
+  <path class="ho" d="M74 352 C78 340 86 334 92 334 C98 336 104 344 106 352 C98 346 84 346 74 352 Z"/>
+  <path class="ho" d="M182 352 C178 340 170 334 164 334 C158 336 152 344 150 352 C158 346 172 346 182 352 Z"/>
+  <path class="el" d="M184 340 L254 318 M186 352 L254 452"/>
+  <rect class="bx" x="254" y="316" width="144" height="138" rx="7"/>
+  <text class="sm" x="264" y="337">副腎を切った面</text>
+  <path class="co" d="M268 417 C276 385 300 367 322 366 C350 369 376 389 386 417 C352 401 300 401 268 417 Z" fill="url(#pd)"/>
+  <path class="me" d="M294 401 C300 387 312 379 323 379 C338 381 352 390 360 401 C338 394 314 394 294 401 Z" fill="url(#pl)"/>
+  <text class="sm" x="262" y="358">皮質（外側）</text>
+  <path class="halo" d="M354 353 L364 392"/><circle class="dh" cx="364" cy="392" r="3.2"/><path class="lead" d="M354 353 L364 392"/><circle class="dot" cx="364" cy="392" r="2"/>
+  <text class="sm" x="262" y="446">髄質（内側）</text>
+  <path class="halo" d="M306 432 L318 391"/><circle class="dh" cx="318" cy="391" r="3.2"/><path class="lead" d="M306 432 L318 391"/><circle class="dot" cx="318" cy="391" r="2"/>
+  <text class="b" x="262" y="45">脳</text>
+  <path class="halo" d="M258 40 L156 46"/><circle class="dh" cx="156" cy="46" r="3.2"/><path class="lead" d="M258 40 L156 46"/><circle class="dot" cx="156" cy="46" r="2"/>
+  <text class="b" x="262" y="93">下垂体</text>
+  <path class="halo" d="M258 88 L132 87"/><circle class="dh" cx="132" cy="87" r="3.2"/><path class="lead" d="M258 88 L132 87"/><circle class="dot" cx="132" cy="87" r="2"/>
+  <text class="b" x="262" y="167">甲状腺</text>
+  <path class="halo" d="M258 162 L142 164"/><circle class="dh" cx="142" cy="164" r="3.2"/><path class="lead" d="M258 162 L142 164"/><circle class="dot" cx="142" cy="164" r="2"/>
+  <text class="b" x="262" y="307">副腎</text>
+  <path class="halo" d="M258 302 L170 341"/><circle class="dh" cx="170" cy="341" r="3.2"/><path class="lead" d="M258 302 L170 341"/><circle class="dot" cx="170" cy="341" r="2"/>
+  <text class="b" x="176" y="463" text-anchor="middle">腎臓</text>
+  <path class="halo" d="M176 448 L176 386"/><circle class="dh" cx="176" cy="386" r="3.2"/><path class="lead" d="M176 448 L176 386"/><circle class="dot" cx="176" cy="386" r="2"/>
+</svg>

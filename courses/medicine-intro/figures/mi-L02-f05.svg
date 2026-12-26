@@ -8,7 +8,7 @@
     .stent{fill:none;stroke:currentColor;stroke-width:1.6}
     .bal{fill:currentColor;opacity:.14;stroke:currentColor;stroke-width:1.4}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:13.5px;opacity:.9}
+    .sm{fill:currentColor;font-size:15px;opacity:.9}
   </style>
   <text class="sm" x="16" y="20">↓ は治療の手順（一例・模式）</text>
   <text class="lab" x="16" y="46">① カテーテルで、バルーンとステントを</text>

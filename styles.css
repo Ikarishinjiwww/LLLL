@@ -21,6 +21,7 @@
   --glass:rgba(252,247,250,.72); --glass-line:rgba(var(--cta-rgb),.14); --glass-blur:saturate(1.5) blur(20px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iPhone を横にすると Safari が本文だけ 23px に大きくし、見出しより大きくなっていた（清单 93）。縦・電脳は変わらない */
 html,body{margin:0}
 body{font-family:var(--ui);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:var(--topbar-h,52px)} /* padding-top: fixed 顶栏脱流, 内容整体下推一个顶栏高度; --topbar-h 由 JS 实测写入(见 boot 前 IIFE), 52px 为 JS 跑前的回退值 */
 button{font:inherit;cursor:pointer;color:inherit} /* UA 既定（WebKit 11px）に落ちない：字号は親か各部品が決める */
@@ -121,7 +122,7 @@ body.tb-scrolled .topbar{background:var(--paper);-webkit-backdrop-filter:none;ba
 .ta-wrap{margin-bottom:14px}
 textarea.answer{width:100%;min-height:120px;background:var(--card2);border:1.5px solid var(--line);border-radius:var(--r-2);
   padding:12px 13px;font-family:var(--jp);font-size:14px;line-height:1.8;color:var(--ink);resize:vertical}
-textarea.answer:focus{outline:none;border-color:var(--accent)}
+textarea.answer:focus{outline:none;border-color:var(--accent)} textarea.answer+.rx-check{margin-top:12px} /* 訂正ドリル：書く欄と「答え合わせする」が付いていた（清单 83） */
 .ta-ro{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-2);padding:12px 13px;margin-bottom:14px}
 .ta-ro .tl{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--soft);text-transform:uppercase;margin-bottom:7px}
 .ta-ro p{margin:0;font-family:var(--jp);font-size:13px;line-height:1.78;color:var(--ink);white-space:pre-wrap}
@@ -198,7 +199,7 @@ textarea.answer:focus{outline:none;border-color:var(--accent)}
 .rest{font-family:var(--jp);font-size:12.5px;color:var(--soft);text-align:center;margin:14px 0;font-style:italic}
 
 .modal{position:fixed;inset:0;z-index:50;background:rgba(51,39,45,.3);display:grid;place-items:center;padding:18px}
-.modal-in{position:relative;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.5) blur(30px);backdrop-filter:saturate(1.5) blur(30px);border:.5px solid rgba(255,255,255,.6);border-radius:var(--r-4);max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 24px 60px rgba(80,40,55,.22)} /* 完整玻璃栈 sheet: + 顶缘 specular 高光(scroll 容器故不叠 noise, 强 blur30+深影已足) */
+.modal-in{position:relative;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.5) blur(30px);backdrop-filter:saturate(1.5) blur(30px);border:.5px solid rgba(255,255,255,.6);border-radius:var(--r-4);max-width:560px;width:100%;max-height:86vh;overflow:auto;overscroll-behavior:contain;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 24px 60px rgba(80,40,55,.22)} /* 完整玻璃栈 sheet: + 顶缘 specular 高光(scroll 容器故不叠 noise, 强 blur30+深影已足) */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .modal-in{background:var(--card)} }
 .modal-in h3{margin:0 0 12px;font-size:17px;font-family:var(--jp)}
 .modal-x{float:right;background:none;border:none;font-size:20px;color:var(--soft);line-height:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;margin:-8px -8px 0 0} /* 44pt 触摸(负 margin 抵消, 不挤标题) */
@@ -778,13 +779,14 @@ body.reader-view .topbar{border-bottom:none} /* TopBar とパンくずを 1 本�
 .searchinput{flex:1 1 0;min-width:0;width:100%;border:none;outline:none;font-family:var(--jp);font-size:14px;padding:10px 0;background:none;color:var(--ink)}
 .searchout .srhd{font-family:var(--jp);font-size:11.5px;font-weight:700;color:var(--accent-ink);margin-bottom:7px}
 .searchout .srmore{margin:12px 0 6px} /* 検索の組尾「さらに表示」（S6 009：既存の次級ボタン）。上の行との間 12px（行同士は 6px：2px だとカードに貼り付いて見えた・S6 010 #20） */
+.srhd-n{margin-left:8px;font-weight:400;color:var(--soft)} .sr-y{font-weight:400;color:var(--soft)} .srow-con{margin-top:12px;min-height:44px} .srow-con .sr-m{font-size:13.5px;line-height:1.5;color:var(--accent-ink)} /* 新課の検索（清单 26） */
 .searchout .gnone{padding:10px 0}
 
 .setblk{padding:14px 0;border-bottom:1px dashed var(--line)} .setblk:last-child{border:none}
 .setlbl{font-weight:800;font-size:14px;margin-bottom:3px}
 .sethelp{font-size:12px;color:var(--soft);margin-bottom:10px;line-height:1.6}
 .rx-reset-it{margin-top:10px} .rx-reset-it .sethelp{margin:6px 0 0} /* F13a：新課の二段リセット、鈕ごとに説明一行 */
-.setseg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden}
+.setseg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden} .setseg>.segbtn:first-child{border-radius:calc(var(--r-2) - 1px) 0 0 calc(var(--r-2) - 1px)} .setseg>.segbtn:last-child{border-radius:0 calc(var(--r-2) - 1px) calc(var(--r-2) - 1px) 0} /* 選択中の輪（内側の影）の外側の角を枠の丸みに合わせる：角ばったままだと外枠の overflow:hidden が輪の角を切る（小改清单 62・83） */
 .segbtn{font-family:var(--jp);font-weight:700;font-size:13px;color:var(--soft);background:var(--card);border:none;padding:9px 16px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .segbtn.on{background:var(--seg-on,var(--cta-bg,var(--accent-ink)));color:#fff;box-shadow:inset 0 0 0 2px var(--cta-ring,transparent)} /* --seg-on：淡い課色の皮膚で選択態をもう一段濃く（薄荷：「読む」の選択態が現版より淡く見えた：S2 10-18）。無ければ CTA の地 */
 .dateinput{font-family:var(--ui);font-size:14px;border:1px solid var(--line);border-radius:var(--r-2);padding:8px 12px;color:var(--ink);background:var(--card)}
@@ -1636,9 +1638,9 @@ body.writer-ro .wrap{padding-top:var(--writerbar-h,64px)}
 .rx-sum-a{transition:opacity var(--t-1) var(--ease)} /* 「答えを見る」：答えは淡入だけ（位移・高さは動かさない）。隠すのは即時。reduce は 346 行の全停止（前端計画 004） */
 .rx-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:14px;margin:0 0 12px}
 .rx-card-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.rx-card-hd h3{font-size:16px;margin:0}
+.rx-card-hd h3{font-size:16px;margin:0;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere} .rx-card-hd h3 .rx-nb,.rx-stoc-t .rx-nb,.rx-toc-i .rx-nb,.rx-kn{white-space:nowrap}
 .rx-card-hd:has(>.rx-hide-t):has(+.rx-card-bd>.rx-f:first-child){display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;min-height:51px} .rx-card-hd:has(+.rx-card-bd>.rx-f:first-child)>.rx-hide-t{grid-column:2} /* 見出しが一行だと頭の高さ＝钮の 44px で、钮の下沿がすぐ下の栏の線に重なっていた（S6 12-24）：余りの 7px は钮の下だけに出る。二行以上は 51px を超えるので変わらない */
-.rx-hide-t{min-height:44px;min-width:44px;padding:0 10px;font-size:12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card2);color:var(--soft);cursor:pointer} /* 视觉小钮，命中区 44px（触控下限） */
+.rx-hide-t{min-height:44px;min-width:44px;padding:0 10px;font-size:12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card2);color:var(--soft);cursor:pointer} /* 视觉小钮，命中区 44px（触控下限） */ .rx-hw::after{content:attr(data-w);display:block;height:0;overflow:hidden;visibility:hidden} /* 隠す⇄見る で字が替わっても幅が変わらない：長いほうの字で幅を取る（zh は字数が違う） */
 .rx-names{color:var(--soft);font-size:12.5px;margin:6px 0 8px}
 .rx-f{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line2)} .rx-f.rx-f-nolb{grid-template-columns:minmax(0,1fr)} /* label の空の栏：標籤の列なし・全幅（S6 12-04） */
 .rx-f-l{font-size:12.5px;font-weight:700;color:var(--soft)}
@@ -1648,7 +1650,7 @@ body.writer-ro .wrap{padding-top:var(--writerbar-h,64px)}
 .rx-stars{color:var(--star,var(--accent-deep));font-size:11px;letter-spacing:1px;min-width:2.6em}
 .rx-imp{font-size:11px;font-weight:700;color:var(--accent-ink);border:1px solid var(--accent);border-radius:var(--r-pill);padding:0 6px}
 .rx-pt{flex:1 1 16em}
-.rx-pt,.rx-f-l,.rx-tri1-x,.rx-sum-q{overflow-wrap:anywhere} .rx-f-b{min-width:0} /* 括弧に挟まれた長いラテン文字の語（MDMA（methylenedioxymethamphetamine））が 320 幅で欄を押し広げて頁が横に動いていた：最後の手段として語の中で折る。grid 項目の min-width:auto も止める（break-ui B-1） */
+.rx-pt,.rx-f-l,.rx-tri1-x,.rx-sum-q{overflow-wrap:anywhere} .rx-sym>.rx-f-l .rx-nb{white-space:nowrap} .rx-f-b{min-width:0} /* 括弧に挟まれた長いラテン文字の語（MDMA（methylenedioxymethamphetamine））が 320 幅で欄を押し広げて頁が横に動いていた：最後の手段として語の中で折る。grid 項目の min-width:auto も止める（break-ui B-1） */
 .rx-hl{background:var(--accent-wash);transition:background var(--t-3) var(--curve)}
 .rx-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
 .rx-tri-c{background:var(--card2);border:1px solid var(--line2);border-radius:var(--r-1);padding:8px}
@@ -1656,7 +1658,7 @@ body.writer-ro .wrap{padding-top:var(--writerbar-h,64px)}
 .rx-tri-c p{margin:0;font-size:13px}
 .rx-refs{font-size:11.5px;color:var(--soft);margin-top:4px}
 .rx-tbl-legend{font-size:12.5px;line-height:1.65;color:var(--soft);margin:2px 0 6px;padding-left:1.25em;text-indent:-1.25em} /* c 乙（S6 12-06）：表の上の「―」の凡例。注（.rx-tbl-note）と同じ字・色・※ のぶら下げ */
-.rx-tbl-note{font-size:12.5px;line-height:1.65;color:var(--soft);margin:-2px 0 10px;padding-left:1.25em;text-indent:-1.25em} .rx-tbl-note-m{display:inline-block;width:1.25em;text-indent:0} /* 表の注（S6 12-04 U14）：表のすぐ下、小さく淡い字、※ を左にぶら下げる。本文（.rx-explain）・学習項目（.rx-prop）とは字の大きさと色で分ける */
+.rx-tbl-note{font-size:12.5px;line-height:1.65;color:var(--soft);margin:-2px 0 10px;padding-left:1.25em;text-indent:-1.25em} .rx-tbl-note+.rx-tbl-note{margin-top:-4px} .rx-tbl-note.rx-note-ex{font-size:15px;line-height:1.85;color:var(--ink);margin-top:2px} .rx-tbl-note-m{display:inline-block;width:1.25em;text-indent:0} /* 表の注（S6 12-04 U14）：表のすぐ下、小さく淡い字、※ を左にぶら下げる。本文（.rx-explain）・学習項目（.rx-prop）とは字の大きさと色で分ける */
 .rx-tri-go{min-height:44px;background:none;border:0;padding:0 2px;color:var(--accent-ink);font-size:12.5px;text-decoration:underline;cursor:pointer} /* 文字链，命中区高 44px */
 .rx-var{margin:4px 0}
 .rx-var-x{color:var(--no);margin-right:6px}
@@ -1667,11 +1669,11 @@ body.writer-ro .wrap{padding-top:var(--writerbar-h,64px)}
 .rx-tbl th,.rx-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .rx-tbl thead th{background:var(--accent-wash)}
 .rx-tprops{margin-top:6px}
-.rx-fig svg{display:block;width:100%;height:auto;max-height:70vh;color:var(--fig-ink)}
+.rx-fig{margin:10px 0 6px} .rx-card-bd>.rx-photo-w{margin-top:10px} .rx-fig svg{display:block;width:100%;height:auto;max-height:70vh;color:var(--fig-ink)} .rx-fig-tall svg{max-height:85vh} @media (max-width:599.98px) and (orientation:portrait){ .rx-fig svg{max-height:none} } /* 上下の空き：深色で紙を 6px 外へ広げても卡名・下の字に触れない（清单 76）。手机の縦では高さで縮めない：字まで小さくなる（清单 77）。幅の 1.5 倍以上ある縦長の図は 85vh まで：Mac で字が 11〜12px になっていた（清单 105） */
 .rx-fig-ans{margin-top:8px}
 .rx-alt{color:var(--soft);font-size:13px}
 .rx-photo{display:block;max-width:100%;height:auto;border-radius:var(--r-1)}
-.rx-credit{font-size:12.5px;line-height:1.6;color:var(--soft);margin:4px 0 8px} /* 署名は 12.5px 以上（T17⑤：11.5px は小さすぎた）。--soft は浅深とも地に 4.6:1 以上（core.js の配色計算） */
+.rx-credit{font-size:12.5px;line-height:1.6;color:var(--soft);margin:4px 0 8px;overflow-wrap:anywhere} /* 出典の長い URL はどこでも折る（320 幅で頁が横に 19px 動いた：清单 107）。署名は 12.5px 以上（T17⑤：11.5px は小さすぎた）。--soft は浅深とも地に 4.6:1 以上（core.js の配色計算） */
 /* T17：写真の枠。width／height が分かる図は img 自身の縦横比で読み込み前から高さを確保（枠の幅は rx-views.js が内联で与える）。
    分からない図は rx-views.js が T17 前の排法（.rx-photo-w＋.rx-photo だけ）で画く：古い缓存のデータで続きの落点がずれないように（U39n） */
 .rx-ph-box{position:relative}
@@ -1685,14 +1687,18 @@ body.writer-ro .wrap{padding-top:var(--writerbar-h,64px)}
 .rx-photo-w.rx-ph-box .rc-zoom>span,.rx-fig .rc-zoom>span{position:absolute;right:6px;bottom:6px;width:28px;height:28px;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);pointer-events:none} /* 「可放大」の記号：28px・右下 6px 内・写真は主題で色が変わらないので明暗とも同じ（黒 55％・白の図標・白 25％の縁） */
 .rx-photo-w.rx-ph-box .rc-zoom svg,.rx-fig .rc-zoom svg{width:14px;height:14px;color:#fff} /* 011 P-1 の範囲拡大（S6 011 十六）：新課の自絵図カード（.rx-fig）も図全体が拡大ボタン・同じ記号（44px の丸が図の中の字を隠していた：010 #38） */
 html[data-theme="dark"] .rx-photo-w.rx-ph-box .rc-zoom,html[data-theme="dark"] .rx-fig .rc-zoom{background:none;color:#fff}
-.rx-fig:has(>.rc-zoom){padding-bottom:36px} .rx-fig .rc-zoom>span{bottom:4px} /* 自絵図は図の中に字がある：「可放大」の記号を図の下の帯（36px）に出し、図の字に重ねない（読整屏 X85・X86：軸名・図中の句・出典の句尾が隠れていた）。押せる範囲は図＋帯のまま。写真は従来どおり図の右下 */
+.rx-fig:has(>.rc-zoom){padding-bottom:36px} .rx-fig .rc-zoom>span{bottom:4px} /* 図の中に字がある：「可放大」の記号を図の下の帯（36px）に出し、図の字に重ねない（読整屏 X85・X86：軸名・図中の句・出典の句尾が隠れていた）。押せる範囲は図＋帯のまま。写真も同じ（清单 96：染色体の写真で X・Y の一組が記号に隠れていた） */
+.rx-ph-box:has(>.rc-zoom){padding-bottom:36px} .rx-ph-box.ph-err,.rx-ph-box.img-off{padding-bottom:0} .rx-photo-w.rx-ph-box .rc-zoom>span{bottom:4px}
 .rx-ph-box:not(.ph-ok) .rx-photo{background:var(--line2)} .rx-ph-box:not(.ph-ok) .rc-zoom>span{display:none} /* 011 P-2：届く前は図と同じ角丸の淡い面だけ（記号は届いてから） */
 .rx-ph-cap{font-size:15px;line-height:1.85;margin:6px 0 0;overflow-wrap:anywhere} .rx-ph-cap+.rx-ph-cap{margin-top:10px} /* 図注：讲解块の本文と同じ字の大きさ・行間、図の下・署名の上 */
 .rx-blk{margin:6px 0}
 .rx-deep>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.rx-gap{padding:8px 0;border-top:1px solid var(--line2)} /* 概念頁の各行にも使う（ずれの節を外しても残す） */
-.rx-card.rx-hidden .rx-f-b:not(.rx-shown),.rx-card.rx-hidden .rx-tprops:not(.rx-shown),.rx-card.rx-hidden .rx-tbl td:not(.rx-shown){filter:blur(6px);cursor:pointer;-webkit-user-select:none;user-select:none} /* 表は見出し行と一列目を残し、セルごとに隠す（U-08） */
+.rx-gap-lec{margin:14px 0 6px;font-size:13px;line-height:1.6;font-weight:700;color:var(--soft)} .rx-gap-lec~.rx-gap-lec{margin-top:20px} .rx-gap-lec+.rx-gap{border-top:0;padding-top:0} /* 結果の「見直したい学習項目」：回の変わり目の一行（清单 79） */
+.rx-gap{padding:8px 0;border-top:1px solid var(--line2)} .rx-run .rx-gap>.rx-tri-go{min-height:0;line-height:20px;padding:12.5px 2px;margin:-8px 0 -8px} /* 結果の行：カード名が一行でも二行でも、文との間は同じ（押せる高さ 45px は上下の内余白で：清单 124） */ /* 概念頁の各行にも使う（ずれの節を外しても残す） */
+.rx-card.rx-hidden .rx-f-b:not(.rx-shown),.rx-card.rx-hidden .rx-tprops:not(.rx-shown),.rx-card.rx-hidden .rx-fig-b:not(.rx-shown),.rx-card.rx-hidden .rx-tbl td[role="button"]>*{filter:blur(6px)} .rx-card.rx-hidden .rx-f-b:not(.rx-shown),.rx-card.rx-hidden .rx-tprops:not(.rx-shown),.rx-card.rx-hidden .rx-fig-b:not(.rx-shown),.rx-card.rx-hidden .rx-tbl td[role="button"]{cursor:pointer;-webkit-user-select:none;user-select:none} /* 表は見出し行と一列目を残し、セルごとに隠す（U-08）。ぼかすのはセルの中身だけ：縦に積んだ表の栏名（td::before）は読めるまま（何を思い出すのかが分からなかった：清单 106） */
 .rx-card.rx-hidden .rx-shown{filter:none;cursor:auto}
+.rx-card.rx-hidden .rx-sym-l{display:grid} .rx-card.rx-hidden .rx-sym-l::before{content:attr(data-s);grid-area:1/1;white-space:nowrap} .rx-card.rx-hidden .rx-sym-l>span{grid-area:1/1;visibility:hidden} /* 隠しているあいだ、症状の行の名目は病名なし（清单 153）。もとの名目は場所だけ残す：隠しても開けても下の字が動かない。読み上げにも出ない */
+.rx-mem-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 12px} .rx-mem-how{display:grid;margin:0;line-height:1.6} .rx-mem-how>span{grid-area:1/1} .rx-mem-how>.off{visibility:hidden} /* 「覚える」の最初のカードのすぐ上（清单 64）：一句は二つを重ねて置く＝押しても钮もカードも動かない */
 @media (max-width:560px){ .rx-f{grid-template-columns:1fr} .rx-tri{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ .rx-hl{transition:none} }
 .rx-prac{margin:8px 0 4px}
@@ -1703,7 +1709,7 @@ html[data-theme="dark"] .rx-photo-w.rx-ph-box .rc-zoom,html[data-theme="dark"] .
 .rx-run-f{margin-top:16px}
 .rx-stmt{font-size:16px;line-height:1.8;margin:12px 0}
 .rx-stem{font-weight:700;margin:12px 0}
-.rx-case{background:var(--card2);border:1px solid var(--line2);border-radius:var(--r-1);padding:10px 12px;margin:10px 0;line-height:1.8}
+.rx-case{background:var(--card2);border:1px solid var(--line2);border-radius:var(--r-1);padding:10px 12px;margin:10px 0;line-height:1.8;white-space:pre-line}
 .rx-tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rx-aids{display:flex;gap:10px;align-items:center;margin-top:12px}
 .rx-tf-hint{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--soft)}
@@ -1820,7 +1826,7 @@ mark.rx-wrong{background:var(--no-wash);color:var(--no-deep);border-bottom:2px s
 .qnum,.prog,.kb,.rx-mode-n,.rx-score,.scoreline b,.bigscore .pct,.prh .prn,.nk-n{font-variant-numeric:tabular-nums}
 .rx-tbl th,.rx-tbl td{min-width:5em} /* 列が 1〜2 字に潰れない（収まらなければ表だけ横に動く） */
 .rx-tbl .rx-nw{white-space:nowrap;min-width:0} /* 短いラベル（人名・国名・年代など）は折り返さない */
-.rx-tbl .rx-long{min-width:11em} /* 長い説明の列は 1 行 11 字以上を確保 */
+.rx-tbl .rx-long{min-width:11em} .rx-tbl.rx-l8 .rx-long{min-width:8em} /* 長い説明の列は 1 行 11 字以上を確保 */
 .rx-tbl tr > :first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:inset -1px 0 0 var(--line)}
 .rx-tbl thead tr > :first-child{background:var(--accent-wash)}
 .rx-tbl-w{background:linear-gradient(to right,var(--card) 30%,rgba(255,255,255,0)) left center/28px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(255,255,255,0)) right center/28px 100% no-repeat local,linear-gradient(to right,rgba(0,0,0,.08),rgba(0,0,0,0)) left center/12px 100% no-repeat scroll,linear-gradient(to left,rgba(0,0,0,.08),rgba(0,0,0,0)) right center/12px 100% no-repeat scroll} /* 横に続きがある側だけ薄い影（スクロールで消える） */
@@ -1838,14 +1844,14 @@ body.writer-ro .rdr-hd{top:calc(var(--topbar-h,52px) + var(--writerbar-h,64px))}
 @media (prefers-reduced-motion: reduce){ .flip-front,.flip-back{transition:none} }
 
 /* S6 第5组：导航基础（U-11・U-39） */
-.rx-card,#rx-sum,#rx-prac,#rx-deep{scroll-margin-top:calc(var(--topbar-h,52px) + 16px)}
+.rx-card,#rx-sum,#rx-prac,#rx-gloss,#rx-deep{scroll-margin-top:calc(var(--topbar-h,52px) + 16px)}
 .rx-lecture.rx-cv .rx-card{content-visibility:auto;contain-intrinsic-size:auto 900px} .rx-lecture.rx-cv .rx-deep{content-visibility:auto;contain-intrinsic-size:auto 600px} /* 回を「開く」一回目の描画だけ：首屏の外のカード・ずれ・発展を布局せずに先に画く（回ページは 22 画面分、首屏にカードが無いのに全部の布局で 500ms 超え：V-06）。画いた次のフレームで rx-cv を外して全部を布局する（位置を測る処理・戻る・着地は常に全布局のあとで走る） */ /* 跳んだ先の見出しが固定の顶栏に隠れない */
-.rx-toc{position:relative;display:flex;flex-direction:column;gap:2px;max-height:min(70vh,560px);overflow:auto;margin:0 -6px} html[data-shape="rx"] .rx-toc{margin:0 -12px} /* 011 R-4：新課だけ、項目の字（内余白 12）の左縁を面板の標題「目次」の左縁に揃える（-6 だと 6px ずれていた：010 #6）。旧課の読本目次（manual-reader の openReaderToc も .rx-toc）は −6 のまま（S6 11-21） */ /* relative：今の項を中ほどへ送る offsetTop の基準 */
-.rx-toc-i{display:block;width:100%;min-height:44px;padding:10px 12px;text-align:left;background:none;border:0;border-radius:var(--r-1);font-size:14px;color:var(--ink);cursor:pointer}
+.rx-toc{position:relative;display:flex;flex-direction:column;gap:2px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;margin:0 -6px} html[data-shape="rx"] .rx-toc{margin:0 -12px} /* 011 R-4：新課だけ、項目の字（内余白 12）の左縁を面板の標題「目次」の左縁に揃える（-6 だと 6px ずれていた：010 #6）。旧課の読本目次（manual-reader の openReaderToc も .rx-toc）は −6 のまま（S6 11-21） */ /* relative：今の項を中ほどへ送る offsetTop の基準 */
+.rx-toc-i{display:block;width:100%;min-height:44px;padding:10px 12px;text-align:left;background:none;border:0;border-radius:var(--r-1);font-size:14px;color:var(--ink);cursor:pointer} html[data-shape="rx"] .rx-toc-i{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere} /* 語で折るのは新課だけ：旧課の読本の目次も同じ類だが、条目が rxPhraseKids を通らず「（」が行の終わりに残る（清单 137、S6 12-26） */
 .rx-toc>*{flex-shrink:0} .rx-toc-i{padding-block:max(10px,calc((44px - 1lh) / 2))} /* 冒烟 4.3.3.4 第八节 1（S6 12-18）：二行の項目が max-height の列で 44px に縮み、字が次の項目に食い込んでいた → 縮めない。上下の余白は一行の項目が 44px になる値（ボタンは中身を縦中央に置くので一行の項目は今と同じ位置）にそろえ、二行でも項目の間の空きを同じに。旧課の資料集の目次も同じ部品 */
 .rx-toc-i.rx-toc-sec{font-weight:700;color:var(--accent-ink)}
 .rx-toc-i.on{color:var(--accent-ink);background:var(--accent-wash);font-weight:700;box-shadow:inset 2px 0 0 var(--accent-ink);border-radius:0 var(--r-1) var(--r-1) 0} /* 今読んでいるカード：常設目次の .on と同じ見た目（左 2px は影で描き、他の行を 2px ずらさない：009 D-2） */
-.rx-toc-pg{padding:10px 12px 2px;font-family:var(--mono);font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums} /* 窄幅：頁の区切り「3/12」（押せない） */
+.rx-toc-i:has(>.rx-toc-pg){display:flex;align-items:baseline;gap:12px} .rx-toc-t{flex:1 1 auto;min-width:0} .rx-toc-pg{flex:none;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums} /* 窄幅：その頁の最初のカードの行の右端に「3/12」（長回 3。以前は一行を占めていた） */
 @media(hover:hover) and (pointer:fine){ .rx-toc-i:hover{background:var(--accent-wash)} }
 .rx-next{display:flex;flex-direction:column;align-items:center;gap:6px;margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
 .rx-next .btn{min-width:12em}
@@ -1899,15 +1905,16 @@ body:has(#view .runner,#view .grading,#view .rdr,#view .rx-run) .buddyFloat{disp
 .vw-b svg{width:20px;height:20px} .vw-b:disabled{opacity:.35;cursor:default}
 @media(hover:hover) and (pointer:fine){ .vw-b:not(:disabled):hover{background:rgba(255,255,255,.22)} }
 .vw-b:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:none}
-.vw-stage{flex:1;min-height:0;display:flex;overflow:auto;padding:16px;touch-action:pan-x pan-y pinch-zoom}
-.vw-stage.zoomed{cursor:grab}
+.vw-stage{flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;padding:16px;touch-action:pan-x pan-y pinch-zoom}
+.vw-stage.zoomed{cursor:grab} .vw-stage{position:relative} .vw-stage.zoomed::after{content:"";position:absolute;top:0;left:0;width:1px;height:calc(100% + 2px);pointer-events:none} /* 拡大しても縦は入りきっている横長の図：縦に 2px だけ流れるようにして、縦に動かした指を図の欄が受ける（縦に流れる物が無い欄では overscroll-behavior が縦に効かず、後ろの頁が動いた：S4 12-26） */
+html.vv-zoom .modal-in,html.vv-zoom .modal-in.has-hd>.modal-bd,html.vv-zoom .rx-toc,html.vv-zoom .vw-stage{overscroll-behavior:auto} html.vv-zoom .vw-stage.zoomed::after{content:none} /* 二本指で拡大しているあいだは、欄が端まで来たら、見えている窓のほうが動く（panels.js） */
 .vw-content{margin:auto;flex:none;background:#fff;border-radius:6px;overflow:hidden}
 .vw-content img,.vw-content svg{display:block;width:100%;height:100%}
 .vw-content.vw-svg{padding:0}
 .vw-stage.loading .vw-content{background:linear-gradient(90deg,#eee 25%,#f6f6f6 50%,#eee 75%);background-size:200% 100%;animation:vwshimmer 1.2s linear infinite;min-width:240px;min-height:160px}
 @keyframes vwshimmer{to{background-position:-200% 0}}
 @media (prefers-reduced-motion: reduce){ .vw-stage.loading .vw-content{animation:none} }
-.vw-cap{padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.8);font-size:12px;text-align:center;white-space:pre-line} /* 写真の図注と署名は二行（T17） */
+.vw-cap{padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.8);font-size:12px;text-align:center;white-space:pre-line;overflow-wrap:anywhere} /* 写真の図注と署名は二行（T17） */
 
 /* ── S6 第 8 组 ── */
 .sechd .sh-t{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -2030,7 +2037,7 @@ body:has(#view .runner,#view .grading,#view .rdr,#view .rx-run) .buddyFloat{disp
   .rx-stoc-l{display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line)}
   .rx-stoc-i{display:block;width:100%;text-align:left;font-size:13px;line-height:1.5;color:var(--soft);background:none;border:0;border-left:2px solid transparent;margin-left:-1px;padding:7px 10px 7px 12px;min-height:36px;cursor:pointer;border-radius:0 var(--r-1) var(--r-1) 0}
   .rx-stoc-i.rx-stoc-sec{font-weight:700;color:var(--ink)}
-  .rx-stoc-t{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .rx-stoc-i.full .rx-stoc-t{display:block;overflow:visible}
+  .rx-stoc-t{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .rx-stoc-t.rx-raw{word-break:normal} .rx-stoc-i.full .rx-stoc-t{display:block;overflow:visible}
   .rx-stoc-i{-webkit-touch-callout:none}
   .rx-stoc-i.on{color:var(--accent-ink);border-left-color:var(--accent-ink);background:var(--accent-wash);font-weight:700}
   .rx-lec-grid .rx-tri{grid-template-columns:1fr} /* U-45 甲：宽屏の本文列でも講義・標準・試験の対照は縦に（三列だと一列 15 字前後に潰れる） */ body.rx-wide.rx-lec-view #tocBtn{display:none} /* ≥1024 は左に常設の目次（.rx-stoc）：顶栏の目次ボタンは出さない（頁内の目次薬丸は #38 ② で撤去済み） */
@@ -2103,7 +2110,7 @@ body:has(#view .runner,#view .grading,#view .rdr,#view .rx-run) .buddyFloat{disp
 
 /* U-56：回次页の要点は最初の 3 件だけ、残りは「残り n 件」で開く */
 .rx-sum-x{display:none}
-.rx-sum-more{margin:10px 0 4px}
+.rx-sum-more{margin:10px 0 12px} .rx-sum-of{font-size:12.5px;font-weight:700;color:var(--soft);line-height:1.5;margin:16px 0 0;padding:0 4px} .rx-sum-of.rx-sum-x{display:none} /* rx-sum-of：講義以外の資料から補った問いの小見出し（清单 63） */
 /* U-74 で見つけた既存の歪み：通知は left:50% のため自動幅が画面の半分で頭打ちになり、短い文でも折り返していた（ファイル名が途中で切れる） */
 .toast{width:max-content;max-width:min(86vw,560px);box-sizing:border-box}
 .sdr-row .rx-done{margin:0}
@@ -2174,10 +2181,11 @@ html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="dark"] .rmap .kt .kb.todo,html[data-theme="dark"] .rmap .kt .kb.mid,html[data-theme="dark"] .rtab .tr{background:var(--card)}
 html[data-theme="dark"] .rc-zoom{background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink)}
 html[data-theme="dark"] .modal-in,html[data-theme="dark"] .modal-hd{background:var(--card)}
-html[data-theme="dark"] .modal{background:rgba(0,0,0,.55)}
+html[data-theme="dark"] .modal{background:rgba(0,0,0,.55)} html[data-theme="dark"] .topbar{box-shadow:0 6px 22px rgba(80,40,55,.07)} /* 上縁の白い内側の線は浅色だけ（清单 103） */
 /* 図（SVG）は明るい紙の上に置く（図の中の色は浅色前提で描かれている）：カードの中に一段明るい面 */
 html[data-theme="dark"] .rx-fig,html[data-theme="dark"] .rc-svg{background:#F4F1F3;border-radius:var(--r-2);color:#3B333A;
   --fig-ink:#4A3B44;--fig-muted:#977E8D;--fig-grid:#F0E2EA;--ink:#3B333A;--soft:#76606D;--card:#FFFFFF;--line:#F3E7EF}
+html[data-theme="dark"] .rx-fig{box-shadow:0 0 0 6px #F4F1F3} /* 図の角の字が紙の縁に付いて見えた：紙だけ 6px 外へ（図の大きさは同じ。清单 76） */
 html[data-theme="dark"] .a2hs-prev-ic,html[data-theme="dark"] .rc-imgwrap img{filter:none}
 html[data-theme="dark"] .rx-verdict.ok{background:var(--ok-wash)} html[data-theme="dark"] .rx-verdict.no{background:var(--no-wash)}
 html[data-theme="dark"] .rx-run-f .rx-verdict,html[data-theme="dark"] .qnav .rx-verdict{background:none}
@@ -2253,13 +2261,9 @@ body.ro-notice-open .writerbar{z-index:51}
 .rx-hd .rx-srchbar{margin:14px 0 4px}
 /* ===== ux/render 第一步：回のページの「読む」「覚える」（S6 方案）。三栏まわりは軽く（内容形式の見直しで形が変わりうる：総指揮 2026-10-14） ===== */
 .rx-viewseg{margin:0 0 12px}
-.rx-viewseg .segbtn{min-width:6.5em} .rx-viewseg .segbtn:first-child{border-radius:calc(var(--r-2) - 1px) 0 0 calc(var(--r-2) - 1px)} .rx-viewseg .segbtn:last-child{border-radius:0 calc(var(--r-2) - 1px) calc(var(--r-2) - 1px) 0} /* 選択中の輪（内側の影）の外側の角を枠の丸みに合わせる：角ばったままだと外枠の overflow:hidden が輪の角を切っていた（精神の淡色、小改清单 62） */
-/* 覚える：本拠でない所の短い参照（★・冒頭・↗）。押すと本拠の行へ */
-.rx-pref{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin:0;padding:2px 0;background:none;border:0;color:var(--soft);font-size:13.5px;text-align:left;cursor:pointer}
-.rx-pref>.rx-stars{flex:none;width:36px;min-width:0} /* 011 R-1 甲：短い参照も星栏 36px＋間 6＝本文 42px（命題行と同じ左縁） */
-.rx-pref-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px dotted var(--line)}
-.rx-pref-a{flex:none;color:var(--accent-ink);font-size:12px}
-@media (hover:hover) and (pointer:fine){ .rx-pref:hover .rx-pref-t{color:var(--ink);border-bottom-color:var(--accent)} }
+.rx-viewseg .segbtn{min-width:6.5em}
+/* 練習の解説の根拠になる学習項目（rxPropRef）：命題の行（.rx-prop：★ は一行目）＋考試行＋「カードで見る」。字の大きさ・色は上の根拠の文と同じ（清单 64・74） */
+.rx-pref{font-size:13.5px;line-height:23px;color:var(--ink)} .rx-pref>.rx-prop{margin:0} .rx-pref .rx-pt{font-size:inherit;line-height:inherit} .rx-pref>.rx-tri1{margin:2px 0 0 42px} .rx-pref>.rx-kim{margin:4px 0 2px 42px;font-size:inherit} .rx-pref>.rx-tri-go{margin:-6px 0 -6px 40px} .rx-pref+.rx-pref,.rx-ev-p+.rx-ev-p{margin-top:6px} /* 字は解説と同じ 13.5px（清单 104）。「カードで見る」は押せる高さ 44px のまま、上下の余りを 6px ずつ詰める */
 /* 「試験では」：二行まで（全文は DOM に残る）。比較はその場で開く */
 .rx-tri1{font-size:inherit;line-height:inherit;color:var(--ink);margin:2px 0 0 2.6em} .rx-ex-lb{font-weight:700} .rx-prop-w>.rx-kim{margin-left:42px} /* 覚える の本拠の期末框は命題文の左縁に（星の欄から始めると上の命題のものに見えない：S6 11-23）。読む の框は従来どおり */ /* S6 11-23：考試行は本文と同じ大きさ・正文色、行頭の試験名は太字（淡灰の小字は脚注・出典の但し書きに見え、読者 13 回が読み飛ばしかけた）。位置は前のまま */ /* X-1 A：全文を出す（以前は 2 行で省略：Q-027）。期末・国試・「実際の場面では」の一句が一目で見える（M8：讲解块の限定は紧邻处で默认可见） */
 
@@ -2268,18 +2272,13 @@ body.ro-notice-open .writerbar{z-index:51}
 @media (hover:hover) and (pointer:fine){ .rx-tri-tog:hover{color:var(--accent-deeper)} }
 /* 練習の逐肢反馈：正肢の理由（首行の下） */
 .rx-why{font-size:13.5px;line-height:1.7;margin:2px 0 6px 1.4em} /* 誤肢の「正しくは」（.rx-var-c）と同じ字下げ */
-/* 元の位置に戻る：画面の下に 6 秒 */
-.rx-backspot{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-@starting-style{ .rx-backspot{opacity:0} }
-.rx-backspot{transition:transform .12s var(--curve),background .15s,opacity var(--t-1) var(--ease)} /* 出るときは淡入（.btn の過渡はそのまま）。reduce は 346 行の全停止で過渡なし（前端計画 003） */
-.rx-backspot.out{opacity:0;transition:opacity 120ms var(--ease-out);pointer-events:none} /* 退場は入場より速く・単純に（美学手册 §2） */
 /* 読む：讲解块を前に、命題は「根拠を見る（n）」に畳む */
-.rx-explain{font-size:15px;line-height:1.85;margin:4px 0 6px}
+.rx-explain{font-size:15px;line-height:1.85;margin:4px 0 6px} .rx-explain+.rx-explain,.rx-xtri+.rx-explain{margin-top:10px} /* 段の間は図注（.rx-ph-cap）と同じ 10px（小改清单 116：行の間より 6px 広いだけで、三〜六段のカードが一続きの塊に見えた） */
 .rx-xtri{margin:0 0 12px}
 .rx-top3{margin:8px 0 4px}
-.rx-basis{margin-top:8px;border-top:1px solid var(--line2)}
+.rx-basis{margin-top:8px;border-top:1px solid var(--line2)} .rx-basis-s{margin:0 0 10px} .rx-basis-s>.rx-f-l{margin:0 0 2px} .rx-basis-s+.rx-basis-nl{border-top:1px solid var(--line2);padding-top:8px} /* 一覧も「覚える」と同じ栏名で分ける（清单 56・64）。栏名の無い組は細線だけ */
 .rx-basis>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent-ink)} .rx-basis>summary::before{content:'▸';display:inline-block;width:1em;margin-right:.3em;transition:transform .15s ease} .rx-basis[open]>summary::before{transform:rotate(90deg)} /* 開け閉めの三角（快审第七十六批第 3 条・S6 12-04：字だけでは押せると分からない） */ @media (prefers-reduced-motion:reduce){ .rx-basis>summary::before{transition:none} }
-/* ===== 用語ミニ表（方案 4-3；4.3.0.2）：畳んだ details。≥1200 は四列の表、窄屏は一条ずつ縦に積む（用語・読みを一行、意味、注意の小字） ===== */
+/* ===== 用語ミニ表（方案 4-3；4.3.0.2）：畳んだ details。≥1200 は三列の表（用語と読み｜意味｜補足）、窄屏は一条ずつ縦に積む（用語・読みを一行、意味、注意の小字） ===== */
 .rx-gloss{margin:0 0 14px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .rx-gloss>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent-ink);list-style:none}
 .rx-gloss>summary::-webkit-details-marker{display:none}
@@ -2289,6 +2288,14 @@ body.ro-notice-open .writerbar{z-index:51}
 .rx-gloss-t th{text-align:left;font-size:12px;font-weight:700;color:var(--soft);padding:6px 8px;border-bottom:1px solid var(--line)}
 .rx-gloss-t td{padding:7px 8px;vertical-align:top;border-bottom:1px solid var(--line2)}
 .rx-gloss-t .rx-gl-term{font-weight:700;white-space:nowrap} .rx-gloss-t .rx-gl-yomi{color:var(--soft);white-space:nowrap} .rx-gloss-t .rx-gl-note{font-size:12.5px;color:var(--soft)}
+@media (min-width:1200px){ /* 電脑：用語の下に読み｜意味｜補足。読みを独立した欄にすると、長い読み（20 字ほど）が欄を広げて、意味が九字で折れていた（清单 162）。欄の幅は表の中で固定＝全部の行でそろう */
+  .rx-gloss-t,.rx-gloss-t thead,.rx-gloss-t tbody{display:block}
+  .rx-gloss-t tr{display:grid;grid-template:"t g n" auto "y g n" 1fr / 220px minmax(0,1fr) 200px;border-bottom:1px solid var(--line2)} .rx-gloss-t thead tr{border-bottom-color:var(--line)}
+  .rx-gloss-t th,.rx-gloss-t td{border:0;overflow-wrap:anywhere} .rx-gloss-t th:nth-child(1),.rx-gloss-t .rx-gl-term{grid-area:t} .rx-gloss-t th:nth-child(3),.rx-gloss-t .rx-gl-gloss{grid-area:g} .rx-gloss-t th:nth-child(4),.rx-gloss-t .rx-gl-note{grid-area:n}
+  .rx-gloss-t th:nth-child(2){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* 「読み」の列名は読み上げにだけ残す（見た目では、語の下の仮名だけで分かる） */
+  .rx-gloss-t .rx-gl-term{white-space:normal;padding-bottom:0} .rx-gloss-t .rx-gl-yomi{grid-area:y;white-space:normal;text-wrap:balance;font-size:12px;line-height:1.5;padding-top:1px} .rx-gloss-t .rx-gl-yomi:empty{display:none} .rx-gloss-t .rx-gl-note{text-wrap:balance} /* 読みと補足は欄が狭い：行をほぼ同じ長さにして、最後の行に一字だけ残さない。意味には付けない（WebKit の pretty は一行目を早く折る：D-9） */
+  #rx-gloss tr.rx-hl{background:var(--accent-wash)}
+}
 @media (max-width:1199.98px){
   .rx-gloss-t,.rx-gloss-t tbody,.rx-gloss-t tr{display:block;width:100%}
   .rx-gloss-t thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* 視覚だけ隠す：列名は読み上げに残す */
@@ -2369,7 +2376,7 @@ body.writer-prep #writerTakeover{display:none} /* 準備中は「こちらで続
 .rx-run .opts .rx-opt-d .rx-var-c,.rx-run .opts .rx-opt-d .rx-why{margin:0}
 .rx-run .opts .rx-opt-d .rx-var-c{font-size:13.5px;line-height:1.7;color:inherit} /* 答えた後の誤肢の「正しくは」：答え違えた人が一番読む行なので正肢の .rx-why と同じ字号・行高・色に（読本の .rx-var-c は 12.5px・--soft のまま：前端计划 009 D-6） */
 .rx-run .opts .rx-opt-d .rx-tamper{margin-left:0}
-.rx-run .opts .rx-opt-d .rx-ev,.rx-run .opts .rx-opt-d .rx-wcl{margin:0} .rx-run .opts .rx-opt-d .rx-ev .rx-tri-go,.rx-run .opts .rx-opt-d .rx-wcl .rx-tri-go{min-height:0;line-height:20px;padding:12.5px 2px;margin:-12.5px 0} .rx-run .opts .rx-opt-d .rx-ev:not(:has(.rx-ev-t)) .rx-ev-lb{line-height:20px} /* 「根拠」の札も鏈接と同じ 20px の行に（札の行が高いと一行の鏈接の下に 1.3px 余り、chromium の E5 が 13.3）*/ /* 011 E-5（11-21 改：S1 子集 E5 赤）：点按区 44px は鏈接自身の上下の内余白で作り、同じ分の負の外余白で行の高さに数えない。以前は min-height 44 の余り（一行のとき上下約 11.5）を容器の負の外余白で打ち消していたので、カード名入りの鏈接（395405b）が二行に折れると余りが消え「根拠」が前の段落に 6.5px 食い込んだ。今は行数によらず「根拠」の上＝段落の間隔、鏈接の末行の下＝解説の下の内余白。旧注：「根拠のカードへ」は点按区 44px のまま、上下の 12px ほどの余りを負の外余白で打ち消す：「根拠」は前の段落から 5px（解説の段落の間と同じ）、鏈接の行から解説の下端まで 12px（他の解説と同じ）。点按区は前の段落の末行に約 6px かぶる（押せない文字なので可：S6） */
+.rx-run .opts .rx-opt-d .rx-ev,.rx-run .opts .rx-opt-d .rx-wcl{margin:0} .rx-run .opts .rx-opt-d .rx-ev>.rx-tri-go,.rx-run .opts .rx-opt-d .rx-wcl .rx-tri-go{min-height:0;line-height:20px;padding:12.5px 2px;margin:-12.5px 0 -12.5px -2px} /* 「根拠」の札も鏈接と同じ 20px の行に（札の行が高いと一行の鏈接の下に 1.3px 余り、chromium の E5 が 13.3）*/ /* 011 E-5（11-21 改：S1 子集 E5 赤）：点按区 44px は鏈接自身の上下の内余白で作り、同じ分の負の外余白で行の高さに数えない。以前は min-height 44 の余り（一行のとき上下約 11.5）を容器の負の外余白で打ち消していたので、カード名入りの鏈接（395405b）が二行に折れると余りが消え「根拠」が前の段落に 6.5px 食い込んだ。今は行数によらず「根拠」の上＝段落の間隔、鏈接の末行の下＝解説の下の内余白。旧注：「根拠のカードへ」は点按区 44px のまま、上下の 12px ほどの余りを負の外余白で打ち消す：「根拠」は前の段落から 5px（解説の段落の間と同じ）、鏈接の行から解説の下端まで 12px（他の解説と同じ）。点按区は前の段落の末行に約 6px かぶる（押せない文字なので可：S6） */
 .rx-run .opts .opt:has(+ .rx-opt-d){border-bottom:0} /* 行と解説の間に線を引かない */
 .rx-run .rx-verdict-band .btn{flex:none;margin-left:8px;min-height:44px;height:44px;min-width:64px;padding:0 16px;border-radius:0 var(--r-1) var(--r-1) 0;font-size:13.5px} .rx-run .rx-verdict-band .btn{box-shadow:inset 0 0 0 1.5px var(--cta-ring,transparent)} html[data-theme="dark"] .rx-run .rx-verdict-band .btn{box-shadow:inset 0 0 0 1.5px var(--cta-fg,#fff)} /* 深色：実心の钮と帯が 2.17:1（両課）。钮の字と同じ色の縁（白：帯に ≥8:1・钮の地に ≥4:1）で钮の形を出す（S6 12-04 定） */ /* S6 12-04 U1 後半：淡い CTA の皮膚（精神＝薄荷 #D8F5E6）では帯（--accent-wash #E2F9EB）と钮の地が 1.05:1 で、「全問の結果を見る」「次へ」が钮に見えなかった（R卡-66）。皮膚の --cta-ring（選択態の縁と同じ）で縁を描く。既定の皮膚・深色は透明で変わらない */ /* V-14 方向 4（Q-060）：「次へ」は帯の右端、帯いっぱいの 44px＝点按目標 */
 .rx-run .rx-verdict-band .rx-vb-p+.btn,.rx-run .rx-verdict-band .rx-vb-v+.btn,.rx-run .rx-verdict-band .rx-srx+.btn{margin-left:auto} /* rx-srx：「わからない」の帯は判定語のあとに読み上げ用の一句（見えない）が挟まる。以前は钮が判定語にくっつき、帯の右半分が空いて分段钮に見えた（S6 11-21） */
@@ -2449,7 +2456,7 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rdr-sh h2,.rc-term,.rx-bh,.rx-lec-t,.rx-card-t,.rdr-lede h1{text-wrap:balance} /* #7（V-18）：見出しは行を均す（Chromium 114＋・Safari 17.5＋、無ければ従来どおり） */
 /* #7 の段落 text-wrap:pretty（.rc p・.rdr-sec p・.rx-pt・.rx-f-b・.rx-why・.rx-opt-w・.exblock p）は撤去：Safari（WebKit）では行を早めに折って列幅の 7〜8 割しか使わず、語の途中でも切れた。Chromium は行末の孤字を避けるだけで差が出ない（009 D-9 実測：393 幅の命題 1 行目 WebKit 中央値 16→20 字、Chromium 20 字で不変） */
 /* ===== 4.3.3 批次 B ===== */
-.rx-why-props{margin:2px 0 6px 1.4em} .rx-why-props-h{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft);margin:0 0 2px} /* #2：解説の根拠になる命題の短い参照（.rx-pref を再利用） */
+.rx-why-props{margin:2px 0 6px 1.4em} .rx-why-props-h{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft);margin:0 0 2px} /* #2：解説の根拠になる学習項目（.rx-pref） */
 .rx-run .opts .rx-opt-d .rx-why-props{margin:0}
 /* ===== 4.3.3 #11 期末の模擬試験・整場盲答（版式：S6。論理は S1 s1/t433-mock） ===== */
 .rx-run.rx-blind .examstrip{padding:12px 0 10px;margin:0 0 4px;scroll-snap-type:x proximity;scroll-padding:0 calc(50% - 22px)} /* 題号条は .rx-run の内容幅いっぱい：横に滚れて、当前題が中央に止まる（scroll-snap；JS の centerExamStrip には頼らない） */
@@ -2476,7 +2483,6 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 /* ===== 4.3.3 #1 検索の落点（講義ブロック・用語表）の見た目：S1 の落点ロジックに合わせる ===== */
 .rx-explain.rx-hl{background:var(--accent-wash);box-shadow:0 0 0 6px var(--accent-wash);border-radius:var(--r-2)} /* 講解ブロックに落ちた：帯ごと淡く塗り、外側に 6px の縁 */
 #rx-gloss tr.rx-hl>td,#rx-gloss tr.rx-hl>th{background:var(--accent-wash)} /* 用語表の行に落ちた */
-.srow[data-g="explain"],.srow[data-g="gloss"]{border-left:3px solid var(--accent)} /* 講解・用語の結果行：左に細い印（種別の札文字は S1 が .sr-kind を描くなら下の規則で） */
 .srow .sr-kind{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent-wash);border-radius:var(--r-1);padding:1px 6px;margin-right:8px;vertical-align:1px}
 /* ===== 4.3.3 批次 C ===== */
 .htab-top .today-row{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 6px} /* #10：手机は滑块の直後に縦（今日の復習の行／小卡 → 模試の旗卡） */
@@ -2506,7 +2512,7 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rx-pick-sub{margin:0 0 6px}
 .rx-pick-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .rx-pick-foot .pk-hint{font-family:var(--jp);font-size:12.5px;color:var(--soft)}
-.rx-home .subrow>.subcard:only-child{grid-column:1/-1} /* 覚えるを撤去したあと、答え方の原則だけなら全幅（新課の首页だけ） */
+.rx-home .subrow>.subcard:only-child,.rx-home .subrow>.subcard.is-all{grid-column:1/-1} /* 覚えるを撤去したあと、答え方の原則だけなら全幅（新課の首页だけ） */
 .subcard.is-none{cursor:default} .subcard.is-none .scic{opacity:.62} /* none：淡くするのは図標だけ。見出しは本文色・説明は --soft のまま（浅深とも ≥4.5）——「なぜ使えないか」の一文が読めなくなる（CR433-31） */
 .subcard.is-invalid .sctx small{color:var(--no-deep,var(--soft))}
 
@@ -2531,7 +2537,7 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rx-tf-done .opt{flex-wrap:wrap;row-gap:4px} .rx-tf-done .opt > .rx-tf-tag, .rx-run .rx-tf-done .opt > span.rx-tf-tag:first-child{flex:none;margin-left:auto} .rx-tf-done .opt > .rx-tf-l{white-space:nowrap} /* 窄屏の .opt は折返し・先頭の span を伸ばす：字札は伸ばさず同じ行の右に。字札は钮の最初の子要素（文字は地のテキスト）なので、≤600px の「.opt > span:first-child:not(.lbl):not(.mk)」(0,4,1) に勝つ詳細度 (0,5,1) で止める（11-18 tf3 393：札が横に伸びていた） */
 .rx-tf-tag{flex:none;margin-left:8px;padding:0 8px;border-radius:999px;border:1px solid var(--ok-line);background:var(--card);color:var(--ok-deep);font-family:var(--ui);font-size:11.5px;font-weight:800;line-height:1.7;white-space:nowrap}
 .rx-tf-why{margin:-4px 0 10px;font-size:13px;line-height:1.6;color:var(--no-deep)}
-/* 読整屏第 2 条（S6 11-18 甲）：三列以上の表は窄屏で一行を一块に（行頭＝小見出し、各セル＝「列名」＋中身）。DOM は th／td のまま（隠して思い出すの単位 .rx-tbl td も同じ） */
+/* 読整屏第 2 条（S6 11-18 甲）：三列以上の表は窄屏で一行を一块に（行頭＝小見出し、各セル＝「列名」＋中身）。DOM は th／td のまま（答えを隠す単位 .rx-tbl td も同じ） */
 @media (max-width:599.98px){
   .rx-stk-w{overflow-x:visible;background:none}
   .rx-tbl.rx-stk,.rx-tbl.rx-stk tbody,.rx-tbl.rx-stk tr{display:block;min-width:0}
@@ -2549,18 +2555,18 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rx-prop-w>.rx-tri-tog{margin:-4px 0 0 42px;max-width:calc(100% - 42px)} .rx-prop-w:has(>.rx-tri-tog){margin-bottom:14px} /* S6 12-04 U15：「講義と標準的な説明の違いを見る」は上の一条のもの——左縁をその条の本文（星栏 36＋間 6）に揃え、上の条に寄せ、次の条とは離す（以前は 2.6em で本文より左、上 14px・下 7px と次の条に近かった） */
 .rx-tri-tog{white-space:normal;text-align:left} .rx-kim-unit>.rx-tri-tog{margin:2px 0 0 42px;max-width:calc(100% - 42px)} .rx-kim-unit:has(>.rx-tri-tog){margin-bottom:14px} .rx-kim-x{margin:0 0 10px} .rx-kim-x>.rx-tri-tog{margin:2px 0 0 0;max-width:100%} .rx-kim-x>.rx-kim{margin-bottom:0} .rx-prop-w>.rx-tri1+.rx-tri-tog{margin-top:4px} /* S6 12-04：考試行・期末框の真下にも「講義と標準的な説明の違いを見る」。左縁は上の考試行・框に揃える（本拠の行の框は 42px、讲解块の下の行は 0） */
 .rx-next .rx-next-prac{min-width:12em}
-.rx-lec-t .rx-nb{white-space:nowrap} /* #12：回名の「（…）」は折らない（WebKit が「（」の直後で折った：11-18 R12） */
+.rx-lec-t .rx-nb,.rx-lec-m .rx-nb,.rx-rail-m .rx-nb{white-space:nowrap} /* #12：回名の「（…）」は折らない（WebKit が「（」の直後で折った：11-18 R12） */
 @media (min-width:600px){ .rx-tbl th .rx-ph{white-space:nowrap} .rx-tbl.rx-ph-free th .rx-ph{white-space:normal} } /* 宽表 (3)（S6 12-04）：表頭は語の塊の間でだけ折る。溢れる表は rx-ph-free で元の折り方に */
 .rx-tbl .rx-li-end{white-space:nowrap} .rx-tbl.rx-stk .rx-lis,.rx-tbl.rx-stk .rx-li{display:block} /* 宽表 (1)：縦に積んだ表で「／」並びの項目を一項目一行（横の表では従来どおり続けて流す）。「／」は前の字と一緒に */
 @media (max-width:599.98px){ .rx-tbl.rx-stk.rx-lb-up td{grid-template-columns:minmax(0,1fr);row-gap:1px} } /* 宽表丁（S6 12-06）：左の列で折れる栏名が一つでもある表は、表ごと全部の標籤を値の上に（型名を一行で読め、値は全幅）。置き方は表の中で揃える。判定は rxLabelsWrap（いまの幅で測る） */
 @media (max-width:599.98px){ .rx-tbl.rx-stk.rx-lb-last tr > td:last-child{grid-template-columns:minmax(0,1fr);row-gap:1px} } /* 宽表丁の例外（S6 12-06）：放不下的只有最后一栏、前面至少两栏放得下：最后一栏的标签在上，其余照旧左右（医学6 t01） */
 .rx-lb-probe{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;line-height:1.6;pointer-events:none} /* rxLabelsWrap の物差し（td::before の標籤と同じ字・同じ大きさ）。測ったらすぐ外す */
 @media (max-width:599.98px){ .rx-tbl.rx-stk td.rx-dash{padding:1px 0;font-size:12px;color:var(--soft)} .rx-tbl.rx-stk td.rx-dash::before{font-size:11.5px} } /* 縦に積んだ表で「—」だけの欄は詰めて淡く（S6 11-18 請考慮：mi-L06-t09 で長くなっていた） */
-.rx-tri-go{text-align:start} .rx-tri-go .rx-nb{white-space:nowrap} /* 根拠のカード名の行き先：二行になったら左揃え、決まり文句は割らない（11-18 fg_inplace F6 320） */
+.rx-tri-go{text-align:start} .rx-tri-go .rx-nb{white-space:nowrap} .rx-tri-go .rx-nm{word-break:keep-all;overflow-wrap:anywhere} /* 根拠のカード名の行き先：二行になったら左揃え、決まり文句は割らない（11-18 fg_inplace F6 320） */
 .rx-dk-note{margin:-4px 0 10px;font-size:13px;line-height:1.6;color:var(--soft)} /* 「わからない」の帯の下：「今日のおさらい」に入れた旨（F6 の理由行と同じ位置・地味な色） */
 .rx-kim{margin:4px 0 10px;padding:8px 10px 8px 12px;border-left:3px solid var(--accent-ink);border-radius:0 var(--r-1) var(--r-1) 0;background:var(--accent-wash);font-size:14px;line-height:1.7;color:var(--ink)} .rx-kim-l b{font-weight:800} .rx-kim .rx-prop{margin:0 0 4px} .rx-kim-l{overflow-wrap:anywhere} /* 期末照講義の「試験では」整組（設計単 v1 原型・未審）：讲解と分けた枠、標準側の淡い一行とは別 */
 .rx-kim-unit{margin:0 0 8px} .rx-kim-unit>.rx-prop{margin:0 0 2px} .rx-kim-unit>.rx-kim{margin-top:2px} .rx-kim-unit>.rx-tri1,.rx-xtri .rx-kim-unit>.rx-tri1,.rx-kim-unit>.rx-kim{margin-left:42px} /* 命題文と一組の考試行・框は本文の列（星栏 36＋間 6）に揃える：要点の行の下でも表の後の組でも同じ */
-.rx-ev>.rx-ev-x{flex:0 0 100%;margin:0} .rx-ev>.rx-tri1.rx-ev-x{margin-left:0} /* 練習の根拠：考試行は一行を占めて本文の下・鏈接の上 */
+.rx-ev-p{display:block} .rx-ev>.rx-ev-x{flex:0 0 100%;margin:0} .rx-ev>.rx-tri1.rx-ev-x{margin-left:0} /* 練習の根拠：考試行は一行を占めて本文の下・鏈接の上 */
 .rx-more-opts{display:block;margin:4px 0;padding:10px 14px;background:none;border:0;color:var(--accent-ink);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer} .rx-opt-dh{font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:4px} /* 12-04（S6 二）：「ほかの選択肢の解説」钮・押した肢の後ろに回した解説の頭 */
 
 /* ===== 複選と切れた参照（S6 12-04 复选与截断设计单 v1） ===== */
@@ -2575,11 +2581,8 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rx-run .rx-unsure.on::before{content:"✓";border-color:var(--accent-ink);background:var(--accent-ink);color:var(--paper);font-size:12px;line-height:13px;text-align:center;font-weight:700}
 .rx-unsure-note{font-size:12.5px;line-height:1.6;color:var(--soft);margin:6px 0 0}
 .rx-run .qnum .rx-quit-h{font-family:var(--ui);font-size:12.5px;color:var(--accent-ink);background:none;border:0;padding:0 2px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer} /* 甲(3)：練習を終える出口は題頭の左（「1 / 20」は右） */
-.rx-pref-a,.rx-prq-a{flex:none;display:inline-block;width:7px;height:7px;margin:0 6px 0 4px;border-right:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg);font-size:0} /* 乙：「↗」は外へ跳ぶ記号に読まれた（R医6-11 ほか）→ アプリ内で次へ進む「›」（線で描く） */
-.rx-run .rx-pref-t{white-space:normal;overflow:visible;text-overflow:clip;border-bottom:0;line-height:1.6} .rx-run .rx-pref{padding:6px 0} /* 乙 a：練習の答後は学習項目を切らずに全文 */
-.rx-card .rx-pref{flex-wrap:wrap;align-content:center;align-items:baseline;padding:4px 0} .rx-card .rx-pref-t{white-space:normal;overflow:visible;text-overflow:clip;border-bottom:0;line-height:1.6;max-width:calc(100% - 65px);overflow-wrap:anywhere} .rx-card .rx-pref-a{align-self:center} /* 回のページの短い参照も全文を出す（S6 12-24：二行で切ると、試験で要る後半が「…」に隠れた。12-04 の「二行まで」はやめ）。★は一行目に揃え、「›」は今までどおり上下の中央。一行の参照は 44px の中央のまま：wrap にすると align-content が効く。65＝★36＋間6＋間6＋「›」17 を引いた幅で、折り返しは起きない。anywhere：切れ目の無い長い薬品名（31 字）が 320 で頁を 2px 広げた（RP15） */
-.rx-pref-w{font-size:13.5px} .rx-pref-w>.rx-tri1{margin:0 0 6px 42px} /* 短い参照の考試行：字の大きさは参照の文と同じ、左縁は文の左縁（星 36＋間 6） */
-.rx-basis-g{margin:0} .rx-basis-g>.rx-ev{margin:2px 0 0} .rx-basis-g>.rx-why-props{margin:2px 0 0} /* 乙 a′：正肢の根拠は小見出し一つの一組 */
+.rx-prq-a{flex:none;display:inline-block;width:7px;height:7px;margin:0 6px 0 4px;border-right:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg);font-size:0} /* 乙：「↗」は外へ跳ぶ記号に読まれた（R医6-11 ほか）→ アプリ内で次へ進む「›」（線で描く） */
+.rx-basis-g{margin:0} .rx-run .rx-basis-g>.rx-ev,.rx-run .opts .rx-opt-d .rx-basis-g>.rx-why-props{margin:2px 0 0} .rx-run .opts .rx-opt-d .rx-basis-g>.rx-ev-p+.rx-why-props{margin-top:6px} .rx-run .opts .rx-opt-d .rx-basis-g>:first-child{margin-top:0} .rx-basis-g>.rx-ev:not(.rx-ev-p)+.rx-why-props-h{margin-top:12px} /* 鏈接は上の解説の続き、小見出しからは離す（S6 12-24） */ /* 乙 a′：正肢の根拠は小見出し一つの一組 */
 .rx-run .sechd .back{white-space:nowrap;flex:none} .rx-run .sechd h2{text-wrap:balance} /* 320 幅で練法名の長い画面（「公認心理師試験の形式で解く」：快审第七十六批）は題が「く」一字だけ次の行に、「戻る」も二行に割れていた：戻るは割らず、題は行の長さを揃えて折る（text-wrap 未対応の環境は従来どおり） */
 
 /* 回页第一屏（S6 12-23、設計単「回页第一屏」）：演習の入口は一つ二行——名前と題数、下に「押すと何をするか」。手机は一列、≥700 は二列。回ページと首页の練法面板で同じ中身（rxModeDesc） */
@@ -2593,3 +2596,19 @@ html[data-theme="dark"] .rx-prq-a{color:var(--soft)}
 .rx-k-more>summary{text-wrap:balance} /* 320 で「方」一字だけが二行目に落ちないように */
 .rx-prop-w>.rx-tri-box{margin-left:42px} /* 「講義では」「標準的には」の二つの框の左を★の文の頭に：全幅だとどの項目の説明か見えない（清单 38） */
 .rx-srch::-webkit-search-cancel-button{margin-left:10px} /* 新課の検索欄：長い字の末が × にかからない（清单 23） */
+
+/* 長い回（清单 50・設計単「50＋長回」、S6 12-24） */
+.rx-cont{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 4px;font-size:13px;color:var(--soft)} .rx-cont-b{min-height:44px;padding:0;border:0;background:none;color:var(--accent-ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer} /* 前に読んだカードのすぐ上の一行 */
+.rx-lecture{--rx-bar:var(--topbar-h,52px)} body.writer-ro .rx-lecture{--rx-bar:calc(var(--topbar-h,52px) + var(--writerbar-h,64px))} /* 貼り付く見出しの高さ：顶栏の下、「このコースは別のタブ…」の帯が出ていればその下。1px 重ねて、間から本文が見えないように */
+.rx-sum.is-open>.rx-sum-bar{position:sticky;top:calc(var(--rx-bar) - 1px);z-index:3;display:flex;align-items:center;gap:10px;margin:-2.5px 0 0;min-height:45px;background:var(--paper);box-shadow:0 1px 0 var(--line)} .rx-sum.is-open .rx-bh{margin:0}
+.rx-bar-n{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums} .rx-bar-x{margin-left:auto;min-height:44px;padding:0 4px 0 16px;border:0;background:none;color:var(--accent-ink);font-size:13px;font-weight:700;cursor:pointer}
+.rx-gloss[open]>summary{position:sticky;top:calc(var(--rx-bar) - 1px);z-index:3;background:var(--paper);box-shadow:0 1px 0 var(--line)} .rx-gloss[open]>summary::after{content:attr(data-close);margin-left:auto;padding:0 4px 0 16px} .rx-gw-hint{margin:8px 0 6px}
+.rx-toc-top{margin:0 0 8px} .rx-toc-top+.rx-toc{max-height:min(calc(70vh - 140px),440px)}
+.rx-tq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .rx-tq3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rx-toc-q,.rx-stoc-q{min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-2);background:var(--card2);color:var(--accent-ink);font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance;cursor:pointer}
+.rx-toc-back,.rx-stoc-back{display:flex;flex-direction:column;align-items:stretch;gap:1px;width:100%;min-height:44px;margin:0 0 8px;padding:7px 12px;border:1px solid var(--line);border-radius:var(--r-2);background:var(--accent-wash);color:var(--ink);text-align:left;line-height:1.5;cursor:pointer} .rx-tb-l{font-size:12px;font-weight:700;color:var(--accent-ink)} .rx-tb-t{font-size:14px}
+.rx-stoc-top{position:sticky;top:-4px;z-index:1;margin:-4px 0 6px;padding:4px 0 6px 12px;background:var(--paper)} .rx-stoc-q{min-height:36px;font-size:12.5px} .rx-stoc-q.on{border-color:var(--accent-ink);background:var(--accent-wash)} .rx-stoc-back{padding:6px 10px} .rx-stoc-back .rx-tb-t{font-size:13px} /* .rx-stoc-top の -4px・4px：滚る枠（.rx-stoc-in）の上の内側余白 4px まで覆う（その隙間に、流れていく条目の下半分が見えていた：清单 161） */
+.rx-lec-main{position:relative} html.rx-aligning,html.rx-aligning body{overflow-anchor:none} /* 行への合わせの途中だけ（rxAlignLanding） */
+.rx-gw{cursor:pointer;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:4px} .rx-gw.on{background:var(--accent-wash)} /* 用語表にある語：点線だけ。字の色・太さ・送りは変えない（折り返しが一字も動かない） */
+.rx-gp{position:absolute;left:0;top:0;z-index:2;width:max-content;max-width:min(340px,100%);padding:10px 14px 12px;border:1px solid var(--line);border-radius:var(--r-2);background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:14px;line-height:1.7;overflow-wrap:anywhere} .rx-gp p{margin:0} .rx-gp-y{margin-left:.6em;font-size:12.5px;color:var(--soft)} .rx-gp .rx-gp-n{margin-top:4px;font-size:12.5px;color:var(--soft)}
+@media(hover:hover) and (pointer:fine){ .rx-toc-q:hover,.rx-stoc-q:hover,.rx-toc-back:hover,.rx-stoc-back:hover{border-color:var(--accent-deep)} .rx-gw:hover{text-decoration-color:var(--accent-ink)} }

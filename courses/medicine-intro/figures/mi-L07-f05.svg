@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 444" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 400 384" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">母親の年齢とダウン症の出生頻度（グラフ）</title>
   <desc id="d">ダウン症の出生頻度は、母親の年齢が高いほど高い。母親が20歳で約1600人に1人、30歳で約1000人に1人、40歳で約100人に1人、45歳で約30人に1人で、40歳を超えると急に上がる。</desc>
   <defs>
@@ -23,10 +23,9 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.8px}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="ttl" x="200" y="26" text-anchor="middle">母親の年齢とダウン症の出生頻度</text>
   <path class="thin" d="M70 300 L384 300"/>
   <path class="arr" marker-end="url(#ah)" d="M70 300 L70 96"/>
   <text class="sm" x="78" y="82">出生頻度</text>
@@ -44,7 +43,7 @@
   <circle class="dot" cx="366.0" cy="110.0" r="5"/>
   <path class="faint" d="M366.0 110.0 L366.0 300"/>
   <text class="lab" x="366.0" y="322" text-anchor="middle">45歳</text>
-  <text class="h" x="96.0" y="284.0">約1600人に1人</text>
+  <text class="h" x="79" y="284">約1600人に1人</text>
   <path class="faint" d="M207.0 233.0 L207.0 289.0"/>
   <text class="h" x="207.0" y="228.0" text-anchor="middle">約1000人に1人</text>
   <path class="faint" d="M308.0 204.0 L313.0 238.0"/>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 362" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">うつ病の治療の段階と経過</title>
+  <desc id="d">横の軸に時間、縦の軸に症状の重さをとり、1本の線で経過を表した図。線は「健康な状態」の高さから始まり、右下へ下がってうつ病になり、いちばん低いところで底を打ってから、右上へ上がっていく。上がる途中に「反応」、「健康な状態」の高さの少し下に「寛解」、「健康な状態」の高さが続いた先に「回復」の印がある。「反応」のあとと「寛解」のあとから、下へ向かう点線が1本ずつ出て、どちらにも「再燃」と書かれている。「回復」のあとからも下へ向かう点線が出て、「再発」と書かれている。図の下には、時間の流れに沿って3つの帯が並ぶ。底から「寛解」までが「急性期治療（6〜12週間）」、「寛解」から「回復」までが「継続治療（4〜9か月）」、「回復」のあとが「維持治療（1年以上）」である。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3F5268"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .cv{fill:none;stroke:#3F5268;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+    .dn{fill:none;stroke:#3F5268;stroke-width:2.4;stroke-dasharray:6 5}
+    .hl{stroke:currentColor;stroke-width:1;opacity:.45}
+    .vl{stroke:currentColor;stroke-width:1;opacity:.45}
+    .mk{fill:#f6f4ef;stroke:currentColor;stroke-width:2.2}
+    .p1{fill:#D9C6D0} .p2{fill:#D3D0DB} .p3{fill:#ECEAF0} .p1,.p2,.p3{stroke:currentColor;stroke-width:1.3}
+  </style>
+  <text class="sm" x="16" y="52">健康な状態</text>
+  <line class="hl" x1="14" y1="64" x2="396" y2="64"/>
+  <path class="arr" d="M6 60 V262" marker-end="url(#ah)"/>
+  <text class="sm" x="14" y="262">症状の重さ</text>
+  <line class="vl" x1="98" y1="236" x2="98" y2="282"/>
+  <line class="vl" x1="198" y1="78" x2="198" y2="282"/>
+  <line class="vl" x1="298" y1="66" x2="298" y2="282"/>
+  <path class="cv" d="M16 64 H34 C62 64 64 232 98 232 C130 232 132 136 154 110 C168 94 182 82 198 78 C232 68 262 64 298 64 H394"/>
+  <path class="dn" d="M170 97 C179 114 181 140 182 168" marker-end="url(#ad)"/>
+  <path class="dn" d="M244 69 C262 92 272 126 276 168" marker-end="url(#ad)"/>
+  <path class="dn" d="M344 64 C360 90 368 126 371 168" marker-end="url(#ad)"/>
+  <text class="b" x="179" y="190" text-anchor="middle">再燃</text>
+  <text class="b" x="275" y="190" text-anchor="middle">再燃</text>
+  <text class="b" x="370" y="190" text-anchor="middle">再発</text>
+  <circle class="mk" cx="144" cy="125" r="5.5"/>
+  <circle class="mk" cx="198" cy="78" r="5.5"/>
+  <circle class="mk" cx="298" cy="64" r="5.5"/>
+  <text class="b" x="134" y="122" text-anchor="end">反応</text>
+  <text class="b" x="198" y="56" text-anchor="middle">寛解</text>
+  <text class="b" x="298" y="46" text-anchor="middle">回復</text>
+  <rect class="p1" x="98" y="282" width="100" height="46"/>
+  <text class="b" x="148" y="301" text-anchor="middle">急性期治療</text>
+  <text class="sm" x="148" y="320" text-anchor="middle">（6〜12週間）</text>
+  <rect class="p2" x="198" y="282" width="100" height="46"/>
+  <text class="b" x="248" y="301" text-anchor="middle">継続治療</text>
+  <text class="sm" x="248" y="320" text-anchor="middle">（4〜9か月）</text>
+  <rect class="p3" x="298" y="282" width="98" height="46"/>
+  <text class="b" x="347" y="301" text-anchor="middle">維持治療</text>
+  <text class="sm" x="347" y="320" text-anchor="middle">（1年以上）</text>
+  <path class="arr" d="M8 342 H394" marker-end="url(#ah)"/>
+  <text class="sm" x="8" y="360">時間</text>
+</svg>

@@ -1,6 +1,7 @@
 'use strict';
 
 function renderHome(){
+  if(!document.querySelector('#view .h2pad')) homeLine.h=null; // いま首页が画かれていない＝新しく入った：一言を抽き直す（戻るは先に currentView を換えるので画面で見る）
   if(isRxCourse()) return renderRxHome();
   registerFrame(renderHome,'home');
   clearCareTimer(); clearRunnerTimer();
@@ -30,7 +31,7 @@ function renderHome(){
     tc.appendChild(App.homeTab==='review' ? reviewTabNode(hasExam) : examTabNode(hasExam));
     pad.appendChild(tc);
   }
-  pad.appendChild(el('p',{class:'careline1b jp'},[ kaoWrap(pick(t('carePool'))) ]));
+  pad.appendChild(el('p',{class:'careline1b jp'},[ kaoWrap(homeLine('care',function(){ return pick(t('carePool')); })) ]));
   setView(el('div',{class:'home2'},[ pad ]),true);
 }
 
@@ -130,7 +131,7 @@ function neuroHome(pad){
   else if(left!=null&&left<=0){ subHtml=t('examDay'); }
   else { subHtml=t('setExam')+' ›'; }
   pad.appendChild(el('div',{class:'nh-hd'},[
-    el('div',{class:'greet1b jp'},kaoWrap(greetMsg())),
+    el('div',{class:'greet1b jp'},kaoWrap(homeLine('greet',greetMsg))),
     el('button',{class:'greetsub jp',html:subHtml,onclick:openExamDate})
   ]));
   /* 索引書型:さがす → 読む。検索を主役に、回から潜る。
@@ -177,7 +178,7 @@ function examElapsed(){ const s=App.session; if(!s) return 0; return (s.elapsedM
 function clockShouldRun(s){ return !!(s && ((s.mode==='exam' && s.phase==='answering') || s.mode!=='exam')); } // exam:仅答题阶段; 练习:整个 runner 期 (离页由 onVisibility 冻结 elapsed)
 function pauseSessionClock(s){ if(s&&s.runningSince){ s.elapsedMs=(s.elapsedMs||0)+(Date.now()-s.runningSince); s.runningSince=0; if(s.mode==='exam') persistExam(); } }
 function resumeSessionClock(s){ if(clockShouldRun(s) && !s.runningSince){ s.runningSince=Date.now(); } }
-function onVisibility(){ if(document.hidden){ try{ if(typeof readerFlush==='function') readerFlush(); }catch(e){} } // 後景へ（iOS の PWA はこの事件しか来ないことが多い）：読んでいた位置を同期で持久化（replacingData の守りは readerPersistNow 側：CR433-6 第 2 条）
+function onVisibility(){ if(document.hidden){ try{ if(typeof readerFlush==='function') readerFlush(); navStamp(); if(typeof rxLeave==='function') rxLeave(); }catch(e){} } // 後景へ（iOS の PWA はこの事件しか来ないことが多い）：読んでいた位置を同期で持久化（replacingData の守りは readerPersistNow 側：CR433-6 第 2 条）
   const s=App.session; if(!s) return; if(document.hidden){ pauseSessionClock(s); if(s.mode==='exam') persistExam(); } else resumeSessionClock(s); } // 隠れたら記述の入力もすぐ残す
 
 function startExam(){ if(!canWrite() || quotaStopped()) return; // 容量の 90% 以上は新しい模試を始めない（WLR1 WL-08）
@@ -784,6 +785,7 @@ function commitSubjective(q){ if(!canWrite() || quotaStopped()) return; if(!quot
 
 /* reveal layer (breadcrumb + tags + explain + provenance) */
 function pick(arr){ return (Array.isArray(arr)&&arr.length)?arr[Math.floor(Math.random()*arr.length)]:''; }
+function homeLine(k,draw){ const id=App.lang+'|'+((App.course&&App.course.id)||''); let H=homeLine.h; if(!H || H.id!==id) H=homeLine.h={id:id}; if(H[k]==null) H[k]=draw(); return H[k]; } // 首页の一言（挨拶・頁脚）：同じ首页にいるあいだは一度だけ抽く。過去問の層を読み終えて描き直すと、0.4 秒ほどで別の一言に替わり、下の中身が跳ねていた（小改清单 118）。首页に入り直す・言語や課を換えると抽き直す（renderHome）
 function greetMsg(){ const p=t('greetPool'); return (Array.isArray(p)&&p.length)?pick(p):t('greet'); }
 /* 颜文字换行保护: 把颜文字整体包进 .kao{white-space:nowrap}, 避免 CJK 逐字断行把颜文字劈成两半(如问候大标题). 未命中则原样返回纯文本节点(优雅降级) */
 var KAOS=['( ˘▽˘ )','( ˘ω˘ )','(๑•ω•๑)','(｡•ω•｡)','(〃ω〃)','(〃▽〃)','( ˘ω˘ )♡','(｡•ω•｡)♡','(๑>◡<๑)','٩(^‿^)۶','(♡ >ω< ♡)','(｡♡‿♡｡)','( ˘ ³˘)♥','( ˘ ³˘ )','(っ˘ω˘ς )','(｡･ω･｡)','(=^･ω･^=)','(=^･ｪ･^=)','♪( ˘▽˘ )','(≧◡≦)','(^▽^)','(^ω^)','(^◇^)','o(^▽^)o','o(≧▽≦)o','ヾ(≧▽≦*)o','(((o(*ﾟ▽ﾟ*)o)))','٩(♡ε♡ )۶','٩(^ω^)۶','＼(^o^)／','(´▽｀)','♪(´▽｀)','(´ω｀)','(o´∀`o)','(*´ω｀*)','(´ε｀ )♡','(❁´◡`❁)','(๑❛ᴗ❛๑)','( ᵕᴗᵕ )','(ღ˘⌣˘ღ)','(ෆ˙ᵕ˙ෆ)','୧(๑•̀⌄•́๑)૭','(♡´▽`♡)','☆〜（ゝ。∂）','ฅ^•ﻌ•^ฅ'].sort(function(a,b){return b.length-a.length;});

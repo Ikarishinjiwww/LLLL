@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 382" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 400 348" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">知的障害の程度とてんかんの合併率（グラフ）</title>
   <desc id="d">てんかんの合併率は、知的障害が軽度で11%、中等度で24%、重度で42%である。知的障害が重いほど、てんかんを合併しやすい。</desc>
   <defs>
@@ -23,10 +23,9 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.8px}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="ttl" x="200" y="26" text-anchor="middle">知的障害の程度とてんかんの合併率</text>
   <path class="faint" d="M70 262 L384 262"/>
   <text class="sm" x="62" y="267" text-anchor="end">0%</text>
   <path class="faint" d="M70 222 L384 222"/>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">考えは、どちらへ動くと感じられるのか</title>
+  <desc id="d">人の頭の輪郭を四つ並べ、考えを表す丸と、その動きを示す矢印をかいた図である。考想奪取では、頭の中にあった丸が、外にいる他人のほうへ抜き取られ、頭の中には抜けた跡だけが残る。考想吹入では、頭の外にある、他人の考えを表す丸が、頭の中へ入ってくる。考想伝播では、丸は頭の中に残ったまま、同じ丸がまわりの人たちへ広がっていく。考想化声では、頭の中の丸が声に変わり、本人の耳に届く。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .box{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-width:1.4}
+    .hd{fill:#A9BCD1;fill-opacity:.45;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+    .ear{fill:none;stroke:currentColor;stroke-width:1.4}
+    .pp{fill:#D9D5DB;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .bl{fill:currentColor;stroke:currentColor;stroke-width:1.8}
+    .wh{fill:#fff;stroke:currentColor;stroke-width:1.8}
+    .tr{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:3 3}
+    .arr{fill:none;stroke:currentColor;stroke-width:2.2}
+    .wv{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .ttl{fill:currentColor;font-size:16.5px;font-weight:600}
+    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+    .lab{fill:currentColor;font-size:15.5px;font-weight:600}
+    .sm{fill:currentColor;font-size:14.8px}
+  </style>
+  <g transform="translate(4 4)">
+  <rect class="box" x="0" y="0" width="193" height="212" rx="8"/>
+  <text class="ttl" x="96.5" y="24" text-anchor="middle">考想奪取</text>
+  <path class="hd" transform="translate(4 70)" d="M30,118 L30,101 C12,91 4,72 6,50 C8,22 30,6 54,8 C78,10 89,26 90,46 L98,62 C99,66 97,68 92,68 L91,78 C90,90 84,93 70,91 L70,118"/>
+  <path class="ear" transform="translate(4 70)" d="M36,72 C28,70 28,56 38,56 C46,57 45,66 40,70 C39,74 38,74 36,72 Z"/>
+  <circle class="tr" cx="54" cy="108" r="10"/>
+  <g transform="translate(166 86) scale(1)"><path class="pp" d="M-17,42 C-17,18 17,18 17,42 Z"/><circle class="pp" cx="0" cy="8" r="11"/></g>
+  <circle class="bl" cx="136" cy="108" r="9"/>
+  <path class="arr" d="M68 108 L122 108" marker-end="url(#ah)"/>
+  <path class="lead" d="M136 120 L136 160"/>
+  <text class="sm" x="140" y="176" text-anchor="middle">自分の考え</text>
+  <text class="sm" x="166" y="76" text-anchor="middle">他人</text>
+  </g>
+  <g transform="translate(203 4)">
+  <rect class="box" x="0" y="0" width="193" height="212" rx="8"/>
+  <text class="ttl" x="96.5" y="24" text-anchor="middle">考想吹入</text>
+  <path class="hd" transform="translate(4 70)" d="M30,118 L30,101 C12,91 4,72 6,50 C8,22 30,6 54,8 C78,10 89,26 90,46 L98,62 C99,66 97,68 92,68 L91,78 C90,90 84,93 70,91 L70,118"/>
+  <path class="ear" transform="translate(4 70)" d="M36,72 C28,70 28,56 38,56 C46,57 45,66 40,70 C39,74 38,74 36,72 Z"/>
+  <g transform="translate(166 86) scale(1)"><path class="pp" d="M-17,42 C-17,18 17,18 17,42 Z"/><circle class="pp" cx="0" cy="8" r="11"/></g>
+  <circle class="wh" cx="136" cy="108" r="9"/>
+  <path class="arr" d="M124 108 L56 108" marker-end="url(#ah)"/>
+  <path class="lead" d="M136 120 L136 160"/>
+  <text class="sm" x="140" y="176" text-anchor="middle">他人の考え</text>
+  <text class="sm" x="166" y="76" text-anchor="middle">他人</text>
+  </g>
+  <g transform="translate(4 224)">
+  <rect class="box" x="0" y="0" width="193" height="212" rx="8"/>
+  <text class="ttl" x="96.5" y="24" text-anchor="middle">考想伝播</text>
+  <path class="hd" transform="translate(4 70)" d="M30,118 L30,101 C12,91 4,72 6,50 C8,22 30,6 54,8 C78,10 89,26 90,46 L98,62 C99,66 97,68 92,68 L91,78 C90,90 84,93 70,91 L70,118"/>
+  <path class="ear" transform="translate(4 70)" d="M36,72 C28,70 28,56 38,56 C46,57 45,66 40,70 C39,74 38,74 36,72 Z"/>
+  <circle class="bl" cx="54" cy="108" r="9"/>
+  <g transform="translate(176 52) scale(0.62)"><path class="pp" d="M-17,42 C-17,18 17,18 17,42 Z"/><circle class="pp" cx="0" cy="8" r="11"/></g>
+  <circle class="bl" cx="152" cy="66" r="6"/>
+  <g transform="translate(176 98) scale(0.62)"><path class="pp" d="M-17,42 C-17,18 17,18 17,42 Z"/><circle class="pp" cx="0" cy="8" r="11"/></g>
+  <circle class="bl" cx="152" cy="112" r="6"/>
+  <g transform="translate(176 154) scale(0.62)"><path class="pp" d="M-17,42 C-17,18 17,18 17,42 Z"/><circle class="pp" cx="0" cy="8" r="11"/></g>
+  <circle class="bl" cx="152" cy="168" r="6"/>
+  <path class="arr" d="M66 100 L142 68" marker-end="url(#ah)"/>
+  <path class="arr" d="M68 109 L142 112" marker-end="url(#ah)"/>
+  <path class="arr" d="M61 119 L143 163" marker-end="url(#ah)"/>
+  <path class="lead" d="M54 60 L54 95"/>
+  <text class="sm" x="54" y="55" text-anchor="middle">自分の考え</text>
+  <text class="sm" x="146" y="202" text-anchor="middle">まわりの人</text>
+  </g>
+  <g transform="translate(203 224)">
+  <rect class="box" x="0" y="0" width="193" height="212" rx="8"/>
+  <text class="ttl" x="96.5" y="24" text-anchor="middle">考想化声</text>
+  <path class="hd" transform="translate(84 70)" d="M30,118 L30,101 C12,91 4,72 6,50 C8,22 30,6 54,8 C78,10 89,26 90,46 L98,62 C99,66 97,68 92,68 L91,78 C90,90 84,93 70,91 L70,118"/>
+  <path class="ear" transform="translate(84 70)" d="M36,72 C28,70 28,56 38,56 C46,57 45,66 40,70 C39,74 38,74 36,72 Z"/>
+  <circle class="bl" cx="136" cy="104" r="9"/>
+  <path class="arr" d="M124 100 C92 82 62 84 48 106" marker-end="url(#ah)"/>
+  <path class="wv" d="M38 118 Q44 126 38 134 M46 113 Q55 126 46 139 M54 108 Q66 126 54 144"/>
+  <path class="arr" d="M72 130 L110 135" marker-end="url(#ah)"/>
+  <text class="sm" x="42" y="166" text-anchor="middle">声になる</text>
+  <path class="lead" d="M136 60 L136 91"/>
+  <text class="sm" x="136" y="55" text-anchor="middle">自分の考え</text>
+  </g>
+</svg>

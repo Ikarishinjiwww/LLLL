@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 504" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">弁の狭窄と閉鎖不全</title>
+  <desc id="d">弁の断面の模式図。上から、正常な弁、狭窄のある弁、閉鎖不全のある弁の三段で、左は弁が開くとき、右は弁が閉じるときである。正常な弁は、大きく開いて血液が十分に通り、すき間なく閉じる。狭窄のある弁は、硬くなって少ししか開かず、通る血液が少なくなるが、閉じることはできる。閉鎖不全のある弁は、閉じてもすき間が残り、血液が逆向きに漏れる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .wa{fill:#D9C6D0;stroke:currentColor;stroke-width:1.3}
+    .lu{fill:#F4F2F7}
+    .lf{fill:none;stroke:#6A4759;stroke-width:5.5;stroke-linecap:round}
+    .st{fill:#6A4759;stroke:#6A4759;stroke-width:3;stroke-linejoin:round}
+  </style>
+  <text class="b" x="99" y="18" text-anchor="middle">開くとき</text>
+  <text class="b" x="301" y="18" text-anchor="middle">閉じるとき</text>
+  <text class="h" x="2" y="46">正常な弁</text>
+  <rect class="lu" x="6" y="66" width="186" height="62"/><rect class="wa" x="6" y="56" width="186" height="11"/><rect class="wa" x="6" y="127" width="186" height="11"/>
+  <path class="lf" d="M84 69 C94 74 110 74 126 73"/>
+  <path class="lf" d="M84 125 C94 120 110 120 126 121"/>
+  <path d="M20.0 97.0 L28.0 97.0 L36.0 97.0 L44.0 97.0 L52.0 97.0 L60.0 97.0 L68.0 97.0 L76.0 97.0 L84.0 97.0 L92.0 97.0 L100.0 97.0 L108.0 97.0 L116.0 97.0 L124.0 97.0 L132.0 97.0 L140.0 97.0 L148.0 97.0 L155.0 97.0" fill="none" stroke="#3F5268" stroke-width="18" stroke-linejoin="round"/><path d="M180.0 97.0 L154.0 115.0 L154.0 79.0 Z" fill="#3F5268"/>
+  <text class="sm" x="99" y="157" text-anchor="middle">十分に開く</text>
+  <rect class="lu" x="208" y="66" width="186" height="62"/><rect class="wa" x="208" y="56" width="186" height="11"/><rect class="wa" x="208" y="127" width="186" height="11"/>
+  <path class="lf" d="M286 69 C296 83 306 91 320 95.6"/>
+  <path class="lf" d="M286 125 C296 111 306 103 320 98.4"/>
+  <text class="sm" x="301" y="157" text-anchor="middle">閉じる</text>
+  <line class="ru" x1="0" y1="166" x2="400" y2="166"/>
+  <text class="h" x="2" y="196">狭窄のある弁（硬くなった弁）</text>
+  <rect class="lu" x="6" y="216" width="186" height="62"/><rect class="wa" x="6" y="206" width="186" height="11"/><rect class="wa" x="6" y="277" width="186" height="11"/>
+  <path class="st" d="M78 217 C82 223.9 86 224.8 87 228.5 C86 233.1 94 234.0 98 236.8 C102 240.0 114 240.5 116 236.8 C118 233.1 108 231.3 107 228.5 C108 223.9 98 222.5 98 217 Z"/>
+  <path class="st" d="M78 277 C82 270.1 86 269.2 87 265.5 C86 260.9 94 260.0 98 257.2 C102 254.0 114 253.5 116 257.2 C118 260.9 108 262.7 107 265.5 C108 270.1 98 271.5 98 277 Z"/>
+  <path d="M20.0 247.0 L28.0 247.0 L36.0 247.0 L44.0 247.0 L52.0 247.0 L60.0 247.0 L68.0 247.0 L76.0 247.0 L84.0 247.0 L92.0 247.0 L100.0 247.0 L108.0 247.0 L116.0 247.0 L124.0 247.0 L132.0 247.0 L140.0 247.0 L148.0 247.0 L156.0 247.0 L164.0 247.0 L169.0 247.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M180.0 247.0 L168.0 254.0 L168.0 240.0 Z" fill="#3F5268"/>
+  <text class="b" x="99" y="307" text-anchor="middle">少ししか開かない</text>
+  <text class="b" x="99" y="327" text-anchor="middle">流れにくい</text>
+  <rect class="lu" x="208" y="216" width="186" height="62"/><rect class="wa" x="208" y="206" width="186" height="11"/><rect class="wa" x="208" y="277" width="186" height="11"/>
+  <path class="st" d="M280 217 C284 226.7 288 227.9 289 233.1 C288 239.5 296 240.8 300 244.7 C304 249.2 316 249.8 318 244.7 C320 239.5 310 237.0 309 233.1 C310 226.7 300 224.7 300 217 Z"/>
+  <path class="st" d="M280 277 C284 267.3 288 266.1 289 260.9 C288 254.5 296 253.2 300 249.3 C304 244.8 316 244.2 318 249.3 C320 254.5 310 257.0 309 260.9 C310 267.3 300 269.3 300 277 Z"/>
+  <text class="sm" x="301" y="307" text-anchor="middle">閉じる</text>
+  <line class="ru" x1="0" y1="336" x2="400" y2="336"/>
+  <text class="h" x="2" y="366">閉鎖不全のある弁</text>
+  <rect class="lu" x="6" y="386" width="186" height="62"/><rect class="wa" x="6" y="376" width="186" height="11"/><rect class="wa" x="6" y="447" width="186" height="11"/>
+  <path class="lf" d="M84 389 C94 394 110 394 126 393"/>
+  <path class="lf" d="M84 445 C94 440 110 440 126 441"/>
+  <path d="M20.0 417.0 L28.0 417.0 L36.0 417.0 L44.0 417.0 L52.0 417.0 L60.0 417.0 L68.0 417.0 L76.0 417.0 L84.0 417.0 L92.0 417.0 L100.0 417.0 L108.0 417.0 L116.0 417.0 L124.0 417.0 L132.0 417.0 L140.0 417.0 L148.0 417.0 L155.0 417.0" fill="none" stroke="#3F5268" stroke-width="18" stroke-linejoin="round"/><path d="M180.0 417.0 L154.0 435.0 L154.0 399.0 Z" fill="#3F5268"/>
+  <text class="sm" x="99" y="477" text-anchor="middle">十分に開く</text>
+  <rect class="lu" x="208" y="386" width="186" height="62"/><rect class="wa" x="208" y="376" width="186" height="11"/><rect class="wa" x="208" y="447" width="186" height="11"/>
+  <path class="lf" d="M286 389 C294 397 302 402 314 405"/>
+  <path class="lf" d="M286 445 C294 437 302 432 314 429"/>
+  <path d="M376.0 417.0 L369.1 417.0 L362.2 417.0 L355.3 417.0 L348.4 417.0 L341.5 417.0 L334.6 417.0 L327.7 417.0 L320.8 417.0 L313.9 417.0 L307.0 417.0 L300.1 417.0 L293.2 417.0 L286.3 417.0 L279.4 417.0 L272.5 417.0 L265.6 417.0 L258.7 417.0 L251.8 417.0 L250.0 417.0" fill="none" stroke="#3F5268" stroke-width="5" stroke-linejoin="round"/><path d="M238.0 417.0 L251.0 409.0 L251.0 425.0 Z" fill="#3F5268"/>
+  <text class="b" x="301" y="477" text-anchor="middle">すき間が残る</text>
+  <text class="b" x="301" y="497" text-anchor="middle">逆流する</text>
+</svg>

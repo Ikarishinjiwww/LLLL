@@ -20,7 +20,8 @@ function rerenderCurrent(){ // re-render the current view in place (preserve sub
   if(!App.idx){ if(typeof App.errView==='function') App.errView(); return; } // 課がまだ無い＝起動時のエラー画面：その画面を描き直す（X14-01）
   if(App.session && document.querySelector('.runner')){ renderRunner(); return; }
   const y=window.scrollY; // その場で描き直す＝位置も保つ（書き手になった直後の描き直しで、跳んだ先から先頭へ戻されない：S6 U-10）
-  if(typeof currentView==='function'){ keepScroll=true; currentView(); keepScroll=false; window.scrollTo(0,y); return; }
+  const an=document.querySelector('#view .rx-lecture[data-lec]') && typeof rxAnchor==='function' ? rxAnchor() : null; // 新課の回の頁：高さが変わっても（言語・「前に読んでいたところ」の行・描き直した直後はまだ無い図）読んでいた行を動かさない
+  if(typeof currentView==='function'){ keepScroll=true; currentView(); keepScroll=false; if(an && rxAnchorKeep(an)) return; window.scrollTo(0,y); return; }
   renderHome();
 }
 
@@ -28,6 +29,23 @@ let modalOpener=null;
 let lastPressed=null; // Safari は押したボタンに焦点を置かない（activeElement＝body）。閉じたあと焦点を返す先の後備として、最後に押したボタンを覚える
 document.addEventListener('pointerdown',function(e){ const b=e.target&&e.target.closest&&e.target.closest('button,[role="button"],a[href]'); if(b) lastPressed=b; },true);
 function returnTarget(){ const a=document.activeElement; return (a && a!==document.body && a!==document.documentElement) ? a : (lastPressed && lastPressed.isConnected ? lastPressed : a); }
+if(window.visualViewport) visualViewport.addEventListener('resize',function(){ document.documentElement.classList.toggle('vv-zoom',visualViewport.scale>1.01); }); // 二本指で拡大しているあいだの印：弹層と図の欄の overscroll-behavior を外す（styles.css .vv-zoom）。付けたままだと、欄の端まで来た指が、見えている窓を動かせない
+function scrollGuard(root){ // 弹層が開いているあいだ、後ろの頁を動かさない（清单 94）：指・ホイール・鍵盤のどれでも、動ける欄が弹層の中に無ければ止める。頁の位置そのものには触らない（閉じたら読んでいた所のまま）
+  const can=function(n,dx,dy){ for(;n && n.nodeType===1;n=n.parentElement){ const s=getComputedStyle(n);
+      if(dy && /auto|scroll/.test(s.overflowY) && n.scrollHeight>n.clientHeight+1 && (dy>0?n.scrollTop+n.clientHeight<n.scrollHeight-1:n.scrollTop>0)) return true;
+      if(dx && /auto|scroll/.test(s.overflowX) && n.scrollWidth>n.clientWidth+1 && (dx>0?n.scrollLeft+n.clientWidth<n.scrollWidth-1:n.scrollLeft>0)) return true;
+      if(n===root) break; } return false; };
+  const el0=function(n){ return n&&n.nodeType===3?n.parentElement:n; }, main=function(n,dx,dy){ return Math.abs(dx)>Math.abs(dy)?can(n,dx,0):can(n,0,dy); };
+  const zoomed=function(){ const v=window.visualViewport; return !!v && v.scale>1.01; }; // 二本指で拡大しているあいだは、見えている窓そのものを動かす：止めない（止めると、拡大した図や字の別の所が見られない）
+  const bar=function(n){ for(;n && n.nodeType===1;n=n.parentElement){ const s=getComputedStyle(n); if((/auto|scroll/.test(s.overflowY) && n.scrollHeight>n.clientHeight+1) || (/auto|scroll/.test(s.overflowX) && n.scrollWidth>n.clientWidth+1)) return true; if(n===root) break; } return false; };
+  root.addEventListener('touchmove',function(e){ if(e.touches.length!==1 || !e.cancelable || zoomed()) return; const n=el0(e.target); // 二本指（拡大）は止めない。指の下に動ける欄があれば向きも位置も見ずに任せる（動きはじめの 1px で決めると、手が少しぶれただけで離すまで動かなかった）：端まで来ても後ろへ伝わらないのは overscroll-behavior:contain（.modal-in・.modal-bd・.rx-toc・.vw-stage）
+    if(!(n&&n.closest&&n.closest('input[type="range"],select')) && !bar(n)) e.preventDefault(); },{passive:false});
+  root.addEventListener('wheel',function(e){ if(e.ctrlKey || !e.cancelable || zoomed()) return; if(!main(el0(e.target),e.deltaX,e.deltaY)) e.preventDefault(); },{passive:false});
+  const KEY={ArrowDown:1,PageDown:1,End:1,' ':1,ArrowUp:-1,PageUp:-1,Home:-1};
+  root.addEventListener('keydown',function(e){ let d=KEY[e.key]; const n=el0(e.target); if(!d || e.defaultPrevented || !n || n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName)) return; // 入力欄では字や値を動かす鍵
+    if(e.key===' '){ if(n.closest('button,a[href],summary,[role="button"]')) return; if(e.shiftKey) d=-1; }
+    if(!can(n,0,d)) e.preventDefault(); });
+}
 function openModal(node,keepEls){ // keepEls：対話框の間も操作できるまま残す要素（只読の説明の間の書き手の帯：U-25）
   const root=document.getElementById('modalRoot');
   const prev=root.firstElementChild;
@@ -42,7 +60,7 @@ function openModal(node,keepEls){ // keepEls：対話框の間も操作できる
     if(h){ if(!h.id) h.id='modalTitle_'+Date.now(); card.setAttribute('aria-labelledby',h.id); }
   }
   root.appendChild(m);
-  m.__inertPopped=false; setBackdropInert(true,[root].concat((keepEls||[]).filter(Boolean))); trapFocus(m); // 背景を inert+aria-hidden で封鎖し, Tab をモーダル内で循環 — 真のフォーカス境界
+  m.__inertPopped=false; setBackdropInert(true,[root].concat((keepEls||[]).filter(Boolean))); trapFocus(m); scrollGuard(m); // 背景を inert+aria-hidden で封鎖し, Tab をモーダル内で循環 — 真のフォーカス境界
   setTimeout(function(){ try{ (card||m).focus(); }catch(e){} },0);
   if(typeof navSync==='function') navSync(); // 対話框が開いているあいだは「戻る」でまず閉じる（U-38）
 }
@@ -54,7 +72,7 @@ function closeModal(force,opts){ // opts.noReturn：閉じたあと焦点を開�
   if(!m.__inertPopped){ m.__inertPopped=true; setBackdropInert(false); } // 一度きりの巻き戻し (reduced-motion 早退・closing 二重呼びの両方に安全)
   const back=(opts&&opts.noReturn)?null:modalOpener; modalOpener=null;
   const tcb=document.getElementById('tocBtn'); if(tcb) tcb.setAttribute('aria-expanded','false'); // 目次の開閉状態（N-03）
-  setTimeout(function(){ try{ if(back&&back.isConnected&&back.focus) back.focus(); }catch(e){} },0);
+  setTimeout(function(){ try{ if(back&&back.isConnected&&back.focus) back.focus({preventScroll:true}); }catch(e){} },0);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){ root.innerHTML=''; if(typeof navSync==='function') navSync(); return; }
   if(m.classList.contains('closing')) return;
@@ -558,7 +576,7 @@ function openViewer(o){ // o:{src,w,h,svg,alt,title,cap}
     if(e.key==='+'||e.key==='='){ e.preventDefault(); e.stopPropagation(); set(si+1); } else if(e.key==='-'||e.key==='_'){ e.preventDefault(); e.stopPropagation(); set(si-1); } else if(e.key==='0'){ e.preventDefault(); e.stopPropagation(); set(0); }
   };
   document.addEventListener('keydown',onKey,true);
-  document.body.appendChild(root); setBackdropInert(true,[root]); trapFocus(root);
+  document.body.appendChild(root); setBackdropInert(true,[root]); trapFocus(root); scrollGuard(root);
   const onResize=function(){ apply(); }; window.addEventListener('resize',onResize);
   viewerOff=function(){ document.removeEventListener('keydown',onKey,true); window.removeEventListener('resize',onResize); setBackdropInert(false); if(back&&document.body.contains(back)){ try{ back.focus(); }catch(_){} } };
   apply(); cls.focus();
@@ -887,7 +905,7 @@ function homeHeroNode(hasExam){
   else { subHtml=t('setExam')+' ›'; }
   return el('div',{class:'hero1b'},[
     el('div',{class:'h1l'},[
-      el('div',{class:'greet1b jp'},kaoWrap(greetMsg())),
+      el('div',{class:'greet1b jp'},kaoWrap(homeLine('greet',greetMsg))),
       el('button',{class:'greetsub jp',html:subHtml,onclick:openExamDate})
     ]),
     homeSwitchNode(),
@@ -1180,17 +1198,51 @@ function sFind(h,t){
   }
   return false;
 }
-function sHit(hay,terms){ const h=sNorm(hay); return terms.every(function(t){ return sFind(h,t); }); }
+function sHit(hay,terms){ const h=sNorm(hay); let l=null; return terms.every(function(t){ return sFind(h,t) || sForms(t).some(function(e){ return !!sAt(e.f===sNorm?h:(l===null?(l=sLoose(hay)):l),e,0); }); }); }
+function sRowHit(r,k,terms){ // 行の字 r[k] を正規化したものを行に覚えておく（一打鍵ごとに全部の本文を作り直さない）
+  if(r._n===undefined) r._n=sNorm(r[k]); return terms.every(function(t){ return sFind(r._n,t) || sForms(t).some(function(e){ if(e.f===sNorm) return !!sAt(r._n,e,0); if(r._l===undefined) r._l=S_KATA.test(String(r[k]||'').normalize('NFKC'))?sLoose(r[k]):''; return !!sAt(r._l,e,0); }); }); }
+/* 片仮名の語の書き方の揺れ（清单 82）：「ドパミン／ドーパミン」「ウィルス／ウイルス」「ハーベイ／ハーヴェイ」を同じ語とみなす。
+ * 長音「ー」・小さい字・「ヴ」と「バ行」を数えないのは片仮名の中だけ。本文の平仮名には広げない：上の sNorm は片仮名を平仮名に寄せるので、
+ * そのまま「ー」を落とすと「カード」が「かどうか」に、「レバー」が「〜すれば」に当たる（四課のデータで数百か所）。
+ * 折った形で 4 字以上、または 3 字で片仮名の語まるごと同じときだけ採る（「レビー」が「テレビ」に当たらない）。 */
+const S_KATA=/[ァ-ヴ]/, S_BIG={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ッ':'ツ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ヮ':'ワ'}, S_VB={'ァ':'バ','ィ':'ビ','ェ':'ベ','ォ':'ボ'};
+function sLoose(s){ return String(s||'').normalize('NFKC').toLowerCase().replace(/ヴ([ァィェォ])/g,function(m,c){ return S_VB[c]; }).replace(/ヴ/g,'ブ').replace(/([ァ-ヴ])ー+/g,'$1').replace(/[ァィゥェォッャュョヮ]/g,function(c){ return S_BIG[c]; }); }
+const S_ALT=[[/リユウ?マチ/g,'リウマチ'],[/インシユリン/g,'インスリン'],[/バセド(?!ウ)/g,'バセドウ'],[/シナツプス/g,'シナプス'],[/バゾプレシン/g,'バソプレシン']]; // 綴りそのものが違う数語（教材の字へ寄せる。左は sLoose 済みの形）
+function sNoDot(s){ return s.replace(/([ァ-ヴ])[・=](?=[ァ-ヴ])/g,'$1'); } // 片仮名の間の「・」「＝」。日本語入力では打たないことが多い（ロールシャッハテスト）
+/* 簡体字 → 日本の字（清单 111：中国語の画面で「认知症」と打つと 0 件だった）。二字で一組、同じ簡体字に日本の字が二つあれば二組（发＝発・髪）。教材の字は変えず、打った字のほうを両方で探す。
+ * S_CN は日本語に無い字。S_CNB は日本語にもある字（机・系・制・干 など）：ほかに S_CN の字がある語か、中国語の画面で打ったときだけ広げる。どちらも字のとおりの当たりに足すだけ */
+function sPairs(s){ const m={}; for(let i=0;i<s.length;i+=2) m[s.charAt(i)]=(m[s.charAt(i)]||'')+s.charAt(i+1); return m; }
+const S_CN=sPairs("䌷紬专専业業丛叢东東丝糸两両严厳丧喪个個个箇丰豊临臨为為丽麗义義乌烏乐楽乔喬乘乗习習书書买買于於亚亜产産亩畝亲親亵褻亿億仅僅仆僕从従仓倉仪儀价価仿倣众衆优優伞傘伟偉传伝伤傷伦倫伪偽佣傭侄姪侣侶侦偵侧側侨僑俭倹倂併债債倾傾假仮偿償储儲儿児兰蘭关関兴興养養兽獣冈岡册冊军軍农農冢塚冲沖冲衝决決况況冻凍净浄减減凑湊凤鳳凭憑凯凱击撃划劃划画刘劉则則刚剛创創别別剂剤剑剣剧劇剩剰劝勧务務动動劳労势勢勋勲匮匱华華协協单単卖売卧臥卫衛卷巻卷捲厂廠厅庁历暦历歴压圧厌厭县県发発发髪变変叠畳叹嘆叹歎吓嚇吕呂吨噸听聴启啓吴呉呕嘔呗唄员員咏詠响響哗嘩唤喚喷噴团団园園围囲图図圆円圈圏圣聖场場坏壊块塊坚堅坛壇坟墳坠墜垒塁垦墾增増壤壌壳殻壹壱处処备備复復复複复覆头頭夸誇夺奪奋奮奖奨奸姦妆粧妇婦娄婁婴嬰孙孫宁寧实実宠寵审審宪憲宫宮宽寛宾賓对対寻尋导導尔爾尘塵尝嘗尸屍层層岁歳岚嵐岛島岭嶺巢巣币幣帅帥师師帐帳帘簾带帯并並并併广広庆慶库庫应応庙廟废廃开開异異弃棄张張弹弾强強归帰录録彻徹德徳忆憶忧憂怀懐态態总総恳懇恶悪恼悩悬懸惊驚惠恵惩懲惯慣愤憤愿願戏戯战戦户戸戾戻扑撲扣釦执執扩拡扫掃扬揚扰擾抚撫护護报報拔抜拜拝拟擬拥擁择択挂掛挛攣挥揮损損换換插挿揭掲搜捜搜蒐摄摂摇揺擧挙收収敌敵斋斎斩斬无無时時昙曇显顕晓暁晚晩暂暫暧曖术術杀殺杂雑权権杆桿杨楊杰傑极極构構枪槍枪鎗枫楓查査栅柵标標栈桟栉櫛栋棟栌櫨栏欄树樹样様桡橈桥橋桦樺梦夢检検棱稜榨搾槛檻樱桜橹櫓欢歓步歩每毎毕畢气気汇彙汉漢汤湯沉沈沟溝泛氾泛汎泪涙泷滝泻瀉泽沢泽澤洁潔洼窪浆漿浊濁测測济済浓濃涂塗涉渉涟漣涡渦润潤涧澗渊淵渍漬渐漸渔漁渗滲渴渇游遊溃潰溪渓满満滤濾滥濫滩灘潴瀦澁渋濑瀬濒瀕灭滅灵霊灾災灿燦炮砲炼煉烛燭烟煙烦煩烧焼热熱爱愛爷爺牵牽牺犠犹猶狈狽狮獅狱獄猎猟环環现現玺璽瓣弁电電畅暢疗療疡瘍疮瘡痉痙痫癇痹痺瘦痩癣癬癫癲盐塩监監盖蓋盘盤睑瞼瞒瞞矫矯矶磯砚硯础礎硕碩确確碍害碎砕磷燐祯禎祸禍离離秃禿种種积積稳穏稻稲穗穂穷窮窑窯窝窩窥窺竖竪竝並竞競笃篤笔筆笺箋笼籠简簡类類粪糞粮糧粹粋紧緊緖緒纠糾红紅纤繊约約级級纪紀纬緯纮紘纯純纱紗纲綱纳納纵縦纷紛纸紙纹紋纺紡纽紐线線绀紺练練组組绅紳细細织織终終绊絆绍紹经経绒絨结結绔袴绘絵给給绚絢络絡绝絶绞絞统統绢絹继継绩績绪緒绫綾续続绮綺绯緋绳縄维維绵綿绶綬综綜绽綻绿緑缀綴缄緘缅緬缓緩缔締编編缘縁缚縛缝縫缟縞缠纏缩縮缮繕缲繰网網罗羅罚罰罢罷羡羨耻恥聋聾职職联聯肃粛肠腸肤膚肾腎肿腫胀脹胁脅胜勝胫脛胶膠脉脈脏臓脐臍脑脳脓膿腾騰舆輿舍捨舍舎舰艦艺芸节節芜蕪苇葦苍蒼苎苧苏蘇范範茑蔦茧繭荆荊荐薦荞蕎荡蕩荣栄荨蕁荫蔭药薬莲蓮莳蒔获獲获穫萤蛍营営萨薩蓝藍蔷薔藏蔵虏虜虑慮虾蝦蚀蝕蚁蟻蜗蝸蜡蝋衞衛补補袄襖袭襲见見观観规規视視览覧觉覚誊謄计計订訂认認讨討让譲训訓议議讯訊记記讲講许許论論讼訟设設访訪诀訣证証评評识識诈詐诉訴诊診词詞诏詔译訳试試诗詩诘詰诚誠话話诞誕诠詮诣詣该該详詳诧詫语語误誤诱誘说説请請诹諏诺諾读読诽誹课課谁誰调調谅諒谈談谊誼谋謀谍諜谓謂谕諭谘諮谚諺谛諦谜謎谢謝谣謡谦謙谨謹谬謬谱譜贝貝贞貞负負贡貢财財责責贤賢败敗货貨质質贩販贪貪贫貧贬貶购購贮貯贯貫贱賤贳貰贴貼贵貴贷貸贸貿费費贺賀贼賊贿賄赁賃赂賂资資赈賑赋賦赌賭赏賞赐賜赔賠赖頼赝贋赞賛趋趨跃躍踌躊车車轨軌轩軒转転轮輪软軟轰轟轴軸轻軽载載较較辅輔辈輩辉輝辑輯输輸辔轡辖轄辙轍辨弁辩弁辩辯边辺辽遼达達迁遷过過运運还還这這进進远遠违違连連迟遅迹跡迹蹟适適选選逊遜遗遺邮郵郑鄭鄕郷酿醸醉酔释釈鉴鑑鎭鎮鑛鉱针針钉釘钏釧钓釣钝鈍钟鍾钟鐘钢鋼钦欽钩鈎钩鉤钱銭钲鉦钳鉗钴鈷钵鉢钻鑽铁鉄铃鈴铅鉛铎鐸铜銅铠鎧铣銑铫銚铭銘铳銃银銀铸鋳铺鋪锁鎖锄鋤锅鍋锋鋒锐鋭锖錆错錯锚錨锡錫锤錘锤鎚锥錐锦錦锭錠键鍵锯鋸锷鍔锹鍬锻鍛镀鍍镇鎮镜鏡镝鏑镫鐙长長门門闪閃闭閉问問闰閏闲閑间間闷悶闸閘闻聞阀閥阁閣阅閲阈閾队隊阳陽阴陰阵陣阶階际際陆陸陈陳险険陷陥隐隠隶隷难難雏雛雾霧韩韓韭韮韵韻页頁顶頂顷頃项項顺順须須顽頑顾顧顿頓颁頒预予预預领領颇頗颈頸颊頬频頻颕頴颖穎颗顆题題颚顎颜顔额額颠顛风風飒颯飞飛飨饗饥飢饭飯饮飲饰飾饱飽饲飼饴飴饵餌饼餅饿餓馆館马馬驯馴驰馳驱駆驳駁驹駒驻駐驾駕驿駅骂罵验験骏駿骑騎骗騙骚騒髓髄鬪闘鱼魚鲁魯鲇鮎鲋鮒鲑鮭鲔鮪鲛鮫鲜鮮鲣鰹鲤鯉鲭鯖鲷鯛鲸鯨鳃鰓鳄鰐鳅鰍鳍鰭鳕鱈鳗鰻鳞鱗鳟鱒鸟鳥鸠鳩鸡鶏鸢鳶鸣鳴鸨鴇鸭鴨鸳鴛鸿鴻鹄鵠鹈鵜鹉鵡鹏鵬鹤鶴鹫鷲鹭鷺鹰鷹黑黒默黙齐斉齿歯龄齢龙竜龟亀"),
+  S_CNB=sPairs("了瞭云雲准準几幾凶兇制製升昇只隻叶葉吃喫后後向嚮周週咽嚥干乾干幹弦絃征徴御禦志誌愈癒托託据拠捻撚斗闘暗闇机機松鬆果菓泄洩注註着著系係致緻谷穀郁鬱采採里裏里裡面麺");
+/* 同じ語の漢字と仮名（清单 82、S6 12-24）：教材は「がん」「けいれん」「やせ」、日本語入力は「癌」「痙攣」「痩せ」と出すので、打っても見つからなかった。「|」＝どちらで打っても両方に当たる。「漢字>仮名」＝漢字で打ったときだけ仮名にも当たる（「のど」で 喉頭、「まぶた」で 眼瞼 まで出さない） */
+const S_KANA='癌|がん 鬱|うつ 痙攣|けいれん 痩せ|やせ 子供|子ども 眩暈|目眩|めまい 癲癇|てんかん 蜘蛛膜|くも膜 譫妄|せん妄 蛋白|たんぱく 怪我|けが 痺れ|しびれ 引きこもり|引き籠もり|引き籠り|ひきこもり 火傷|やけど 虐め|苛め|いじめ 苛々|いらいら 喘息|ぜん息|ぜんそく 膵臓|すい臓 障害|障がい|障碍 物忘れ|もの忘れ 風邪|かぜ 痒み|かゆみ 拘り|こだわり お腹|おなか 骨粗鬆症|骨粗しょう症 蕁麻疹|じんましん 鬱血|うっ血 震え|ふるえ 匂い|臭い|におい 煙草|たばこ 喉>のど 瞼>まぶた 顎>あご 臍>へそ 踵>かかと 黒子>ほくろ 痣>あざ'.split(' ').map(function(x){ const one=x.indexOf('>')>0, a=x.split(/[|>]/); return {from:one?a.slice(0,1):a, all:a}; });
+const S_KANA_CTX={'けが':{pre:/[だかづわ助分付受向続避掛]/}, 'のど':{pre:/[^、。，．（「『・：／はがをにでとやへも\s]/,post:'ちこれうん'}, 'やせ':{pre:/[増費癒燃生肥絶冷]/,post:'ん'}, 'うつ':{pre:/使/,post:'すしるらりさっせ'}, 'がん':{post:'ば'}, 'におい':{post:'てけ'}}; // 仮名のほうが別の語の一部になる所（だけが・次のどれ・増やせる・やせん妄・うつる・がんばる・責任において）は、漢字で打ったときに出さない
+const S_FORMS={};
+function sForms(t){ // 検索語 t（sNorm 済み）の別の書き方：[{f:教材の字の正規化, re, edge:片仮名の語の端でだけ当てる, pre:仮名の前に来てはいけない字}]。揺れの無い語は []
+  const cs=t.split(''), amb=App.lang==='zh' || cs.some(function(c){ return S_CN[c]; }), key=(amb?'1':'0')+t; if(S_FORMS[key]) return S_FORMS[key];
+  const jp=function(c){ return S_CN[c]||(amb&&S_CNB[c])||''; }, one=function(c){ const k=jp(c); return k?'['+c+k+']':c.replace(/[.*+?^${}()|[\]\\\/-]/,'\\$&'); }, out=[];
+  let pat='', two=false, pre=null; for(let i=0;i<cs.length;){ let hit=null, n=0; // 同じ語の漢字と仮名（長いほうから）。簡体字は日本の字に直してから見る（癫痫 → 癲癇 → てんかん）。「郁」だけは直さない：中国語の「抑郁症」は うつ病 のことで、「抑うつ症状」の数件だけが出ると、うつ病 で引く案内（rxSearchNone）が出なくなる
+    S_KANA.forEach(function(g){ g.from.forEach(function(w){ if(w.length>n && i+w.length<=cs.length && w.split('').every(function(c,j){ return c===cs[i+j] || (c!=='鬱' && jp(cs[i+j]).indexOf(c)>=0); })){ hit=g; n=w.length; } }); });
+    if(hit){ if(!i) hit.all.forEach(function(w){ const c=S_KANA_CTX[w]; if(c&&c.pre) pre={w:w,bad:c.pre}; });
+      pat+='(?:'+hit.all.map(function(w){ const c=S_KANA_CTX[w]; return c&&c.post?w+'(?!['+c.post+'])':w; }).concat(cs.slice(i,i+n).map(one).join('')).join('|')+')'; i+=n; two=true; } else pat+=one(cs[i++]); }
+  if(two || cs.some(jp)) out.push({f:sNorm,pre:pre,re:new RegExp(pat,'g')});
+  if(/[ぁ-ゔ]/.test(t)){ let x=sNoDot(sLoose(t.replace(/[ぁ-ゔ]/g,function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60); }))); S_ALT.forEach(function(a){ x=x.replace(a[0],a[1]); }); // 間の点は飛ばして見る。三字は片仮名の語の端でだけ（点も端とみなす）。二字までは見ない
+    if(x.length>=3) out.push({f:sLoose,edge:x.length<4,re:new RegExp(x.split('').map(function(c,i){ return one(c)+(S_KATA.test(c) && S_KATA.test(x.charAt(i+1))?'[・=]?':''); }).join(''),'g')}); }
+  return S_FORMS[key]=out; }
+function sAt(h,e,from){ // h（e.f で正規化した字）の中で当たる所 [始, 終]、無ければ null
+  let m; e.re.lastIndex=from; while((m=e.re.exec(h))){ const i=m.index, j=i+m[0].length; if(e.pre && i>0 && h.substr(i,e.pre.w.length)===e.pre.w && e.pre.bad.test(h.charAt(i-1))){ e.re.lastIndex=i+1; continue; } if(!e.edge) return [i,j];
+    if(!(i>0 && S_KATA.test(h.charAt(i)) && S_KATA.test(h.charAt(i-1))) && !(S_KATA.test(h.charAt(j-1)) && S_KATA.test(h.charAt(j)))) return [i,j]; e.re.lastIndex=i+1; } return null; }
+function sSameWord(name,q){ return sNorm(name)===q || sForms(q).some(function(e){ const h=e.f(name), i=sAt(h,e,0); return !!i && i[0]===0 && i[1]===h.length; }); } // q は sNorm 済み。書き方の揺れも同じ語とみなす
 /* ヒット箇所を <mark> で出す。原文の見た目を保つため、正規化文字列でなく原文の index を使う。 */
 /* 正規化(NFKC+仮名畳み)は文字数を変えることがある(半角カナ+濁点 2字 → 1字 など)。
  * 正規化後の添字でそのまま原文を切ると、ハイライトが隣の字にずれる
  * (「日本人」で引くと「人の業」が光っていた。実機で発見)。
  * 原文の各位置に対する正規化後の位置を作って、必ず原文の添字へ戻してから切る。 */
-function normMap(raw){
-  const map=[]; let out='';
+function normMap(raw,fn){ // fn：正規化の仕方（既定 sNorm、揺れを見るときは sLoose）
+  const map=[]; let out=''; fn=fn||sNorm;
   for(let i=0;i<raw.length;i++){
     const prev=out.length;
-    out=sNorm(raw.slice(0,i+1));
+    out=fn(raw.slice(0,i+1));
     for(let k=prev;k<out.length;k++) map[k]=i;   /* 正規化後 k 文字目 → 原文 i 文字目 */
   }
   map[out.length]=raw.length;
@@ -1216,6 +1268,8 @@ function markNode(text,terms,cls){
       }
       i=norm.indexOf(t,i+1);
     } });
+  let lz=null, lm=null; terms.forEach(function(t){ sForms(t).forEach(function(e){ const loose=e.f!==sNorm; if(loose && lz===null) lz=sLoose(raw); // 揺れた書き方で当たった所（字のとおりに当たった所と重なる分は足さない）
+    for(let i=sAt(loose?lz:norm,e,0);i;i=sAt(loose?lz:norm,e,i[0]+1)){ if(loose && !lm) lm=normMap(raw,sLoose); const sp=rawSpan(loose?lm:nm,i[0],i[1]); if(sp[1]>sp[0] && !spans.some(function(q){ return q[0]<sp[1] && q[1]>sp[0]; })) spans.push(sp); } }); });
   if(!spans.length){ wrap.appendChild(document.createTextNode(raw)); return wrap; }
   spans.sort(function(a,b){ return a[0]-b[0]; });
   const merged=[]; spans.forEach(function(sp){
@@ -1230,14 +1284,15 @@ function markNode(text,terms,cls){
   if(cur<raw.length) wrap.appendChild(document.createTextNode(raw.slice(cur)));
   return wrap;
 }
-function snippet(text,terms,len){
+function snippet(text,terms,len,cut){ // cut(raw,from,at)：抜粋の始まりを切りのよい所へ（新課の検索。無ければ 16 字前から）
   const raw=String(text||'');
   const nm=normMap(raw), norm=nm.norm;
   let at=-1;
   terms.some(function(t){ const i=norm.indexOf(t); if(i>=0){ at=nm.map[i]!=null?nm.map[i]:0; return true; } return false; });
+  if(at<0) terms.some(function(t){ return sForms(t).some(function(e){ const i=sAt(e.f(raw),e,0); if(!i) return false; at=rawSpan(normMap(raw,e.f),i[0],i[1])[0]; return true; }); });
   len=len||58;
   if(at<0) return raw.slice(0,len)+(raw.length>len?'…':'');
-  const from=Math.max(0,at-16);
+  let from=Math.max(0,at-16); if(cut) from=cut(raw,from,at);
   return (from?'…':'')+raw.slice(from,from+len)+((from+len<raw.length)?'…':'');
 }
 /* 検索対象コーパスを course の実データから組む。手册本文(定義・箇条・口頭・対比表セル・
@@ -1301,7 +1356,7 @@ function renderSearch(initial,o){ // o.restore＝網址から開き直す（再�
                                         : t('searchHint')}));
       return;
     }
-    const rows=buildSearchCorpus().filter(function(r){ return sHit(r.hay,terms); });
+    const rows=buildSearchCorpus().filter(function(r){ return sRowHit(r,'hay',terms); });
     const cons=rows.filter(function(r){ return r.kind==='concept'; });
     const bods=rows.filter(function(r){ return r.kind==='body'; });
     const cmps=rows.filter(function(r){ return r.kind==='compare'; });
@@ -1544,7 +1599,7 @@ function openAddToHome(){
 function openExamDate(){ // 試験日専用ダイアログ(StatusCard の鉛筆から); 設定パネルからは分離
   const dateInp=el('input',{type:'date',class:'dateinput','aria-label':t('examTitle')}); const cur=getExamDate(); if(cur) dateInp.value=cur; const dateErr=el('p',{class:'jp warn',role:'alert',hidden:'hidden'}); // 無名の日付欄に読み上げ名を与える
   openModal(modalShell(t('examTitle'),[ // 日付を選んでいるあいだは下書き：「保存」で初めて反映（選ぶ途中で首页が冲刺に切り替わらない）
-    el('div',{class:'sethelp jp',text:t('examHelp')}),
+    el('div',{class:'sethelp jp',text:t(isRxCourse()?'examHelpRx':'examHelp')}),
     dateErr,
     el('div',{class:'row',style:'align-items:center;flex-wrap:wrap;gap:8px'},[ dateInp,
       el('button',{class:'btn sm',text:t('examSave'),onclick:function(){ if(!canWrite()) return; if(setExamDate(dateInp.value||null)) closeModal(); else { dateErr.textContent=t('storageBlocked'); dateErr.hidden=false; } }}), // 保存できなければ閉じない：入力を残し、理由を出す（CR-15） // 只読：説明に差し替わったのを次の closeModal で消していた（日付も残らず説明も出なかった：复查 N-02）
@@ -1571,14 +1626,14 @@ function openSettings(){
     ].filter(Boolean).concat(ioBlock(false))), /* 書き出し/読み込み (reset は末尾へ) */
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t(isRxCourse()?'handTitleRx':'handTitle')}), el('div',{class:'sethelp jp',text:t(isRxCourse()?'handHelpRx':'handHelp')}), handRow ]), // F13d
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('setTheme')}), el('div',{class:'sethelp jp',text:t('setThemeHelp')}), themeRow ]), // U-43（快审第二十一批 K2-10）
-    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('examTitle')}), el('div',{class:'sethelp jp',text:t('examHelp')}),
+    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('examTitle')}), el('div',{class:'sethelp jp',text:t(isRxCourse()?'examHelpRx':'examHelp')}),
       el('button',{class:'btn ghost sm jp','data-exam-date-entry':'1',text:t('setExam'),onclick:function(){ closeModal(); openExamDate(); }}) ]), // 4.3.3 #9（F9-u3）：試験日は設定からも（同じ対話框 openExamDate、書くのは setExamDate の canWrite 守り）
-    el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t(isMacSafari()?'a2hsBtnMac':'a2hsBtn')}), el('div',{class:'sethelp jp',text:t(isMacSafari()?'a2hsIntroMac':'a2hsHelp')}),
-      el('button',{class:'btn ghost sm',text:t(isMacSafari()?'a2hsBtnMac':'a2hsBtn'),onclick:openAddToHome}) ]), /* ホーム画面に追加 (試験日は StatusCard の鉛筆→openExamDate に分離) */
+    isStandaloneApp()?null:el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t(isMacSafari()?'a2hsBtnMac':'a2hsBtn')}), el('div',{class:'sethelp jp',text:t(isMacSafari()?'a2hsIntroMac':'a2hsHelp')}),
+      el('button',{class:'btn ghost sm',text:t(isMacSafari()?'a2hsBtnMac':'a2hsBtn'),onclick:openAddToHome}) ]), /* ホーム画面に追加 (試験日は StatusCard の鉛筆→openExamDate に分離)。もうアプリとして開いているときは出さない（もう一つ入れてしまう：清单 88） */
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('verLabel')}),
       el('button',{class:'btn ghost sm',onclick:openUpdates,html:'<span class="mono">v'+APP_VERSION+'</span> · '+t('updTitle')}) ]), /* 版本 chip 移出顶栏黄金位 → 收进设置 */
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('resetTitle')}), resetButtons() ])
-  ];
+  ].filter(Boolean);
   if(isRxCourse()) body.splice(1,0,rxVaultSettingsBlock()); // 新課：真題の解錠（ここでのみ口令を入力）
   if(typeof swSettingsBlock==='function') body.splice(body.length-2,0,swSettingsBlock()); // オフライン（版・リセットの前）
   openModal(modalShell(t('setTitle'),body));

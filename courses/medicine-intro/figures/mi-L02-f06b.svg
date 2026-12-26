@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 604" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 708" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">甲状腺ホルモンと代謝：亢進症と低下症</title>
-  <desc id="d">上は甲状腺機能亢進症の代表であるバセドウ病である。甲状腺を刺激する自己抗体のためにホルモンが多くなりすぎ、代謝が上がって体の働きが速くなる。その結果、暑がりで汗が多くなり、食べても痩せやすくなる。動悸、手のふるえ、焦燥、不眠もみられる。眼球突出は一部の人にみられる。下は甲状腺機能低下症である。ホルモンが足りないと代謝が下がり、寒がりになり、体重が増えやすく、脈が遅くなる。動作の緩慢、もの忘れ、抑うつもみられる。矢印は、原因から結果への流れを表す。</desc>
+  <desc id="d">上は甲状腺機能亢進症の代表であるバセドウ病である。甲状腺を刺激する自己抗体のためにホルモンが多くなりすぎ、代謝が上がって体の働きが速くなる。その結果、暑がりで汗が多くなり、食べても痩せやすくなる。動悸、手のふるえ、焦燥、不眠もみられる。眼球突出は一部の人にみられる。下は甲状腺機能低下症の代表である橋本病である。免疫の異常で甲状腺が少しずつ壊され、ホルモンが足りなくなる。代謝が下がり、寒がりになり、体重が増えやすく、脈が遅くなる。便秘、動作の緩慢、もの忘れ、抑うつもみられる。矢印は、原因から結果への流れを表す。</desc>
   <style>
     .box{fill:none;stroke:currentColor;stroke-width:1.6}
     .key{fill:currentColor;fill-opacity:.10;stroke:currentColor;stroke-width:2}
@@ -14,8 +14,9 @@
 
   <!-- 亢進症 -->
   <text class="h" x="16" y="22">亢進症（バセドウ病）</text>
-  <rect class="box" x="16" y="34" width="232" height="34" rx="6"/>
+  <rect class="box" x="16" y="34" width="232" height="54" rx="6"/>
   <text class="lab" x="28" y="57">甲状腺を刺激する自己抗体</text>
+    <text class="lab" x="20" y="79">（自己免疫）</text>
   <!-- 眼球突出（独立した旁注。因果の矢印は引かない） -->
   <rect class="dash" x="256" y="34" width="128" height="94" rx="6"/>
   <text class="sm" x="264" y="56">バセドウ病では、</text>
@@ -23,54 +24,61 @@
   <text class="sm" x="264" y="96">みられる</text>
   <text class="sm" x="264" y="116">ことがある</text>
 
-  <path class="ln" d="M132 68 V86"/>
-  <path class="hd" d="M126 84 L132 96 L138 84 Z"/>
-  <rect class="box" x="16" y="98" width="232" height="34" rx="6"/>
-  <text class="lab" x="28" y="121">ホルモンが多すぎる</text>
+  <path class="ln" d="M132 88 V106"/>
+  <path class="hd" d="M126 104 L132 116 L138 104 Z"/>
+  <rect class="box" x="16" y="118" width="232" height="34" rx="6"/>
+  <text class="lab" x="28" y="141">ホルモンが多すぎる</text>
 
-  <path class="ln" d="M132 132 V150"/>
-  <path class="hd" d="M126 148 L132 160 L138 148 Z"/>
-  <rect class="key" x="16" y="162" width="368" height="34" rx="6"/>
-  <text class="lab" x="28" y="185">代謝↑：体の働きが速くなる</text>
+  <path class="ln" d="M132 152 V170"/>
+  <path class="hd" d="M126 168 L132 180 L138 168 Z"/>
+  <rect class="key" x="16" y="182" width="368" height="34" rx="6"/>
+  <text class="lab" x="28" y="205">代謝↑：体の働きが速くなる</text>
 
-  <path class="ln" d="M76 196 V216"/><path class="hd" d="M70 214 L76 226 L82 214 Z"/>
-  <path class="ln" d="M200 196 V216"/><path class="hd" d="M194 214 L200 226 L206 214 Z"/>
-  <path class="ln" d="M324 196 V216"/><path class="hd" d="M318 214 L324 226 L330 214 Z"/>
-  <rect class="box" x="16" y="228" width="120" height="72" rx="6"/>
-  <text class="sm" x="26" y="250">暑がり・</text>
-  <text class="sm" x="26" y="270">汗が多い・</text>
-  <text class="sm" x="26" y="290">食べても痩せやすい</text>
-  <rect class="box" x="146" y="228" width="108" height="72" rx="6"/>
-  <text class="sm" x="186" y="270">動悸</text>
-  <rect class="box" x="264" y="228" width="120" height="72" rx="6"/>
-  <text class="sm" x="274" y="250">手のふるえ・</text>
-  <text class="sm" x="274" y="270">焦燥・不眠</text>
+  <path class="ln" d="M91 216 V236"/><path class="hd" d="M85 234 L91 246 L97 234 Z"/>
+  <path class="ln" d="M212 216 V236"/><path class="hd" d="M206 234 L212 246 L218 234 Z"/>
+  <path class="ln" d="M321 216 V236"/><path class="hd" d="M315 234 L321 246 L327 234 Z"/>
+  <rect class="box" x="16" y="248" width="150" height="72" rx="6"/>
+  <text class="sm" x="26" y="270">暑がり・</text>
+  <text class="sm" x="26" y="290">汗が多い・</text>
+  <text class="sm" x="26" y="310">食べても痩せやすい</text>
+  <rect class="box" x="174" y="248" width="76" height="72" rx="6"/>
+  <text class="sm" x="212" y="290" text-anchor="middle">動悸</text>
+  <rect class="box" x="258" y="248" width="126" height="72" rx="6"/>
+  <text class="sm" x="268" y="270">手のふるえ・</text>
+  <text class="sm" x="268" y="290">焦燥・不眠</text>
 
   <!-- 区切り -->
-  <path class="ln" d="M16 322 H384" stroke-opacity=".35"/>
+  <path class="ln" d="M16 342 H384" stroke-opacity=".35"/>
 
   <!-- 低下症 -->
-  <text class="h" x="16" y="350">低下症</text>
-  <rect class="box" x="16" y="362" width="232" height="34" rx="6"/>
-  <text class="lab" x="28" y="385">ホルモンが足りない</text>
+  <text class="h" x="16" y="370">低下症（橋本病）</text>
+  <rect class="box" x="16" y="382" width="232" height="54" rx="6"/>
+  <text class="lab" x="28" y="405">甲状腺が少しずつ壊される</text>
+  <text class="lab" x="20" y="427">（自己免疫）</text>
 
-  <path class="ln" d="M132 396 V414"/>
-  <path class="hd" d="M126 412 L132 424 L138 412 Z"/>
-  <rect class="key" x="16" y="426" width="368" height="34" rx="6"/>
-  <text class="lab" x="28" y="449">代謝↓</text>
+  <path class="ln" d="M132 436 V454"/>
+  <path class="hd" d="M126 452 L132 464 L138 452 Z"/>
+  <rect class="box" x="16" y="466" width="232" height="34" rx="6"/>
+  <text class="lab" x="28" y="489">ホルモンが足りない</text>
 
-  <path class="ln" d="M76 460 V480"/><path class="hd" d="M70 478 L76 490 L82 478 Z"/>
-  <path class="ln" d="M200 460 V480"/><path class="hd" d="M194 478 L200 490 L206 478 Z"/>
-  <path class="ln" d="M324 460 V480"/><path class="hd" d="M318 478 L324 490 L330 478 Z"/>
-  <rect class="box" x="16" y="492" width="120" height="72" rx="6"/>
-  <text class="sm" x="26" y="524">寒がり・</text>
-  <text class="sm" x="26" y="544">体重が増えやすい</text>
-  <rect class="box" x="146" y="492" width="108" height="72" rx="6"/>
-  <text class="sm" x="160" y="534">脈が遅い</text>
-  <rect class="box" x="264" y="492" width="120" height="72" rx="6"/>
-  <text class="sm" x="274" y="514">動作が緩慢・</text>
-  <text class="sm" x="274" y="534">もの忘れ・</text>
-  <text class="sm" x="274" y="554">抑うつ</text>
+  <path class="ln" d="M132 500 V518"/>
+  <path class="hd" d="M126 516 L132 528 L138 516 Z"/>
+  <rect class="key" x="16" y="530" width="368" height="34" rx="6"/>
+  <text class="lab" x="28" y="553">代謝↓：体の働きが遅くなる</text>
 
-  <text class="sm" x="16" y="592">矢印は、原因から結果への流れを表す</text>
+  <path class="ln" d="M91 564 V584"/><path class="hd" d="M85 582 L91 594 L97 582 Z"/>
+  <path class="ln" d="M212 564 V584"/><path class="hd" d="M206 582 L212 594 L218 582 Z"/>
+  <path class="ln" d="M321 564 V584"/><path class="hd" d="M315 582 L321 594 L327 582 Z"/>
+  <rect class="box" x="16" y="596" width="150" height="72" rx="6"/>
+  <text class="sm" x="26" y="618">寒がり・</text>
+  <text class="sm" x="26" y="638">体重が増えやすい・</text>
+  <text class="sm" x="26" y="658">便秘</text>
+  <rect class="box" x="174" y="596" width="76" height="72" rx="6"/>
+  <text class="sm" x="212" y="638" text-anchor="middle">脈が遅い</text>
+  <rect class="box" x="258" y="596" width="126" height="72" rx="6"/>
+  <text class="sm" x="268" y="618">動作が緩慢・</text>
+  <text class="sm" x="268" y="638">もの忘れ・</text>
+  <text class="sm" x="268" y="658">抑うつ</text>
+
+  <text class="sm" x="16" y="696">矢印は、原因から結果への流れを表す</text>
 </svg>

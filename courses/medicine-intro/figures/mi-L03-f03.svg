@@ -1,34 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 278" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">喘息の発作で気道が狭くなるしくみ</title>
-  <desc id="d">健康な気道と喘息の発作時の気道を、断面で比べた模式図。発作時には、気道の粘膜がむくみ、気管支のまわりの筋肉が収縮し、痰がたまることで、空気の通り道が狭くなる。喘息の基盤には慢性の気道炎症がある。</desc>
+  <desc id="d">気道を輪切りにした断面が、二つ並んでいる。左は「健康な気道」で、外側に薄い筋肉の輪、その内側に薄い粘膜があり、真ん中に広い空気の通り道がある。右は「喘息の発作時の気道」で、外側の筋肉が縮んで輪が小さくなり、内側の粘膜が厚くむくみ、残った狭い通り道に痰がたまっている。筋肉・粘膜・痰・空気の通り道には、引き出し線で、それぞれの名前が書いてある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
   <style>
-    .mus{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:6 3}
-    .muc{fill:currentColor;opacity:.18;stroke:currentColor;stroke-width:1.4}
-    .air{fill:#FFFFFF;stroke:currentColor;stroke-width:1.4}
-    .phl{fill:#333333}
-    .lab{fill:currentColor;font-size:16px}
-    .sm{fill:currentColor;font-size:13.5px;opacity:.9}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.7}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .ms{fill:#977E8D;stroke:#4B3742;stroke-width:1.2}
+    .mc{fill:#E3CDD6;stroke:#4B3742;stroke-width:1.2}
+    .ai{fill:#FFFFFF;stroke:#4B3742;stroke-width:1.2}
+    .ph{fill:#E3C25A;stroke:#7A6420;stroke-width:1.1}
   </style>
-  <text class="sm" x="16" y="20">気道の断面（模式）。白い部分が空気の通り道</text>
-  <g transform="translate(100 120)">
-    <circle class="mus" r="70"/>
-    <circle class="muc" r="64"/>
-    <circle class="air" r="50"/>
-    <text class="lab" x="-40" y="104">健康な気道</text>
-  </g>
-  <g transform="translate(300 120)">
-    <circle class="mus" r="60" style="stroke-width:5"/>
-    <circle class="muc" r="56"/>
-    <circle class="air" r="20"/>
-    <ellipse class="phl" cx="-6" cy="4" rx="8" ry="5"/>
-    <ellipse class="phl" cx="8" cy="-6" rx="5" ry="4"/>
-    <text class="lab" x="-72" y="104">喘息の発作時の気道</text>
-  </g>
-  <text class="sm" x="16" y="250">点線：気管支のまわりの筋肉　灰色：粘膜　黒い粒：痰</text>
-  <text class="lab" x="16" y="282">発作時に気道が狭くなる3つの理由</text>
-  <text class="lab" x="16" y="308">① 粘膜がむくむ</text>
-  <text class="lab" x="16" y="332">② 気管支のまわりの筋肉が収縮する</text>
-  <text class="lab" x="16" y="356">③ 痰がたまる</text>
-  <text class="lab" x="16" y="384">→ 気道が狭くなる（→ は原因と結果）</text>
-  <text class="sm" x="16" y="410">基盤には、慢性の気道炎症がある</text>
+  <text class="h" x="98" y="20" text-anchor="middle">健康な気道</text>
+  <text class="h" x="296" y="20" text-anchor="middle">喘息の発作時の気道</text>
+  <circle class="ms" cx="98" cy="152" r="72"/>
+  <circle class="mc" cx="98" cy="152" r="64"/>
+  <circle class="ai" cx="98" cy="152" r="52"/>
+  <circle class="ms" cx="296" cy="152" r="60"/>
+  <circle class="mc" cx="296" cy="152" r="47"/>
+  <circle class="ai" cx="296" cy="152" r="19"/>
+  <path class="ph" d="M287 160 C283 154 288 149 294 151 C300 152 302 158 299 163 C296 167 290 166 287 160 Z M301 143 C304 140 310 142 311 147 C311 151 306 152 303 150 C300 148 299 146 301 143 Z"/>
+  <text class="lab" x="8" y="264">筋肉</text>
+  <path class="halo" d="M24 250 L50.5 201"/><circle class="dh" cx="50.5" cy="201" r="3.2"/><path class="lead" d="M24 250 L50.5 201"/><circle class="dot" cx="50.5" cy="201" r="2"/>
+  <text class="lab" x="58" y="264">粘膜</text>
+  <path class="halo" d="M76 250 L86 208.7"/><circle class="dh" cx="86" cy="208.7" r="3.2"/><path class="lead" d="M76 250 L86 208.7"/><circle class="dot" cx="86" cy="208.7" r="2"/>
+  <text class="lab" x="104" y="264">空気の通り道</text>
+  <path class="halo" d="M146 250 L118 172"/><circle class="dh" cx="118" cy="172" r="3.2"/><path class="lead" d="M146 250 L118 172"/><circle class="dot" cx="118" cy="172" r="2"/>
+  <text class="lab" x="216" y="264">縮んだ筋肉</text>
+  <path class="halo" d="M250 250 L265 196"/><circle class="dh" cx="265" cy="196" r="3.2"/><path class="lead" d="M250 250 L265 196"/><circle class="dot" cx="265" cy="196" r="2"/>
+  <text class="lab" x="304" y="264">むくんだ粘膜</text>
+  <path class="halo" d="M346 250 L318 177"/><circle class="dh" cx="318" cy="177" r="3.2"/><path class="lead" d="M346 250 L318 177"/><circle class="dot" cx="318" cy="177" r="2"/>
+  <text class="lab" x="206" y="62">空気の通り道</text>
+  <path class="halo" d="M256 67 L290 143"/><circle class="dh" cx="290" cy="143" r="3.2"/><path class="lead" d="M256 67 L290 143"/><circle class="dot" cx="290" cy="143" r="2"/>
+  <text class="lab" x="352" y="62">痰</text>
+  <path class="halo" d="M358 67 L307 146"/><circle class="dh" cx="307" cy="146" r="3.2"/><path class="lead" d="M358 67 L307 146"/><circle class="dot" cx="307" cy="146" r="2"/>
 </svg>

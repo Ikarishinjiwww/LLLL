@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 354" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">外来患者と入院患者の数の移り変わり</title>
+  <desc id="d">横の軸に2002年から2017年までの年、縦の軸に人数（万人）をとった折れ線グラフ。外来患者の線は、223.9万人から389.1万人へ、大きく上がっている。入院患者の線は、34.5万人から30.2万人へ、グラフの下のほうでほとんど横ばいのまま、わずかに下がっている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .o{fill:none;stroke:#2F6CA8;stroke-width:3;stroke-linejoin:round}
+    .i{fill:none;stroke:#C46A8C;stroke-width:3;stroke-linejoin:round;stroke-dasharray:7 4}
+    .op{fill:#2F6CA8;stroke:#f1efe9;stroke-width:2} .ip{fill:#C46A8C;stroke:#f1efe9;stroke-width:2}
+    .ax{stroke:currentColor;stroke-width:1.4}
+  </style>
+  <text class="sm" x="2" y="17">単位：万人</text>
+  <line class="ax" x1="2" y1="322" x2="398" y2="322"/>
+  <path class="o" d="M30 169.7 L98 140.1 L166 124.8 L234 126.3 L302 76.5 L370 57.4"/>
+  <path class="i" d="M30 298.5 L98 298.0 L166 299.4 L234 300.0 L302 300.7 L370 301.5"/>
+  <circle class="op" cx="30" cy="169.7" r="5.5"/><rect class="ip" x="25" y="293.5" width="10" height="10"/>
+  <text class="sm" x="30" y="156.748" text-anchor="middle">223.9</text>
+  <text class="sm" x="30" y="286.54" text-anchor="middle">34.5</text>
+  <line class="ax" x1="30" y1="322" x2="30" y2="327"/>
+  <text class="sm" x="30" y="344" text-anchor="middle">2002年</text>
+  <circle class="op" cx="98" cy="140.1" r="5.5"/><rect class="ip" x="93" y="293.0" width="10" height="10"/>
+  <text class="sm" x="98" y="127.1" text-anchor="middle">267.5</text>
+  <text class="sm" x="98" y="285.996" text-anchor="middle">35.3</text>
+  <line class="ax" x1="98" y1="322" x2="98" y2="327"/>
+  <text class="sm" x="98" y="344" text-anchor="middle">2005年</text>
+  <circle class="op" cx="166" cy="124.8" r="5.5"/><rect class="ip" x="161" y="294.4" width="10" height="10"/>
+  <text class="sm" x="166" y="111.8" text-anchor="middle">290.0</text>
+  <text class="sm" x="166" y="287.356" text-anchor="middle">33.3</text>
+  <line class="ax" x1="166" y1="322" x2="166" y2="327"/>
+  <text class="sm" x="166" y="344" text-anchor="middle">2008年</text>
+  <circle class="op" cx="234" cy="126.3" r="5.5"/><rect class="ip" x="229" y="295.0" width="10" height="10"/>
+  <text class="sm" x="234" y="150.296" text-anchor="middle">287.8</text>
+  <text class="sm" x="234" y="288.036" text-anchor="middle">32.3</text>
+  <line class="ax" x1="234" y1="322" x2="234" y2="327"/>
+  <text class="sm" x="234" y="344" text-anchor="middle">2011年</text>
+  <circle class="op" cx="302" cy="76.5" r="5.5"/><rect class="ip" x="297" y="295.7" width="10" height="10"/>
+  <text class="sm" x="302" y="63.452" text-anchor="middle">361.1</text>
+  <text class="sm" x="302" y="288.716" text-anchor="middle">31.3</text>
+  <line class="ax" x1="302" y1="322" x2="302" y2="327"/>
+  <text class="sm" x="302" y="344" text-anchor="middle">2014年</text>
+  <circle class="op" cx="370" cy="57.4" r="5.5"/><rect class="ip" x="365" y="296.5" width="10" height="10"/>
+  <text class="sm" x="370" y="44.412" text-anchor="middle">389.1</text>
+  <text class="sm" x="370" y="289.464" text-anchor="middle">30.2</text>
+  <line class="ax" x1="370" y1="322" x2="370" y2="327"/>
+  <text class="sm" x="370" y="344" text-anchor="middle">2017年</text>
+  <text class="b" x="4" y="133.748">外来患者</text>
+  <text class="b" x="4" y="263.54">入院患者</text>
+</svg>

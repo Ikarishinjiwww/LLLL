@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">気胸と緊張性気胸</title>
+  <desc id="d">胸を正面から見た断面が、三つ並んでいる。一つ目は「正常」で、左右の肺が胸いっぱいに広がり、真ん中の縦隔に心臓がある。二つ目は「気胸」で、片方の肺がしぼみ、肺と胸の壁のあいだに空気がたまっている。三つ目は「緊張性気胸」で、たまった空気がさらに増え、縦隔と心臓が、その空気に押されて反対側へずれている。ずれる向きを矢印で示す。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .wa{fill:#D3D0DB;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .cv{fill:#FBFAF8;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+    .lu{fill:#E3D2DB;stroke:#6A4759;stroke-width:1.4;stroke-linejoin:round}
+    .me{fill:#ECEAF0;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+    .he{fill:#977E8D;stroke:#4B3742;stroke-width:1.4;stroke-linejoin:round}
+    .di{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+    .tb{fill:#C9D5E2;stroke:#3F5268;stroke-width:1.2;stroke-linejoin:round}
+  </style>
+  <g transform="translate(2 6)">
+  <path class="wa" d="M70 2 C62 14 30 16 18 34 C8 60 4 110 6 152 H194 C196 110 192 60 182 34 C170 16 138 14 130 2 Z"/>
+  <path class="cv" d="M88 24 C60 16 30 36 22 76 C18 104 17 122 18 140 C40 118 70 118 82 134 Z"/>
+  <path class="cv" d="M112 24 C140 16 170 36 178 76 C182 104 183 122 182 140 C160 118 130 118 118 134 Z"/>
+  <path class="lu" d="M86 27 C60 20 33 38 25 77 C21 104 20 120 20.5 134 C42 114 70 114 80 129 Z"/>
+  <path class="lu" d="M114 27 C140 20 167 38 175 77 C179 104 180 120 179.5 134 C160 115 138 113 122 128 Z"/>
+  <path class="me" d="M90 2 L88 26 L82 134 L119 134 L112 26 L110 2 Z"/>
+  <path class="tb" d="M95 2 L95 36 L88 46 L92 50 L100 42 L108 50 L112 46 L105 36 L105 2 Z"/>
+  <path class="he" d="M90 72 C98 62 110 62 116 70 C130 82 140 104 138 120 C130 128 100 128 90 120 C80 106 82 84 90 72 Z"/>
+  <path class="di" d="M18 141 C40 119 70 119 82 135 L119 135 C132 119 160 119 182 141"/>
+  </g>
+  <text class="h" x="212" y="24">正常</text>
+  <g transform="translate(2 182)">
+  <path class="wa" d="M70 2 C62 14 30 16 18 34 C8 60 4 110 6 152 H194 C196 110 192 60 182 34 C170 16 138 14 130 2 Z"/>
+  <path class="cv" d="M88 24 C60 16 30 36 22 76 C18 104 17 122 18 140 C40 118 70 118 82 134 Z"/>
+  <path class="cv" d="M112 24 C140 16 170 36 178 76 C182 104 183 122 182 140 C160 118 130 118 118 134 Z"/>
+  <path class="lu" d="M86 27 C60 20 33 38 25 77 C21 104 20 120 20.5 134 C42 114 70 114 80 129 Z"/>
+  <path class="lu" d="M116 46 C130 38 148 50 150 70 C154 88 150 106 138 112 C130 114 124 108 121 100 Z"/>
+  <path class="me" d="M90 2 L88 26 L82 134 L119 134 L112 26 L110 2 Z"/>
+  <path class="tb" d="M95 2 L95 36 L88 46 L92 50 L100 42 L108 50 L112 46 L105 36 L105 2 Z"/>
+  <path class="he" d="M90 72 C98 62 110 62 116 70 C130 82 140 104 138 120 C130 128 100 128 90 120 C80 106 82 84 90 72 Z"/>
+  <path class="di" d="M18 141 C40 119 70 119 82 135 L119 135 C132 119 160 119 182 141"/>
+  </g>
+  <text class="h" x="212" y="200">気胸</text>
+  <line class="ru" x1="2" y1="170" x2="398" y2="170"/>
+  <g transform="translate(2 358)">
+  <path class="wa" d="M70 2 C62 14 30 16 18 34 C8 60 4 110 6 152 H194 C196 110 192 60 182 34 C170 16 138 14 130 2 Z"/>
+  <path class="cv" d="M68 24 C60 16 30 36 22 76 C18 104 17 122 18 140 C32 119 50 116 62 134 Z"/>
+  <path class="cv" d="M92 24 C140 16 170 36 178 76 C182 104 183 122 182 145 C160 140 130 142 98 144 Z"/>
+  <path class="lu" d="M66 27 C60 20 33 38 25 77 C21 104 20 120 20.5 134 C34 115 50 112 60 128 Z"/>
+  <path class="lu" d="M96 54 C106 50 116 60 116 74 C117 88 113 98 106 100 C101 100 99 94 98 90 Z"/>
+  <path class="me" d="M86 2 L68 26 L62 134 L99 144 L92 26 L106 2 Z"/>
+  <path class="tb" d="M91 2 L75 36 L68 46 L72 50 L80 42 L88 50 L92 46 L85 36 L101 2 Z"/>
+  <path class="he" d="M70 72 C78 62 90 62 96 70 C110 82 120 104 118 120 C110 128 80 128 70 120 C60 106 62 84 70 72 Z"/>
+  <path class="di" d="M18 141 C32 120 50 117 62 135 L99 145 C124 143 160 138 182 146"/>
+  </g>
+  <text class="h" x="212" y="376">緊張性気胸</text>
+  <line class="ru" x1="2" y1="346" x2="398" y2="346"/>
+  <text class="lab" x="212" y="60">縦隔</text>
+  <path class="halo" d="M208 55 L102 61"/><circle class="dh" cx="102" cy="61" r="3.2"/><path class="lead" d="M208 55 L102 61"/><circle class="dot" cx="102" cy="61" r="2"/>
+  <text class="lab" x="212" y="86">肺</text>
+  <path class="halo" d="M208 81 L160 76"/><circle class="dh" cx="160" cy="76" r="3.2"/><path class="lead" d="M208 81 L160 76"/><circle class="dot" cx="160" cy="76" r="2"/>
+  <text class="lab" x="212" y="112">心臓</text>
+  <path class="halo" d="M208 107 L126 108"/><circle class="dh" cx="126" cy="108" r="3.2"/><path class="lead" d="M208 107 L126 108"/><circle class="dot" cx="126" cy="108" r="2"/>
+  <text class="lab" x="212" y="140">横隔膜</text>
+  <path class="halo" d="M208 135 L164 131"/><circle class="dh" cx="164" cy="131" r="3.2"/><path class="lead" d="M208 135 L164 131"/><circle class="dot" cx="164" cy="131" r="2"/>
+  <text class="lab" x="212" y="234">胸腔にたまった空気</text>
+  <path class="halo" d="M208 229 L166 238"/><circle class="dh" cx="166" cy="238" r="3.2"/><path class="lead" d="M208 229 L166 238"/><circle class="dot" cx="166" cy="238" r="2"/>
+  <text class="lab" x="212" y="266">しぼんだ肺</text>
+  <path class="halo" d="M208 261 L142 262"/><circle class="dh" cx="142" cy="262" r="3.2"/><path class="lead" d="M208 261 L142 262"/><circle class="dot" cx="142" cy="262" r="2"/>
+  <path d="M174 462 H142" fill="none" stroke="#3F5268" stroke-width="8"/><path d="M125 462 L143 451.5 V472.5 Z" fill="#3F5268"/>
+  <text class="lab" x="212" y="410">縦隔</text>
+  <path class="halo" d="M208 405 L82 413"/><circle class="dh" cx="82" cy="413" r="3.2"/><path class="lead" d="M208 405 L82 413"/><circle class="dot" cx="82" cy="413" r="2"/>
+  <text class="lab" x="212" y="442">胸腔にたまった空気</text>
+  <path class="halo" d="M208 437 L166 422"/><circle class="dh" cx="166" cy="422" r="3.2"/><path class="lead" d="M208 437 L166 422"/><circle class="dot" cx="166" cy="422" r="2"/>
+  <text class="lab" x="212" y="492">心臓</text>
+  <path class="halo" d="M208 486 L104 478"/><circle class="dh" cx="104" cy="478" r="3.2"/><path class="lead" d="M208 486 L104 478"/><circle class="dot" cx="104" cy="478" r="2"/>
+</svg>

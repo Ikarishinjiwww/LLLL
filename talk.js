@@ -122,7 +122,7 @@ function buddySearchRow(){
 function buddyAnswerSearch(q){
   const terms=sTerms(q);
   if(!terms.length){ buddySay(t('bdAgain')); buddyNeuroChips(); return; }
-  const rows=buildSearchCorpus().filter(function(r){ return sHit(r.hay,terms); });
+  const rows=buildSearchCorpus().filter(function(r){ return sRowHit(r,'hay',terms); });
   const cons=rows.filter(function(r){ return r.kind==='concept'; });
   const bods=rows.filter(function(r){ return r.kind==='body'; });
   const cmps=rows.filter(function(r){ return r.kind==='compare'; });
