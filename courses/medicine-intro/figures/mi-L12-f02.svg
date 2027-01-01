@@ -21,18 +21,18 @@
   <text class="lab" text-anchor="middle"><tspan x="66.0" y="310">脳室腹腔</tspan><tspan x="66.0" y="329">シャント術</tspan><tspan x="66.0" y="348">（V-P）</tspan></text>
   <path class="bd" d="M 202 14 C 222 14 236 30 236 48 C 237 50 240 54 242 58 C 240 60 238 61 236 62 C 234 72 228 79 220 82 L 220 96 C 228 100 236 110 240 126 C 244 150 246 180 244 210 L 244 286 L 164 286 L 164 122 C 166 108 178 100 188 96 L 188 80 C 176 74 168 62 168 48 C 168 30 182 14 202 14 Z"/>
   <path class="vt" d="M189 44 A11 7 0 0 1 211 44 A11 2.9 0 0 0 189 44 Z"/>
-  <path class="ht" d="M202 128 C212 120 230 124 232 140 C234 156 224 170 204 176 C196 166 190 152 192 142 C193 134 196 130 202 128 Z"/>
-  <path class="tb" d="M 198 40 C 198 28 184 24 178 34 C 173 44 176 62 186 78 C 196 92 206 106 212 136"/>
+  <path class="ht" d="M222 128 C212 120 194 124 192 140 C190 156 200 170 220 176 C228 166 234 152 232 142 C231 134 228 130 222 128 Z"/>
+  <path class="tb" d="M 198 40 C 198 28 184 24 178 34 C 173 44 176 62 186 78 C 194 90 201 112 201 146"/>
   <circle class="end" cx="198" cy="40" r="4.2"/>
-  <circle class="end" cx="212" cy="136" r="4.2"/>
+  <circle class="end" cx="201" cy="146" r="4.2"/>
   <text class="lab" text-anchor="middle"><tspan x="204" y="196">心臓</tspan><tspan x="204" y="215">（右心房）</tspan></text>
   <text class="lab" text-anchor="middle"><tspan x="206.0" y="310">脳室心房</tspan><tspan x="206.0" y="329">シャント術</tspan><tspan x="206.0" y="348">（V-A）</tspan></text>
   <path class="bd" d="M 342 14 C 362 14 376 30 376 48 C 377 50 380 54 382 58 C 380 60 378 61 376 62 C 374 72 368 79 360 82 L 360 96 C 368 100 376 110 380 126 C 384 150 386 180 384 210 L 384 286 L 304 286 L 304 122 C 306 108 318 100 328 96 L 328 80 C 316 74 308 62 308 48 C 308 30 322 14 342 14 Z"/>
   <path class="vt" d="M329 44 A11 7 0 0 1 351 44 A11 2.9 0 0 0 329 44 Z"/>
-  <path class="csf" d="M 334 48 C 333 58 333 70 334 84 C 334 104 311 112 310 130 L 310 246"/>
-  <rect class="vb" x="314" y="194" width="16" height="12" rx="3"/><rect class="vb" x="314" y="209" width="16" height="12" rx="3"/><rect class="vb" x="314" y="224" width="16" height="12" rx="3"/><rect class="vb" x="314" y="239" width="16" height="12" rx="3"/>
-  <path class="tb" d="M 310 232 C 320 246 344 242 358 232 C 370 222 378 214 372 206 C 366 198 354 206 360 214"/>
-  <circle class="end" cx="310" cy="232" r="4.2"/>
+  <path class="csf" d="M 334 48 C 334 58 336 70 336 84 C 336 108 312 112 310 130 L 310 262"/>
+  <rect class="vb" x="314" y="194" width="16" height="12" rx="3"/><rect class="vb" x="314" y="209" width="16" height="12" rx="3"/><rect class="vb" x="314" y="224" width="16" height="12" rx="3"/><rect class="vb" x="314" y="239" width="16" height="12" rx="3"/><rect class="vb" x="314" y="254" width="16" height="12" rx="3"/>
+  <path class="tb" d="M 310 237.5 C 324 238 344 243 358 232 C 370 222 378 214 372 206 C 366 198 354 206 360 214"/>
+  <circle class="end" cx="310" cy="237.5" r="4.2"/>
   <circle class="end" cx="360" cy="214" r="4.2"/>
   <text class="lab" text-anchor="start"><tspan x="328" y="122">髄液の</tspan><tspan x="328" y="141">通り道</tspan></text>
   <text class="lab" text-anchor="start"><tspan x="317" y="172">腰の背骨</tspan><tspan x="317" y="191">（腰椎）</tspan></text>

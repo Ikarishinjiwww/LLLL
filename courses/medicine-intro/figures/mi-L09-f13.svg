@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">テロメアの短縮</title>
-  <desc id="d">X字形の染色体が三つ、左から右へ矢印でつながって並ぶ。それぞれの腕の先の部分がテロメアで、左の若い細胞ではテロメアが長い。細胞分裂をくり返すと、真ん中のようにテロメアが短くなり、右のようにテロメアが短くなると、細胞分裂が止まる。</desc>
+  <desc id="d">X字形の染色体が三つ、左から右へ矢印でつながって並んでいる。どの染色体も、四つの腕の先が青く塗られていて、そこがテロメアである。左の若い細胞では、テロメアが長い。細胞分裂をくり返すと、真ん中のようにテロメアが短くなる。右のようにもっと短くなると、細胞分裂が止まる。</desc>
   <style>
     .hd{fill:currentColor;font-size:16px;font-weight:bold}
     .lab{fill:currentColor;font-size:15px}

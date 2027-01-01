@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 708" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 400 674" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">部位別のがん5年生存率と10年生存率</title>
   <desc id="d">部位別のがんの5年生存率と10年生存率を、高い順に並べた横棒グラフ（数値の表示はない）。上から前立腺、乳房（女）、甲状腺、子宮体部、咽頭、大腸、子宮頸部、胃、腎臓など、膀胱、卵巣、食道、肺、肝臓、胆のう・胆管、膵臓の順で、膵臓が最も低い。どの部位も、10年生存率は5年生存率と同じか、それより低い。</desc>
   <style>.h{fill:currentColor;font-size:16px;font-weight:700}.lab{fill:currentColor;font-size:14px}.b1{fill:currentColor;fill-opacity:.6}.b2{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1}.ax{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.5}</style>
-  <text class="h" x="8" y="24">部位別のがん5年生存率と10年生存率</text>
   <rect class="b1" x="8" y="40" width="22" height="14"/><text class="lab" x="36" y="52">5年</text>
   <rect class="b2" x="84" y="40" width="22" height="14"/><text class="lab" x="112" y="52">10年</text>
   <text class="lab" x="392" y="52" text-anchor="end">棒の長さは目安</text>

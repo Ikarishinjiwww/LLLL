@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 324" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 304" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">病気の発症に関わる3つの要因（模式図）</title>
-  <desc id="d">病気の発症には、遺伝要因、外部環境要因、生活習慣要因の3つが関わる。健康的と言えない生活習慣には、運動不足、過食・塩分過多、喫煙、飲酒、ストレスがある。</desc>
+  <desc id="d">真ん中に「病気の発症」と書いた丸があり、三つの枠から矢印が向かっている。一つ目の枠は遺伝要因で、「遺伝子によるもの」と書いてある。二つ目の枠は外部環境要因で、「病原体・有害物質・ストレッサーなど」と書いてある。三つ目の枠は生活習慣要因で、「食生活・運動・休養・喫煙・飲酒・精神活動パターンなど」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -19,7 +19,7 @@
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .hb{fill:currentColor;font-size:22px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:15px}
   </style>
   <rect class="box" x="8" y="8" width="178" height="84" rx="8"/>
   <text class="h" x="97" y="34" text-anchor="middle">遺伝要因</text>
@@ -28,14 +28,13 @@
   <text class="h" x="303" y="34" text-anchor="middle">外部環境要因</text>
   <text class="sm" x="303" y="60" text-anchor="middle">病原体・有害物質・</text>
   <text class="sm" x="303" y="80" text-anchor="middle">ストレッサーなど</text>
-  <ellipse class="fill2" cx="200" cy="140" rx="92" ry="28"/>
+  <ellipse fill="#DCE5EE" stroke="currentColor" stroke-width="1.6" cx="200" cy="140" rx="92" ry="28"/>
   <text class="h" x="200" y="146" text-anchor="middle">病気の発症</text>
   <path class="arr" marker-end="url(#ah)" d="M97 96 L140 116"/>
   <path class="arr" marker-end="url(#ah)" d="M303 96 L260 116"/>
   <path class="arr" marker-end="url(#ah)" d="M200 200 L200 174"/>
-  <rect class="box" x="30" y="204" width="340" height="112" rx="8"/>
+  <rect class="box" x="30" y="204" width="340" height="92" rx="8"/>
   <text class="h" x="200" y="230" text-anchor="middle">生活習慣要因</text>
-  <text class="sm" x="200" y="254" text-anchor="middle">健康的と言えない生活習慣</text>
-  <text class="lab" x="200" y="280" text-anchor="middle">運動不足・過食・塩分過多</text>
-  <text class="lab" x="200" y="302" text-anchor="middle">喫煙・飲酒・ストレス</text>
+  <text class="lab" x="200" y="256" text-anchor="middle">食生活・運動・休養・喫煙・飲酒・</text>
+  <text class="lab" x="200" y="279" text-anchor="middle">精神活動パターンなど</text>
 </svg>

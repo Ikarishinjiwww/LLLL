@@ -49,10 +49,17 @@ function rxDrawOrder(ps){
 function rxSchedProps(){ return (lsGet(nk('rx:sched'),null)||{}).props||{}; }
 /* 選択式・国試の形：max が無ければ（一つの回）全部。あれば（全範囲）、この起動でまだ画面に出していない題を先に max 題（出した回数は App.rxShown＝内存だけ） */
 function rxDrawQ(qs,max){
-  if(!max) return rxShuffle(qs).map(rxQItem);
+  if(!max) return rxQuietFirst(rxShuffle(qs).map(rxQItem));
   const n=function(q){ return (App.rxShown&&App.rxShown[q.id])|0; };
   return rxApart(rxShuffle(qs).map(function(q,i){ return {q:q,i:i}; }).sort(function(a,b){ return n(a.q)-n(b.q) || a.i-b.i; }).map(function(x){ return rxQItem(x.q); }),max);
 }
+/* 一つの回の題：先に答えた題の解説に、後の題の答えが出ていることが多い（清单 247：医学第2回は 28 題のうち平均 9.8 題）。残りから順に「解説が残りのどの答えも見せない」最初の題を取る。互いに見せ合って一つも無ければ、見せる数の少ない題。ほかは混ぜたまま */
+function rxQuietFirst(items){
+  const vs=App.rx.ix.variants, show=items.map(function(it){ const o={}; rxItemPropIds(it).forEach(function(p){ o[p]=1; }); return o; }),
+    ans=items.map(function(it){ return ((it.q&&it.q.options)||[]).filter(function(o){ return o&&o.correct; }).reduce(function(a,o){ const v=o.variant&&vs[o.variant]; return a.concat(o.prop||[],(v&&v.prop)||[]); },[]); });
+  const left=items.map(function(_,i){ return i; }), out=[];
+  while(left.length){ let at=0, min=1e9; for(let k=0;k<left.length && min;k++){ const n=left.filter(function(j){ return j!==left[k] && ans[j].some(function(p){ return show[left[k]][p]; }); }).length; if(n<min){ min=n; at=k; } } out.push(items[left.splice(at,1)[0]]); }
+  return out; }
 /* 先頭から max 題。前に取った題と学習項目（rxItemPropIds：答えたあとに画面に出るもの全部）が一つでも重なる題は飛ばす＝先に答えた題の解説が後の題の答えにならない */
 function rxApart(items,max){
   const used={}, out=[];
@@ -82,19 +89,24 @@ function rxModeStart(m,Lc,opt){ // 練法を一つ始める（回ページの ch
   const all=Array.isArray(Lc); rxRun(m.lk,m.build(),all?null:Lc.id,{remake:m.build,from:opt&&opt.from,next:all?(m.n>=m.k*2?m.k:0):null}); // next：全範囲だけ。結果に「別の n 問を解く」を出す（池が二轮ぶん無い種類は、ほぼ同じ題がまた出るので「もう一度」）
 }
 function rxModeHead(m){ return el('span',{class:'rx-mode-t'},[ m.locked?el('span',{class:'rx-lock-i','aria-hidden':'true',html:NEW_ICONS.lock}):null, el('span',{class:'rx-mode-l',text:m.label}), m.locked?null:el('span',{class:'rx-mode-n',text:rxModeCountText(m)}) ].filter(Boolean)); } // 名前と題数の行（回ページの演習欄と首页の練法面板で共用：S6 12-23）。題数は名前の右、入らなければ次の行
-function rxModeDesc(m){ const k=m.key==='kokushi'&&!m.cases?'rxMdKokushiNc':m.key==='choice'&&m.cases?'rxMdKokushi':{tf:'rxMdTf',choice:'rxMdChoice',kokushi:'rxMdKokushi',fix:'rxMdFix',sym:'rxMdSym',grid:'rxMdGrid',quiz:'rxMdQuiz','quiz-locked':'rxMdQuizLock'}[m.key]; return k?el('span',{class:'rx-mode-d',text:t(k)}):null; } // 押す前に何をするかが分かる一行（S6 12-23）。国試の形は、事例の題が一つも無い回で「事例」と言わない。選択式は、事例の題がある回（医学第3回）で「事例を使わず」と言わない
+function rxSay(tag,cls,k){ const zh=App.lang==='zh', a=t(k).split('\n'), one=function(s){ return zh?[s]:rxPhraseKids(s); }; return el(tag,{class:cls+(zh?'':' rx-bwd')},a.length<2?one(a[0]):a.map(function(s){ return el('span',{class:'rx-say-l'},one(s)); })); } // 界面の短い説明：日本語は語の中で折らない（「講｜義」「部｜分」）
+function rxModeDesc(m){ const k=m.key==='kokushi'&&!m.cases?'rxMdKokushiNc':{tf:'rxMdTf',choice:'rxMdChoice',kokushi:'rxMdKokushi',fix:'rxMdFix',sym:'rxMdSym',grid:'rxMdGrid',quiz:'rxMdQuiz','quiz-locked':'rxMdQuizLock'}[m.key]; return k?rxSay('span','rx-mode-d',k):null; } // 押す前に何をするかが分かる一行（S6 12-23）。国試の形は、事例の題が一つも無い回で「事例」と言わない。選択式は、どの回でも同じ一句（国試の形と同じ字だと、どちらを選ぶか分からない：清单 28）
 function rxModeCountText(m){ // U-89: 一轮に実際に出る数。上限で切られるときは「k問（ランダム）」。池の総数も書く（S6 12-23：K-23 B を改める）。n は出題と同じ数え方（rxModesFor の m.n）を使い、別に数えない
   const k=m.k!=null?m.k:RX_CAP[m.key]?Math.min(m.n,RX_CAP[m.key]):m.n;
   return k<m.n ? tf('rxModeCount',{k:k,n:m.n}) : tf('rxQCount',{n:m.n}); // ○× も他の練法も同じ一句。V-2 の rxModeCountTF は撤去
 }
 
 /* ---------- ランナー ---------- */
+let rxTopT=0;
+function rxTopDraw(draw){ // 長い画面を下まで送ったところから、短い題を頭で画く。Safari は道具帯が縮んでいると、頁が急に短くなった瞬間に「送れる一番下」で画面を止め、scrollTo(0,0) のあとも動かない（題名が顶栏に隠れる：清单 92）。画き替えのあいだだけ、頁の高さをもとのままに
+  const de=document.documentElement; de.style.minHeight=de.scrollHeight+'px'; clearTimeout(rxTopT); rxTopT=setTimeout(function(){ de.style.minHeight=''; },150);
+  draw(); window.scrollTo(0,0); }
 function rxRun(titleKey,items,lecId,opt){ // titleKey＝i18n の鍵：表示のたびに今の言語で引く（演習中に言語を切り替えても見出しが古い言語に残らない：S6 U-32）
   if(!items.length || !canWrite()) return; // 只读标签不开始练习（单写者）
   rxClearTimer();
   if(typeof navSkipLeave!=='undefined' && document.querySelector('#view .rx-lecture')) navSkipLeave=true; // 回ページから練習へ：旧画面を離場層に残さない（進練習の INP：272→152）
   App.rxRun={titleKey:titleKey,items:items,pos:0,lecId:lecId,cid:App.course.id,remake:(opt&&opt.remake)||null,from:(opt&&opt.from)||null,next:(opt&&opt.next!=null)?opt.next:null,kind:(opt&&opt.kind)||null, // kind＝'daily'（今日のおさらい：V-7）／null // from＝来た所（'home'＝首页から直接；結果の戻る文言に使う：Q-074） // cid＝この練習の課（限時の再試行・記録が別の課に流れないよう照合：CR-23） // remake＝同じ練法でもう一轮（結果の「もう一度」）
-    deadline:(opt&&opt.secPerItem)?Date.now()+items.length*opt.secPerItem*1000:null, sec:(opt&&opt.secPerItem)||null, blind:!!(opt&&opt.blind)}; // blind＝整場盲答（期末模試：4.3.3 #11）
+    deadline:(opt&&opt.secPerItem)?Date.now()+items.length*opt.secPerItem*1000:null, sec:(opt&&opt.secPerItem)||null, blind:!!(opt&&opt.blind), parent:(opt&&opt.parent)||null, saved:(opt&&opt.saved)||null, back:(opt&&opt.back)||null}; // back＝結果の画面の上に積んだ別の一轮（rxReviewRun）：下の結果の一轮 // blind＝整場盲答（期末模試：4.3.3 #11） // parent＝解き直しの元の一轮（結果の画面は一轮に一つ：清单 173）、saved＝その題の元の作答
   rxRunRender();
 }
 function rxInterrupt(){ // 限時の練習中に書き手でなくなった（総指揮 2026-10-15 定 (c)）：その場で終える。計時を止め、作答の状態と時限は捨てる（書き手が替わったあとに自動で記録する道を残さない：合成稿 原則 3）。題の並びだけ残して「中断」画面から最初からやり直せる
@@ -111,7 +123,7 @@ function rxTimeUp(){ // 時間切れ：未回答は不正解として記録し�
   if(R.blind && !R.graded){ rxBlindGrade(R,true); return; } // 期末模試：時間切れ＝その時点の解答で提出（未回答は不正解）
   if(!App.course || App.course.id!==R.cid){ rxClearTimer(); return; } // 別の課へ移った練習は打ち切る（CR-23）
   if(!fenceOk()){ rxClearTimer(); R.tuFail=true; rxRunRender(); return; } // 書けない（只読・準備中）：計時を止め「もう一度記録する」へ。書き手に戻っても自動では記録しない（書き手が替わった後の遅れた書き込みを作らない：WLR1 合并裁定 三-9）
-  const evs=[]; R.items.forEach(function(it){ if(!it.st.done) (it.props||[]).forEach(function(pid){ evs.push({mode:'mock',props:[pid],ok:false,unsure:false}); }); });
+  const evs=[]; R.items.forEach(function(it,i){ if(!it.st.done) (it.props||[]).forEach(function(pid){ evs.push({mode:'mock',props:[pid],ok:false,unsure:false,seq:i}); }); });
   if(evs.length && !rxRecord(evs)){ rxClearTimer(); if(typeof rxDataNewer==='function' && rxDataNewer()){ R.newer=true; rxRunRender(); return; } R.tuFail=true; pulseWriterBanner(); rxRunRender(); return; } // 先の版の記録で書けない：押し直しても必ず失敗する＝「もう一度保存する」は出さない（CR433-10） // 保存できなければ未回答のまま計時を止め、「もう一度記録する」を出す（合成稿 v3.3：自動では試し直さない。事務は戻してあるので押し直しても二重に数えない）
   rxClearTimer(); R.tuFail=false;
   R.items.forEach(function(it){ if(!it.st.done){ it.st.done=true; it.st.ok=false; it.st.timeout=true; } });
@@ -121,9 +133,8 @@ let rxStep=false; // 「次へ」から来た一回だけ、旧課 runner と同
 function rxRunRender(){
   const step=rxStep; rxStep=false;
   const R=App.rxRun; if(!R){ goHome(); return; }
-  registerFrame(rxRunRender,'rx-run');
-  if(R.blind && R.graded && R.review!=null) return rxBlindReview(R); // 採点後の見直し（一題ずつ）
-  if(R.pos>=R.items.length) return rxRunEnd();
+  registerFrame(rxRunRender,R.parent||R.back?'rx-redo':'rx-run'); // 解き直しは結果の画面の上に積む：「戻る」でも最後まで解いても、下の結果に戻る（清单 173）
+  if(R.pos>=R.items.length){ if(R.parent) goBack(); else rxRunEnd(); return; }
   if(R.interrupted){ // 書き手が替わって中断した限時の練習（(c)）：未回答を時間切れとして記録はしない。最初からやり直すか離れるか
     rxClearTimer();
     setView(el('div',{class:'rx-run rbody'},[ sectionHead(t(R.titleKey),function(){ App.rxRun=null; goBack(); }),
@@ -159,14 +170,14 @@ function rxRunRender(){
       if(Date.now()>=R.deadline){ rxTimeUp(); return; } timer.textContent=rxTimeLeftText(R); },500);
   }
   const next=function(){ const back=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.rx-run');
-    R.pos++; rxStep=true; rxRunRender(); window.scrollTo(0,0);
+    rxTopDraw(function(){ R.pos++; rxStep=true; rxRunRender(); });
     if(back){ const b=document.querySelector('.rx-run-b'); if(b) b.focus({preventScroll:true}); } }; // 键盘で次へ：焦点を新しい問題へ（BODY に落とさない）
   const qb=el('button',{type:'button',class:'rx-quit-h jp',text:t('rxQuitRun'),onclick:rxW(rxQuitRun)}), qbOff=function(){ if(R.pos+1<R.items.length) return; qb.style.visibility='hidden'; qb.setAttribute('aria-hidden','true'); qb.tabIndex=-1; }; // 最後の題を答えたら題頭の「ここで終えて結果を見る」は隠す（下の「全問の結果を見る」と行き先が同じ：医学 #41、S6 12-18）。場所は残す（題文を動かさない）
-  const ab=(it.kind==='q'||it.kind==='tf'); const run=el('div',{class:'rx-run rx-q rbody'+((it.st.done && !ab)?'':' rx-ask')+((it.st.done && ab)?' rx-answered':'')+(step?' qstep-next':'')}); // 選択式・国試は答えたあとも rx-ask（答える前の配置を保つ）：描き直し（根拠から戻る等）でも同じ布局にする（CR432c-3：題頭の余白が消えて 366px ずれていた） // reduce は styles.css:346 の全停止で止まる
+  const ab=(it.kind==='q'||it.kind==='tf'); const run=el('div',{class:'rx-run rx-q rbody'+((it.st.done && !ab && !it.still)?'':' rx-ask')+((it.st.done && ab)?' rx-answered':'')+(step?' qstep-next':'')}); // 選択式・国試は答えたあとも rx-ask（答える前の配置を保つ）：描き直し（根拠から戻る等）でも同じ布局にする（CR432c-3：題頭の余白が消えて 366px ずれていた） // reduce は styles.css:346 の全停止で止まる
   App._rxVb={body:body,it:it,next:next}; // 固定の判定行（rxVbSync）が見る今の題
-  it.render(body,function(){ rxRunFoot(foot,it,next,body); qbOff(); if(it.kind==='q'){ run.classList.add('rx-answered'); rxKeepOpts(body,it); rxVbSync(); rxFootClear(body,foot,it); rxOkChip(body,foot); rxVbFit(body); } else if(it.kind==='tf'){ run.classList.add('rx-answered'); rxKeepOpts(body,it,'.rx-tf'); rxVbSync(); rxVbFit(body); } else run.classList.remove('rx-ask'); rxRevealed(body,foot); rxFootStuck(); requestAnimationFrame(rxFootStuck); }); // 答えて操作条に中身が入ったら、どの題型でも吸底を判定し直す（哨兵の交差は変わらないので IntersectionObserver は鳴らない：○×で .stuck が付かなかった） // 選択式・国試：答える前の配置を保ったまま（rx-ask を外さない）——ページも押した肢も動かない（S8 V-08、総指揮 (c)／(c2)）
-  if(it.st.done){ rxRunFoot(foot,it,next,body); qbOff(); if(it.kind==='tf'){ const o=body.querySelector('.rx-tf'); if(o && it.st.keepTop && it.st.keepW===innerWidth) o.style.marginTop=it.st.keepTop+'px'; requestAnimationFrame(function(){ rxVbSync(); rxVbFit(body); }); } if(it.kind==='q'){ const o=body.querySelector(':scope > .rx-verdict-band')||body.querySelector('.opts'); if(o && it.st.keepTop && it.st.keepW===innerWidth) o.style.marginTop=it.st.keepTop+'px'; /* 幅が変わっていたら古い留白は当てない（#17⑤） */ const late=function(){ if(!body.querySelector('.rx-verdict-band .rx-ok-chip')) rxOkChip(body,foot); rxVbFit(body); rxVbSync(); }; if(App._navRestoring){ requestAnimationFrame(rxVbSync); setTimeout(late,50); } else requestAnimationFrame(late); } } // 答えた題の描き直し：正解の肢が視口外なら札も出し直す（S4 10-18：WebKit で帯は視口内・正解肢は視口外なのに札が無かった）。戻る（restoreFrame）のときは位置が戻ってから判る // 答えた題の再描画：留白を再現してから、固定の判定行を評価（CR432c-3） // 答えた題の再描画（根拠のカードから戻る等）：布局・位置の復元のあとで固定の判定行を評価し直す（CR432c-3）
-  [ sectionHead(t(R.titleKey),function(){ rxClearTimer(); App.rxRun=null; goBack(); }),
+  it.render(body,function(){ rxRunFoot(foot,it,next,body); qbOff(); if(it.kind==='q'){ run.classList.add('rx-answered'); rxKeepOpts(body,it); rxVbSync(); rxFootClear(body,foot,it); rxOkChip(body,foot); rxVbFit(body); } else if(it.kind==='tf'){ run.classList.add('rx-answered'); rxVbFit(body); rxVbSync(); } else if(!it.still) run.classList.remove('rx-ask'); rxRevealed(body,foot); rxFootStuck(); requestAnimationFrame(rxFootStuck); }); // 答えて操作条に中身が入ったら、どの題型でも吸底を判定し直す（哨兵の交差は変わらないので IntersectionObserver は鳴らない：○×で .stuck が付かなかった） // 選択式・国試：答える前の配置を保ったまま（rx-ask を外さない）——ページも押した肢も動かない（S8 V-08、総指揮 (c)／(c2)）
+  if(it.st.done){ rxRunFoot(foot,it,next,body); qbOff(); if(it.kind==='tf') requestAnimationFrame(function(){ rxVbFit(body); rxVbSync(); }); if(it.kind==='q'){ const o=body.querySelector(':scope > .rx-verdict-band')||body.querySelector('.opts'); if(o && it.st.keepTop && it.st.keepW===innerWidth) o.style.marginTop=it.st.keepTop+'px'; /* 幅が変わっていたら古い留白は当てない（#17⑤） */ const late=function(){ if(!body.querySelector('.rx-verdict-band .rx-ok-chip')) rxOkChip(body,foot); rxVbFit(body); rxVbSync(); }; if(App._navRestoring){ requestAnimationFrame(rxVbSync); setTimeout(late,50); } else requestAnimationFrame(late); } } // 答えた題の描き直し：正解の肢が視口外なら札も出し直す（S4 10-18：WebKit で帯は視口内・正解肢は視口外なのに札が無かった）。戻る（restoreFrame）のときは位置が戻ってから判る // 答えた題の再描画：留白を再現してから、固定の判定行を評価（CR432c-3） // 答えた題の再描画（根拠のカードから戻る等）：布局・位置の復元のあとで固定の判定行を評価し直す（CR432c-3）
+  [ sectionHead(t(R.titleKey),function(){ rxClearTimer(); if(!R.parent && !R.back) App.rxRun=null; goBack(); }),
     el('div',{class:'qnum'},[ qb, timer, el('span',{class:'prog',text:(R.pos+1)+' / '+R.items.length}) ].filter(Boolean)), // 練習を終える出口は題頭（答え方の钮と分ける：S6 12-04 复选设计单 v1 甲(3)）。各題は答えた時点で記録済み（rxRecord）なので確認は出さない
     body, foot ].forEach(function(n){ run.appendChild(n); });
   setView(run); rxFootWatch(foot); rxFootStuck(); requestAnimationFrame(rxFootStuck); run.addEventListener('animationend',function onEnd(e){ if(e.target!==run) return; run.removeEventListener('animationend',onEnd); rxVbSync(); rxFootStuck(); }); // 過場動画（run 自身の animation）が終わってから固定行・吸底をもう一度合わせる（動画中は祖先の transform で fixed の矩形がずれる）。子の animationend では動かない（CR432e 小修）
@@ -192,22 +203,23 @@ function rxSaid(p,shown){ // その学習項目の文が、もう画面の解説
   return (shown||[]).some(function(x){ return x && (String(x).trim()===pt || inside(x)); }); }
 function rxWhyProps(ix,pids,had,shown){ // 解説を支える命題（options[].why_props）：小さな見出し＋学習項目（rxPropRef：★・全文・考試行・「カードで見る」）。無ければ何も置かない。文が一つも無ければ（リンクだけ）見出しも出さない（清单 104）。had＝もうリンクを出したカード
   const ps=(pids||[]).map(function(id){ return ix&&ix.props&&ix.props[id]&&ix.props[id].prop; }).filter(Boolean); if(!ps.length) return null;
-  const seen=Object.assign({},had), kids=[]; let rows=0;
+  const seen=Object.assign({},had), kids=[], links=[]; let rows=0; const pend=function(p){ return typeof rxExamPending==='function' && rxExamPending(p.id); };
+  ps.forEach(function(p){ if(!pend(p) && !rxSaid(p,shown)){ const c=rxHomeOf(p.id); if(c) seen[c]=1; } }); // 文の出る項目には「カードで見る」が付く：同じカードへのリンクだけの行は出さない。リンクだけの行は組の最後に（二つの学習項目の間に挟まって、前の項目の続きに見えた：清单 249）
   ps.forEach(function(p){ // この練習でまだ答えていない別の題が同じ命題を使う（rxExamPending）：命題の字は一字も出さない（見える字・title・読み上げ名とも）。「「…」のカードで確かめる」だけ（CR1206-3 #01、S6 12-06：正肢の組・押した誤肢・「ほかの選択肢」の三つの道とも、ここ一か所で）
-    if(typeof rxExamPending==='function' && rxExamPending(p.id)){ const card=rxHomeOf(p.id); if(!card || !ix.cards[card] || seen[card]) return; seen[card]=1;
-      kids.push(el('div',{class:'rx-wcl'},[ el('button',{class:'rx-tri-go jp',onclick:function(){ renderRxLecture(ix.cards[card].lec); rxGoCard(card,p.id,{anchor:'prop',hold:true}); }},rxSeeCardKids(card)) ])); return; }
+    if(pend(p)){ const card=rxHomeOf(p.id); if(!card || !ix.cards[card] || seen[card]) return; seen[card]=1;
+      links.push(el('div',{class:'rx-wcl'},[ el('button',{class:'rx-tri-go jp',onclick:function(){ rxGoWhy(card,p.id); }},rxSeeCardKids(card)) ])); return; }
     if(rxSaid(p,shown)){ const card=rxHomeOf(p.id), e=rxEvidence(p.id,shown,true); if(!e) return; // 解説の中にもう書いてある：カードへのリンク（と考試行）だけ。同じカードへのリンクは一度
-      if(seen[card]){ const b=e.querySelector('.rx-tri-go'); if(b) b.remove(); if(!e.childNodes.length) return; } seen[card]=1; kids.push(e); return; }
+      if(seen[card]){ const b=e.querySelector('.rx-tri-go'); if(b) b.remove(); if(!e.childNodes.length) return; } seen[card]=1; (e.querySelector('.rx-ev-x')?kids:links).push(e); return; }
     rows++; kids.push(rxPropRef(p)); });
-  if(!kids.length) return null;
-  return el('div',{class:'rx-why-props'},(rows?[ el('div',{class:'rx-why-props-h jp',text:t('rxWhyProps')}) ]:[]).concat(kids));
+  if(!kids.length && !links.length) return null;
+  return el('div',{class:'rx-why-props'},(rows?[ el('div',{class:'rx-why-props-h jp',text:t('rxWhyProps')}) ]:[]).concat(kids,links));
 }
 function rxTamperName(code,name){ // 篡改型の名：中文界面は i18n の型码表（快审第三十一批 K-02 签发）、無ければデータの名（ja）
   if(App.lang==='zh'){ const m=(T.zh&&T.zh.rxTamperNames)||{}; if(m[code]) return m[code]; }
   return name||(App.rx&&App.rx.ix&&App.rx.ix.tamper[code])||code;
 }
 function rxVisBandBottom(scope){ // 見えている帯の下端（画面座標）：固定の一行（上に出ているとき）→ 流れの帯（視口内）→ 顶栏の下端
-  const fx=document.querySelector('#view .rx-run .rx-vb-fixed'), tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0;
+  const fx=document.querySelector('#view .rx-run .rx-vb-fixed'), tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0;
   if(fx && getComputedStyle(fx).display!=='none' && !fx.classList.contains('bottom')) return fx.getBoundingClientRect().bottom;
   const band=scope&&scope.querySelector(':scope > .rx-verdict-band'); if(band && rxBandInView(band)) return Math.max(top,band.getBoundingClientRect().bottom);
   return top; }
@@ -216,12 +228,12 @@ function rxMultiLand(box,pre){ // 複選の判定後（S6 12-06、P-2 12-18）�
   const d=box.querySelector('.opts .rx-opt-d'), b=d&&d.previousElementSibling; if(!b || !b.classList.contains('opt')) return;
   const band=box.querySelector(':scope > .rx-verdict-band'), first=box.querySelector('.opts .opt'), viaBand=!!band && b===first;
   const t0=pre.tops[b.getAttribute('data-oi')]; if(t0==null) return;
-  const off=function(){ const tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0; // あるべき位置からのずれ（正＝下に卷く）。顶栏は位置固定なので矩形をそのまま使う
+  const off=function(){ const tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0; // あるべき位置からのずれ（正＝下に卷く）。顶栏は位置固定なので矩形をそのまま使う
     return viaBand ? band.getBoundingClientRect().top-top : b.getBoundingClientRect().top-(top+rxVbTopH()); };
   const go=function(){ const dy=off(); if(Math.abs(dy)>1) window.scrollTo(0,window.scrollY+dy); rxVbSync(); };
   const land=function(){ go(); requestAnimationFrame(function(){ if(box.isConnected && Math.abs(off())>1) go(); }); };
   if(t0>=pre.bandB-1){ // 判定前からその肢は見えている帯の下にあった：卷かない。ただし流れの帯が見えきっていないときだけ少し戻す（肢は視口の中のまま）
-    const tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0, br=band&&band.getBoundingClientRect();
+    const tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0, br=band&&band.getBoundingClientRect();
     if(!br || br.top>=top-1) return;
     if(br.bottom>top+1){ window.scrollTo(0,window.scrollY+(br.top-top)); rxVbSync(); return; } // 半分隠れている（視口が高い側）：帯が丸ごと見えるまで（帯の高さ以内）
     // 帯がまるごと顶栏の下（肢が顶栏のすぐ下にあった）：そのままだと判定は下の固定の一行にしか出ない（P-2 と同じ見え方）。第一肢なら帯を顶栏の下へ、中の肢なら上の固定の一行の下へ（どちらも帯の高さ＋空き以内）
@@ -234,9 +246,9 @@ function rxVbTopH(){ // 固定の一行を顶栏の下に置いたときの高�
   const fx=document.querySelector('#view .rx-run .rx-vb-fixed'); if(!fx) return 44;
   const disp=fx.style.display, bot=fx.classList.contains('bottom'); fx.style.display=''; fx.classList.remove('bottom');
   const h=fx.getBoundingClientRect().height||44; fx.style.display=disp; if(bot) fx.classList.add('bottom'); return h; }
-function rxKeepOpts(body,it,sel){ // 押した肢を同じ y に：auto margin（親指の届く下側）が消える分を、全部並べ終えてから補う。sel：○× は '.rx-tf'
-  const opts=body.querySelector(sel||'.opts'); const y0=it&&it.st&&it.st.optsY; if(!opts || y0==null) return;
-  const tgt=sel?opts:(body.querySelector(':scope > .rx-verdict-band')||opts); // 選択式・国試：親指側の余白は判定帯の上に持たせる（帯と肢の間に空きを残さない：S6 12-04）。補正もそこへ
+function rxKeepOpts(body,it){ // 押した肢を同じ y に：auto margin（親指の届く下側）が消える分を、全部並べ終えてから補う
+  const opts=body.querySelector('.opts'); const y0=it&&it.st&&it.st.optsY; if(!opts || y0==null) return;
+  const tgt=body.querySelector(':scope > .rx-verdict-band')||opts; // 選択式・国試：親指側の余白は判定帯の上に持たせる（帯と肢の間に空きを残さない：S6 12-04）。補正もそこへ
   const top=function(){ return Math.round(opts.getBoundingClientRect().top+scrollY); };
   const d=y0-top(); if(!d) return;
   if(d<0){ // 答えた後に下が縮んで（E-5 の「根拠のカードへ」の負の外余白など）auto margin が増え、肢が下がった：いまの auto の実値から差を引いた固定値に（S1 11-18：候補 a035047 の RP44 が 17〜18px 下へ）
@@ -271,11 +283,11 @@ function rxVbSync(){ // 帯が視口の外（長い肢で下の方を押した�
   if(fx) fx.style.display=''; // 判定のたびに display を戻してから量る（両端とも覆う分岐で none にしたまま、視口が高くなっても出なかった：CR433-3 第 5 条）
   const body=S&&S.body, band=body&&body.isConnected&&body.querySelector('.rx-verdict-band:not(.rx-vb-empty)');
   if(!run || !band){ if(fx) fx.remove(); return; }
-  if(rxBandInView(band)){ if(fx) fx.style.display='none'; return; }
+  if(rxBandInView(band)){ if(fx) fx.style.display='none'; const c=band.querySelector('.rx-ok-chip'), o=body.querySelector('.opts'); if(c && o){ const a=c.textContent; rxOkDir(c,o); if(c.textContent!==a) rxVbFit(body); } return; }
   const it=S.it, next=S.next, opts=body.querySelector('.opts');
-  if(!fx){ const v=band.querySelector('.rx-vb-v'); fx=el('div',{class:'rx-verdict-band rx-vb-fixed'},[ el('span',{class:'rx-vb-v '+(v?v.className.replace('rx-vb-v','').trim():''),text:v?v.textContent:''}), el('button',{class:'btn',text:App.rxRun.pos+1<App.rxRun.items.length?t('rxNext'):t('rxFinish'),onclick:next}) ]); run.appendChild(fx); }
+  if(!fx){ const v=band.querySelector('.rx-vb-v'); fx=el('div',{class:'rx-verdict-band rx-vb-fixed'},[ el('span',{class:'rx-vb-v '+(v?v.className.replace('rx-vb-v','').trim():'')},v?[].map.call(v.childNodes,function(n){ return n.cloneNode(true); }):[]), el('button',{class:'btn',text:App.rxRun.pos+1<App.rxRun.items.length?t('rxNext'):t('rxFinish'),onclick:next}) ]); run.appendChild(fx); }
   fx.style.display='';
-  const tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0; // 顶栏の実測の下端（上側の安全区込み）
+  const tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0; // 顶栏の実測の下端（上側の安全区込み）
   const picked=((it&&it.st&&it.st.picked)||[]).map(function(oi){ return opts&&opts.querySelector('.opt[data-oi="'+oi+'"]'); }).filter(Boolean);
   const hits=function(y0,y1){ return picked.some(function(b){ const r=b.getBoundingClientRect(); return r.bottom>y0+1 && r.top<y1-1; }); };
   fx.classList.remove('bottom'); fx.style.top=top+'px'; const hT=fx.getBoundingClientRect().height||44; fx.classList.add('bottom'); fx.style.top=''; const hB=fx.getBoundingClientRect().height||hT; // 上に置いたとき・下に置いたときの実際の高さ（中身と下側の安全区で変わる：CR432d-3）。位置は顶栏の下端・視口の下端から組む（過場動画で祖先に transform が掛かっている間、fixed の矩形は祖先基準になり信用できない：戻った直後に札が落ちた）
@@ -284,43 +296,61 @@ function rxVbSync(){ // 帯が視口の外（長い肢で下の方を押した�
   const bottom=hits(rt.top,rt.bottom) && !hits(rb.top,rb.bottom); if(!bottom){ fx.classList.remove('bottom'); fx.style.top=top+'px'; }
   const chip=fx.querySelector('.rx-ok-chip'); // 札：正解の肢のどれかが（固定の一行の下も含めて）視口に無いとき（複選は全部の正解の字母：T02）
   const okOut=!!opts && (function(){ const y0=bottom?top:rt.bottom, y1=bottom?rb.top:innerHeight; return rxOkOut(opts,y0,y1); })();
-  if(okOut && !chip){ fx.insertBefore(rxOkChipEl(opts),fx.querySelector('.btn')); } else if(!okOut && chip) chip.remove();
+  if(okOut && !chip){ fx.insertBefore(rxOkChipEl(opts),fx.querySelector('.btn')); } else if(!okOut && chip) chip.remove(); else if(chip) rxOkDir(chip,opts);
+  const c=fx.querySelector('.rx-ok-chip'), k=innerWidth+'|'+(c?c.textContent:''); if(fx.__k!==k){ fx.__k=k; rxVbFitB(fx); } // 幅か札が変わったときだけ（滚るたびには量らない）
 }
 let rxVbRaf=0;
 window.addEventListener('scroll',function(){ if(!App._rxVb || rxVbRaf) return; rxVbRaf=requestAnimationFrame(function(){ rxVbRaf=0; rxVbSync(); }); },{passive:true}); // 滚って帯が見えたら隠す・隠れたら出す
 window.addEventListener('resize',function(){ if(!App._rxVb || rxVbRaf) return; rxVbRaf=requestAnimationFrame(function(){ rxVbRaf=0; rxVbSync(); }); }); // 視口の高さが変わったら（転屏・鍵盤）判定し直す
-function rxBandInView(band){ const r=band.getBoundingClientRect(), tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0; return r.bottom>top+8 && r.top<innerHeight-8; } // 判定帯が視口に（一部でも）見えているか
+function rxBandInView(band){ const r=band.getBoundingClientRect(), tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0; return r.bottom>top+8 && r.top<innerHeight-8; } // 判定帯が視口に（一部でも）見えているか
 function rxOkMarks(opts){ // 正解の肢の字母を表示順に「、」で連ねる（「あなたの選択：A、B」と同じ区切り）。複選の双正肢＝「G、H」。以前は querySelector('.opt.ok') で最初の一つだけだった（積压 二-15・T02）
   const all=[].slice.call(opts.querySelectorAll('.opt')); return all.filter(function(b){ return b.classList.contains('ok'); }).map(function(b){ const m=b.querySelector('.mk'); return m?m.textContent:rxOptMk(all.indexOf(b)); }).filter(Boolean).join('、'); } // 札の記号は肢に画いた記号そのもの（国試形の 1〜5 も同じ）
 function rxOkOut(opts,y0,y1){ // 正解の肢のどれか一つでも可視区（上端 y0・下端 y1）の外にあれば真（複選で片方だけ見えていても札を出す：見えている方だけ正解と読まれないように）。正解の肢が無ければ偽
   return [].some.call(opts.querySelectorAll('.opt.ok'),function(b){ const r=b.getBoundingClientRect(); return r.top<y0 || r.top+44>y1; }); }
-function rxOkChipEl(opts){ const mk=rxOkMarks(opts); return el('span',{class:'rx-ok-chip'+(mk.length>1?' multi':'')},[ el('span',{class:'rx-okc-l',text:t('rxAnsTag')+'：'}), el('span',{class:'rx-okc-m',text:mk}) ]); } // 「正答：」と字母を分ける：320 で字母が入らないときは「正答：」も見た目から消す（S6 12-04 E7 甲；読み上げは一句のまま） // 札の部品（判定帯と固定の一行で共用）。multi＝字母が二つ以上：375 幅で「あなたの選択：A、B」が削れないよう「次へ」との間を詰める（styles.css）。単正肢の札は元のまま
+function rxOkChipEl(opts){ // 札「正答：F ↓」（清单 176・V-15：札が押せず、長い肢では自分で探すしかなかった）：押すとその肢が画面の上から三分の一に来て一度光る。↑↓＝今その肢がある側（rxOkDir）。「正答：」と字母を分ける：320 で字母が入らないときは「正答：」も見た目から消す（S6 12-04 E7 甲；読み上げは一句のまま） // 札の部品（判定帯と固定の一行で共用）。multi＝字母が二つ以上：375 幅で「あなたの選択：A、B」が削れないよう「次へ」との間を詰める（styles.css）。単正肢の札は元のまま
+  const mk=rxOkMarks(opts); const c=el('button',{type:'button',class:'rx-ok-chip'+(mk.length>1?' multi':''),onclick:function(){ rxOkGo(opts); }},[ el('span',{class:'rx-okc-l',text:t('rxAnsTag')+'：'}), el('span',{class:'rx-okc-m',text:mk}), el('span',{class:'rx-okc-a','aria-hidden':'true'}) ]); rxOkDir(c,opts); return c; }
+function rxOkView(){ const tb=rxTopEl(), fx=document.querySelector('#view .rx-run .rx-vb-fixed'), on=fx&&getComputedStyle(fx).display!=='none', b=on&&fx.classList.contains('bottom'), h=on?fx.getBoundingClientRect().height:0, top=tb?tb.getBoundingClientRect().bottom:0; return [top+(on&&!b?h:0), innerHeight-(b?h:0)]; } // 肢が見える範囲（顶栏と固定の一行のあいだ）
+function rxOkFar(opts){ const v=rxOkView(); let far=null; [].forEach.call(opts.querySelectorAll('.opt.ok'),function(b){ const r=b.getBoundingClientRect(), d=r.top<v[0]-1?'up':(r.top+44>v[1]+1?'down':''); if(d && !far) far={b:b,d:d}; }); return far; } // 見えていない正解の肢（複選なら最初の一つ）とその側
+function rxOkDir(c,opts){ const f=rxOkFar(opts), a=c.querySelector('.rx-okc-a'), x=f?(f.d==='up'?'↑':'↓'):''; if(a.textContent!==x) a.textContent=x; } // 見えているあいだ（選錯句は見えていても札を出す）は矢印なし
+function rxOkGo(opts){ const f=rxOkFar(opts), b=f?f.b:opts.querySelector('.opt.ok'); if(!b) return; const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(f) window.scrollBy({top:b.getBoundingClientRect().top-Math.max(rxOkView()[0]+8,innerHeight/3),behavior:rm?'auto':'smooth'});
+  b.classList.remove('rx-ok-hit'); void b.offsetWidth; b.classList.add('rx-ok-hit'); setTimeout(function(){ b.classList.remove('rx-ok-hit'); },1600); }
 function rxOkChip(body,foot){ // 正解の肢が視口に無いとき（長い選択肢で上か下に外れている）：判定の横に「正解：C」の札を出す（複選は「正解：G、H」）。ページは動かさない
   const opts=body.querySelector('.opts'); const ok=opts&&opts.querySelector('.opt.ok'), band=body.querySelector('.rx-verdict-band:not(.rx-vb-empty)'), fv=foot&&foot.querySelector('.rx-verdict'); const v=(band&&rxBandInView(band))?band:(fv||band); if(!ok || !v) return; // 帳簿（A′）：札は見えている方の判定（帯が視口外なら吸底の控え）の、「次へ」の左（CR432-8）
-  const tb=document.querySelector('.topbar'), top=tb?tb.getBoundingClientRect().bottom:0, bar=(foot&&getComputedStyle(foot).position==='sticky')?foot.getBoundingClientRect().height:0;
+  const tb=rxTopEl(), top=tb?tb.getBoundingClientRect().bottom:0, bar=(foot&&getComputedStyle(foot).position==='sticky')?foot.getBoundingClientRect().height:0;
   if(rxOkOut(opts,top,innerHeight-bar) || opts.classList.contains('rx-neg')){ const chip=rxOkChipEl(opts); const nb=v.querySelector('.btn'); if(nb) v.insertBefore(chip,nb); else v.appendChild(chip); } // rx-neg：選錯句は答えを色だけで示さない、いつも札（S6 12-19 甲）
 }
-function rxVbFit(scope){ // 結果帯の字母は必ず自分の札と一緒（rs6 #5 甲・S6 12-06：「不正解 B」が二通りに読めた）：「あなたの選択：…」は一句全部入るときだけ見せ、入らなければ一句ごと見た目から外す（読み上げは一句のまま；選んだ肢は下で赤地×）。「正答：」は外さない。それでも入らなければ帯の钮の左右を詰める
-  [].forEach.call((scope||document).querySelectorAll('.rx-run .rx-verdict-band:not(.rx-vb-fixed) .rx-vb-p'),function(p){
-    const l=p.querySelector('.rx-vb-pl'); if(!l) return; const band=p.closest('.rx-verdict-band');
-    p.classList.remove('rx-vb-off'); if(band) band.classList.remove('rx-vb-tight');
-    if(l.scrollWidth>l.clientWidth+1 || p.scrollWidth>p.clientWidth+1) p.classList.add('rx-vb-off'); // 標签の省略（あなたの…）も字母だけ（B）も出さない：旧 011 E-7 甲・12-04 E7 甲を換える
-    if(band && band.scrollWidth>band.clientWidth+1) band.classList.add('rx-vb-tight'); // 320・最後の題（全問の結果を見る）・複選の札「正答：A、C」：钮の左右 16→10px（両課の正答は最多 2 つ、これで入る）
-  });
-}
-window.addEventListener('resize',function(){ if(document.querySelector('#view .rx-run .rx-vb-p')) rxVbFit(); });
+function rxVbFit(scope){ [].forEach.call((scope||document).querySelectorAll('.rx-run .rx-verdict-band:not(.rx-vb-fixed) .rx-vb-v'),function(v){ rxVbFitB(v.closest('.rx-verdict-band')); }); } // 固定の一行は rxVbSync が自分で合わせる（隠れているあいだは量れない）
+function rxVbFitB(band){ // 結果帯の字母は必ず自分の札と一緒（rs6 #5 甲・S6 12-06：「不正解 B」が二通りに読めた）：「あなたの選択：…」は一句全部入るときだけ見せ、入らなければ一句ごと見た目から外す（読み上げは一句のまま；選んだ肢は下で赤地×）。「正答：」は外さない。それでも入らなければ帯の钮の左右を詰める
+  const p=band.querySelector('.rx-vb-p'), l=p&&p.querySelector('.rx-vb-pl'), b=band.querySelector('.btn'), over=function(){ return b?b.getBoundingClientRect().right>band.getBoundingClientRect().right-(parseFloat(getComputedStyle(band).paddingRight)||0)+.5:band.scrollWidth>band.clientWidth+1; };
+  if(p) p.classList.remove('rx-vb-off'); band.classList.remove('rx-vb-tight','rx-vb-nl'); if(b && b.__fin){ b.__fin=false; b.textContent=t('rxFinish'); }
+  if(l && (l.scrollWidth>l.clientWidth+1 || p.scrollWidth>p.clientWidth+1)) p.classList.add('rx-vb-off'); // 標签の省略（あなたの…）も字母だけ（B）も出さない：旧 011 E-7 甲・12-04 E7 甲を換える
+  if(p && over()) band.classList.add('rx-vb-tight'); // 320・最後の題（全問の結果を見る）・複選の札「正答：A、C」：钮の左右 16→10px（両課の正答は最多 2 つ、これで入る）
+  if(!over()) return; // 「あなたの答え：わからない」の帯（清单 305：402 幅でも最後の題の钮が画面の外へ出て、頁が横に動いた）：①钮の字を短く ②左右を詰める ③「あなたの答え：」は読み上げだけに。入る幅では何も変えない
+  if(b && b.textContent===t('rxFinish')){ b.textContent=t('finish'); b.__fin=true; if(!over()) return; }
+  band.classList.add('rx-vb-tight'); if(over()) band.classList.add('rx-vb-nl'); }
+window.addEventListener('resize',function(){ if(document.querySelector('#view .rx-run .rx-vb-p, #view .rx-run .rx-vb-v')) rxVbFit(); });
 function rxInDaily(ids){ const can=RX.dailyCan(App.rx.ix); return (ids||[]).some(can); } // この学習項目のどれかが「今日のおさらい」に出るか。記録しても出ないもの（○× に出せる文が無い・誤文の無い回・練習しないカード）がある：S4 12-26
-function rxDkBand(norec){ // norec＝この題から「今日のおさらい」に出る学習項目が無い（記録するものが無い、記録しても出ない）：「入れました」は言わない（言っても入っていない）// ○× 読者テスト 11-18（17/18：「わからない」を押したことが読めなかった）：帯の左は押した钮の字「わからない」、復習に入れた旨は帯の下の一行（rxDkNote）。読み上げは帯一つで両方
-  return el('div',{class:'rx-verdict-band',role:'status'},[ el('span',{class:'rx-vb-v dk',text:t('rxYourAns')+'：'+t('rxDontKnow')}), norec?null:el('span',{class:'rx-srx',text:'：'+t('rxDailyDk')}) ].filter(Boolean)); } // 11-21 重測でも「わからない」が钮に読まれた（S6）→ ○× の「あなたの答え：○」と同じ句式に。钮（次へ）は帯の右端（.rx-srx+.btn）
-function rxDkNote(){ return el('p',{class:'rx-dk-note jp','aria-hidden':'true',text:t('rxDailyDk')}); }
+function rxItemGaps(it){ // その題で「間違えた」「わからない」「自信がない」と記録した学習項目＝「今日のおさらい」に戻るもの（清单 122・173）。選択式は押した誤肢と正解の肢（rxQEvents）だけ。答えていない題（白紙で提出・時間切れ）は、その題の項目を全部「間違えた」と残すので全部
+  const st=it.st, ix=App.rx.ix; if(!st || !st.done || (st.ok && !st.unsure)) return [];
+  const ids=(it.q && !st.blank && !st.timeout)?rxQEvents(it.q,st.picked||[],!!st.unsure,it.q.type,RX.judge(it.q,st.picked||[])).filter(function(e){ return !e.ok || e.unsure; }).map(function(e){ return e.props[0]; }):(it.props||[]);
+  return ids.filter(function(x,i){ return ix.props[x] && ids.indexOf(x)===i; }); }
+/* 答えた後に「「今日のおさらい」に入れました」と書くか：不正解・わからない・自信がない、どれでも同じ（清单 174）。おさらいに出る項目が無い題と、今日のおさらいの最中（もう中にいる）は書かない */
+function rxDailyIn(it){ const R=App.rxRun; if(!R || R.kind==='daily') return false; const g=rxItemGaps(it); if(it.st.fixed || R.review!=null){ const q=rxQueue().list; return g.some(function(p){ return q.indexOf(p)>=0; }); } return rxInDaily(g); } // st.fixed＝あとで解き直して正解した題を結果から見直しているとき：もう明日へ移った項目に「入れました」と書かない（S6 12-27）
+function rxDailySay(it){ const st=it.st; return t(st.ok && st.unsure && st.self!=='part'?'rxDailyUn':'rxDailyDk'); } // 正解なのに入るのは「自信がない」を選んだから：理由も同じ一行に（S6 12-27）
+function rxDkBand(say){ // say＝帯の下に見える行（題の文の正誤・「入れました」）：読み上げは帯一つで続けて // ○× 読者テスト 11-18（17/18：「わからない」を押したことが読めなかった）：帯の左は押した钮の字「わからない」
+  return el('div',{class:'rx-verdict-band',role:'status'},[ el('span',{class:'rx-vb-v dk'},[ el('span',{class:'rx-vb-dl',text:t('rxYourAns')+'：'}), t('rxDontKnow') ]), rxBandSay(say,'。') ].filter(Boolean)); } // 11-21 重測でも「わからない」が钮に読まれた（S6）→「あなたの答え：」を付ける。钮（次へ）は帯の右端（.rx-srx+.btn）
+function rxBandSay(xs,sep){ xs=(xs||[]).filter(Boolean); return xs.length?el('span',{class:'rx-srx',text:(sep||'：')+xs.join(' ')}):null; } // sep：「わからない」の帯は「あなたの答え：わからない」で終わるので「。」でつなぐ（冒号が二つ続いて読まれた：S6 12-27）
+function rxDailyNote(it){ return el('p',{class:'rx-dk-note jp','aria-hidden':'true',text:rxDailySay(it)}); }
 function rxVerdictBand(it,q){ // 帳簿 阶段 3（A′・Q-055）：題文の直下の帯＝判定｜あなたの選択：A（複数は「、」）｜正解が視口外なら「正解：X」札（rxOkChip が足す）｜「次へ」（rxRunFoot が足す）。読み上げは role=status
-  if(it.st.dontKnow) return rxDkBand(it.st.norec);
+  const say=rxDailyIn(it)?[rxDailySay(it)]:null; if(it.st.dontKnow) return rxDkBand(say);
   const st=it.st, letters=st.picked.map(function(oi){ return rxOptMk(st.order.indexOf(oi),q); }).filter(Boolean).join('、');
-  const kids=[ el('span',{class:'rx-vb-v '+(st.dontKnow?'dk':st.ok?'ok':'no'),text:st.dontKnow?t('rxDailyDk'):st.ok?t('rxRight'):t('rxMissed')}) ];
+  const kids=[ el('span',{class:'rx-vb-v '+(st.ok?'ok':'no'),text:st.ok?t('rxRight'):t('rxMissed')}) ];
   if(letters) kids.push(el('span',{class:'rx-vb-p'},[ el('span',{class:'rx-vb-pl',text:t('optPicked')}), el('span',{class:'rx-vb-pc',text:'：'}), el('span',{class:'rx-vb-pk',text:letters}) ])); // 011 E-7：狭い幅では「あなたの選択」だけを省略し、字母は必ず全部見せる（320 で「あなたの…」になり自分の選択が読めなかった：010 #33）。textContent は元の一句のまま
+  if(say) kids.push(rxBandSay(say));
   return el('div',{class:'rx-verdict-band',role:'status'},kids);
 }
-function rxVerdict(ok,dk,truth,part,norec){ const tf=(typeof truth==='boolean'); const tx=dk?(norec?t('rxYourAns')+'：'+t('rxDontKnow'):t('rxDailyDk')):(!tf?(ok?t('rxRight'):t('rxMissed')):t(ok?(truth?'rxTfRightTrue':'rxTfRightFalse'):(truth?'rxTfWrongTrue':(part?'rxTfWrongPart':'rxTfWrongFalse')))); /* part＝誤りの文に × は合っていて、選んだ部分が誤りに重ならなかった（F6） */ /* truth は厳密な真偽値のときだけ ○× の一句（CR433-7） */ return el('div',{class:'rx-verdict jp '+(dk?'dk':ok?'ok':'no'),role:'status',text:tx}); } // truth が与えられた ○× 題は判定と真偽を一句に（F5-14・4.3.3 #8） // dk＝「わからない」：記録は誤答のまま、表示は中性（U-90）
+function rxVerdict(ok,dk,say){ return el('div',{class:'rx-verdict jp '+(dk?'dk':ok?'ok':'no'),role:'status'},[ el('span',{text:dk?t('rxYourAns')+'：'+t('rxDontKnow'):ok?t('rxRight'):t('rxMissed')}), rxBandSay(say,dk?'。':'：') ].filter(Boolean)); } // 選択肢つき小問・訂正の判定（操作条に移る）。dk＝「わからない」：記録は誤答のまま、表示は中性（U-90）
 /* 選択肢の身分（旧課 runner と同じ標示・同じ鍵）：正解／自分で選んだ誤り／それ以外 */
 function rxMarkOpt(btn,isAns,picked,neg){
   if(neg){ // 選錯句（S6 12-19 甲）：○× は「その文が正しいか」だけを表す（○× 練習と同じ意味）。答えの肢＝誤りの文は × と赤調＋見える札「選ぶのはこれ」、ほかの肢＝正しい文は ○。選んで外れた正しい文は枠と「あなたの選択」だけで赤くしない
@@ -333,14 +363,14 @@ function rxMarkOpt(btn,isAns,picked,neg){
 }
 /* 答える前の共通部品：「わからない」と「自信なし」（extra＝同じ行に並べる追加の控件） */
 function rxAnswerAids(it,onDontKnow,extra){
-  const note=App.rxRun && rxInDaily(it.sure||it.props)?el('p',{class:'rx-unsure-note jp',text:t('rxUnsureNote')}):null; /* どう答えても記録する学習項目（選択式は正肢のもの：it.sure）が「今日のおさらい」に出ない題では言わない */ if(note) note.hidden=!it.st.unsure; // 新課の練習：「自信がない」を入れたときだけ、何が起きるかを一行（S6 12-04 甲(3)）
+  const note=App.rxRun && rxInDaily(it.sure||it.props)?el('p',{class:'rx-unsure-note jp',text:t('rxUnsureNote')}):null; /* どう答えても記録する学習項目（選択式は正肢のもの：it.sure）が「今日のおさらい」に出ない題では言わない */ if(note) note.classList.toggle('off',!it.st.unsure); // 新課の練習：「自信がない」を入れたときだけ、何が起きるかを一行（S6 12-04 甲(3)）。勾選框のすぐ上に、場所を初めから空けて置く：入れた瞬間に肢が上へ跳ねず（清单 176）、勾選框が画面の一番下にあっても一句がまるごと見えて、頁も動かない（清单 234。下に置いて送っていたら、続けて押した指が別の肢に当たった）
   const unsure=el('button',{class:'rx-unsure jp','aria-pressed':String(!!it.st.unsure),text:t('rxUnsure'),onclick:rxW(function(){
-    it.st.unsure=!it.st.unsure; unsure.setAttribute('aria-pressed',String(it.st.unsure)); unsure.classList.toggle('on',it.st.unsure); if(note) note.hidden=!it.st.unsure; })});
+    it.st.unsure=!it.st.unsure; unsure.setAttribute('aria-pressed',String(it.st.unsure)); unsure.classList.toggle('on',it.st.unsure); if(note) note.classList.toggle('off',!it.st.unsure); })});
   if(it.st.unsure) unsure.classList.add('on');
   const row=el('div',{class:'rx-aids'},[ unsure, el('button',{class:'btn ghost sm jp rx-dk',text:t('rxDontKnow'),onclick:rxW(onDontKnow)}) ].concat(extra||[])); // 「ここで終えて結果を見る」は題頭へ（答え方の钮と分ける：S6 12-04 甲(3)）。旧：ここに「ここでやめる」：旧課の runner（answerFirst）もこの部品を使うが rxQuitRun は App.rxRun が無いと何もしない（4.3.0 補丁 F-02）。 途中でやめる出口（S8 persona 第二批：固定 20 題に途中の出口が無く、上の「戻る」しか無い）。各題は答えた時点で記録済み（rxRecord）なので確認は出さない
-  if(!note) return row; const fr=document.createDocumentFragment(); fr.appendChild(row); fr.appendChild(note); return fr; // 呼び手はどれも appendChild（旧課の runner には一行は付かない）
+  if(!note) return row; const fr=document.createDocumentFragment(); fr.appendChild(note); fr.appendChild(row); return fr; // 呼び手はどれも appendChild（旧課の runner には一行は付かない）
 }
-function rxQuitRun(){ if(!App.rxRun) return; rxRunEnd(); } // ここまでの分で結果へ（未回答は数えない）
+function rxQuitRun(){ const R=App.rxRun; if(!R) return; if(!R.items.some(function(it){ return it.st.done; })){ rxClearTimer(); if(!R.parent && !R.back) App.rxRun=null; goBack(); return; } if(R.parent) goBack(); else rxRunEnd(); } // ここまでの分で結果へ（未回答は数えない）。一題も答えていなければ、0 点の結果は出さずに来た所へ（S6 12-27）
 /* キーボード（臨床 runner と同じ流儀）：○=O/1 ×=X/2・選択肢 1〜9・わからない 0/D・自信なし U・訂正 ⌘Enter・次へ Enter/→。
  * 入力欄・変換中・浮層の上では奪わない。焦点の当たったボタンの Enter／Space はブラウザに任せる（二重に進まない）。 */
 function rxOnKey(e){
@@ -368,49 +398,79 @@ function rxOnKey(e){
   if(n && q('.rx-self')){ press(qa('.rx-self button')[n-1]); }
 }
 document.addEventListener('keydown',rxOnKey);
-function rxRunEnd(){ App._rxVb=null; rxPickBarSet(null);
-  registerFrame(rxRunEnd,'rx-run');
-  rxClearTimer();
-  const R=App.rxRun, ix=App.rx.ix;
-  const done=R.items.filter(function(it){ return it.st.done; });
-  const ok=done.filter(function(it){ return it.st.ok; }).length;
-  const shaky={};
-  done.forEach(function(it){ if(it.st.ok && !it.st.unsure) return; // 選択題：記録に「間違えた」「自信がない」と残る学習項目だけ（押した誤肢と正解の肢＝rxQEvents。おさらいに出るものと同じ：清单 122、S6 12-24。以前は四つの肢の項目を全部並べていた）。答えていない題（白紙で提出・時間切れ）は、その題の項目を全部「間違えた」と残すので、全部並べる（S4 12-26）
-    ((it.q && !it.st.blank && !it.st.timeout)?rxQEvents(it.q,it.st.picked,!!it.st.unsure,it.q.type,RX.judge(it.q,it.st.picked)).filter(function(e){ return !e.ok || e.unsure; }).map(function(e){ return e.props[0]; }):(it.props||[])).forEach(function(p){ shaky[p]=1; }); });
-  const kids=[ sectionHead(t(R.titleKey),function(){ App.rxRun=null; goBack(); }),
+function rxRedo(items){ // 間違えた題を解き直す：この一轮の結果はそのまま下に残し、作答だけ白紙にして上に重ねる
+  const R=App.rxRun; if(!R || !canWrite()) return; const saved=items.map(function(it){ return {it:it,st:it.st}; }); items.forEach(rxResetItem);
+  rxTopDraw(function(){ rxRun(R.titleKey,items,R.lecId,{from:R.from,parent:R,saved:saved}); }); }
+function rxRedoClose(){ // 解き直しから結果へ戻った（最後まで・途中で終えた・「戻る」のどれでも）：元の作答に戻し、今度は正解した題に印を付ける（累計：何度解き直しても一行）
+  const R=App.rxRun, P=R&&R.parent; if(!P) return;
+  R.saved.forEach(function(x){ const n=x.it.st; if(n && n.done){ P.redone=true; if(n.ok) x.st.fixed=true; } x.it.st=x.st; }); App.rxRun=P; }
+function rxItemLec(it){ const ix=App.rx.ix, L=it.q&&ix.lectures.filter(function(l){ return (l.questions||[]).indexOf(it.q)>=0 || String(it.q.id||'').indexOf(l.id+'-')===0; })[0], e=ix.props[(it.props||[])[0]]; return L?L.id:(e?e.lec:null); } // その題の回（いくつもの回をまぜた練習の結果で、回ごとに分ける）
+function rxGapLec(L,tag,cls){ return el(tag,{class:'rx-gap-lec rx-bwd jp'+(cls||'')},[ t('rxKaiN').replace('{n}',L.kai)+'　', el('wbr') ].concat(rxPhraseKids(L.title||'',true))); } // 「第8回　回名」の一行。折り所は題文と同じ（「検査・診｜断」「消化｜器」と語の途中で折れた：清单 271）
+function rxCaseLec(it){ // いくつもの回をまぜた一轮で、題の字に「症例1」のような番号つきの例があれば、どの回のものかを題のすぐ上に一行（清单 271）：同じ「症例1」が何回にもあり、知っている人でも答えられなかった。ほかの題には書かない（回名だけで話題が分かってしまう）
+  const R=App.rxRun; if(!R || R.lecId!=null || !/症例[0-9０-９]/.test(it.q?[it.q.stem].concat((it.q.options||[]).map(function(o){ return o.text; })).join('\n'):it.say||'')) return document.createDocumentFragment();
+  const L=App.rx.ix.lecById[rxItemLec(it)]; return L?rxGapLec(L,'p',' rx-kai-l'):document.createDocumentFragment(); }
+function rxReviewGo(i){ const R=App.rxRun; if(!R) return; R.review=i; rxTopDraw(rxReview); }
+function rxQBlock(x,tag){ // 結果の一題分（S6 12-27）：「3 問目・不正解」｜「問題を見る」→（選択式だけ題文の頭を一行）→ その題の見直したい学習項目。○× の題文は半分が誤りの文なので並べない
+  const ix=App.rx.ix, it=x.it, st=it.st, no=!st.dontKnow && !st.blank && !st.timeout && !st.ok, v=st.dontKnow?t('rxDontKnow'):(st.blank||st.timeout)?t('examOvTodo'):st.self&&st.self!=='good'?t(st.self==='part'?'rxSelfPart':'rxSelfBad'):no?t('rxQbNo'):t('rxUnsure'); // 自分で付けた印（訂正ドリル）は、押した字のまま（清单 238）
+  const parts=t('rxQbN').replace('{n}',x.i+1).split('{v}'), hid='rxQb'+x.i;
+  const box=el('div',{class:'rx-qb','data-i':String(x.i)},[ el('div',{class:'rx-qb-h'},[ el(tag,{class:'rx-qb-t jp',id:hid},[ el('span',{text:parts[0]}), el('span',{class:no?'no':'un',text:v}), st.fixed?el('span',{class:'fx',text:t('rxQbFixed')}):null, parts[1]?el('span',{text:parts[1]}):null ].filter(Boolean)),
+    el('button',{class:'rx-qb-go jp',id:hid+'g','aria-labelledby':hid+' '+hid+'g',text:t('rxQbGo'),onclick:function(){ rxReviewGo(x.i); }}) ]) ]);
+  if(it.q){ box.appendChild(el('p',{class:'rx-qb-s jp',text:snippet(it.q.stem||'',[],48)})); const oks=(it.q.options||[]).filter(function(o){ return o.correct; });
+    if(oks.length) box.appendChild(el('div',{class:'rx-qb-a jp'},[ el('span',{class:'rx-qb-al',text:t('rxQbAns')}), el('div',{},oks.map(function(o){ return el('p',{text:String(o.text||'')}); })) ])); } // 正解の選択肢：下の学習項目がそのまま正解とは限らない（清单 268）
+  x.ids.forEach(function(pid){ const p=ix.props[pid].prop, card=rxHomeOf(pid), hide=rxExamPending(pid), kk=(typeof rxExamK==='function')?rxExamK(p):null; // 学習項目は全文の行：考試行を露す（S6 12-06：要点・練習と同じく「比較」の钮は付けない）。本拠のカードへ（練習の根拠と同じ：S6 12-04）。途中で終えて、まだ答えていない題も同じ項目を使うときは字を出さずリンクだけ（練習の解説と同じ：rxWhyProps）
+    box.appendChild(el('div',{class:'rx-gap'},[ hide?null:rxPropLine(p,{noTriple:true}), kk && !hide?(kk.differs?rxKimBox(p,false,{}):rxTriExamLine(p)):null,
+      card?el('button',{class:'rx-tri-go jp',onclick:function(){ rxGoWhy(card,pid); }},rxSeeCardKids(card)):null ].filter(Boolean))); });
+  return box; }
+function rxFirstOk(R){ // この一轮に、今日はじめて自信を持って正解して、明日また出る項目があるか（あれば点数の下に一行：清单 238）
+  const td=rxToday(), ps=(lsGet(nk('rx:sched'),null)||{}).props||{}, can=RX.dailyCan(App.rx.ix);
+  return R.items.some(function(it){ return it.st.done && (it.props||[]).some(function(p){ const s=ps[p]; return !!s && !s.mastered && s.streak===1 && s.lastOkDay===td && can(p); }); }); }
+function rxRunEnd(){ // 結果：一轮に一枚。解き直し・「問題を見る」はこの上に積み、戻るとここへ（清单 173）
+  App._rxVb=null; rxPickBarSet(null); rxRedoClose(); const up=App.rxRun&&App.rxRun.back, own=up && (viewStack[viewStack.length-1]||{}).key==='rx-redo'; if(up && !own){ rxClearTimer(); App.rxRun=up; } // own：上に積んだ一轮の結果。そこから戻ってきたら、下の結果の一轮に
+  const R=App.rxRun, ix=App.rx.ix; if(!R){ goHome(); return; }
+  registerFrame(rxRunEnd,own?'rx-redo':'rx-run');
+  rxClearTimer(); R.review=null; R.pos=R.items.length; // 結果に「いまの題」は無い：途中で終えた題も「まだ答えていない題」として数える（rxExamPending・見直しも同じ。続きから解くときは押した所で置き直す）
+  const daily=R.kind==='daily', done=R.items.filter(function(it){ return it.st.done; }), part=done.filter(function(it){ return it.st.self==='part'; }).length, ok=done.filter(function(it){ return it.st.ok; }).length-part, left=(daily||R.blind)?0:R.items.length-done.length;
+  const miss=done.filter(function(it){ return !it.st.ok; }), wrong=miss.filter(function(it){ return !it.st.fixed; });
+  const kids=[ sectionHead(t(R.titleKey),function(){ if(!R.back) App.rxRun=null; goBack(); }),
     R.timedOut?el('p',{class:'rx-hint jp',text:t('rxTimeUp')}):null,
-    el('p',{class:'rx-score jp',text:t('rxScore').replace('{n}',ok).replace('{m}',done.length)}) ].filter(Boolean);
-  if(R.kind!=='daily'){ // 次の一歩（U-47）：間違えた題だけ解き直す／全問正解ならもう一轮・回のページへ。今日の復習は従来どおり「次の一轮」だけ
-    const wrong=done.filter(function(it){ return !it.st.ok; }), acts=el('div',{class:'rx-res-acts'});
-    if(wrong.length) acts.appendChild(el('button',{class:'btn',text:tf('rxRetryWrong',{n:wrong.length}),onclick:function(){ wrong.forEach(rxResetItem); rxRun(R.titleKey,wrong,R.lecId,{remake:R.remake,from:R.from,next:R.next}); }}));
-    if(R.remake && (!wrong.length || R.next!=null)) acts.appendChild(el('button',{class:'btn'+(wrong.length?' ghost':''),'data-res-next':'1',text:R.next?tf('rxNextRound',{n:R.next}):t('again'),onclick:function(){ rxRun(R.titleKey,R.remake(),R.lecId,{remake:R.remake,from:R.from,next:R.next}); }})); // 全範囲は一轮に一部しか出ないので、間違えた題があっても次の一轮へ進める（S6 12-24）
-    if(R.lecId || R.from==='home') acts.appendChild(el('button',{class:'btn ghost','data-res-back':R.from||'lec',text:t(R.from==='home'?'rxGoHome':'rxBackToLec'),onclick:function(){ App.rxRun=null; goBack(); }})); // 首页から直接始めた練習（期末模試＝lecId なし も）は goBack で首页に戻るので文言も「ホームへ戻る」（Q-074・CR433-36）
+    el('p',{class:'rx-score jp',text:t(left?'rxScoreLeft':'rxScore').replace('{n}',ok).replace('{m}',done.length)}),
+    part?el('p',{class:'rx-res-n jp',text:t('rxSelfPart')+'　'+tf('rxQCount',{n:part})}):null, // 「一部書けた」は正解に数えず、別に
+    left?el('p',{class:'rx-res-n jp',text:tf('rxResDone',{a:R.items.length,b:done.length})}):null,
+    R.redone?el('p',{class:'rx-res-n rx-res-redo jp',text:tf('rxResRedo',{a:miss.length,b:miss.length-wrong.length})}):null,
+    rxFirstOk(R)?rxSay('p','rx-hint rx-res-first jp','rxResFirst'):null ].filter(Boolean);
+  if(!daily){ // 次の一歩（U-47）：途中で終えたなら続き／間違えた題だけ解き直す／全問正解ならもう一轮・回のページへ。今日のおさらいは「次の一轮」だけ
+    const acts=el('div',{class:'rx-res-acts'}), btn=function(attrs){ attrs.class='btn'+(acts.firstChild?' ghost':''); acts.appendChild(el('button',attrs)); }; // 塗りの钮は先頭の一つだけ
+    if(left) btn({'data-res-cont':'1',text:tf('rxResCont',{n:left}),onclick:rxW(function(){ R.pos=R.items.map(function(it){ return !!it.st.done; }).indexOf(false); rxStep=true; rxTopDraw(rxRunRender); })});
+    if(wrong.length) btn({'data-res-redo':'1',text:tf('rxRetryWrong',{n:wrong.length}),onclick:function(){ rxRedo(wrong); }});
+    if(R.remake && ((!wrong.length && !left) || R.next!=null)) btn({'data-res-next':'1',text:R.next?tf('rxNextRound',{n:R.next}):t('again'),onclick:function(){ rxRun(R.titleKey,R.remake(),R.lecId,{remake:R.remake,from:R.from,next:R.next}); }}); // 全範囲は一轮に一部しか出ないので、間違えた題があっても次の一轮へ進める（S6 12-24）
+    const src=R.remake?(R.lecId?ix.lecById[R.lecId]:ix.lectures):null; if(src && rxModesFor(src).filter(function(m){ return !m.locked; }).length>1) btn({'data-res-other':'1',text:t('rxOtherPrac'),onclick:function(){ rxModeSheet(src,{from:R.from}); }}); // 種類を替えて続ける入口（清单 238）。来た所は引き継ぐ
+    if(R.lecId || R.from==='home'){ btn({'data-res-back':R.from||'lec',text:t(R.from==='home'?'rxGoHome':'rxBackToLec'),onclick:function(){ App.rxRun=null; goBack(); }}); acts.lastChild.className='btn ghost'; } // 首页から直接始めた練習（期末模試＝lecId なし も）は goBack で首页に戻るので文言も「ホームへ戻る」（Q-074・CR433-36）
     if(acts.firstChild) kids.push(acts);
   }
-  if(R.kind==='daily'){ // U-89: 一轮（20 件）で今日の分が終わったとは限らない。いまの予定で数え直して、残りがあれば次の一轮へ
-    const left=rxQueue().list.length;
-    if(left) kids.push(el('div',{class:'rx-left'},[ el('p',{class:'rx-hint jp',text:tf('rxReviewLeft',{n:left})}),
-      el('button',{class:'btn rx-review-more',text:t('rxReviewMore'),onclick:rxReviewRun}) /* 012 第15批 K-33：動作の言葉に */ ]));
+  if(daily){ // U-89: 一轮（20 件）で今日の分が終わったとは限らない。いまの予定で数え直して、残りがあれば次の一轮へ
+    const rest=rxQueue().list.length;
+    if(rest) kids.push(el('div',{class:'rx-left'},[ el('p',{class:'rx-hint jp',text:tf('rxReviewLeft',{n:rest})}),
+      el('button',{class:'btn rx-review-more',text:t('rxReviewMore'),onclick:function(){ rxReviewRun(R.back); }}) /* 012 第15批 K-33：動作の言葉に */ ]));
     else kids.push(el('div',{class:'rx-left rx-review-done'},[ el('p',{class:'rx-hint jp',text:t('rxReviewDone')}), // 残りが無い：分数の一行だけで画面が空だった（S8 persona 第二批）→ 終わった一言と次の一歩（ホームへ）
       el('button',{class:'btn rx-go-home',text:t('rxGoHome'),onclick:function(){ App.rxRun=null; goHome(); }}) ]));
   }
-  if(R.blind && R.graded){ // 期末模試：一題ずつの結果。押すとその題の判定と解説へ（rxBlindReview）
+  if(R.blind && R.graded){ // 期末模試：一題ずつの結果（題号の順）。押すとその題の判定と解説へ
     kids.push(el('h2',{class:'rx-bh jp',text:t('examOverview')}));
     kids.push(el('div',{class:'rx-bl-res'},R.items.map(function(it,i){ const st=it.st;
-      return el('button',{class:'srow rx-bl-row','data-i':String(i),onclick:function(){ R.review=i; rxRunRender(); window.scrollTo(0,0); }},[
+      return el('button',{class:'srow rx-bl-row','data-i':String(i),onclick:function(){ rxReviewGo(i); }},[
         el('span',{class:'rx-bl-n mono',text:String(i+1)}),
         el('span',{class:'rx-vb-v '+(st.ok?'ok':'no'),text:st.ok?t('rxRight'):st.blank?t('examOvTodo'):t('rxMissed')}),
         el('span',{class:'sr-m jp',text:snippet(it.q.stem||'',[],48)}) ]); })));
   }
-  const ids=Object.keys(shaky).filter(function(p){ return ix.props[p]; });
-  if(ids.length){
+  const rows=R.items.map(function(it,i){ return {it:it,i:i,ids:rxItemGaps(it)}; }).filter(function(x){ return x.it.st.done && (!x.it.st.ok || x.it.st.unsure); });
+  if(rows.length){ // 見直したい学習項目：題ごとの塊（どの題で・なぜ出ているのかが分からなかった：清单 173）
     kids.push(el('h2',{class:'rx-bh jp',text:t('rxShaky')}));
-    const mixed=R.lecId==null, at={}; let cur=null; if(mixed){ ix.lectures.forEach(function(L,i){ at[L.id]=i; }); ids.forEach(function(p,i){ at['#'+p]=i; }); ids.sort(function(a,b){ return at[ix.props[a].lec]-at[ix.props[b].lec] || at['#'+a]-at['#'+b]; }); } // いくつもの回をまぜた練習（全範囲・今日のおさらい・期末の模擬試験）：回の順に並べ、回が変わる所に回の名を小さく一行（S6 12-24）
-    ids.forEach(function(pid){ const p=ix.props[pid].prop, card=rxHomeOf(pid), L=mixed&&ix.props[pid].lec!==cur?ix.lecById[cur=ix.props[pid].lec]:null;
-      if(L) kids.push(el('h3',{class:'rx-gap-lec jp',text:t('rxKaiN').replace('{n}',L.kai)+'　'+(L.title||'')})); // 本拠のカードへ（練習の根拠と同じ：S6 12-04）
-      const kk=(typeof rxExamK==='function')?rxExamK(p):null; // 結果の「あいまいだった学習項目」も全文の行：考試行を露す（S6 12-06：要点・練習と同じく「比較」の钮は付けない）
-      kids.push(el('div',{class:'rx-gap'},[ rxPropLine(p,{noTriple:true}), kk?(kk.differs?rxKimBox(p,false,{}):rxTriExamLine(p)):null,
-        card?el('button',{class:'rx-tri-go jp',onclick:function(){ rxGoCard(card,pid); }},rxSeeCardKids(card)):null ].filter(Boolean))); });
+    const all=[]; rows.forEach(function(x){ x.ids.forEach(function(p){ if(all.indexOf(p)<0) all.push(p); }); });
+    if(!daily && all.length){ const q=rxQueue().list; if(all.every(function(p){ return q.indexOf(p)>=0; })) kids.push(el('button',{class:'rx-res-in rx-tri-go jp',text:t(all.length>1?'rxResInAll':'rxResInOne'),onclick:function(){ rxTopDraw(function(){ rxReviewRun(R); }); }})); } // 下に並ぶ項目がいま全部「今日のおさらい」に入っているときだけ（解き直して正解した項目は明日へ移る・出せない項目もある：S6 12-27）
+    const mixed=R.lecId==null; let cur=null; if(mixed){ const at={}; ix.lectures.forEach(function(L,i){ at[L.id]=i; }); rows.forEach(function(x){ x.lec=rxItemLec(x.it); x.k=x.lec in at?at[x.lec]:1e6; }); rows.sort(function(a,b){ return a.k-b.k || a.i-b.i; }); } // いくつもの回をまぜた練習（全範囲・今日のおさらい・期末の模擬試験）：回の順に並べ、回が変わる所に回の名を小さく一行（S6 12-24）
+    rows.forEach(function(x){ const L=mixed&&x.lec!==cur?ix.lecById[cur=x.lec]:null;
+      if(L) kids.push(rxGapLec(L,'h3'));
+      kids.push(rxQBlock(x,mixed?'h4':'h3')); });
   }
   setView(el('div',{class:'rx-run rbody'},kids));
 }
@@ -423,14 +483,14 @@ function rxWrongSpansOf(v){ // 錯処の区間：wrong（出題時に改変し�
 }
 function rxMarkNode(kind,pair,text,noLabel){ // noLabel：同じ区間が選んだ片段の境で割れた 2 片目以降（札は区間の先頭だけ：CR433-38b 必修 1） // 一つの印：見た目は wrong も alt も同じ（S6 12-04 U16。以前は実線／点線）。読み上げには見えない短い札を先に（WCAG 1.3.1：CR433-38 必修 6・快審第五十一批）：一箇所だけ＝「誤りの箇所、」、二箇所並ぶ（対調型）＝実線「下で直してある方」／点線「下では直していない方」（下の「正しくは」は実線の方を直す）
   const key=pair?(kind==='alt'?'rxMarkAltSr':'rxMarkWrongPairSr'):'rxMarkWrongSr';
-  return el('mark',{class:'rx-wrong'+(kind==='alt'?' rx-wrong-alt':'')},(noLabel?[]:[ el('span',{class:'rx-srx',text:t(key)}) ]).concat([ document.createTextNode(text) ]));
+  return el('mark',{class:'rx-wrong'+(kind==='alt'?' rx-wrong-alt':'')},(noLabel?[]:[ el('span',{class:'rx-srx',text:t(key)}) ]).concat([ rxTxt(text) ]));
 }
 function rxMarkSpans(text,spans){ // 複数の区間に印：wrong は従来の mark.rx-wrong、alt は mark.rx-wrong.rx-wrong-alt（見た目は同じ、読み上げの札だけ違う）。重なりは wrong 優先（先に並べて後ろを飛ばす）
   const ss=(Array.isArray(spans)?spans:[]).filter(function(x){ return x && x.s>=0 && x.e>x.s && x.e<=text.length; }).sort(function(a,b){ return (a.s-b.s) || ((a.kind==='wrong'?0:1)-(b.kind==='wrong'?0:1)); });
   if(!ss.length) return el('span',{class:'jp',text:text});
   const out=el('span',{class:'jp'}), pair=ss.some(function(x){ return x.kind==='alt'; }); let pos=0;
-  ss.forEach(function(x){ if(x.s<pos) return; if(x.s>pos) out.appendChild(document.createTextNode(text.slice(pos,x.s))); out.appendChild(rxMarkNode(x.kind,pair,text.slice(x.s,x.e))); pos=x.e; });
-  if(pos<text.length) out.appendChild(document.createTextNode(text.slice(pos)));
+  ss.forEach(function(x){ if(x.s<pos) return; if(x.s>pos) out.appendChild(rxTxt(text.slice(pos,x.s))); out.appendChild(rxMarkNode(x.kind,pair,text.slice(x.s,x.e))); pos=x.e; });
+  if(pos<text.length) out.appendChild(rxTxt(text.slice(pos)));
   return out;
 }
 function rxMarkWrong2(text,spans,a,b){ // 選んだ片段 [a,b) を淡い枠で、その中の錯処（wrong／alt の区間）を mark で：片段（助詞・句読点で切った選べる単位）と錯処（改変した語）が一致しないことを見せる（S8 persona・Codex 両方が指摘）。判定は従来どおり「重なれば正」。第二引数は区間の配列（文字列は受けない：CR433-38 必修 7）
@@ -440,7 +500,7 @@ function rxMarkWrong2(text,spans,a,b){ // 選んだ片段 [a,b) を淡い枠で�
   const spanAt=function(x,y){ return ss.filter(function(q){ return x>=q.s && y<=q.e; })[0]||null; }, pair=ss.some(function(q){ return q.kind==='alt'; });
   const top=[], pick=el('span',{class:'rx-seg-pick'});
   for(let i=0;i+1<pts.length;i++){ const x=pts[i], y=pts[i+1]; if(y<=x) continue; const piece=text.slice(x,y), sp=spanAt(x,y);
-    const n=sp?rxMarkNode(sp.kind,pair,piece,x!==sp.s):document.createTextNode(piece); // 一つの区間が片段の境で割れても読み上げの札は先頭の小片だけ（二度読まれていた：CR433-38b 必修 1）
+    const n=sp?rxMarkNode(sp.kind,pair,piece,x!==sp.s):rxTxt(piece); // 一つの区間が片段の境で割れても読み上げの札は先頭の小片だけ（二度読まれていた：CR433-38b 必修 1）
     if(x>=a && y<=b) pick.appendChild(n); else { if(x>=b && pick.childNodes.length && top.indexOf(pick)<0) top.push(pick); top.push(n); } }
   if(pick.childNodes.length && top.indexOf(pick)<0) top.push(pick);
   return el('span',{class:'jp'},top);
@@ -451,21 +511,23 @@ function rxSeeCardKids(card){ // 「」ごとのカード名で一塊、決ま�
   const s=String(t('rxSeeCardN')), i=s.indexOf('{c}'); if(i<0) return [rxSeeCardText(card)];
   const a=s.slice(0,i), b=s.slice(i+3), o=/[「『]$/.test(a)?1:0, c2=/^[」』]/.test(b)?1:0, nb=function(x){ return x?el('span',{class:'rx-nb',text:x}):null; };
   let nt=a.slice(a.length-o)+ti+b.slice(0,c2); const tl=b.length>c2?null:/[^\s、。，・：「」『』（）][、。，・：][^\s、。，・：「」『』（）]{1,2}[」』]?$/.exec(nt); if(tl) nt=nt.slice(0,tl.index); // 名で終わる言い方（中国語）：最後の「、」の後ろが二字以下なら、前の一段と一緒に折る（「意欲」」だけが次の行に落ちた：头一批の精神第1回）
-  const nm=nt.split(/(（[^（）]{1,10}）[」』]?|[A-Za-z0-9]+[〜～][A-Za-z0-9]+)/).filter(Boolean).map(function(x,k,v){ return v.length>1 && /^（[^（）]{1,10}）[」』]?$|^[A-Za-z0-9]+[〜～][A-Za-z0-9]+$/.test(x)?[nb(x)]:rxKinsoku(x); }).concat(tl?[(/[、。，・：」』）]$/.test(nt)?[el('wbr')]:[]).concat(nb(tl[0]))]:[]).reduce(function(o,x){ return o.concat(x); },[]); // 名の中で折るときも、短い「（…）」と「A〜D」は割らない（WebKit は keep-all でも「（」の直後で折る）。「」」「、」は行の頭に来ない（rxKinsoku：清单 136）
-  return [nb(a.slice(0,a.length-o)), el('span',{class:'rx-nm'},nm), nb(b.slice(c2))].filter(Boolean); }
+  const nm=nt.split(/(（[^（）]{1,10}）(?:[ぁ-ん]{1,3}[」』]?$|[」』])?|[A-Za-z0-9]+[〜～][A-Za-z0-9]+)/).filter(Boolean).map(function(x,k,v){ return v.length>1 && /^（[^（）]{1,10}）[ぁ-ん]{0,3}[」』]?$|^[A-Za-z0-9]+[〜～][A-Za-z0-9]+$/.test(x)?[nb(x)]:rxPhraseKids(x,true); }).concat(tl?[(/[、。，・：」』）]$/.test(nt)?[el('wbr')]:[]).concat(nb(tl[0]))]:[]).reduce(function(o,x){ return o.concat(x); },[]); // 名の中で折るときも、短い「（…）」と「A〜D」は割らない（WebKit は keep-all でも「（」の直後で折る）。「」」「、」は行の頭に来ない（rxKinsoku：清单 136）
+  if(a.length===o && nm[0] && nm[0].nodeName==='WBR') nm.shift(); // 文の一番初めに折り所を置かない：名が一行に入らないと、一字目の前で折れて空の一行ができた（Chromium 320）
+  if(b.length===c2) for(let k=nm.length-1,n=0;k>=0 && n<4;k--){ if(nm[k] && nm[k].nodeName==='WBR') nm.splice(k,1); else n+=(typeof nm[k]==='string'?nm[k]:nm[k].textContent).length; } // 名で終わる言い方では、終わりの一、二字だけを次の行に置かない（「蜂の／巣」」）
+  return [nb(a.slice(0,a.length-o)), a.length>o?el('wbr'):null, el('span',{class:'rx-nm'},nm), nb(b.slice(c2))].filter(Boolean); } // 決まり文句の後ろに折り所を書いておく：WebKit は keep-all だと「「」の手前で折らず、終わりの一字を割った
 function rxItemPropIds(it){ // その題が使う命題（変種は元の命題へ）＝答えたあとに画面に出る命題：○×・訂正・症状/表は it.props、選択題は各肢の prop・variant と、解説を支える why_props（清单 75 ①：後の題の解説になる命題を先に見せない）
   const ix=App.rx.ix, out=(it&&it.props||[]).slice(); const q=it&&it.q;
   if(q) (q.options||[]).forEach(function(o){ if(!o) return; if(o.prop) out.push(o.prop); (o.why_props||[]).forEach(function(p){ out.push(p); }); const ve=o.variant && ix.variants[o.variant]; if(ve) out.push(ve.prop); });
   return out; }
 function rxExamPending(propId){ // この回の演習で、まだ答えていない別の題が同じ命題（変種を含む）を使っている：答後の考試行（両側の答え方）を出すとその題の答えが見える（CR4333-9 #1）
   const R=App.rxRun; if(!R || !R.items) return false;
-  return R.items.some(function(it,i){ return i!==R.pos && !(it.st && it.st.done) && rxItemPropIds(it).indexOf(propId)>=0; }); }
+  const cur=R.items[R.pos], left=function(it){ return it!==cur && !(it.st && it.st.done) && rxItemPropIds(it).indexOf(propId)>=0; }; return R.items.some(left) || !!(R.parent && R.parent.items.some(left)) || !!(R.back && R.back.items.some(left)); } // 解き直し中は、この一轮の残りと、元の一轮の残り（続きから解く題）の両方
 function rxWrongCardLink(ix,o){ // 誤肢：この肢が書き換えた学習項目（変種の元の命題、無ければ肢の命題）の本拠のカードへのリンクだけ。カードが無ければ出さない
   if(!o) return null; const ve=o.variant&&ix.variants[o.variant], pid=(ve&&ve.prop)||o.prop; if(!pid || !ix.props[pid]) return null;
   const card=rxHomeOf(pid); if(!card || !ix.cards[card]) return null;
-  return el('div',{class:'rx-wcl'},[ el('button',{class:'rx-tri-go jp',onclick:function(){ renderRxLecture(ix.cards[card].lec); rxGoCard(card,pid,{anchor:'prop',hold:true}); }},rxSeeCardKids(card)) ]); }
+  return el('div',{class:'rx-wcl'},[ el('button',{class:'rx-tri-go jp',onclick:function(){ rxGoWhy(card,pid); }},rxSeeCardKids(card)) ]); }
 function rxBasisGroup(ix,propId,shown,whyIds){ // 正肢の解説の根拠（清单 104）：上の解説がその学習項目の文そのものなら、「「…」のカードで確かめる」だけを解説のすぐ下に → 小見出し「根拠となる学習項目」一つ → 学習項目（どれも同じ形：rxPropRef）。文が一つも無ければ見出しは出さない。根拠と同じ命題は why_props から外す（S6 12-04 复选与截断设计单 v1 乙 a′）
-  const ev=rxEvidence(propId,shown,true), row=!!ev&&ev.classList.contains('rx-ev-p'), had={}; if(ev && !row){ const c=rxHomeOf(propId); if(c) had[c]=1; }
+  const ev=rxEvidence(propId,shown,true), row=!!ev&&ev.classList.contains('rx-ev-p'), had={}; if(ev){ const c=rxHomeOf(propId); if(c) had[c]=1; }
   const wp=rxWhyProps(ix,(whyIds||[]).filter(function(id){ return id!==propId; }),had,shown);
   if(!ev && !wp) return null;
   const wh=wp&&wp.querySelector('.rx-why-props-h'); if(wh) wh.remove();
@@ -477,7 +539,7 @@ function rxEvidence(propId,shown,bare){ // 根拠：学習項目を一条（rxPr
   const dup=rxSaid(e.prop,shown); // S6 12-04（S2 処理単第 42 条）：「正しくは」が命題の整句＋理由の一文のとき、根拠で同じ一文を繰り返さない
   const kk=(typeof rxExamK==='function' && !rxExamPending(propId))?rxExamK(e.prop):null, kx=kk?(kk.differs?rxKimBox(e.prop,false,{}):rxTriExamLine(e.prop)):null; if(kx) kx.classList.add('rx-ev-x'); // 期末照講義：考試行の整組（S6・S2 11-21：練習の ○ の文は標準側が多く、期末の答え方はここでしか学べない）
   if(dup){ if(!card && !kx) return null; // 本文が題文と同じでカードも無いときも、考試行があればそれだけは出す（CR4333-9 #3）
-    return el('div',{class:'rx-ev'},[ kx, card?el('button',{class:'rx-tri-go jp',onclick:function(){ renderRxLecture(App.rx.ix.cards[card].lec); rxGoCard(card,propId,{anchor:'prop',hold:true}); }},rxSeeCardKids(card)):null ].filter(Boolean)); } // 小見出しは出さない：項目の無い見出しになる（S6 12-04 U6：p092-v1 はリンクだけ）。行定位：滚動も焦点もその命題の行へ（CR433-38 必修 2）
+    return el('div',{class:'rx-ev'},[ kx, card?el('button',{class:'rx-tri-go jp',onclick:function(){ rxGoWhy(card,propId); }},rxSeeCardKids(card)):null ].filter(Boolean)); } // 小見出しは出さない：項目の無い見出しになる（S6 12-04 U6：p092-v1 はリンクだけ）。行定位：滚動も焦点もその命題の行へ（CR433-38 必修 2）
   const row=rxPropRef(e.prop,kx); row.querySelector('.rx-pt').classList.add('rx-ev-t');
   return el('div',{class:'rx-ev rx-ev-p'},[ bare?null:el('div',{class:'rx-why-props-h rx-ev-lb jp',text:t('rxBasis')}), row ].filter(Boolean));
 }
@@ -510,11 +572,15 @@ function rxSegments(text){ // 正規表現の後読みは旧 Safari で構文エ
   if(cur) out.push(cur);
   return out.filter(function(x){ return x.trim(); });
 }
+function rxTfSay(st,truth){ // 答えた後の一文（快审第一百一十三批 14〜18）：正解・わからない＝この文に誤りがあるか無いか。不正解＝自分が何と答えたかも同じ文の中で。「不正解：この文は正しい」のように短い語を並べると、どちらの話か逆に読まれた（読整屏 11-18）
+  const fact=t(truth?'rxTfTrue':'rxTfFalse'); if(st.dontKnow || st.ok) return fact;
+  if(st.say===truth) return t('rxTfPartWhy'); // 誤りの文に × は合っていて、選んだ部分が違う（F6）
+  return tf(truth?'rxTfSaidFalse':'rxTfSaidTrue',{a:t(truth?'rxSayFalse':'rxSayTrue')}); }
 function rxTFItem(p,v){
-  const it={kind:'tf',props:[p.id],truth:!v,st:{}}; // truth＝app が出題時に導いた真偽（変種を出せば誤り）。契約（R05）は課程データから独立に導いた真偽と突き合わせる（CR433-22）
+  const it={kind:'tf',props:[p.id],say:v?v.text:p.text,truth:!v,st:{}}; // truth＝app が出題時に導いた真偽（変種を出せば誤り）。契約（R05）は課程データから独立に導いた真偽と突き合わせる（CR433-22）
   it.render=function(box,after){
     const text=v?v.text:p.text, st=it.st, truth=!v; // finish（函数声明会提升）里要用 truth，必须先于任何调用声明
-    box.appendChild(el('p',{class:'rx-stmt jp',text:text}));
+    box.appendChild(rxCaseLec(it)); box.appendChild(rxTie(el('p',{class:'rx-stmt jp',text:text})));
     if(!st.done && !st.pickWhere){
       box.appendChild(el('div',{class:'rx-verdict-band rx-vb-empty','aria-hidden':'true'})); // ○× 答後も選択式と同じ A′（判定帯は題文の下）：答える前から同じ高さの空位（S6 11-18・読整屏第 10 条）
       box.appendChild(el('div',{class:'rx-tf'},[
@@ -522,7 +588,7 @@ function rxTFItem(p,v){
         el('button',{class:'opt jp rx-tf-x',text:t('rxSayFalse'),onclick:rxW(function(){ if(v && !RX.wrongSpans(v).some(function(x){ return x.kind==='wrong'; })){ try{ console.warn('rx: 誤り箇所（wrong）が誤述文に無い変体。× の時点で判分する', v.id); }catch(e){} finish(false,null); return; } // 卡口（CR433-37c）：選べる誤り箇所が無い変体は段を出さず、× の時点で真偽だけで判分・記録する（学生が押しても反応しない段に閉じ込めない）
           if(v){ st.pickWhere=true; box.innerHTML=''; it.render(box,after); rxGuard(box); } else finish(false,null); })})
       ]));
-      box.appendChild(el('p',{class:'rx-tf-hint jp',text:t('rxTfHint')})); // 「×」のあとに誤り箇所を選ぶ一手があることを先に言う（S8 persona：予告が無いと×を避ける）。正しい文でも出す：出る・出ないが文の真偽で決まると答えが漏れる（QR31 で総指揮が指摘）
+      box.appendChild(rxSay('p','rx-tf-hint jp','rxTfHint')); // 「×」のあとに誤り箇所を選ぶ一手があることを先に言う（S8 persona：予告が無いと×を避ける）。正しい文でも出す：出る・出ないが文の真偽で決まると答えが漏れる（QR31 で総指揮が指摘）
       box.appendChild(rxAnswerAids(it,function(){ st.dontKnow=true; finish(null,null); }));
       return;
     }
@@ -535,27 +601,23 @@ function rxTFItem(p,v){
       return;
     }
     // 揭示
-    box.innerHTML='';
+    box.innerHTML=''; box.appendChild(rxCaseLec(it));
     const segR=(v && st.segIdx!=null)?(function(){ const segs=rxSegments(text); let at=0; for(let i=0;i<st.segIdx && i<segs.length;i++) at+=segs[i].length; return segs[st.segIdx]?[at,at+segs[st.segIdx].length]:null; })():null;
     const spans=rxWrongSpansOf(v); // Q-031(a)：wrong と wrong_alt の両方に印（同じ見た目）
-    box.appendChild(el('p',{class:'rx-stmt jp'},[ v?(segR?rxMarkWrong2(text,spans,segR[0],segR[1]):rxMarkSpans(text,spans)):el('span',{class:'jp',text:text}) ]));
-    // 判定帯（選択式と同じ部品・同じ位置）：判定｜あなたの答え：○／×｜次へ（rxRunFoot が足す）。真偽は帯に書かず、正しい方の钮の字札「正解」で示す（色だけに頼らない：S6 11-18 必修 2）
-    const kids=[ el('span',{class:'rx-vb-v '+(st.dontKnow?'dk':st.ok?'ok':'no'),text:st.dontKnow?t('rxDailyDk'):st.ok?t('rxRight'):t('rxMissed')}) ];
-    if(!st.dontKnow && typeof st.say==='boolean') kids.push(el('span',{class:'rx-vb-p'},[ el('span',{class:'rx-vb-pl',text:t('rxYourAns')}), el('span',{class:'rx-vb-pc',text:'：'}), el('span',{class:'rx-vb-pk',text:st.say?'○':'×'}) ])); if(!st.ok && !st.dontKnow && st.say!==truth) kids.push(el('span',{class:'rx-ok-chip'},[ el('span',{class:'rx-okc-l',text:t('rxAnsTag')+'：'}), el('span',{class:'rx-okc-m',text:truth?'○':'×'}) ])); // 答え違いのとき正答も帯に（選択式と同じ札。S6 12-23）
-    const norec=st.dontKnow && !rxInDaily(it.props); box.appendChild(st.dontKnow?rxDkBand(norec):el('div',{class:'rx-verdict-band',role:'status'},kids)); if(st.dontKnow && !norec) box.appendChild(rxDkNote());
-    if(v && !st.ok && !st.dontKnow && st.segIdx!=null) box.appendChild(el('p',{class:'rx-tf-why jp',text:t('rxTfPartWhy')})); // F6：× は合っていて選んだ部分が違う（帯のすぐ下、钮より先に読まれる）
+    box.appendChild(rxTie(el('p',{class:'rx-stmt jp'},[ v?(segR?rxMarkWrong2(text,spans,segR[0],segR[1]):rxMarkSpans(text,spans)):el('span',{class:'jp',text:text}) ])));
+    // 判定帯は「正解」「不正解」だけ、その下に一文：この文は正しいか・自分は何と答えたか（清单 19・21・25・175、S6 12-27）。○× の钮は答えたら画かない（灰色のまま残すとまだ押せるように見え、「正解」と「正答」が並んで読めなかった）
+    const say=rxTfSay(st,truth), daily=rxDailyIn(it), spoken=[say, daily?rxDailySay(it):null];
+    box.appendChild(st.dontKnow?rxDkBand(spoken):el('div',{class:'rx-verdict-band',role:'status'},[ el('span',{class:'rx-vb-v '+(st.ok?'ok':'no'),text:st.ok?t('rxRight'):t('rxMissed')}), rxBandSay(spoken) ]));
+    box.appendChild(App.lang==='zh'?el('p',{class:'rx-tf-say jp','aria-hidden':'true',text:say}):el('p',{class:'rx-tf-say jp rx-bwd','aria-hidden':'true'},rxPhraseKids(say))); if(daily) box.appendChild(rxDailyNote(it));
     if(v && st.hit==='alt') box.appendChild(el('p',{class:'rx-alt-note jp',role:'note',text:t('rxAltHit')})); // もう一方（wrong_alt）を選んで正解：そこを直しても正しい文になる、と一言（Q-031(a)）
-    const tfBtn=function(val){ const b=el('button',{class:'opt jp rx-tf-a'+(val===truth?' ok':(st.say===val?' no':'')),disabled:''},[ el('span',{class:'rx-tf-l',text:t(val?'rxSayTrue':'rxSayFalse')}) ]); /* 钮の字は一続き（320 で「正し｜い」と割れた：S6 11-18）。札が入らなければ札だけ次の行の右へ */
-      if(val===truth) b.appendChild(el('span',{class:'rx-tf-tag',text:t('rxAnsTag')})); return b; }; // 正しい方に字札（読み上げも読む）。選んで外れた方は地の色だけ（自分の答えは帯に字で出ている）
-    if(v){ // 解説（正しくは・間違えやすい点・根拠）は帯と钮の間に：钮は答える前の位置（親指の側）に残すので、その上の空きを解説で埋める（11-18 実拍：帯と钮の間が 400px 空いた）
-      box.appendChild(el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), document.createTextNode(v.correct||'') ]));
+    if(v){ // 解説（正しくは・根拠）は判定の一文のすぐ下から
+      box.appendChild(rxTie(el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), rxTxt(v.correct||'') ])));
       // 篡改型の名（間違えやすい点：…）は出さない：内部の分類を学生面に出さない（11-22 定・S6 12-04）
     }
     const ev=rxEvidence(p.id,[text, v&&v.correct]); if(ev) box.appendChild(ev);
-    box.appendChild(el('div',{class:'rx-tf rx-tf-done'},[ tfBtn(true), tfBtn(false) ]));
     function finish(sayTrue,segIdx){ // sayTrue: true=○, false=×, null=わからない
       if(!canWrite()) return; // 判分の直前にもう一度（CR-01）
-      const o0=box.querySelector('.rx-tf'); st.optsY=o0?Math.round(o0.getBoundingClientRect().top+scrollY):null; st.say=(typeof sayTrue==='boolean')?sayTrue:null; // 答える前の钮の位置（答後も同じ y：選択式の rxKeepOpts と同じ）・自分の答え（帯に出す）
+      st.say=(typeof sayTrue==='boolean')?sayTrue:null; // 自分の答え（判定の一文に出す）
       let ok=false, hit=null;
       if(sayTrue===true) ok=truth;
       else if(sayTrue===false){
@@ -596,20 +658,20 @@ function rxQItem(q){
   const it={kind:'q',q:q,props:[],sure:q.options.filter(function(o){ return o.correct && o.prop; }).map(function(o){ return o.prop; }),st:{order:RX.shuffledOrder(q.options.length,App.rng),picked:[]}}; // sure：どう答えても記録する学習項目＝正肢のもの（rxQEvents）
   q.options.forEach(function(o){ if(o.prop && it.props.indexOf(o.prop)<0) it.props.push(o.prop); });
   it.render=function(box,after){
-    const st=it.st, ix=App.rx.ix;
+    const st=it.st, ix=App.rx.ix; box.appendChild(rxCaseLec(it));
     RX.questionParts(q).forEach(function(part){ // 国試事例題＝事例→設問→選択肢
-      if(part==='case') box.appendChild(el('div',{class:'rx-case jp',text:q.case}));
-      if(part==='stem'){ box.appendChild(el('p',{class:'rx-stem jp',text:q.stem||''}));
+      if(part==='case') box.appendChild(rxTie(el('div',{class:'rx-case jp',text:q.case})));
+      if(part==='stem'){ box.appendChild(el('p',{class:'rx-stem jp'},rxPhraseKids(q.stem||'',true)));
         if(st.done) rxPickBarSet(null); // 判定後は下端の判定前の帯を外す（結果は流れの帯に：S6 12-06 甲）
         box.appendChild(st.done?rxVerdictBand(it,q):((q.select||1)>1?rxPickBand(it,q,submit,box):el('div',{class:'rx-verdict-band rx-vb-empty','aria-hidden':'true'}))); // 011 E-6：選ぶ数の提示（「2 つ選んでください」）は答える前の空位の中に置く（別の一行にすると答えたあと肢の上に 47px 空く：010 #26） // 帳簿 阶段 3（Q-055 A′）：判定の帯は題文の直下。答える前から同じ高さの空位を置く＝題文・肢は動かない
-        if(st.done && st.dontKnow && !st.norec) box.appendChild(rxDkNote()); } // 題文の組の中で一度だけ（組ごとに回る繰り返しの中にあり、事例のある題では三行出ていた：清单 90）
+        if(st.done && !st.picked.length && rxDailyIn(it)) box.appendChild(rxDailyNote(it)); } // 題文の組の中で一度だけ（組ごとに回る繰り返しの中にあり、事例のある題では三行出ていた：清单 90）
       if(part==='options'){
         const wrap=el('div',{class:'opts'+((q.select||1)>1 && !st.done?' rx-multi':'')+(q.polarity==='negative' && st.done?' rx-neg':'')}); // rx-neg：選錯句の答えた後（○× は文の正誤：S6 12-19 甲） // rx-multi：複選は選択中を期末模試と同じ見た目に（二重枠＋字母を塗る：S6 12-04 复选设计单 v1 甲(1)）
         st.order.forEach(function(oi,k){
           const o=q.options[oi];
           const picked=st.picked.indexOf(oi)>=0;
           const btn=el('button',{class:'opt jp'+(picked?' on':''),'aria-pressed':String(picked),'data-oi':String(oi)},[
-            el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k,q)}), el('span',{text:o.text}) ]) ]); // 011 E-4・E-2：格子は内側の span に持たせる（button 自身を grid にすると WebKit は狭い幅で行の高さを取って肢の下に一行空き、Chromium は本文の列を 36px 狭く取って右に空条が出ていた）
+            el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k,q)}), rxTie(el('span',{text:o.text})) ]) ]); // 011 E-4・E-2：格子は内側の span に持たせる（button 自身を grid にすると WebKit は狭い幅で行の高さを取って肢の下に一行空き、Chromium は本文の列を 36px 狭く取って右に空条が出ていた）
           if(st.done){
             btn.disabled=true;
             rxMarkOpt(btn,!!o.correct,picked,q.polarity==='negative');
@@ -644,11 +706,11 @@ function rxQItem(q){
       const wsp=q.type==='kokushi'?wsp0.map(function(x){ return Object.assign({},x,{kind:'wrong'}); }):wsp0; // 国試形の誤肢：下に「正しくは」が無いので、二つの印とも読み上げは「誤りの箇所、」（S6 12-06：「下で直してある方」が対応しない。新しい字は足さない）
       return el('div',{class:'rx-opt-d '+(q.polarity==='negative'?(f.correct?'no rx-neg-ad':'rx-neg-td'):(f.correct?'ok':'no')),'data-oi':String(oi)},[ // 選錯句：解説の地も文の正誤に合わせる（答え＝誤りの文は赤調、正しい文は地色のまま：S6 12-19 甲）
         head?el('div',{class:'rx-opt-dh jp',text:((f.correct && !negA)?tf('rxOptHeadOk',{mk:rxOptMk(k,q)}):tf('rxOptHeadMk',{mk:rxOptMk(k,q)}))}):null, // 押した肢より上の肢の解説（押した肢の解説の後ろに回す）：どの肢のかを頭に（正肢は「正解（A）の解説」。選錯句の答え＝誤りの文は「A の解説」：「正解」と書くと下の誤りの文が正しいように読める。S6 12-23・CR1220-2 F01）
-        wsp.length?el('div',{class:'rx-opt-w jp'},[ rxMarkSpans(f.text,wsp) ]):null, // 誤りの箇所に印（行の本文は動かさない）。対調型は wrong_alt にも（○× と同じ rxWrongSpansOf：S6 12-06 b）
-        why?el('div',{class:'rx-why jp',text:why}):null,
+        wsp.length?rxTie(el('div',{class:'rx-opt-w jp'},[ rxMarkSpans(f.text,wsp) ])):null, // 誤りの箇所に印（行の本文は動かさない）。対調型は wrong_alt にも（○× と同じ rxWrongSpansOf：S6 12-06 b）
+        why?rxTie(el('div',{class:'rx-why jp',text:why})):null,
         rxWhyProps(ix,wps.filter(function(id){ return wpSaid.indexOf(id)<0; })), // 根拠になる命題（why_props）の短い参照（CX1-F04・4.3.3 #2）。正肢は下の根拠と一組にまとめる（rxBasisGroup）
-        negA?(nfix?el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), document.createTextNode(nfix) ]):el('div',{class:'rx-var-c rx-neg-false jp',text:t('rxNegFalse')})):
-        f.fix?el('div',{class:'rx-var-c jp'},[ q.type==='kokushi'?null:el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), document.createTextNode(f.fix) ].filter(Boolean)):null, // 国試形の誤肢に続くのは理由で、訂正した文ではない：「正しくは」を付けない（S6 12-04）
+        negA?(nfix?rxTie(el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), rxTxt(nfix) ])):el('div',{class:'rx-var-c rx-neg-false jp',text:t('rxNegFalse')})):
+        f.fix?rxTie(el('div',{class:'rx-var-c jp'},[ q.type==='kokushi'?null:el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), rxTxt(f.fix) ].filter(Boolean))):null, // 国試形の誤肢に続くのは理由で、訂正した文ではない：「正しくは」を付けない（S6 12-04）
         null, // 篡改型の名は出さない（S6 12-04：内部の分類）
         rxWhyProps(ix,wpSaid,wHome,said),
         wrongLink, // 誤肢にも「「{c}」のカードで確かめる」だけ（命題の全文は出さない：Q-089。S6 12-04、R3 #55）
@@ -661,6 +723,8 @@ function rxQItem(q){
     st.order.forEach(function(oi,k){ if(showOi.indexOf(oi)<0 || (kLast>=0 && k<kLast)) return; const b=btnOf(oi), d=mkDet(oi,k,false); if(!b || !d.childNodes.length) return; b.insertAdjacentElement('afterend',d); if(oi===last) after0=d; }); // 自分の肢の真下（12-04 読者 12：遠くにまとめない）
     let tail=after0||btnOf(last);
     st.order.forEach(function(oi,k){ if(showOi.indexOf(oi)<0 || !(kLast>=0 && k<kLast) || !tail) return; const d=mkDet(oi,k,true); if(!d.childNodes.length) return; tail.insertAdjacentElement('afterend',d); tail=d; }); // 上の肢（答え違いの正肢・複選の先の一肢）は押した肢の解説の後ろに、肢の記号つきで
+    if(st.picked.length && rxDailyIn(it)){ // 「「今日のおさらい」に入れました」（清单 174）：押した肢があるときは、その肢の解説の終わりに。帯の下に置くと押した肢が一行分下がる（押した肢は動かさない）。複選は最初に解説の出る肢に
+      let d=(kLast>=0)?after0:wrap.querySelector('.rx-opt-d'); if(!d){ const b=btnOf(last); if(b){ d=el('div',{class:'rx-opt-d '+(b.classList.contains('ok')?'ok':'no')}); b.insertAdjacentElement('afterend',d); } } if(d) d.appendChild(rxDailyNote(it)); }
     const rest=st.order.filter(function(oi){ return showOi.indexOf(oi)<0; });
     if(rest.length && wrap){ // 残りの肢：末尾の一つの钮でまとめて開く（逐肢の钮は押した肢より上に高さを足すので A′ に反する）
       const tog=el('button',{class:'rx-more-opts jp','aria-expanded':'false',text:tf('rxMoreOpts',{n:rest.length})});
@@ -668,7 +732,7 @@ function rxQItem(q){
         if(open) wrap.querySelectorAll('.rx-opt-d.rx-more').forEach(function(d){ d.remove(); });
         else rest.forEach(function(oi){ const k=st.order.indexOf(oi), b=btnOf(oi), d=mkDet(oi,k,false); if(!b || !d.childNodes.length) return; d.classList.add('rx-more'); b.insertAdjacentElement('afterend',d); if(!first) first=b; });
         tog.setAttribute('aria-expanded',String(!open)); tog.textContent=open?tf('rxMoreOpts',{n:rest.length}):t('rxMoreOptsClose');
-        const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, tb=document.querySelector('.topbar'), vb=box.querySelector(':scope > .rx-verdict-band'), top=(tb?tb.getBoundingClientRect().bottom:0)+(vb?vb.getBoundingClientRect().height:0)+8; // 上に貼り付いた判定帯（滚動後の固定行）の下まで：iPhone 実機で開いた肢の頭が帯の下に隠れていた（12-04 模擬器）
+        const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, tb=rxTopEl(), vb=box.querySelector(':scope > .rx-verdict-band'), top=(tb?tb.getBoundingClientRect().bottom:0)+(vb?vb.getBoundingClientRect().height:0)+8; // 上に貼り付いた判定帯（滚動後の固定行）の下まで：iPhone 実機で開いた肢の頭が帯の下に隠れていた（12-04 模擬器）
         tog.focus({preventScroll:true}); // 焦点は钮に（先に置く：iOS では平滑滚動のあとに焦点を移すと滚動が途中で止まった）
         const want=function(){ return first?first.getBoundingClientRect().top-top:0; };
         if(!open && first){ const d0=want(); if(d0<0 || first.getBoundingClientRect().top>innerHeight-80){ window.scrollBy({top:d0,behavior:rm?'auto':'smooth'}); // 開いた：いちばん上の開いた肢を、上に貼り付く判定帯の下へ（WebKit は滚動锚定が無い：S6 12-04）
@@ -682,7 +746,7 @@ function rxQItem(q){
       if(!canWrite()) return; // 判分の直前にもう一度（CR-01）
       const judged=RX.judge(q,st.picked), evs=rxQEvents(q,st.picked,!!st.unsure,q.type,judged);
       if(evs.length && !rxRecord(evs)){ st.picked=[]; st.dontKnow=false; rxNotSaved(); box.innerHTML=''; it.render(box,after); return; } // 一題の全命題を一つの事務で。保存できなければ待答に戻す：選択も外す（N-D：残った選択に次の選択が足されて誤判定していた）
-      st.norec=!evs.some(function(ev){ return rxInDaily(ev.props); }); st.done=true; st.ok=judged;
+      st.done=true; st.ok=judged;
       box.innerHTML=''; it.render(box,after); after();
       if(pre) rxMultiLand(box,pre);
     }
@@ -725,18 +789,18 @@ function rxBlindPaint(R,it){ // 選んだ印と題号の並びだけ塗り替え
   R.items.forEach(function(x,i){ const c=chips[i]; if(!c) return; c.className='echip'+(i===R.pos?' cur':'')+(rxBlindAnswered(x)?' done':'')+(x.st.unsure?' is-unc':''); if(i===R.pos) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current');
     c.setAttribute('aria-label',tf('rxBlChipAria',{n:i+1,state:t(rxBlindAnswered(x)?'examOvDone':'examOvTodo')+(x.st.unsure?t('rxBlChipSep')+t('examUncertain'):'')})); }); // aria-current：今の題。aria-label：題号と状態（「第3問：回答済み・自信がない」：#27(a)・快审第四十五批）
 }
-function rxBlindGo(R,i){ if(R.graded || App.rxRun!==R || i<0 || i>=R.items.length || i===R.pos) return; R.pos=i; rxStep=true; rxRunRender(); window.scrollTo(0,0); } // 交卷後は動かない（開いたままの確認框の題号から作答に戻らない：CR433-9 必修 3）
+function rxBlindGo(R,i){ if(R.graded || App.rxRun!==R || i<0 || i>=R.items.length || i===R.pos) return; R.pos=i; rxStep=true; rxTopDraw(rxRunRender); } // 交卷後は動かない（開いたままの確認框の題号から作答に戻らない：CR433-9 必修 3）
 function rxBlindRender(R,step){
   const it=R.items[R.pos], q=it.q, st=it.st;
-  const body=el('div',{class:'rx-run-b',tabindex:'-1'});
+  const body=el('div',{class:'rx-run-b',tabindex:'-1'}); body.appendChild(rxCaseLec(it));
   RX.questionParts(q).forEach(function(part){
-    if(part==='case') body.appendChild(el('div',{class:'rx-case jp',text:q.case}));
-    if(part==='stem') body.appendChild(el('p',{class:'rx-stem jp',text:q.stem||''}));
+    if(part==='case') body.appendChild(rxTie(el('div',{class:'rx-case jp',text:q.case})));
+    if(part==='stem') body.appendChild(el('p',{class:'rx-stem jp'},rxPhraseKids(q.stem||'',true)));
     if(part==='options'){
       const wrap=el('div',{class:'opts'});
       st.order.forEach(function(oi,k){
         const on=st.picked.indexOf(oi)>=0;
-        const btn=el('button',{class:'opt jp'+(on?' on':''),'aria-pressed':String(on),'data-oi':String(oi)},[ el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k)}), el('span',{text:q.options[oi].text}) ]) ]); // 011 E-4：上の rxQItem と同じ内側の格子
+        const btn=el('button',{class:'opt jp'+(on?' on':''),'aria-pressed':String(on),'data-oi':String(oi)},[ el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k)}), rxTie(el('span',{text:q.options[oi].text})) ]) ]); // 011 E-4：上の rxQItem と同じ内側の格子
         btn.addEventListener('click',rxW(function(){
           const lim=q.select||1;
           if(lim===1) st.picked=(st.picked[0]===oi)?[]:[oi]; // 単選：押した肢に置き換え。同じ肢をもう一度＝取り消し（未回答に戻せる）
@@ -797,9 +861,9 @@ function rxBlindGrade(R,auto){ // 一度に判定し、一つの写入単元で�
   if(!App.course || App.course.id!==R.cid){ rxClearTimer(); return; } // 別の課へ移った（CR-23）
   if(auto){ if(!fenceOk()){ rxClearTimer(); R.tuFail=true; rxBlindCloseAsk(); rxRunRender(); return; } } // 書けない：計時を止め「もう一度保存する」へ（自動では試し直さない：WLR1 合并裁定 三-9）
   else if(!canWrite()) return;
-  const evs=[], res=R.items.map(function(it){ const q=it.q, st=it.st;
-    if(!rxBlindAnswered(it)){ (it.props||[]).forEach(function(pid){ evs.push({mode:'mock',props:[pid],ok:false,unsure:false}); }); return false; } // 未回答＝時間切れと同じ扱い（mode 'mock'）
-    const judged=RX.judge(q,st.picked); rxQEvents(q,st.picked,!!st.unsure,q.type,judged).forEach(function(e){ evs.push(e); }); return judged; }); // 答えた題の mode は題型（原模試と同じ：CR433-9 必修 5）
+  const evs=[], res=R.items.map(function(it,i){ const q=it.q, st=it.st;
+    if(!rxBlindAnswered(it)){ (it.props||[]).forEach(function(pid){ evs.push({mode:'mock',props:[pid],ok:false,unsure:false,seq:i}); }); return false; } // 未回答＝時間切れと同じ扱い（mode 'mock'）
+    const judged=RX.judge(q,st.picked); rxQEvents(q,st.picked,!!st.unsure,q.type,judged).forEach(function(e){ e.seq=i; evs.push(e); }); return judged; }); // 答えた題の mode は題型（原模試と同じ：CR433-9 必修 5）
   if(evs.length && !rxRecord(evs)){ // 何も残っていない（rxSchedRecord が戻した）：答えている状態に留まる
     if(auto){ rxClearTimer(); rxBlindCloseAsk(); if(typeof rxDataNewer==='function' && rxDataNewer()){ R.newer=true; rxRunRender(); return; } R.tuFail=true; pulseWriterBanner(); rxRunRender(); } else rxNotSaved(); // 先の版の記録：押し直しは出さない（CR433-10）
     return;
@@ -810,15 +874,16 @@ function rxBlindGrade(R,auto){ // 一度に判定し、一つの写入単元で�
   rxBlindCloseAsk(); // 交卷後にこの模試を変えさせない（CR433-9 必修 3）
   rxRunRender();
 }
-function rxBlindReview(R){ // 採点後の見直し：一題ずつ、答えた後の描き方（帳簿 A′：判定の帯・押した肢の下の解説・根拠）で
-  const i=R.review, it=R.items[i]; App._rxVb=null;
+function rxReview(){ // 結果から「問題を見る」：一題ずつ、答えた後の描き方（帳簿 A′：判定の帯・押した肢の下の解説・根拠）で。結果の上に積む別の画面：「戻る」で結果の元の行へ（清单 173。以前は期末模試だけ）
+  const R=App.rxRun; if(!R || R.review==null || !R.items[R.review]){ goHome(); return; } registerFrame(rxReview,'rx-rev');
+  const i=R.review, it=R.items[i], can=R.items.map(function(x,j){ return x.st.done?j:-1; }).filter(function(j){ return j>=0; }), at=can.indexOf(i); App._rxVb=null; // 途中で終えた一轮では、答えた題だけを行き来する
   const body=el('div',{class:'rx-run-b',tabindex:'-1'});
   it.render(body,function(){});
-  const go=function(j){ if(j<0 || j>=R.items.length) return; R.review=j; rxRunRender(); window.scrollTo(0,0); };
-  const prev=el('button',{class:'btn ghost rx-bl-prev',text:t('prev'),onclick:function(){ go(i-1); }}); if(i<=0) prev.disabled=true;
-  const next=el('button',{class:'btn rx-bl-next',text:t('next'),onclick:function(){ go(i+1); }}); if(i>=R.items.length-1) next.disabled=true;
+  const go=function(k){ if(can[k]!=null) rxReviewGo(can[k]); };
+  const prev=el('button',{class:'btn ghost rx-bl-prev',text:t('prev'),onclick:function(){ go(at-1); }}); if(at<=0) prev.disabled=true;
+  const next=el('button',{class:'btn rx-bl-next',text:t('next'),onclick:function(){ go(at+1); }}); if(at>=can.length-1) next.disabled=true;
   setView(el('div',{class:'rx-run rx-q rx-answered rx-blind-rv rbody'},[
-    sectionHead(t(R.titleKey),function(){ R.review=null; rxRunRender(); }),
+    sectionHead(t(R.titleKey),function(){ goBack(); }),
     el('div',{class:'qnum'},[ el('span',{class:'prog',text:(i+1)+' / '+R.items.length}) ]),
     body, el('div',{class:'examnav'},[prev,next]) ]));
   if(it.kind==='q') requestAnimationFrame(function(){ if(App.rxRun===R && R.review===i && body.isConnected && !body.querySelector('.rx-verdict-band .rx-ok-chip')) rxOkChip(body,null); }); // 正解の肢が視口の外なら判定帯に「正解：X」札（練習と同じ rxOkChip。見直しに吸底の操作条は無いので foot＝null）。量るのは布局と回顶（呼び手の scrollTo(0,0)）のあと。題を移れば body ごと作り直すので札は重ならない（積压 二-17・T13）
@@ -826,14 +891,15 @@ function rxBlindReview(R){ // 採点後の見直し：一題ずつ、答えた�
 
 /* ---------- 訂正ドリル ---------- */
 function rxFixItem(p,v){
-  const it={kind:'fix',props:[p.id],st:{text:''}};
+  const it={kind:'fix',props:[p.id],say:v.text,st:{text:''}};
   it.render=function(box,after){
     const st=it.st;
-    box.appendChild(el('div',{class:'rx-fix-l jp',text:t('rxWrongStmt')}));
+    box.appendChild(rxCaseLec(it)); box.appendChild(el('div',{class:'rx-fix-l jp',text:t('rxWrongStmt')}));
     const ta=el('textarea',{class:'answer jp',placeholder:t('rxWriteFix')}); ta.value=st.text||'';
     ta.addEventListener('input',function(){ st.text=ta.value; });
     if(!st.revealed){
-      box.appendChild(el('p',{class:'rx-stmt jp',text:v.text}));
+      box.appendChild(rxTie(el('p',{class:'rx-stmt jp',text:v.text})));
+      box.appendChild(rxSay('p','rx-hint rx-fix-how jp','rxFixHow')); // 何を書くか・誰が判定するかを、書く前に（清单 267）
       box.appendChild(ta);
       if(!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) requestAnimationFrame(function(){ if(ta.isConnected && !st.revealed) try{ ta.focus({preventScroll:true}); }catch(_){} }); // すぐ書き始められるように（U-60）。触屏はキーボードが文を隠すので出さない
       box.appendChild(el('button',{class:'btn rx-check',text:t('rxCheck'),onclick:rxW(function(){ st.revealed=true; box.innerHTML=''; it.render(box,after); rxGuard(box);
@@ -841,15 +907,16 @@ function rxFixItem(p,v){
       box.appendChild(rxAnswerAids(it,function(){ st.revealed=true; st.dontKnow=true; box.innerHTML=''; it.render(box,after); }));
       return;
     }
-    box.appendChild(el('p',{class:'rx-stmt jp'},[ rxMarkSpans(v.text,rxWrongSpansOf(v)) ])); // 誤った文は一度だけ（誤りの箇所に印、対調型は両方：Q-031(a)。U-60：上下に二度出ていた）
+    box.appendChild(rxTie(el('p',{class:'rx-stmt jp'},[ rxMarkSpans(v.text,rxWrongSpansOf(v)) ]))); // 誤った文は一度だけ（誤りの箇所に印、対調型は両方：Q-031(a)。U-60：上下に二度出ていた）
     const cmp=el('div',{class:'rx-fix-cmp'}); // 自分の答え｜正しくは を並べて見比べる（宽い画面は左右、狭い画面は上下）
-    if(st.text) cmp.appendChild(el('div',{class:'rx-mine jp'},[ el('span',{class:'rx-var-lb',text:t('yourAns')}), document.createTextNode(st.text) ]));
-    cmp.appendChild(el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), document.createTextNode(v.correct||'') ]));
+    if(st.text) cmp.appendChild(el('div',{class:'rx-mine jp'},[ el('span',{class:'rx-var-lb',text:t('yourAns')}), rxTxt(st.text) ]));
+    cmp.appendChild(rxTie(el('div',{class:'rx-var-c jp'},[ el('span',{class:'rx-var-lb',text:t('rxCorrectIs')}), rxTxt(v.correct||'') ])));
     box.appendChild(cmp);
     // 篡改型の名（間違えやすい点：…）は出さない：内部の分類を学生面に出さない（11-22 定・S6 12-04）
     const ev=rxEvidence(p.id,[v.text, v.correct, st.text]); if(ev) box.appendChild(ev);
-    if(st.done){ box.appendChild(st.dontKnow?rxVerdict(false,true,undefined,false,!rxInDaily(it.props)):el('div',{class:'rx-verdict jp '+(st.ok?'ok':'no'),role:'status',text:t(st.self==='good'?'rxSelfGood':st.self==='part'?'rxSelfPart':'rxSelfBad')})); return; }
+    if(st.done){ box.appendChild(st.dontKnow?rxVerdict(false,true,rxDailyIn(it)?[rxDailySay(it)]:null):el('div',{class:'rx-verdict jp '+(st.ok?'ok':'no'),role:'status'},[ el('span',{text:t(st.self==='good'?'rxSelfGood':st.self==='part'?'rxSelfPart':'rxSelfBad')}), rxBandSay(rxDailyIn(it)?[rxDailySay(it)]:null) ].filter(Boolean))); if(rxDailyIn(it)) box.appendChild(rxDailyNote(it)); return; }
     if(st.dontKnow){ rate('bad'); return; }
+    box.appendChild(el('p',{class:'rx-hint rx-fix-how jp'},rxNameKids(t('rxSelfHow'))));
     box.appendChild(el('div',{class:'rx-self'},['good','part','bad'].map(function(k){
       return el('button',{class:'btn ghost sm jp',text:t(k==='good'?'rxSelfGood':k==='part'?'rxSelfPart':'rxSelfBad'),onclick:rxW(function(){ rate(k); })}); })));
     function rate(k){
@@ -866,21 +933,21 @@ function rxFixItem(p,v){
 
 /* ---------- 選択肢つき小問（症状→疾患・人物年代グリッド）共通 ---------- */
 function rxPickItem(spec){ // spec: {prompt, lines[], options[], answer, props[], record}
-  const it={kind:spec.kind,props:spec.props,st:{order:RX.shuffledOrder(spec.options.length,App.rng)}};
+  const it={kind:spec.kind,props:spec.props,still:true,st:{order:RX.shuffledOrder(spec.options.length,App.rng)}}; // still：答えたあとも答える前の配置のまま（肢を動かさない：清单 225）
   it.render=function(box,after){
     const st=it.st;
-    box.appendChild(el('p',{class:'rx-stem jp',text:spec.prompt}));
+    box.appendChild(el('p',{class:'rx-stem jp'},rxPhraseKids(spec.prompt||'',true)));
     if(spec.lines && spec.lines.length) box.appendChild(el('ul',{class:'rx-lines jp'},spec.lines.map(function(x){ return el('li',{text:x}); })));
-    const wrap=el('div',{class:'opts'});
+    const wrap=el('div',{class:'opts rx-opts-near'});
     st.order.forEach(function(oi,k){
-      const btn=el('button',{class:'opt jp'+(st.done&&oi===st.picked?' on':'')},[ el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k)}), el('span',{text:spec.options[oi]}) ]) ]); // 011 E-8：選択式と同じ字母の一格（答えた後の目に見える標は字母の横の ○× だけ：.lbl は読み上げ専用。字母が無いと底色だけになり、本文も 38px の字母の列に押し込まれていた：010 #34）
+      const btn=el('button',{class:'opt jp'+(st.done&&oi===st.picked?' on':'')},[ el('span',{class:'rx-opt-g'},[ el('span',{class:'mk',text:rxOptMk(k)}), rxTie(el('span',{text:spec.options[oi]})) ]) ]); // 011 E-8：選択式と同じ字母の一格（答えた後の目に見える標は字母の横の ○× だけ：.lbl は読み上げ専用。字母が無いと底色だけになり、本文も 38px の字母の列に押し込まれていた：010 #34）
       if(st.done){ btn.disabled=true; rxMarkOpt(btn,oi===spec.answer,oi===st.picked); }
       else btn.addEventListener('click',rxW(function(){ st.picked=oi; done(); }));
       wrap.appendChild(btn);
     });
     box.appendChild(wrap);
     if(!st.done){ box.appendChild(rxAnswerAids(it,function(){ st.picked=-1; st.dontKnow=true; done(); })); return; }
-    box.appendChild(rxVerdict(st.ok,st.dontKnow,undefined,false,st.norec));
+    const daily=rxDailyIn(it); box.appendChild(rxVerdict(st.ok,st.dontKnow,daily?[rxDailySay(it)]:null)); if(daily) box.appendChild(rxDailyNote(it));
     spec.props.map(function(pid){ return rxEvidence(pid); }).filter(Boolean).forEach(function(ev,i){ if(i){ const lb=ev.querySelector('.rx-ev-lb'); if(lb) lb.remove(); } box.appendChild(ev); }); // 小見出しは一つ（清单 104）
     if(!spec.props.length && spec.card && App.rx.ix.cards[spec.card]) box.appendChild(el('div',{class:'rx-ev'},[ el('button',{class:'rx-tri-go jp',onclick:function(){ renderRxLecture(App.rx.ix.cards[spec.card].lec); rxGoCard(spec.card,null,{hold:true}); }},rxSeeCardKids(spec.card)) ])); // 根拠にできる学習項目が無い：その表のカードへ
     function done(){
@@ -889,7 +956,6 @@ function rxPickItem(spec){ // spec: {prompt, lines[], options[], answer, props[]
       const evs=spec.props.map(function(pid){ const pe=App.rx.ix.props[pid];
         return {mode:spec.kind,props:[pid],ok:okk,unsure:!!st.unsure,tamper:null,concepts:pe?pe.prop.concepts||[]:[]}; });
       if(evs.length && !rxRecord(evs)){ st.picked=undefined; st.dontKnow=false; rxNotSaved(); box.innerHTML=''; it.render(box,after); return; } // 一題の全命題を一つの事務で。保存できなければ待答のまま（CR-07・CR-10）
-      st.norec=!evs.some(function(ev){ return rxInDaily(ev.props); });
       st.done=true; st.ok=okk;
       box.innerHTML=''; it.render(box,after); after();
     }

@@ -1,50 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 336" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 338" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">感染の3つの要因と、それぞれの対策（模式図）</title>
-  <desc id="d">感染は、感染源・感染経路・宿主（ヒト）の3つがそろうことで成り立つ。対策は、消毒などで感染源を取り除き、手洗いやマスクなどで感染経路を断ち、ワクチン接種や、体力・睡眠・栄養などで宿主の抵抗力を高める。</desc>
+  <desc id="d">感染源、感染経路、宿主（ヒト）の三つの枠が、上から下へ矢印でつながっている。それぞれの枠の横に、対策の枠が一つずつある。感染源には「感染源を取り除く」、感染経路には「感染経路を断つ」、宿主には「宿主の抵抗力を高める」が対応する。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
     .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
     .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
-    .h{fill:currentColor;font-size:16px;font-weight:700}
-    .hb{fill:currentColor;font-size:22px;font-weight:700}
-    .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
   </style>
-  <text class="h" x="200" y="22" text-anchor="middle">3つがそろうと感染が成り立つ</text>
-  <rect class="box" x="10" y="40" width="150" height="64" rx="8"/>
-  <text class="h" x="85" y="67" text-anchor="middle">感染源</text>
-  <text class="sm" x="85" y="90" text-anchor="middle">病原微生物など</text>
-  <rect class="boxd" x="210" y="40" width="180" height="64" rx="8"/>
-  <text class="h" x="300" y="67" text-anchor="middle">感染源を取り除く</text>
-  <text class="sm" x="300" y="90" text-anchor="middle">消毒など</text>
-  <path class="arr" marker-end="url(#ah)" d="M164 72 L204 72"/>
-  <rect class="box" x="10" y="140" width="150" height="64" rx="8"/>
-  <text class="h" x="85" y="167" text-anchor="middle">感染経路</text>
-  <text class="sm" x="85" y="190" text-anchor="middle">空気・飛沫・接触</text>
-  <rect class="boxd" x="210" y="140" width="180" height="64" rx="8"/>
-  <text class="h" x="300" y="167" text-anchor="middle">感染経路を断つ</text>
-  <text class="sm" x="300" y="190" text-anchor="middle">手洗い・マスクなど</text>
-  <path class="arr" marker-end="url(#ah)" d="M164 172 L204 172"/>
-  <rect class="box" x="10" y="240" width="150" height="86" rx="8"/>
-  <text class="h" x="85" y="267" text-anchor="middle">宿主（ヒト）</text>
-  <text class="sm" x="85" y="290" text-anchor="middle">抵抗力の弱い人</text>
-  <text class="sm" x="85" y="312" text-anchor="middle">高齢者・乳幼児など</text>
-  <rect class="boxd" x="210" y="240" width="180" height="86" rx="8"/>
-  <text class="h" x="300" y="267" text-anchor="middle">宿主の抵抗力を高める</text>
-  <text class="sm" x="300" y="290" text-anchor="middle">ワクチン接種など</text>
-  <text class="sm" x="300" y="312" text-anchor="middle">体力・睡眠・栄養</text>
-  <path class="arr" marker-end="url(#ah)" d="M164 272 L204 272"/>
-  <path class="arr" marker-end="url(#ah)" d="M85 106 L85 136"/>
-  <path class="arr" marker-end="url(#ah)" d="M85 206 L85 236"/>
+  <rect class="box" x="8" y="6" width="168" height="86" rx="8"/>
+  <text class="h" x="92" y="33" text-anchor="middle">感染源</text>
+  <text class="lab" x="92" y="57" text-anchor="middle">病原微生物、</text>
+  <text class="lab" x="92" y="79" text-anchor="middle">汚れた手や器具など</text>
+  <rect class="boxd" x="216" y="6" width="176" height="86" rx="8"/>
+  <text class="h" x="304" y="33" text-anchor="middle">感染源を取り除く</text>
+  <text class="lab" x="304" y="57" text-anchor="middle">消毒剤につける、</text>
+  <text class="lab" x="304" y="79" text-anchor="middle">熱湯をかける</text>
+  <path class="arr" d="M180 49 L211 49" marker-end="url(#ah)"/>
+  <path class="arr" d="M92 96 L92 121" marker-end="url(#ah)"/>
+  <rect class="box" x="8" y="126" width="168" height="86" rx="8"/>
+  <text class="h" x="92" y="163" text-anchor="middle">感染経路</text>
+  <text class="lab" x="92" y="187" text-anchor="middle">空気、飛沫、接触など</text>
+  <rect class="boxd" x="216" y="126" width="176" height="86" rx="8"/>
+  <text class="h" x="304" y="153" text-anchor="middle">感染経路を断つ</text>
+  <text class="lab" x="304" y="177" text-anchor="middle">手洗い、マスク、</text>
+  <text class="lab" x="304" y="199" text-anchor="middle">うがい、手袋</text>
+  <path class="arr" d="M180 169 L211 169" marker-end="url(#ah)"/>
+  <path class="arr" d="M92 216 L92 241" marker-end="url(#ah)"/>
+  <rect class="box" x="8" y="246" width="168" height="86" rx="8"/>
+  <text class="h" x="92" y="283" text-anchor="middle">宿主（ヒト）</text>
+  <text class="lab" x="92" y="307" text-anchor="middle">抵抗力の弱い人は注意</text>
+  <rect class="boxd" x="216" y="246" width="176" height="86" rx="8"/>
+  <text class="h" x="304" y="273" text-anchor="middle">宿主の抵抗力を高める</text>
+  <text class="lab" x="304" y="297" text-anchor="middle">ワクチン、体力、</text>
+  <text class="lab" x="304" y="319" text-anchor="middle">睡眠、栄養</text>
+  <path class="arr" d="M180 289 L211 289" marker-end="url(#ah)"/>
 </svg>

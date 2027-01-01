@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 636" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">痛みの種類（模式図）</title>
-  <desc id="d">この図は、痛みの出どころによって内臓痛・体性痛・関連痛が分かれることを示す。体の正面の図で、胃の病変部から、内臓の知覚神経（実線）が上へ伸びて脊髄につながる。肩の関連痛の印からの体性神経（点線）も、脊髄につながっている。胃の病気の痛みが、離れた肩に感じられるのが関連痛である。線に矢印はない。腹壁の側の病変部には、体性痛と、痛みを感じる部分の印がある。腹腔を壁側腹膜（実線）が囲み、胃や腸は臓側腹膜（点線）に覆われている。下のほうには「ここで壁側腹膜は反転し、腹腔内臓器を覆う臓側腹膜になる」とある。</desc>
+  <desc id="d">体を正面から見た図。首から胸へ、脊髄が縦に通っていて、いちばん上の切り口に、円の中に×を書いた印がある。胃のふちに、病変部の印と「内臓痛」の字がある。そこから、内臓の知覚神経が実線で上へのび、脊髄につながっている。本人の右肩には、痛みを感じる部分の印と「関連痛」の字があり、そこからの体性神経も、点線で脊髄につながっている。お腹の壁の側には、病変部の印と、痛みを感じる部分の印が重なっていて、「体性痛」と書いてある。胃と腸のある空間（腹腔）は、実線の壁側腹膜に囲まれ、胃と腸は、点線の臓側腹膜に覆われている。下のほうに「ここで壁側腹膜は反転し、腹腔内臓器を覆う臓側腹膜になる」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -28,7 +28,7 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.6px}
     .smb{fill:currentColor;font-size:14px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
@@ -46,8 +46,8 @@
   <path class="line" d="M121.5 112.5 L125.5 105.5"/>
   <text class="sm" x="56.0" y="148.0">関連痛</text>
   <path class="dash" d="M123 122 L194 122"/>
-  <text class="sm" x="124.0" y="74.0">体性神経</text>
-  <path class="lead" d="M150 78 L166 120"/>
+  <text class="sm" x="131.0" y="104.0">体性神経</text>
+  <path class="lead" d="M160 108 L160 121"/>
   <path class="line" d="M150 252 L150 134 L194 134"/>
   <text class="sm" x="212.0" y="156.0">内臓の</text>
   <text class="sm" x="212.0" y="174.0">知覚神経</text>
@@ -55,7 +55,7 @@
   <rect class="peri" x="128" y="190" width="176" height="252" rx="26"/>
   <text class="sm" x="300.0" y="172.0">腹膜</text>
   <path class="lead" d="M302 176 L292 192"/>
-  <path class="fill1" d="M196 190 L204 190 L204 210 C240 205 262 225 258 250 C254 280 220 290 190 286 C160 284 148 268 150 250 C152 232 170 214 196 210 Z"/>
+  <path fill="currentColor" fill-opacity=".12" d="M196 190 L204 190 L204 210 C240 205 262 225 258 250 C254 280 220 290 190 286 C160 284 148 268 150 250 C152 232 170 214 196 210 Z"/>
   <path class="boxd" d="M196 190 L204 190 L204 210 C240 205 262 225 258 250 C254 280 220 290 190 286 C160 284 148 268 150 250 C152 232 170 214 196 210 Z"/>
   <rect class="fill1" x="152" y="298" width="120" height="22" rx="11" stroke-dasharray="5 4"/>
   <rect class="fill1" x="160" y="326" width="124" height="22" rx="11" stroke-dasharray="5 4"/>
@@ -63,6 +63,8 @@
   <rect class="fill1" x="160" y="382" width="124" height="22" rx="11" stroke-dasharray="5 4"/>
   <path class="boxd" d="M194 404 L194 450 M206 404 L206 450"/>
   <circle class="dot" cx="150" cy="252" r="7"/>
+  <text class="sm" x="58" y="246">内臓痛</text>
+  <path class="lead" d="M106 242 L142 250"/>
   <text class="sm" x="285.0" y="226.0" text-anchor="middle">腹</text>
   <text class="sm" x="285.0" y="242.0" text-anchor="middle">腔</text>
   <circle class="dot" cx="304" cy="330" r="7"/>

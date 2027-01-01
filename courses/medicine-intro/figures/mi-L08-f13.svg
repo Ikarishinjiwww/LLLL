@@ -1,65 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">ハチに2回刺されるとき（模式図）</title>
-  <desc id="d">この図は、ハチに1回目に刺されてできた抗体が体に残り、2回目に刺されたときにその抗体が過剰に反応して、アナフィラキシーショックが起こることを示す。ハチに刺されたときの3つの場面を、順に並べた図である。1回目では、ハチ毒と抗体があり、抗体からハチ毒へ矢印がある。次の「かゆみ・腫れがなくなる」では、ハチ毒が点線になって消え、抗体は残っている。2回目では、新しいハチ毒が入り、残っていた抗体からそのハチ毒へ矢印が向かう。矢印の途中には、1回目のハチ毒の跡が点線で残っている。そこに「過剰な反応」と「アナフィラキシーショック」と書かれている。</desc>
+  <desc id="d">ハチに刺されたときの体の中の様子を、三つの場面に分けて並べた図。左から順に「1回目」「かゆみ・腫れがなくなる」「2回目」と書いてあり、矢印でつながっている。「1回目」には、ハチの絵と、「ハチ毒」と書いた丸、「抗体ができる」と書いた丸があり、抗体の丸からハチ毒の丸へ矢印が向かっている。「かゆみ・腫れがなくなる」には、点線の丸に「ハチ毒が消える」、実線の丸に「抗体が残る」と書いてある。「2回目」には、またハチの絵と、「ハチ毒」と書いた丸があり、残っていた「抗体」の丸からそこへ矢印が向かっている。その下に「過剰な反応」「アナフィラキシーショック」と書いてある。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
-    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
-    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
-    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
-    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
-    .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
-    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35} .sc{fill:#F4F2F7;stroke:#A99AA5;stroke-width:1.2} .po{fill:#F1D98A;stroke:currentColor;stroke-width:1.5} .pf{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:5 4} .an{fill:#B4C4D6;stroke:currentColor;stroke-width:1.5}
   </style>
-  <rect class="box" x="4" y="8" width="392" height="92" rx="10"/>
-  <text class="smb" x="16" y="32">1回目</text>
-  <rect class="box" x="4" y="124" width="392" height="92" rx="10"/>
-  <text class="smb" x="16" y="148">かゆみ・腫れがなくなる</text>
-  <rect class="box" x="4" y="240" width="392" height="138" rx="10"/>
-  <text class="smb" x="16" y="264">2回目</text>
-  <rect class="fill1" x="24" y="48" width="64" height="34" rx="6"/>
-  <text class="sm" x="56.0" y="70" text-anchor="middle">抗体</text>
-  <rect class="fill1" x="170" y="48" width="72" height="34" rx="6"/>
-  <text class="sm" x="206.0" y="70" text-anchor="middle">ハチ毒</text>
-  <path class="arr" marker-end="url(#ah)" d="M96 65 L162 65"/>
-  <rect class="fill1" x="24" y="164" width="64" height="34" rx="6"/>
-  <text class="sm" x="56.0" y="186" text-anchor="middle">抗体</text>
-  <rect class="boxd" x="170" y="164" width="72" height="34" rx="6"/>
-  <text class="sm" x="206.0" y="186" text-anchor="middle" fill-opacity=".45">ハチ毒</text>
-  <rect class="fill1" x="20" y="278" width="56" height="34" rx="6"/>
-  <text class="sm" x="48.0" y="300" text-anchor="middle">抗体</text>
-  <path class="arr" marker-end="url(#ah)" d="M82 295 L103 295"/>
-  <rect class="boxd" x="110" y="278" width="68" height="34" rx="6"/>
-  <text class="sm" x="144.0" y="300" text-anchor="middle" fill-opacity=".45">ハチ毒</text>
-  <path class="arr" marker-end="url(#ah)" d="M184 295 L205 295"/>
-  <rect class="fill1" x="212" y="278" width="68" height="34" rx="6"/>
-  <text class="sm" x="246.0" y="300" text-anchor="middle">ハチ毒</text>
-  <rect class="fill3" x="288" y="278" width="104" height="34" rx="6"/>
-  <text class="smb" x="340.0" y="300" text-anchor="middle">過剰な反応</text>
-  <rect class="box" x="268" y="322" width="124" height="46"/>
-  <text class="sm" x="330.0" y="341" text-anchor="middle">アナフィラキシー</text>
-  <text class="sm" x="330.0" y="360" text-anchor="middle">ショック</text>
-  <path class="thick" marker-end="url(#ah)" d="M200 102 L200 118"/>
-  <path class="thick" marker-end="url(#ah)" d="M200 218 L200 234"/>
+  <rect class="sc" x="2" y="66" width="122" height="262"/>
+  <rect class="sc" x="139" y="66" width="122" height="262"/>
+  <rect class="sc" x="276" y="66" width="122" height="262"/>
+  <path d="M126 190 h4 v-6 l8 10 l-8 10 v-6 h-4 Z" fill="#3F5268"/>
+  <path d="M263 190 h4 v-6 l8 10 l-8 10 v-6 h-4 Z" fill="#3F5268"/>
+  <text class="b" x="8" y="20">1回目</text>
+  <text class="b" x="200" y="20" text-anchor="middle">かゆみ・腫れが</text>
+  <text class="b" x="200" y="40" text-anchor="middle">なくなる</text>
+  <text class="b" x="282" y="20">2回目</text>
+  <g transform="translate(82 44)"><path d="M-2 -7 C-12 -20 -4 -24 2 -10 Z M4 -7 C2 -22 12 -22 9 -8 Z" fill="#FBFAF8" stroke="currentColor" stroke-width="1.2"/><ellipse rx="14" ry="8" fill="#F1D98A" stroke="currentColor" stroke-width="1.4"/><path d="M-5 -7.6 V7.6 M1 -8 V8 M7 -7 V7" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="-1" r="5" fill="#D3D0DB" stroke="currentColor" stroke-width="1.3"/><path d="M-13.5 1 L-23 10" stroke="currentColor" stroke-width="1.8"/></g>
+  <g transform="translate(356 44)"><path d="M-2 -7 C-12 -20 -4 -24 2 -10 Z M4 -7 C2 -22 12 -22 9 -8 Z" fill="#FBFAF8" stroke="currentColor" stroke-width="1.2"/><ellipse rx="14" ry="8" fill="#F1D98A" stroke="currentColor" stroke-width="1.4"/><path d="M-5 -7.6 V7.6 M1 -8 V8 M7 -7 V7" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="-1" r="5" fill="#D3D0DB" stroke="currentColor" stroke-width="1.3"/><path d="M-13.5 1 L-23 10" stroke="currentColor" stroke-width="1.8"/></g>
+  <circle class="po" cx="63" cy="116" r="35"/>
+  <text class="sm" x="63" y="121.4" text-anchor="middle">ハチ毒</text>
+  <circle class="an" cx="63" cy="212" r="35"/>
+  <text class="sm" x="63" y="208.4" text-anchor="middle">抗体が</text>
+  <text class="sm" x="63" y="226.4" text-anchor="middle">できる</text>
+  <path d="M63.0 175.0 L63.0 173.9 L63.0 172.9 L63.0 171.8 L63.0 170.8 L63.0 169.8 L63.0 168.7 L63.0 167.7 L63.0 166.6 L63.0 165.6 L63.0 164.5 L63.0 163.4 L63.0 162.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M63.0 154.0 L69.0 163.0 L57.0 163.0 Z" fill="#3F5268"/>
+  <circle class="pf" cx="200" cy="116" r="35"/>
+  <text class="sm" x="200" y="112.4" text-anchor="middle">ハチ毒が</text>
+  <text class="sm" x="200" y="130.4" text-anchor="middle">消える</text>
+  <circle class="an" cx="200" cy="212" r="35"/>
+  <text class="sm" x="200" y="208.4" text-anchor="middle">抗体が</text>
+  <text class="sm" x="200" y="226.4" text-anchor="middle">残る</text>
+  <circle class="po" cx="337" cy="116" r="35"/>
+  <text class="sm" x="337" y="121.4" text-anchor="middle">ハチ毒</text>
+  <circle class="an" cx="337" cy="212" r="35"/>
+  <text class="sm" x="337" y="217.4" text-anchor="middle">抗体</text>
+  <path d="M337.0 175.0 L337.0 173.9 L337.0 172.9 L337.0 171.8 L337.0 170.8 L337.0 169.8 L337.0 168.7 L337.0 167.7 L337.0 166.6 L337.0 165.6 L337.0 164.5 L337.0 163.4 L337.0 162.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M337.0 154.0 L343.0 163.0 L331.0 163.0 Z" fill="#3F5268"/>
+  <text class="b" x="337" y="272" text-anchor="middle">過剰な反応</text>
+  <text class="sm" x="337" y="297" text-anchor="middle">アナフィラキシー</text>
+  <text class="sm" x="337" y="316" text-anchor="middle">ショック</text>
 </svg>

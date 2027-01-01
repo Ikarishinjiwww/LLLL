@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">薬を飲んだ場合と、何もしない場合の認知機能</title>
+  <desc id="d">縦軸が認知機能、横軸が時間のグラフ。三本の線が、縦軸の上の同じ点（飲み始め）から出ている。線が高いところにあるほど、認知機能が高い。飲み始めの高さには、右へまっすぐのびる細い線が引いてあり、これが基準になる。対症療法薬の線（実線）は、まず上がって「3か月」のところで最も高くなり、そこから下がって「1年」のところで基準の高さに戻り、そのあとも下がり続ける。自然経過の線（点線）は、初めから下がり続け、三本のなかでいつも最も低い。根治療法薬の線（長い破線）は、上がることはないが、下がり方がごくゆるやかで、1年を少し過ぎたところで対症療法薬の線と交わり、その先は対症療法薬の線よりも高い。「1年」のところには、対症療法薬の線と自然経過の線を上下に結ぶ両向きの矢印があり、「8点（ADAS-cog）」と書いてある。三本の線の右の端に、それぞれの名前が付いている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .ax{fill:none;stroke:currentColor;stroke-width:1.4}
+    .base{fill:none;stroke:currentColor;stroke-width:1;opacity:.45}
+    .l1{fill:none;stroke:#46698F;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+    .l2{fill:none;stroke:#8A5A72;stroke-width:3;stroke-dasharray:.1 6.4;stroke-linecap:round}
+    .l3{fill:none;stroke:#66626F;stroke-width:2.2;stroke-dasharray:13 6}
+    .pt{fill:currentColor}
+    .b{fill:currentColor;font-size:15.4px;font-weight:600}
+    .n{fill:currentColor;font-size:15px}
+    .lead{fill:none;stroke:currentColor;stroke-width:1.1}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+  </style>
+  <text class="n" x="10" y="20">認知機能</text>
+  <path class="ax" d="M44 394 L44 30" marker-end="url(#ah)"/>
+  <path class="ax" d="M44 394 L296 394" marker-end="url(#ah)"/>
+  <text class="n" x="302" y="399">時間</text>
+  <path class="base" d="M44 146 L287.2 146"/>
+  <path class="l3" d="M44 146 L196 171.0 L287.2 187.2"/>
+  <path class="l2" d="M44 146 L287.2 346.0"/>
+  <path class="l1" d="M44 146 C57.7 101.0 69.8 58.5 86.6 58.5 C110.9 58.5 162.6 118.5 196 146 L287.2 221.0"/>
+  <circle class="pt" cx="44" cy="146" r="3.6"/><circle class="pt" cx="86.6" cy="58.5" r="3.2"/><circle class="pt" cx="196" cy="146" r="3.2"/>
+  <path class="arr" d="M196 153 L196 266" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text class="n" x="86.6" y="47.5" text-anchor="middle">3か月</text>
+  <text class="n" x="213" y="137" text-anchor="middle">1年</text>
+  <text class="n" x="208" y="248">8点</text>
+  <text class="n" x="201" y="267">（ADAS-cog）</text>
+  <text class="n" x="292" y="151">飲み始めの高さ</text>
+  <text class="n" x="296" y="182.2">根治療法薬</text>
+  <text class="n" x="289" y="200.2">（まだない）</text>
+  <text class="b" x="296" y="230.0">対症療法薬</text>
+  <text class="n" x="296" y="332.0">自然経過</text>
+  <text class="n" x="289" y="351.0">（何もしない</text>
+  <text class="n" x="296" y="370.0">場合）</text>
+</svg>

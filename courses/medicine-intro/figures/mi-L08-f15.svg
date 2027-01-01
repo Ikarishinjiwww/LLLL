@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 28 400 424" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">フローボリューム曲線（模式図）</title>
-  <desc id="d">この図は、ぜん息があると、吐き始めてすぐに息を吐くスピードが落ち、曲線が下にへこんだ形になることを示す。フローボリューム曲線の図で、縦軸は息を吐くスピード（flow）、横軸は肺気量（volume）で、目盛りはない。正常な場合（ぜん息でない場合）は、丸くふくらみのある山が徐々に下がってくる。ぜん息の場合は、下にへこんだような山になる（ぜん息様の変化）。ぜん息の曲線から正常な曲線へ向かう矢印があり、「きちんと治療すれば、正常な形に近づく。」と添えられている。</desc>
+  <desc id="d">息を吐くときの曲線を描いた図。たて軸には「息を吐くスピード（flow）」、よこ軸には「肺気量（volume）」と書いてある。目盛りはない。曲線は二本ある。実線は「正常な場合」で、すぐに高い山になり、丸くふくらみながら、だんだん下がっていく。点線は「ぜん息の場合」で、山が低く、山を過ぎると急に落ちて、下へへこんだ形で右の端まで続く。点線から実線へ、右向きの矢印が引いてある。図の下に「ぜん息でない場合は、丸くふくらみのある山が徐々に下がってくる。」「下にへこんだような山になる（ぜん息様の変化）。」「きちんと治療すれば、正常な形に近づきます。」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -32,7 +32,6 @@
     .smb{fill:currentColor;font-size:14px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="h" x="200.0" y="22.0" text-anchor="middle">フローボリューム曲線</text>
   <text class="sm" x="8.0" y="46.0">息を吐くスピード（flow）ℓ／秒</text>
   <path class="thin" d="M60 56 L60 250 L388 250"/>
   <text class="sm" x="388.0" y="272.0" text-anchor="end">肺気量（volume）ℓ</text>

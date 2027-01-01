@@ -22,13 +22,13 @@
     <circle class="bone" cx="70" cy="57" r="9"/>
     <path class="bone" d="M73.2 175.5 L151.1 130.5 L155.1 137.5 L77.2 182.5 Z"/>
     <path class="con" d="M76 66 C112 90, 112 146, 83 169 C80 140, 78 100, 76 66 Z"/>
-    <path class="rel" d="M64 68 C52 100, 52 160, 70 190 C62 160, 62 100, 64 68 Z"/>
+    <path class="rel" d="M64 68 C52 100, 50 150, 59 177 C62 186, 69 188, 77.5 183 L74.5 181 C69 184, 65.5 181, 64.3 175 C61 150, 62 100, 64 68 Z"/>
     <path class="ar" d="M187.4 206.9 A120 120 0 0 0 188.2 161.2"/>
     <path class="ah" d="M186.5 151.4 L182.3 162.2 L194.1 160.2 Z"/>
     <text class="lab" x="4" y="22">上腕三頭筋</text>
-    <path class="ld" d="M40 28 L56 104"/>
+    <path class="ld" d="M40 28 L59.5 112"/><circle class="ah" cx="59.5" cy="112" r="2"/>
     <text class="lab" x="104" y="22">上腕二頭筋</text>
-    <path class="ld" d="M118 28 L100 100"/>
+    <path class="ld" d="M118 28 L94 108"/><circle class="ah" cx="94" cy="108" r="2"/>
     <text class="lab" x="10" y="336">上腕二頭筋：収縮</text>
     <text class="lab" x="10" y="358">上腕三頭筋：弛緩</text>
     <text class="hd" x="10" y="382">→肘関節の屈曲</text>
@@ -40,13 +40,13 @@
     <circle class="bone" cx="70" cy="57" r="9"/>
     <path class="bone" d="M68.9 189.1 L107 270.7 L114.2 267.3 L76.1 185.7 Z"/>
     <path class="rel" d="M76 66 C90 96, 90 160, 82 196 C80 160, 78 100, 76 66 Z"/>
-    <path class="con" d="M64 68 C34 92, 34 160, 62 186 C60 150, 60 100, 64 68 Z"/>
+    <path class="con" d="M64 68 C34 92, 34 160, 59 186 C62 189.5, 66 191.5, 70 191.3 L69 187.5 C66 186.5, 64.6 182, 64.3 177 C60 150, 60 100, 64 68 Z"/>
     <path class="ar" d="M192.7 264.8 A148 148 0 0 1 157 301.7"/>
     <path class="ah" d="M148.9 307.6 L153.5 296.8 L160.5 306.6 Z"/>
     <text class="lab" x="4" y="22">上腕三頭筋</text>
-    <path class="ld" d="M40 28 L48 104"/>
+    <path class="ld" d="M40 28 L48 104"/><circle class="ah" cx="48" cy="104" r="2"/>
     <text class="lab" x="104" y="22">上腕二頭筋</text>
-    <path class="ld" d="M118 28 L88 110"/>
+    <path class="ld" d="M118 28 L82.6 118"/><circle class="ah" cx="82.6" cy="118" r="2"/>
     <text class="lab" x="10" y="336">上腕二頭筋：弛緩</text>
     <text class="lab" x="10" y="358">上腕三頭筋：収縮</text>
     <text class="hd" x="10" y="382">→肘関節の伸展</text>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">脳動脈瘤ができやすい三つの場所（脳を下から見た図）</title>
+  <desc id="d">脳を下から見た模式図で、顔の側が上になっている。左右にある白い丸は、首から頭の中へ上がってきた内頸動脈を、輪切りにした切り口である。内頸動脈からは、前へ向かう前大脳動脈と、外側へ向かう太い中大脳動脈が出ている。後ろへも、名前の書いていない細い動脈がのびている。左右にある前大脳動脈のあいだを、短い前交通動脈がつないでいる。こぶ（脳動脈瘤）は三か所にある。前交通動脈のところのこぶには「前交通動脈瘤 25〜30%」、内頸動脈から後ろへ細い動脈がのびはじめるところのこぶには「内頸動脈瘤 25〜35%」、中大脳動脈の分かれ目のこぶには「中大脳動脈瘤 10〜15%」と書いてある。</desc>
+  <style>
+    .hem{fill:#ECEAF0;stroke:#C9C6D1;stroke-width:1.2}
+    .tmp{fill:#E4E2EA;stroke:#C9C6D1;stroke-width:1.2}
+    .cbl{fill:#DAD7E1;stroke:#BDB9C7;stroke-width:1.2}
+    .stm{fill:#F3F1F6;stroke:#BDB9C7;stroke-width:1.2}
+    .gyr{fill:none;stroke:#CFCCD7;stroke-width:1.4;stroke-linecap:round}
+    .thin{fill:none;stroke:#B9A3AF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .o{fill:none;stroke:#4B3742;stroke-linecap:round;stroke-linejoin:round}
+    .i{fill:none;stroke:#B493A3;stroke-linecap:round;stroke-linejoin:round}
+    .cut{fill:#B493A3;stroke:#4B3742;stroke-width:1.5}
+    .lum{fill:#F6EEF2;stroke:#4B3742;stroke-width:1}
+    .an{fill:#6A4759;stroke:#33232C;stroke-width:1.5}
+    .lead{fill:none;stroke:currentColor;stroke-width:1.1}
+    .b{fill:currentColor;font-size:15.4px;font-weight:600}
+    .n{fill:currentColor;font-size:15px}
+  </style>
+  <text class="n" x="200" y="18" text-anchor="middle">前（顔の側）</text>
+  <path class="hem" d="M200 34 C207 27 236 26 269 40 C319 60 361 108 377 168 C384 200 378 226 372 250 C386 300 372 384 300 430 C270 449 236 442 214 424 L200 420 L186 424 C164 442 130 449 100 430 C28 384 14 300 28 250 C22 226 16 200 23 168 C39 108 81 60 131 40 C164 26 193 27 200 34 Z"/>
+  <path class="tmp" d="M258 262 C256 240 276 228 310 226 C350 224 384 240 392 270 C398 306 380 342 350 358 C306 378 260 350 258 300 L258 262 Z"/>
+  <path class="tmp" d="M142 262 C144 240 124 228 90 226 C50 224 16 240 8 270 C2 306 20 342 50 358 C94 378 140 350 142 300 L142 262 Z"/>
+  <path class="cbl" d="M200 352 C212 340 246 338 274 350 C306 366 306 404 282 422 C256 438 220 436 206 420 L200 412 Z"/>
+  <path class="cbl" d="M200 352 C188 340 154 338 126 350 C94 366 94 404 118 422 C144 438 180 436 194 420 L200 412 Z"/>
+  <path class="stm" d="M172 300 C172 284 184 276 200 276 C216 276 228 284 228 300 C232 316 230 340 218 352 C216 372 214 400 212 432 L188 432 C186 400 184 372 182 352 C170 340 168 316 172 300 Z"/>
+  <path class="gyr" d="M200 34 L200 54"/>
+  <path class="gyr" d="M246 362 C264 366 280 376 288 388"/>
+  <path class="gyr" d="M154 362 C136 366 120 376 112 388"/>
+  <path class="gyr" d="M232 380 C250 384 264 392 272 404"/>
+  <path class="gyr" d="M168 380 C150 384 136 392 128 404"/>
+  <path class="thin" d="M254 224 C248 250 236 270 228 286"/>
+  <path class="thin" d="M146 224 C152 250 164 270 172 286"/>
+  <path class="thin" d="M200 284 C212 280 222 282 230 288 C242 298 248 318 246 338"/>
+  <path class="thin" d="M200 284 C188 280 178 282 170 288 C158 298 152 318 154 338"/>
+  <path class="thin" d="M200 284 L200 352"/>
+  <path class="thin" d="M200 352 C204 372 212 392 220 408"/>
+  <path class="thin" d="M200 352 C196 372 188 392 180 408"/>
+  <path class="an" d="M195 166 C195 157 189 154 189 146 A11 11 0 0 1 211 146 C211 154 205 157 205 166 Z"/>
+  <path class="an" d="M309 211 C315 210 320 205 327 205 A11.5 11.5 0 0 1 327 228 C320 228 315 223 309 220 Z"/>
+  <path class="an" d="M256 222 C258 232 256 236 257 242 A11 11 0 1 0 276 232 C271 228 268 225 264 216 Z"/>
+  <path class="o" d="M184 164 L216 164" stroke-width="8"/>
+  <path class="o" d="M308 215 C311 200 322 188 340 182 M308 215 C312 226 314 234 313 244" stroke-width="9"/>
+  <path class="o" d="M92 215 C89 200 78 188 60 182 M92 215 C88 226 86 234 87 244" stroke-width="9"/>
+  <path class="o" d="M258 214 C272 208 288 208 304 213" stroke-width="14"/>
+  <path class="o" d="M142 214 C128 208 112 208 96 213" stroke-width="14"/>
+  <path class="o" d="M216 164 C214 146 214 122 215 96" stroke-width="9.5"/>
+  <path class="o" d="M184 164 C186 146 186 122 185 96" stroke-width="9.5"/>
+  <path class="o" d="M258 214 C246 196 232 178 216 164" stroke-width="9.5"/>
+  <path class="o" d="M142 214 C154 196 168 178 184 164" stroke-width="9.5"/>
+  <path class="i" d="M308 215 C311 200 322 188 340 182 M308 215 C312 226 314 234 313 244" stroke-width="6"/>
+  <path class="i" d="M92 215 C89 200 78 188 60 182 M92 215 C88 226 86 234 87 244" stroke-width="6"/>
+  <path class="i" d="M258 214 C272 208 288 208 304 213" stroke-width="11"/>
+  <path class="i" d="M142 214 C128 208 112 208 96 213" stroke-width="11"/>
+  <path class="i" d="M216 164 C214 146 214 122 215 96" stroke-width="6.5"/>
+  <path class="i" d="M184 164 C186 146 186 122 185 96" stroke-width="6.5"/>
+  <path class="i" d="M258 214 C246 196 232 178 216 164" stroke-width="6.5"/>
+  <path class="i" d="M142 214 C154 196 168 178 184 164" stroke-width="6.5"/>
+  <path class="i" d="M184 164 L216 164" stroke-width="5"/>
+  <circle class="cut" cx="142" cy="214" r="12.5"/><circle class="lum" cx="142" cy="214" r="7"/>
+  <circle class="cut" cx="258" cy="214" r="12.5"/><circle class="lum" cx="258" cy="214" r="7"/>
+  <path class="lead" d="M200 80 L200 141"/>
+  <text class="b" x="200" y="73" text-anchor="middle">前交通動脈瘤 25〜30%</text>
+  <path class="lead" d="M200 228 L200 166"/>
+  <text class="n" x="200" y="244" text-anchor="middle">前交通動脈</text>
+  <path class="lead" d="M143 117 L183 122"/>
+  <text class="n" x="66" y="120">前大脳動脈</text>
+  <path class="lead" d="M104 176 L112 211"/>
+  <text class="n" x="62" y="171">中大脳動脈</text>
+  <path class="lead" d="M106 288 L138 222"/>
+  <text class="n" x="64" y="304">内頸動脈</text>
+  <path class="lead" d="M330 219 L336 254"/>
+  <text class="b" x="284" y="270">中大脳動脈瘤</text>
+  <text class="b" x="284" y="289">10〜15%</text>
+  <path class="lead" d="M266 243 L276 304"/>
+  <text class="b" x="272" y="320">内頸動脈瘤</text>
+  <text class="b" x="272" y="339">25〜35%</text>
+</svg>

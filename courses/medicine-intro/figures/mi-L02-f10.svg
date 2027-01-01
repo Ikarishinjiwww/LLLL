@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 502" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 498" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">胃の壁の傷：びらんと潰瘍</title>
-  <desc id="d">胃の壁の断面である。内側から順に、粘膜、粘膜下層、筋肉の層（固有筋層）、漿膜が重なっている。びらんは粘膜の浅い傷で、潰瘍は粘膜筋板を越える深い傷である。粘膜筋板は、粘膜のいちばん深い部分にある。潰瘍が血管を傷つけると、出血することがある。胃や十二指腸など上部消化管からの出血では、黒いタール状の便がみられることが多い。矢印は、原因から結果への流れを表す。</desc>
+  <desc id="d">胃の壁の断面の模式図である。内側から順に、粘膜、粘膜下層、筋肉の層（固有筋層）、漿膜が重なっている。粘膜筋板は、粘膜のいちばん深い部分にある。壁の内側の面には、へこみが二つある。浅いへこみがびらんで、粘膜の浅い傷である。深いへこみが潰瘍で、粘膜筋板を越える深い傷である。潰瘍が血管を傷つけると、出血することがある。胃や十二指腸など上部消化管からの出血では、黒いタール状の便がみられることが多い。矢印は、原因から結果への流れを表す。</desc>
   <style>
     .box{fill:none;stroke:currentColor;stroke-width:1.6}
     .muc{fill:currentColor;fill-opacity:.10;stroke:currentColor;stroke-width:1.4}
@@ -14,9 +14,16 @@
     .lead{fill:none;stroke:currentColor;stroke-width:1.2}
     .hd{fill:currentColor}
     .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
     .sm{fill:currentColor;font-size:14px}
   </style>
 
+  <text class="sm" x="16" y="20">胃の壁の断面（模式）</text>
+  <text class="b" x="82" y="50" text-anchor="middle">びらん</text>
+  <text class="sm" x="82" y="69" text-anchor="middle">粘膜の浅い傷</text>
+  <text class="b" x="222" y="50" text-anchor="middle">潰瘍</text>
+  <text class="sm" x="222" y="69" text-anchor="middle">粘膜筋板を越える深い傷</text>
+  <g transform="translate(0 72)">
   <text class="sm" x="16" y="22">胃の内側</text>
   <!-- 粘膜（粘膜筋板を含む）：びらんは浅い切れ込み、潰瘍は粘膜筋板を越える -->
   <path class="muc" d="M16 36 H72 L88 62 L104 36 H190 L200 100 H16 Z M242 36 H284 V100 H232 Z"/>
@@ -29,6 +36,7 @@
   <rect class="mus" x="16" y="162" width="268" height="46"/>
   <path class="fib" d="M22 173 H278 M22 185 H278 M22 197 H278"/>
   <rect class="ser" x="16" y="208" width="268" height="9"/>
+  <path class="lead" d="M88 4 V55 M216 4 V74"/>
   <!-- 血管（潰瘍の底に接する） -->
   <ellipse class="ves" cx="216" cy="142" rx="22" ry="10"/>
 
@@ -46,13 +54,9 @@
   <text class="sm" x="302" y="224">漿膜</text>
   <path class="lead" d="M194 143 L136 143"/>
   <text class="sm" x="102" y="148">血管</text>
-  <text class="sm" x="16" y="246">粘膜筋板は、粘膜の最も深い部分にある</text>
 
-  <text class="lab" x="64" y="282">びらん</text>
-  <text class="sm" x="42" y="304">粘膜の浅い傷</text>
-  <text class="lab" x="201" y="282">潰瘍</text>
-  <text class="sm" x="146" y="304">粘膜筋板を越える深い傷</text>
-
+  </g>
+  <g transform="translate(0 -17)">
   <path class="ln" d="M216 314 V330"/><path class="hd" d="M210 328 L216 340 L222 328 Z"/>
   <rect class="box" x="16" y="342" width="368" height="34" rx="6"/>
   <text class="lab" x="28" y="365">血管を傷つけると、出血することがある</text>
@@ -61,5 +65,7 @@
   <text class="sm" x="28" y="426">上部消化管（胃・十二指腸など）からの出血では、</text>
   <text class="sm" x="28" y="448">黒いタール状の便がみられることが多い</text>
 
-  <text class="sm" x="16" y="488">矢印は、原因から結果への流れを表す</text>
+  </g>
+  <text class="sm" x="16" y="467">粘膜筋板は、粘膜の最も深い部分にある</text>
+  <text class="sm" x="16" y="489">矢印は、原因から結果への流れを表す</text>
 </svg>

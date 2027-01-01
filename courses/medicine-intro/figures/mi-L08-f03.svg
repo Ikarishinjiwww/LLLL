@@ -1,88 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 486" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">腰に針を刺して髄液をとる図（模式図）</title>
-  <desc id="d">腰に針を刺して髄液をとる図。右は頭から腰までを横から見た図で、脳、脳室、脊髄、髄液腔が示され、針は腰部の髄液腔に刺さっている。脊髄は針の位置までは来ていない。左下の拡大図では、皮膚を通った針の先が、脊髄の端より下の脳脊髄液（髄液）に入っている。左上の、膝を抱えて丸くなった人の腰のあたりに「この辺りに刺す」とある。図には「腰部の髄液腔を刺せば、脊髄を傷つけることはない。」と書かれている。</desc>
+  <desc id="d">腰に針を刺して髄液をとる図。左の上には、膝を抱えて丸くなって座る人がいて、腰のあたりに「この辺りに刺す」と書いてある。左の下には、腰を大きくした丸い図がある。針は、皮膚と背骨の骨のあいだを通って、脊髄の端より下にある脳脊髄液の中に入っている。右には、頭から腰までを横から切った断面があり、脳、脳室、脊髄、髄液腔の名前が書いてある。脊髄は腰の途中で終わり、髄液腔はその下まで続いている。腰の髄液腔には、注射器のついた針が刺さっていて、しずくが落ちている。図の中に「腰部の髄液腔を刺せば、脊髄を傷つけることはない。」と書いてある。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
-    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
-    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
-    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
-    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
-    .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
-    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .sk{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .bn{fill:#FBFAF8;stroke:currentColor;stroke-width:1.2}
+    .dc{fill:#D3D0DB;stroke:none}
+    .csf{fill:#B4C4D6;stroke:#3F5268;stroke-width:1.1;stroke-linejoin:round}
+    .cd{fill:#977E8D;stroke:#4B3742;stroke-width:1.1;stroke-linejoin:round}
+    .br{fill:#D9C6D0;stroke:#4B3742;stroke-width:1.2}
+    .ndl{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+    .in{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
+    .sp{fill:none;stroke:#6A4759;stroke-width:3.4;stroke-linecap:round}
+    .zm{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.55}
+    .ring{fill:none;stroke:currentColor;stroke-width:1.5}
   </style>
-  <g transform="translate(-226 -226)">
-  <circle class="body" cx="332" cy="250" r="16"/>
-  <path class="body" d="M318 262 C296 280 292 314 306 328 C330 340 366 334 384 318 C390 302 380 288 364 284 C354 268 342 262 330 264 Z"/>
-  <path class="thick" d="M322 262 C304 280 300 308 310 324"/>
-  <path class="line" d="M340 276 L372 296"/>
-  <rect class="box" x="230" y="350" width="152" height="26"/>
-  <text class="sm" x="306.0" y="368.0" text-anchor="middle">この辺りに刺す</text>
-  <path class="lead" d="M290 350 L306 324"/>
-  </g>
-  <path class="faint" d="M70 246 L84 104 M150 246 L92 104"/>
-  <g transform="translate(-180 190)">
-  <circle class="thin" cx="290" cy="112" r="70"/>
-  <clipPath id="c3"><circle cx="290" cy="112" r="69"/></clipPath>
+  <path class="sk" d="M141 36 C120 42 105 66 107 92 C108 104 116 110 130 110 L189 110 C196 110 196 102 188 100 L178 98 L186 68 C189 54 175 49 166 57 L159 63 C161 52 160 42 153 37 Z"/>
+  <circle class="sk" cx="151" cy="22" r="15.5"/>
+  <path class="in" d="M143 98 L172 66 M147 52 C152 66 165 78 181 79"/>
+  <path class="sp" d="M139 41 C121 50 111 72 114 98"/>
+  <text class="lab" x="4" y="80">この辺りに</text>
+  <text class="lab" x="4" y="99">刺す</text>
+  <path class="zm" d="M114.7 76 L45.7 283.4 M113.5 90 L181.4 282"/>
+  <path class="halo" d="M81 79 L113.7 83"/><circle class="dh" cx="113.7" cy="83" r="3.2"/><path class="lead" d="M81 79 L113.7 83"/><circle class="dot" cx="113.7" cy="83" r="2"/>
+  <clipPath id="c3"><circle cx="112" cy="306" r="72"/></clipPath>
+  <circle cx="112" cy="306" r="72" fill="#FBFAF8"/>
   <g clip-path="url(#c3)">
-  <path class="fill3" d="M222 40 L232 40 L232 190 L222 190 Z"/>
-  <rect class="thin" x="240" y="50" width="30" height="44" rx="4"/>
-  <rect class="thin" x="312" y="50" width="30" height="44" rx="4"/>
-  <rect class="thin" x="240" y="104" width="30" height="44" rx="4"/>
-  <rect class="thin" x="312" y="104" width="30" height="44" rx="4"/>
-  <rect class="thin" x="240" y="156" width="30" height="44" rx="4"/>
-  <rect class="thin" x="312" y="156" width="30" height="44" rx="4"/>
-  <path class="fill1" d="M274 40 L308 40 L308 190 L274 190 Z"/>
-  <path class="fill2" d="M276 40 L306 40 L300 88 L291 110 L282 88 Z"/>
+  <rect x="36" y="230" width="19" height="152" fill="#A99AA5"/><path class="in" d="M55 230 V382"/>
+  <path class="csf" d="M99 228 H127 V384 H99 Z"/>
+  <path class="cd" d="M102.5 228 H123.5 L119 272 L113 294 L107 272 Z"/>
+  <rect class="sk" x="63" y="238" width="33" height="38" rx="5"/>
+  <rect class="sk" x="63" y="286" width="33" height="38" rx="5"/>
+  <rect class="sk" x="63" y="334" width="33" height="38" rx="5"/>
+  <path class="dc" d="M130 228 H190 V384 H130 Z"/>
+  <rect class="sk" x="130" y="226" width="62" height="40" rx="4"/>
+  <rect class="sk" x="130" y="278" width="62" height="40" rx="4"/>
+  <rect class="sk" x="130" y="330" width="62" height="40" rx="4"/>
   </g>
-  <path class="thick" d="M214 155 L292 150"/>
-  <rect class="box" x="204" y="10" width="42" height="24"/>
-  <text class="sm" x="225.0" y="27.0" text-anchor="middle">皮膚</text>
-  <path class="lead" d="M225 34 L228 110"/>
-  <rect class="box" x="268" y="10" width="42" height="24"/>
-  <text class="sm" x="289.0" y="27.0" text-anchor="middle">脊髄</text>
-  <path class="lead" d="M289 34 L291 70"/>
-  <rect class="box" x="248" y="192" width="74" height="24"/>
-  <text class="sm" x="285.0" y="209.0" text-anchor="middle">脳脊髄液</text>
-  <path class="lead" d="M285 192 L291 160"/>
+  <path class="ndl" d="M26 331.5 L113 328.5"/>
+  <circle class="ring" cx="112" cy="306" r="72"/>
+  <text class="lab" x="6" y="240">皮膚</text>
+  <path class="halo" d="M26 246 L47 300"/><circle class="dh" cx="47" cy="300" r="3.2"/><path class="lead" d="M26 246 L47 300"/><circle class="dot" cx="47" cy="300" r="2"/>
+  <text class="lab" x="112" y="224" text-anchor="middle">脊髄</text>
+  <path class="halo" d="M112 229 L113 262"/><circle class="dh" cx="113" cy="262" r="3.2"/><path class="lead" d="M112 229 L113 262"/><circle class="dot" cx="113" cy="262" r="2"/>
+  <text class="lab" x="112" y="404" text-anchor="middle">脳脊髄液</text>
+  <path class="halo" d="M112 389 L113 350"/><circle class="dh" cx="113" cy="350" r="3.2"/><path class="lead" d="M112 389 L113 350"/><circle class="dot" cx="113" cy="350" r="2"/>
+  <g transform="translate(-22 0)">
+  <path class="sk" d="M300 10 C340 10 360 40 356 78 C354 104 342 118 340 134 C340 152 354 160 366 184 C380 214 382 250 374 282 C368 306 361 320 362 338 C366 364 386 380 386 426 L240 426 C236 380 230 340 230 300 C228 262 224 232 234 206 C244 188 268 182 270 160 C270 152 268 148 262 146 C252 147 245 142 246 134 C246 129 243 126 244 122 L241 115 L245 110 L232 101 C230 97 238 88 240 78 C236 40 262 10 300 10 Z"/>
+  <path class="csf" d="M329.9 86.4 L330.2 88.9 L330.6 92.0 L331.0 95.7 L331.5 99.8 L332.0 104.3 L332.6 109.0 L333.3 113.8 L333.9 118.7 L334.6 123.4 L335.3 128.0 L336.1 132.6 L337.0 137.3 L337.9 142.2 L338.8 147.1 L339.8 152.2 L340.8 157.3 L341.9 162.5 L342.9 167.7 L343.9 172.8 L344.8 177.9 L345.7 182.9 L346.6 187.9 L347.6 192.9 L348.6 197.9 L349.5 203.0 L350.4 208.1 L351.3 213.2 L352.1 218.4 L352.8 223.5 L353.4 228.7 L354.0 233.9 L354.4 239.1 L354.9 244.3 L355.2 249.5 L355.5 254.7 L355.8 259.9 L355.9 265.0 L356.0 270.1 L356.1 275.1 L356.0 280.1 L355.8 285.2 L355.5 290.2 L355.0 295.1 L354.5 299.9 L354.0 304.5 L353.4 309.1 L352.8 313.5 L352.3 317.7 L351.8 321.8 L351.5 325.7 L351.2 329.5 L350.9 333.3 L350.7 336.9 L350.5 340.5 L350.4 343.9 L350.2 347.2 L350.1 350.4 L349.9 353.5 L349.7 356.6 L349.5 359.6 L349.2 362.5 L348.9 365.7 L348.6 368.9 L348.3 372.1 L348.1 375.3 L347.8 378.4 L347.5 381.2 L347.3 383.8 L347.1 386.0 L347.0 387.7 L343.0 388.3 L342.4 386.8 L341.5 384.8 L340.3 382.5 L339.1 379.9 L337.8 377.0 L336.5 374.0 L335.3 370.7 L334.1 367.3 L333.2 363.9 L332.5 360.4 L332.1 357.1 L331.8 353.7 L331.6 350.2 L331.6 346.8 L331.6 343.2 L331.8 339.6 L331.9 336.0 L332.1 332.2 L332.3 328.4 L332.5 324.3 L332.8 320.1 L333.1 315.7 L333.6 311.3 L334.1 306.8 L334.5 302.3 L335.0 297.8 L335.4 293.3 L335.7 288.8 L335.9 284.3 L336.0 279.9 L336.0 275.3 L335.8 270.5 L335.7 265.7 L335.4 260.9 L335.1 255.9 L334.7 251.0 L334.2 246.0 L333.7 241.1 L333.2 236.2 L332.6 231.3 L331.9 226.5 L331.1 221.6 L330.3 216.8 L329.4 211.9 L328.4 207.0 L327.4 202.1 L326.3 197.1 L325.3 192.1 L324.2 187.1 L323.2 182.1 L322.2 177.1 L321.1 172.1 L320.0 167.0 L318.9 161.9 L317.8 156.8 L316.7 151.7 L315.6 146.7 L314.6 141.7 L313.6 136.8 L312.7 132.0 L311.8 127.1 L311.0 122.2 L310.2 117.2 L309.4 112.2 L308.7 107.5 L308.0 102.9 L307.4 98.8 L306.9 95.1 L306.5 92.1 L306.1 89.6 Z"/>
+  <path class="cd" d="M324.5 83.2 L324.7 85.9 L325.1 89.4 L325.4 93.6 L325.9 98.2 L326.4 103.1 L326.9 108.4 L327.5 113.7 L328.1 119.0 L328.7 124.2 L329.4 129.1 L330.2 133.9 L331.0 138.7 L331.9 143.7 L332.9 148.6 L333.9 153.7 L334.9 158.7 L336.0 163.8 L337.0 168.9 L338.0 174.0 L338.9 179.1 L339.8 184.2 L340.8 189.4 L341.7 194.7 L342.7 200.0 L343.6 205.3 L344.5 210.5 L345.4 215.5 L346.2 220.4 L346.9 225.0 L347.5 229.3 L347.9 233.4 L348.4 237.1 L348.7 240.6 L349.0 244.0 L349.2 247.1 L349.4 250.2 L349.5 253.1 L349.5 256.0 L349.5 258.9 L349.5 261.8 L349.4 264.9 L349.2 268.0 L348.9 271.0 L348.5 274.1 L348.1 277.0 L347.7 279.8 L347.3 282.3 L347.0 284.6 L346.7 286.5 L346.5 288.0 L345.5 288.0 L345.3 286.5 L345.1 284.5 L344.9 282.3 L344.6 279.7 L344.3 277.0 L343.9 274.1 L343.6 271.1 L343.2 268.0 L342.9 265.1 L342.5 262.2 L342.2 259.3 L341.9 256.5 L341.6 253.7 L341.2 250.8 L340.9 247.9 L340.6 244.8 L340.2 241.6 L339.7 238.2 L339.2 234.5 L338.5 230.7 L337.8 226.4 L337.0 221.9 L336.2 217.1 L335.2 212.1 L334.2 207.0 L333.2 201.8 L332.2 196.5 L331.1 191.2 L330.1 186.0 L329.1 180.9 L328.1 176.0 L327.0 171.0 L325.9 165.9 L324.8 160.9 L323.7 155.8 L322.6 150.8 L321.5 145.8 L320.5 140.8 L319.5 135.8 L318.6 130.9 L317.7 125.9 L316.8 120.6 L316.0 115.2 L315.2 109.8 L314.4 104.6 L313.7 99.6 L313.0 95.0 L312.4 90.9 L311.9 87.5 L311.5 84.8 Z"/>
+  <ellipse class="br" cx="298" cy="64" rx="41" ry="35"/><ellipse class="csf" cx="299" cy="76" rx="24" ry="13"/>
+  <text class="lab" x="298" y="54" text-anchor="middle">脳</text>
+  <text class="lab" x="299" y="81.5" text-anchor="middle">脳室</text>
+  <text class="lab" x="298" y="214" text-anchor="end">脊髄</text>
+  <path class="halo" d="M300 209 L340 212"/><circle class="dh" cx="340" cy="212" r="3.2"/><path class="lead" d="M300 209 L340 212"/><circle class="dot" cx="340" cy="212" r="2"/>
+  <text class="lab" x="302" y="350" text-anchor="end">髄液腔</text>
+  <path class="halo" d="M304 345 L341 350"/><circle class="dh" cx="341" cy="350" r="3.2"/><path class="lead" d="M304 345 L341 350"/><circle class="dot" cx="341" cy="350" r="2"/>
+  <path class="ndl" d="M341 330 L382 316" style="stroke-width:2"/>
+  <path class="bn" d="M380 311.5 L414 300 L418 311 L383.5 322 Z"/>
+  <path class="csf" d="M412 330 C416 337 417 340 417 342.5 A5 5 0 0 1 407 342.5 C407 340 408 337 412 330 Z M412 354 C416 361 417 364 417 366.5 A5 5 0 0 1 407 366.5 C407 364 408 361 412 354 Z"/>
   </g>
-  <g transform="translate(176 0)">
-  <path class="body" d="M47 105 C40 40 140 0 150 70 C156 105 146 128 136 140 C150 170 156 230 146 300 C140 340 170 370 166 410 L150 420 L70 420 C60 330 58 250 66 170 C50 160 44 140 50 128 Z"/>
-  <ellipse class="fill2" cx="100" cy="70" rx="42" ry="40"/>
-  <ellipse class="thin" cx="102" cy="74" rx="22" ry="11"/>
-  <text class="sm" x="100.0" y="48.0" text-anchor="middle">脳</text>
-  <text class="sm" x="102.0" y="79.0" text-anchor="middle">脳室</text>
-  <path class="fill2" d="M104 108 L136 108 L138 300 L142 405 L118 405 L112 300 Z"/>
-  <path class="fill1" d="M113 108 L127 108 L127 318 L120 334 L113 318 Z"/>
-  <text class="sm" x="98.0" y="210.0" text-anchor="end">脊髄</text>
-  <path class="lead" d="M100 205 L119 205"/>
-  <text class="sm" x="98.0" y="368.0" text-anchor="end">髄液腔</text>
-  <path class="lead" d="M100 363 L120 363"/>
-  <path class="box" d="M126 382 L198 350 L203 361 L131 390 Z"/>
-  <ellipse class="fill1" cx="210" cy="378" rx="5" ry="8"/>
-  <ellipse class="fill1" cx="214" cy="402" rx="5" ry="8"/>
-  </g>
-  <text class="lab" x="8.0" y="444.0">腰部の髄液腔を刺せば、脊髄を</text>
-  <text class="lab" x="8.0" y="466.0">傷つけることはない。</text>
+  <text class="lab" x="8" y="452">腰部の髄液腔を刺せば、脊髄を</text>
+  <text class="lab" x="8" y="474">傷つけることはない。</text>
 </svg>

@@ -7,7 +7,7 @@ function wireChrome(){
   document.getElementById('langJa').addEventListener('click',()=>setLang('ja'));
   document.getElementById('langZh').addEventListener('click',()=>setLang('zh'));
   document.getElementById('helpBtn').addEventListener('click',openHelp);
-  document.getElementById('brandBtn').addEventListener('click',()=>{ if(App.idx) leaveGuard(goHome); }); // 模試の最中は確かめてから（4.3.3 #11）
+  document.getElementById('brandBtn').addEventListener('click',()=>{ if(App.idx) leaveGuard(goHomeTop); }); // 模試の最中は確かめてから（4.3.3 #11）
   document.getElementById('courseBtn').addEventListener('click',openCourseSwitch);
   document.getElementById('setBtn').addEventListener('click',openSettings);
   var _mb=document.getElementById('moreBtn'); if(_mb) _mb.addEventListener('click',openTbMenu);
@@ -16,11 +16,12 @@ function wireChrome(){
   var _vb=document.getElementById('verBadge'); if(_vb) _vb.addEventListener('click',openUpdates); /* 版本 chip 已移出顶栏；更新履歴入口在设置 */
   refreshChrome();
 }
-function rerenderCurrent(){ // re-render the current view in place (preserve sub-state); fixes lang-switch jumping home
+function rerenderCurrent(at){ // at：読んでいた行（言語：字体が替わる前に量ったもの。替わってから量ると、用語表が伸びた分だけ別の行になる：清单 159）
+  // re-render the current view in place (preserve sub-state); fixes lang-switch jumping home
   if(!App.idx){ if(typeof App.errView==='function') App.errView(); return; } // 課がまだ無い＝起動時のエラー画面：その画面を描き直す（X14-01）
   if(App.session && document.querySelector('.runner')){ renderRunner(); return; }
   const y=window.scrollY; // その場で描き直す＝位置も保つ（書き手になった直後の描き直しで、跳んだ先から先頭へ戻されない：S6 U-10）
-  const an=document.querySelector('#view .rx-lecture[data-lec]') && typeof rxAnchor==='function' ? rxAnchor() : null; // 新課の回の頁：高さが変わっても（言語・「前に読んでいたところ」の行・描き直した直後はまだ無い図）読んでいた行を動かさない
+  const an=at || (document.querySelector('#view .rx-lecture[data-lec]') && typeof rxAnchor==='function' ? rxAnchor() : null); // 新課の回の頁：高さが変わっても（言語・「前に読んでいたところ」の行・描き直した直後はまだ無い図）読んでいた行を動かさない
   if(typeof currentView==='function'){ keepScroll=true; currentView(); keepScroll=false; if(an && rxAnchorKeep(an)) return; window.scrollTo(0,y); return; }
   renderHome();
 }
@@ -38,7 +39,9 @@ function scrollGuard(root){ // 弹層が開いているあいだ、後ろの頁�
   const el0=function(n){ return n&&n.nodeType===3?n.parentElement:n; }, main=function(n,dx,dy){ return Math.abs(dx)>Math.abs(dy)?can(n,dx,0):can(n,0,dy); };
   const zoomed=function(){ const v=window.visualViewport; return !!v && v.scale>1.01; }; // 二本指で拡大しているあいだは、見えている窓そのものを動かす：止めない（止めると、拡大した図や字の別の所が見られない）
   const bar=function(n){ for(;n && n.nodeType===1;n=n.parentElement){ const s=getComputedStyle(n); if((/auto|scroll/.test(s.overflowY) && n.scrollHeight>n.clientHeight+1) || (/auto|scroll/.test(s.overflowX) && n.scrollWidth>n.clientWidth+1)) return true; if(n===root) break; } return false; };
-  root.addEventListener('touchmove',function(e){ if(e.touches.length!==1 || !e.cancelable || zoomed()) return; const n=el0(e.target); // 二本指（拡大）は止めない。指の下に動ける欄があれば向きも位置も見ずに任せる（動きはじめの 1px で決めると、手が少しぶれただけで離すまで動かなかった）：端まで来ても後ろへ伝わらないのは overscroll-behavior:contain（.modal-in・.modal-bd・.rx-toc・.vw-stage）
+  let edge=null; // 画面の左の縁（20px まで）から横へ滑らせる指は止めない：Safari の「戻る」の合図で、止めると弹層が閉じられない（清单 292）。縦・斜めに動いたら今までどおり止める
+  root.addEventListener('touchstart',function(e){ const p=e.touches[0]; edge=e.touches.length===1 && p.clientX<20?[p.clientX,p.clientY]:null; },{passive:true});
+  root.addEventListener('touchmove',function(e){ if(e.touches.length!==1 || !e.cancelable || zoomed()) return; const n=el0(e.target), p=e.touches[0]; if(edge && p.clientX-edge[0]>=Math.abs(p.clientY-edge[1])) return; // 二本指（拡大）は止めない。指の下に動ける欄があれば向きも位置も見ずに任せる（動きはじめの 1px で決めると、手が少しぶれただけで離すまで動かなかった）：端まで来ても後ろへ伝わらないのは overscroll-behavior:contain（.modal-in・.modal-bd・.rx-toc・.vw-stage）
     if(!(n&&n.closest&&n.closest('input[type="range"],select')) && !bar(n)) e.preventDefault(); },{passive:false});
   root.addEventListener('wheel',function(e){ if(e.ctrlKey || !e.cancelable || zoomed()) return; if(!main(el0(e.target),e.deltaX,e.deltaY)) e.preventDefault(); },{passive:false});
   const KEY={ArrowDown:1,PageDown:1,End:1,' ':1,ArrowUp:-1,PageUp:-1,Home:-1};
@@ -139,7 +142,7 @@ function resetButtons(){ // 二段リセットの鈕。新課は鈕ごとに何�
 function openIO(){ openModal(modalShell(t('ioTitle'),ioBlock())); }
 /* ---------- 完全バックアップ v2（データ字典＝課の名前空間の全鍵） ---------- */
 const IMPORT_BACKUP_KEYS=['progress','examInProgress','helpSeen','lastRead','readerFs','readerBm','examDate','bookmarks','examHistory','sched','rx:sched','rx:stats','rx:log','rx:read']; // 旧課の取り込みの退避＝4.2.0 の COURSE_KEYS と同じ集合（WLR-B3：退避を 4.2.0 より長くしない）
-const COURSE_KEYS=['progress','examInProgress','helpSeen','lastRead','readerFs','readerBm','examDate','bookmarks','examHistory','sched','rx:sched','rx:stats','rx:log','rx:read','rx:view']; // rx:*＝新課の学習状態（重い方のリセットで消す：S6 R21）。rx:view＝回のページの表示（読む／覚える：ux/render） // sched＝旧課の間隔復習（S1-d。旧版の読み手は知らない鍵として無視）
+const COURSE_KEYS=['progress','examInProgress','helpSeen','lastRead','readerFs','readerBm','examDate','bookmarks','examHistory','sched','rx:sched','rx:stats','rx:log','rx:read','rx:view','rx:home']; // rx:*＝新課の学習状態（重い方のリセットで消す：S6 R21）。rx:view＝回のページの表示（読む／覚える：ux/render） // sched＝旧課の間隔復習（S1-d。旧版の読み手は知らない鍵として無視）
 function normBookmarks(v){ // しるしの保存形は {題番号:true}。取り込みは保存形（2.3.2 以来の書き出しはこれ）と配列形の両方を受け、保存形へ揃える
   if(Array.isArray(v)){ if(!v.every(function(x){ return typeof x==='string'; })) return null; const o={}; v.forEach(function(id){ o[id]=true; }); return o; }
   if(v&&typeof v==='object'){ const o={}; Object.keys(v).forEach(function(id){ if(v[id]) o[id]=true; }); return o; }
@@ -476,7 +479,7 @@ function courseStat(c){
   const cur=App.course&&App.course.id===c.id;
   if(c.contract===RX.CONTRACT){ // 新課：「今日の復習」の件数。実際の復習の列（RX.dueQueue）と同じ規則で、その課のいまの命題だけを数える（X12-01：退役した命題を数えない）
     const ix=rxIndexOf(c.id);
-    if(!ix) return {seen:0, total:0, cur:cur, due:0, line:''}; // 索引がまだ無い（背景で取得中・取れない）ときは件数を出さない。届いたら行を差し替える
+    if(!ix) return {seen:0, total:0, cur:cur, due:0, line:'', wait:true}; // 索引がまだ無い（背景で取得中・取れない）ときは件数を出さない。届いたら行を差し替える
     let due=0;
     try{ due=RX.dueQueue(ix,JSON.parse(localStorage.getItem('quiz:'+c.id+':rx:sched')||'null'),RX.dayIndex(new Date()),{}).list.length; }catch(e){}
     return {seen:0, total:0, cur:cur, due:due, line:due?(t('rxDailyTitle')+'　'+tf('rxDailyN',{n:due})):t('rxDailyNone')}; // 件数の単位は新課だけ学習項目（K-26）；名前は新課だけ今日のおさらい（V-7）
@@ -485,7 +488,7 @@ function courseStat(c){
     line:(c.shape==='reader')?tf('csReader',{n:total}):tf('csExam',{n:total,m:seen})};
   if(c.features && c.features.spaced===true){ // 旧課の間隔復習（S1-d）：件数は今日の復習の列と同じ規則（spCourseDue）。題集の ID がまだ無ければ出さず、届いたら行を差し替える
     const due=spCourseDue(c);
-    if(due!==null){ out.due=due; out.line2=due?(t('rxReviewToday')+'　'+tf('rxReviewN',{n:due})):t('rxReviewNone'); }
+    if(due===null) out.wait=true; else { out.due=due; out.line2=due?(t('rxReviewToday')+'　'+tf('rxReviewN',{n:due})):t('rxReviewNone'); }
   }
   return out;
 }
@@ -529,7 +532,7 @@ async function enterCourse(c, after){
 async function switchTo(c){ await enterCourse(c); }
 
 /* 課の切替に全画面シートは重い(たかが 2 コースの行き来)。topbar 直下の小さな浮きに統一する。 */
-function closeCoursePop(restoreFocus){ const o=document.getElementById('cpop'); if(o) o.remove(); const cb=document.getElementById('courseBtn'); if(cb){ cb.setAttribute('aria-expanded','false'); if(restoreFocus) cb.focus(); } } // 閉路は全てここに集約=aria-expanded の戻し忘れなし。Escape 閉路は焦点を釦へ返す
+function closeCoursePop(restoreFocus){ const o=document.getElementById('cpop'); if(o){ o.remove(); navLater(); } const cb=document.getElementById('courseBtn'); if(cb){ cb.setAttribute('aria-expanded','false'); if(restoreFocus) cb.focus(); } } // 閉路は全てここに集約=aria-expanded の戻し忘れなし。Escape 閉路は焦点を釦へ返す
 function placeUnder(pop,btn){ // 浮きを呼び出したボタンの真下・右端揃えに（画面からはみ出さない）。開いているあいだは窓の大きさに追従（U-81）
   if(!btn) return;
   const place=function(){ if(!document.body.contains(pop)){ window.removeEventListener('resize',place); return; }
@@ -578,18 +581,21 @@ function openViewer(o){ // o:{src,w,h,svg,alt,title,cap}
   document.addEventListener('keydown',onKey,true);
   document.body.appendChild(root); setBackdropInert(true,[root]); trapFocus(root); scrollGuard(root);
   const onResize=function(){ apply(); }; window.addEventListener('resize',onResize);
-  viewerOff=function(){ document.removeEventListener('keydown',onKey,true); window.removeEventListener('resize',onResize); setBackdropInert(false); if(back&&document.body.contains(back)){ try{ back.focus(); }catch(_){} } };
-  apply(); cls.focus();
+  viewerOff=function(){ document.removeEventListener('keydown',onKey,true); window.removeEventListener('resize',onResize); setBackdropInert(false); if(back&&document.body.contains(back)){ try{ back.focus({preventScroll:true}); }catch(_){} } }; // 焦点だけ返し、読んでいた位置は動かさない
+  apply(); cls.focus(); navSync();
 }
-function closeViewer(){ const r=document.getElementById('viewer'); if(!r) return; r.remove(); const f=viewerOff; viewerOff=null; if(f) f(); }
-function closeTbMenu(back){ const m=document.getElementById('tbMenu'); if(m) m.remove(); const b=document.getElementById('moreBtn'); if(b){ b.setAttribute('aria-expanded','false'); if(back) b.focus(); } }
+function closeViewer(){ const r=document.getElementById('viewer'); if(!r) return; r.remove(); const f=viewerOff; viewerOff=null; if(f) f(); navLater(); }
+let lastByKey=false; document.addEventListener('keydown',function(){ lastByKey=true; },true); document.addEventListener('pointerdown',function(){ lastByKey=false; },true);
+function popFocus(pop,n){ if(!lastByKey){ pop.classList.add('by-ptr'); pop.addEventListener('keydown',function(){ pop.classList.remove('by-ptr'); },true); } if(n) n.focus(); } // 指・マウスで開いた浮き：一つ目の項目に焦点は置くが環は描かない（iPhone の Safari は脚本の焦点を鍵盤のものとみなして描いた：清单 218）。鍵盤を使ったらその時から描く
+function closeTbMenu(back){ const m=document.getElementById('tbMenu'); if(m){ m.remove(); navLater(); } const b=document.getElementById('moreBtn'); if(b){ b.setAttribute('aria-expanded','false'); if(back) b.focus(); } }
 function openTbMenu(){
   if(document.getElementById('tbMenu')){ closeTbMenu(true); return; }
   closeCoursePop();
   const item=function(label,fn,lang,pressed){ return el('button',{class:'tbm-i jp',lang:lang||null,'aria-pressed':pressed==null?null:String(pressed),onclick:function(){ closeTbMenu(false); fn(); }},[ label ]); };
-  const m=el('div',{class:'tbmenu',id:'tbMenu',role:'dialog','aria-label':t('tbMore')},[
+  const away=viewStack.length>1 || (viewStack[0]||{}).key!=='home'; // ホームにいるときは出さない
+  const m=el('div',{class:'tbmenu',id:'tbMenu',role:'dialog','aria-label':t('tbMore')},[ away?item(t('tbHome'),function(){ if(App.idx) leaveGuard(goHomeTop); }):null, away?el('div',{class:'tbm-sep','aria-hidden':'true'}):null,
     item(t('helpTitle'),openHelp), item(t('setTitle'),openSettings), el('div',{class:'tbm-sep','aria-hidden':'true'}),
-    item(t('langNameJa'),function(){ setLang('ja'); },'ja',App.lang==='ja'), item(t('langNameZh'),function(){ setLang('zh'); },'zh-CN',App.lang==='zh') ]);
+    item(t('langNameJa'),function(){ setLang('ja'); },'ja',App.lang==='ja'), item(t('langNameZh'),function(){ setLang('zh'); },'zh-CN',App.lang==='zh') ].filter(Boolean));
   document.body.appendChild(m);
   const b=document.getElementById('moreBtn'); if(b) b.setAttribute('aria-expanded','true');
   placeUnder(m,b); trapFocus(m);
@@ -597,7 +603,7 @@ function openTbMenu(){
     if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closeTbMenu(true); return; }
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){ const f=[].slice.call(m.querySelectorAll('.tbm-i')); let i=f.indexOf(document.activeElement); i=(e.key==='ArrowDown')?(i+1)%f.length:(i-1+f.length)%f.length; f[i].focus(); e.preventDefault(); }
   });
-  const first=m.querySelector('.tbm-i'); if(first) first.focus();
+  popFocus(m,m.querySelector('.tbm-i')); navSync(); // 開いているあいだは「戻る」でまず閉じる（清单 273）
   setTimeout(function(){ document.addEventListener('click',function h(e){ // 外側のクリックは閉じるだけ（下の控件に通さない）
     if(!m.isConnected){ document.removeEventListener('click',h,true); return; } // 自分のメニューだけを見る（項目で閉じたあとに開いた次のメニューを巻き込まない）
     if(!m.contains(e.target) && !e.target.closest('#moreBtn')){ e.preventDefault(); e.stopPropagation(); closeTbMenu(false); document.removeEventListener('click',h,true); }
@@ -620,7 +626,7 @@ function openCoursePop(kids,cls){
       f[i].focus(); e.preventDefault();
     }
   });
-  const first=pop.querySelector(FOCUSABLE); if(first) first.focus();
+  popFocus(pop,pop.querySelector(FOCUSABLE)); navSync();
   setTimeout(function(){
     document.addEventListener('click',function h(e){ // 捕获段で受けて外側のクリックを飲み込む：閉じるだけで、下の控件（試験をはじめる等）を押さない
       if(!pop.isConnected){ document.removeEventListener('click',h,true); return; } // 自分の浮きだけを見る（中のボタンで閉じたあと、次に開いた浮きの中のクリックを飲まない）
@@ -639,21 +645,23 @@ function openCourseSwitch(){
 function rxCourseRowRefresh(cid){ // 背景取得が届いたとき、開いている切替の浮きの該当行だけ作り直す（焦点はその行の同じボタンへ戻す）
   const old=document.querySelector('#cpop .cm-i[data-cid="'+cid+'"]'), c=courseList().find(function(x){ return x.id===cid; });
   if(!old || !c) return;
-  const had=old.contains(document.activeElement), row=courseMenuRow(c);
-  old.replaceWith(row);
-  if(had){ const b=row.querySelector('.cm-main'); if(b) b.focus(); }
+  const row=courseMenuRow(c), tx=old.querySelector('.cm-tx'), acts=old.querySelector('.cm-acts'), hold=acts.querySelector('.cm-hold-a'), was=acts.querySelector('[data-rev]'), rev=row.querySelector('[data-rev]');
+  tx.replaceChildren.apply(tx,[].slice.call(row.querySelector('.cm-tx').childNodes)); // 行は作り直さず字だけ替える（清单 199）：場所は開いたときから取ってある（.cm-hold）ので、押そうとした所が動かない
+  if(rev && !was){ if(hold) hold.replaceWith(rev); else acts.insertBefore(rev,acts.firstChild); } else { if(hold) rxCmHoldDrop(hold); if(was && !rev) was.remove(); }
 }
+function rxCmHoldDrop(h){ const n=h.nextElementSibling; if(n && n.nextElementSibling){ const x=h.getBoundingClientRect().left; n.style.flex='0 0 '+(n.getBoundingClientRect().right-x)/(h.parentNode.lastElementChild.getBoundingClientRect().right-x)*100+'%'; } h.remove(); } // 空きを詰めるとき：空きは隣のボタンがもらい、その右のボタンは動かさない。同じ幅に割り直すと、押そうとした「さがす」の右寄りが「読む」になっていた（旧二課）
+function rxCourseRowGiveUp(cid){ const h=document.querySelector('#cpop .cm-i[data-cid="'+cid+'"] .cm-hold-a'); if(h) rxCmHoldDrop(h); } // 取れなかった（オフラインなど）：ボタンの空きだけ詰める。一行分の空きは残す（下の課を動かさない）
 function courseMenuRows(){ return courseList().map(courseMenuRow); }
 function courseMenuRow(c){
   const st=courseStat(c);
   const row=el('div',{class:'cm-i'+(st.cur?' on':''),'data-cid':c.id},[
     el('button',{class:'cm-main',onclick:function(){ closeCoursePop(); switchTo(c); }},[
       el('span',{class:'cm-dot',style:'background:'+((c.skin&&c.skin['--accent'])||'var(--accent)')}),
-      el('span',{class:'cm-tx'},[ el('b',{class:'jp',text:L(c.title)}), st.line?el('small',{class:'jp',text:st.line}):null, st.line2?el('small',{class:'jp',text:st.line2}):null ].filter(Boolean)),
+      el('span',{class:'cm-tx'},[ el('b',{class:'jp',text:L(c.title)}), st.line?el('small',{class:'jp',text:st.line}):null, st.line2?el('small',{class:'jp',text:st.line2}):null, st.wait?el('span',{class:'cm-hold jp','aria-hidden':'true'}):null ].filter(Boolean)), // cm-hold：件数が届くまでの一行分の空き
       st.cur?el('span',{class:'cm-ck',text:'✓'}):el('span',{class:'cm-ck',text:'›'})
     ])
   ]);
-  const acts=el('div',{class:'cm-acts'});
+  const acts=el('div',{class:'cm-acts'}); if(st.wait) acts.appendChild(el('span',{class:'cm-a cm-hold-a','aria-hidden':'true'})); // 復習の入口の場所も先に取る：後から入ると「さがす」が右へずれ、押し違える
   const go=function(fn,write){ return async function(){ // write＝書く操作（模試・復習）。切課直後は書き手が決まってから始める（S4-014：決まる前だと canWrite() で黙って止まっていた）
     closeCoursePop();
     if(st.cur){ leaveGuard(fn); return; } // 今の課の入口（検索・今日の復習など）も期末模試の最中は確かめてから（CR433-9 必修 2）
@@ -665,14 +673,14 @@ function courseMenuRow(c){
     if(navGen===gen && App.course && App.course.id===c.id) fn(); // 待つ間に一度でも画面を移ったら（戻ってきても）何もしない（X12b-01：導航代次で判定）
   }; };
   if(c.contract===RX.CONTRACT){
-    if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxDailyTitle'),onclick:go(function(){ rxReviewRun(); },true)})); // V-7
+    if(st.due) acts.appendChild(el('button',{class:'cm-a jp','data-rev':'1',text:t('rxDailyTitle'),onclick:go(function(){ rxReviewRun(); },true)})); // V-7
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmSearch'),onclick:go(function(){ rxSearchOpen(''); })})); // 新課の検索（Q-026）
   }else if(c.shape==='reader'){
-    if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxReviewToday'),onclick:go(function(){ spReviewRun(); },true)})); // 旧課の間隔復習（S1-d）
+    if(st.due) acts.appendChild(el('button',{class:'cm-a jp','data-rev':'1',text:t('rxReviewToday'),onclick:go(function(){ spReviewRun(); },true)})); // 旧課の間隔復習（S1-d）
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmSearch'),onclick:go(function(){ renderSearch(''); })}));
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmRead'),onclick:go(function(){ readerDir='fwd'; const lr=lsGet(nk('lastRead'),null); if(lr) resumeReader(lr); else renderReader(1,0); })}));
   }else{
-    if(st.due) acts.appendChild(el('button',{class:'cm-a jp',text:t('rxReviewToday'),onclick:go(function(){ spReviewRun(); },true)})); // 旧課の間隔復習（S1-d）
+    if(st.due) acts.appendChild(el('button',{class:'cm-a jp','data-rev':'1',text:t('rxReviewToday'),onclick:go(function(){ spReviewRun(); },true)})); // 旧課の間隔復習（S1-d）
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmExam'),onclick:go(function(){ startExam(); },true)}));
     acts.appendChild(el('button',{class:'cm-a jp',text:t('cmNote'),onclick:go(function(){ renderReaderIndex(); })}));
   }
@@ -913,21 +921,22 @@ function homeHeroNode(hasExam){
   ]);
 }
 function homeSwitchNode(){
-  function seg(tab,icon,title,sub){
+  const rx=isRxCourse(), due=rx?rxQueue().list.length:0; // 今日のおさらいがあるときは「問題を解く」の下にその数：「ノートを読む」の側だけを使う人は、あることに気づけなかった（清单 265）
+  function seg(tab,icon,title,sub,on){
     return el('button',{class:'hsw-b','data-tab':tab,'aria-pressed':String(App.homeTab===tab),onclick:function(){ switchHomeTab(tab); }},[ // 選択状態を読み上げにも出す
       el('span',{class:'swic',html:NEW_ICONS[icon]}),
-      el('span',{class:'swt'},[ el('b',{text:title}), el('small',{class:'jp',text:sub}) ])
+      el('span',{class:'swt'},[ el('b',{text:title}), el('small',{class:'jp'+(rx?' rx-bwd':'')+(on?' due':'')},sub.split('｜').reduce(function(o,x,i){ if(i) o.push(el('wbr')); o.push(rx?el('span',{class:'rx-nb',text:x}):x); return o; },[])) ])
     ]);
   }
   return el('div',{class:'hsw','data-active':App.homeTab},[
     el('div',{class:'hsw-thumb'}),
-    seg('exam','exam',t('segExam'),t('segExamD')),
-    seg('review','book',t('segReview'),t('segReviewD'))
+    seg('exam','exam',t(rx?'rxSegExam':'segExam'),due?t('rxDailyTitle')+' ｜'+tf('rxDailyN',{n:due}):t(rx?'rxSegExamD':'segExamD'),!!due),
+    seg('review','book',t(rx?'rxSegReview':'segReview'),t(rx?'rxSegReviewD':'segReviewD'))
   ]);
 }
 function switchHomeTab(tab){ // iOS 風スライダー: thumb をずらし、内容だけ淡入で差し替え(全体再描画しない)
   if(App.homeTab===tab) return;
-  App.homeTab=tab;
+  App.homeTab=tab; if(isRxCourse()) lsSet(nk('rx:home'),tab); // 新課：次に開いたときも同じ側から（renderRxHome。偏好：書けないタブでは残さない）
   const sw=document.querySelector('.hsw'); if(sw){ sw.setAttribute('data-active',tab); sw.querySelectorAll('.hsw-b').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===tab)); }); }
   const tc=document.getElementById('homeTabContent');
   if(!tc){ renderHome(); return; }
@@ -948,7 +957,7 @@ function flagNode(o){ // hero 解剖: pill → 大見出し(丸ゴ900) → 説�
     el('span',{class:'fpill',text:o.pill}),
     el('div',{class:'fti jp',text:o.title}),
     el('div',{class:'fde jp',text:o.desc}),
-    o.prog ? el('button',{class:'fcta jp has-prog',onclick:o.onCta},[ el('span',{class:'fcta-row'},[ document.createTextNode(o.cta+' '), el('span',{style:'font-size:16px',text:'›'}) ]), el('span',{class:'fprog mono',text:o.prog}) ]) // 位置は文の下の行（横に並べると狭い画面で文が折れて一字が孤立した）
+    o.prog ? el('button',{class:'fcta jp has-prog',onclick:o.onCta},[ el('span',{class:'fcta-row'},[ document.createTextNode(o.cta+' '), el('span',{style:'font-size:16px',text:'›'}) ]), el('span',{class:'fprog '+(o.progCls||'mono'),text:o.prog}) ]) // 位置は文の下の行（横に並べると狭い画面で文が折れて一字が孤立した）
            : el('button',{class:'fcta jp',onclick:o.onCta},[ document.createTextNode(o.cta+' '), el('span',{style:'font-size:16px',text:'›'}) ])
   ]);
   if(o.chip) card.appendChild(el('div',{class:'ffoot'},[ o.onChip ? el('button',{class:'fchip fchip-btn jp',onclick:o.onChip,text:o.chip}) : el('span',{class:'fchip jp',text:o.chip}) ]));
@@ -1254,6 +1263,7 @@ function rawSpan(nm,i,j){
   return [a,b];
 }
 function markNode(text,terms,cls){
+  const txt=function(x){ return (EL_TEXT&&EL_TEXT(x,'span'))||document.createTextNode(x); };
   const wrap=el('span',{class:cls||''});
   const raw=String(text||'');
   const nm=normMap(raw), norm=nm.norm;
@@ -1270,18 +1280,18 @@ function markNode(text,terms,cls){
     } });
   let lz=null, lm=null; terms.forEach(function(t){ sForms(t).forEach(function(e){ const loose=e.f!==sNorm; if(loose && lz===null) lz=sLoose(raw); // 揺れた書き方で当たった所（字のとおりに当たった所と重なる分は足さない）
     for(let i=sAt(loose?lz:norm,e,0);i;i=sAt(loose?lz:norm,e,i[0]+1)){ if(loose && !lm) lm=normMap(raw,sLoose); const sp=rawSpan(loose?lm:nm,i[0],i[1]); if(sp[1]>sp[0] && !spans.some(function(q){ return q[0]<sp[1] && q[1]>sp[0]; })) spans.push(sp); } }); });
-  if(!spans.length){ wrap.appendChild(document.createTextNode(raw)); return wrap; }
+  if(!spans.length){ wrap.appendChild(txt(raw)); return wrap; }
   spans.sort(function(a,b){ return a[0]-b[0]; });
   const merged=[]; spans.forEach(function(sp){
     const last=merged[merged.length-1];
     if(last && sp[0]<=last[1]) last[1]=Math.max(last[1],sp[1]); else merged.push([sp[0],sp[1]]); });
   let cur=0;
   merged.forEach(function(m){
-    if(m[0]>cur) wrap.appendChild(document.createTextNode(raw.slice(cur,m[0])));
+    if(m[0]>cur) wrap.appendChild(txt(raw.slice(cur,m[0])));
     wrap.appendChild(el('mark',{class:'hl-hit',text:raw.slice(m[0],m[1])}));
     cur=m[1];
   });
-  if(cur<raw.length) wrap.appendChild(document.createTextNode(raw.slice(cur)));
+  if(cur<raw.length) wrap.appendChild(txt(raw.slice(cur)));
   return wrap;
 }
 function snippet(text,terms,len,cut){ // cut(raw,from,at)：抜粋の始まりを切りのよい所へ（新課の検索。無ければ 16 字前から）
@@ -1555,12 +1565,12 @@ function a2hsImportCardNode(){ // U-03: ホーム画面アプリを初めて開�
   return card;
 }
 function a2hsBannerNode(){ // ホーム上部に一度だけ; ×で恒久的に消す
-  if(!isIOSSafari() || lsGet('quiz:a2hs-x')) return null;
+  if(!isIOSSafari() || lsGet('quiz:a2hs-x2')) return null; // 鍵を新しくした（清单 291）：前の鍵 quiz:a2hs-x は、中身が「アプリのように開けます」だったころに閉じた印。「Safari は記録を消すことがある」はまだ伝わっていないので、もう一度だけ出す
   const bar=el('div',{class:'a2hsbar'});
   bar.appendChild(el('span',{class:'a2hsbar-ic',html:NEW_ICONS.share}));
-  bar.appendChild(el('span',{class:'a2hsbar-t jp',text:t('a2hsBannerText')})); // 「記録は別」の注意は横幅に載せず、ボタンで開く手順の先頭に（総指挥裁定：横幅を重くしない）
+  bar.appendChild(el('span',{class:'a2hsbar-t jp',text:t('a2hsBannerText').replace(/[、。，]/g,'$&\u200B')})); // 句読点のあとを先に折れ目にする（実機の Safari は「学習デ｜ータ」「移｜せます」と折っていた）。「記録は別」の注意は横幅に載せず、ボタンで開く手順の先頭に（総指挥裁定：横幅を重くしない）
   const go=el('button',{class:'a2hsbar-go jp',text:t('a2hsBtn'),onclick:openAddToHome});
-  const x=el('button',{class:'a2hsbar-x','aria-label':t('a2hsLater'),text:'\u00D7',onclick:function(){ lsSet('quiz:a2hs-x',1); bar.remove(); }});
+  const x=el('button',{class:'a2hsbar-x','aria-label':t('a2hsLater'),text:'\u00D7',onclick:function(){ lsSet('quiz:a2hs-x2',1); bar.remove(); }});
   bar.appendChild(el('div',{class:'a2hsbar-act'},[ go, x ]));
   return bar;
 }
@@ -1622,7 +1632,8 @@ function openSettings(){
   });
   const body=[
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('ioTitle')}),
-      isIOSWebKit()?el('div',{class:'sethelp jp',text:t(isStandaloneApp()?'setStoreHome':'setStoreSafari')}):null // U-03: いまの記録がどちら側のものか（iPhone・iPad だけ）
+      isIOSWebKit()?el('div',{class:'sethelp jp',text:t(isStandaloneApp()?'setStoreHome':'setStoreSafari')}):isMacSafari()&&!isStandaloneApp()?el('div',{class:'sethelp jp',text:t('setStoreMac')}):null, // U-03: いまの記録がどちら側のものか
+      isIOSSafari()||(isMacSafari()&&!isStandaloneApp())?el('div',{class:'sethelp jp',text:t('setWipe')+(isIOSSafari()?t('setWipeApp'):'')}):null // Safari は、7 日のあいだ押されなかったサイトの保存を消す。ホーム画面のアプリは消されない（Dock のアプリは分からないので書かない）：清单 291
     ].filter(Boolean).concat(ioBlock(false))), /* 書き出し/読み込み (reset は末尾へ) */
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t(isRxCourse()?'handTitleRx':'handTitle')}), el('div',{class:'sethelp jp',text:t(isRxCourse()?'handHelpRx':'handHelp')}), handRow ]), // F13d
     el('div',{class:'setblk'},[ el('div',{class:'setlbl jp',text:t('setTheme')}), el('div',{class:'sethelp jp',text:t('setThemeHelp')}), themeRow ]), // U-43（快审第二十一批 K2-10）
@@ -1679,14 +1690,30 @@ function fireCarePop(kind){
 }
 
 /* ===================== updates modal（用户向、温和、颜文字；详细在 CHANGELOG/dev） ===================== */
-function openUpdates(){
+function updLink(m){ return el('a',{class:'upd-go',href:'#/'+m[1]+'/lec/'+encodeURIComponent(m[2].replace(/-[a-z]\d+$/,'')),'data-to':m[1]+'/'+m[2],text:m[3],onclick:function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); updGo(e.currentTarget,m[1],m[2]); }}); }
+function updKids(it){ // 字の中の [[課の id/学習項目の号>カード名]]：押すとその項目へ（清单 182）。号で引くので、カード名が後の版で変わっても着く。図は [[課の id/カードの号>カード名]]
+  it=it.replace(/この(\d)コース/g,'こ\u2060の\u2060$1\u2060コース'); // 「この2｜コース」「こ｜の2コース」と折らない（清单 288）
+  const P=it.split(/(\[\[[^\]>]+>[^\]]+\]\])/).filter(Boolean), M=P.map(function(s){ return /^\[\[([^\/>]+)\/([^>]+)>(.+)\]\]$/.exec(s); }), n=M.filter(Boolean).length;
+  if(n<6) return P.map(function(s,i){ return M[i]?updLink(M[i]):s; });
+  // 六つ以上なら、名前は一行ずつの一覧にして畳む（一段に続けて書くと、手機の画面の大半が名前で埋まった）：「（課名）：第4回［名］［名］（2か所）、第5回…」
+  const g=el('div',{class:'upd-g'}), head=[]; let c=null;
+  P.forEach(function(s,i){ if(M[i]){ if(!c) g.appendChild(c=el('div',{class:'upd-c upd-w'})); c.appendChild(el('div',{class:'upd-i'},[updLink(M[i])])); return; }
+    const m=/^([\s\S]*?)((?:「[^」]+」|《[^》]+》)(?=：))?：?(第\d+[回课])?$/.exec(s), k=c?/^(（[^）]*）)?[、；，。\s]*/.exec(m[1]):null; if(!c) head.push(m[1]); else { if(k[1]) c.lastChild.appendChild(el('span',{class:'upd-k',text:k[1]})); if(m[1].length>k[0].length) head.push(m[1].slice(k[0].length)); }
+    if(m[2]) g.appendChild(el('div',{class:'upd-h',text:m[2]})); if(m[3]){ g.appendChild(el('div',{class:'upd-n',text:m[3]})); g.appendChild(c=el('div',{class:'upd-c'})); } });
+  return head.concat(el('details',{class:'upd-ls'},[ el('summary',{text:tf(M.every(function(m){ return !m || /-f\d+$/.test(m[2]); })?'updListF':'updList',{n:n})}), g ])); }
+function updGo(a,cid,pid){ // 更新内容 → その学習項目。「戻る」で更新内容の同じ所へ
+  const meta=courseList().filter(function(c){ return c.id===cid; })[0], bd=a.closest('.modal-bd'), at={y:bd?bd.scrollTop:0,i:bd?[].indexOf.call(bd.querySelectorAll('.upd-go'),a):0,o:bd?[].map.call(bd.querySelectorAll('.upd-ls'),function(d){ return d.open?1:0; }):[]}; if(!meta) return;
+  if(meta.id!==App.course.id){ navGoFar(meta,function(){ rxGoPoint(pid); },{upd:at}); return; }
+  navLeaveFor(function(){ closeModal(false,{noReturn:true}); const top=viewStack[viewStack.length-1]; if(!rxGoPoint(pid,at) && top) top.upd=at; }); }
+function openUpdates(at){ // at：カード名から行って戻ってきたときの位置（{y,i}）。鈕から開いたときは頭から
   if(typeof swUpgSeen==='function') swUpgSeen(); // 更新内容を開いた＝升版後の条は看过（設定の版钮から開いても：S6 11-17）
   const body=[];
   UPDATES.forEach(function(u){
     const blk=el('div',{class:'updblk'},[ el('div',{class:'updv'},[ el('b',{text:'v'+u.v}) ]) ]);
     const ul=el('ul',{class:'updul'});
-    (u.items[App.lang]||u.items.ja).forEach(function(it){ ul.appendChild(el('li',{class:'jp',text:it})); });
+    (u.items[App.lang]||u.items.ja).forEach(function(it){ ul.appendChild(el('li',{class:'jp'},updKids(it))); });
     blk.appendChild(ul); body.push(blk);
   });
-  openModal(modalShell(t('updTitle'),body));
+  const box=modalShell(t('updTitle'),body); openModal(box);
+  if(at && Number.isInteger(at.i)){ const bd=box.querySelector('.modal-bd'), a=box.querySelectorAll('.upd-go')[at.i], ls=a&&a.closest('.upd-ls'); [].forEach.call(box.querySelectorAll('.upd-ls'),function(d,i){ d.open=d===ls || !!(Array.isArray(at.o)&&at.o[i]); }); bd.scrollTop=at.y||0; if(a) setTimeout(function(){ try{ a.focus({preventScroll:true}); }catch(e){} const r=a.getBoundingClientRect(), b=bd.getBoundingClientRect(); if(r.top<b.top||r.bottom>b.bottom) a.scrollIntoView({block:'center'}); },0); } // 押したカード名に焦点を（続けて次のカード名へ進める）
 }

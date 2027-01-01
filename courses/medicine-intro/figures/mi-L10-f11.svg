@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">膝蓋腱反射</title>
-  <desc id="d">膝を曲げて座った脚と、脊髄の切り口を、神経の線でつないだ図である。膝のお皿（膝蓋骨）の下の膝蓋靭帯（膝蓋腱）をたたくと、太ももの大腿四頭筋の中にある筋紡錘から、感覚の信号が一次感覚ニューロンを通り、後根から脊髄に入る。脊髄の中で運動ニューロンに伝わり、前根から出た運動の信号が、脊髄神経を通って大腿四頭筋に戻る。脊髄に入る信号の道は点線、脊髄から出る信号の道は実線で描かれ、凡例がある。脳への線はない。</desc>
+  <desc id="d">膝を曲げて座っている人の脚と、脊髄の切り口とを、神経の線でつないだ図である。膝のお皿（膝蓋骨）のすぐ下の膝蓋靭帯（膝蓋腱）を、小さなハンマーでたたいている。太ももの大腿四頭筋の中の筋紡錘から出た感覚の信号は、脊髄神経を上り、脊髄の後ろ側につながる後根を通って脊髄に入る。後根の途中のふくらみが脊髄神経節で、その中に一次感覚ニューロンの細胞体がある。信号は脊髄の中で運動ニューロンに伝わる。運動の信号は、脊髄の前側から出る前根を通り、脊髄神経を下って大腿四頭筋に戻る。脊髄に入る信号の道は点線、脊髄から出る信号の道は実線で描かれ、凡例がある。脳へ上がる線はない。</desc>
   <style>
     .hd{fill:currentColor;font-size:16px;font-weight:bold}
     .lab{fill:currentColor;font-size:15px}
@@ -51,24 +51,26 @@
   <path class="ah" d="M0 0 L-11 -5 L-11 5 Z" transform="translate(226.3 205) rotate(83.2)"/>
 
   <!-- たたく -->
-  <path class="hh" d="M318 322 L374 372"/>
-  <rect class="ham" x="300" y="309" width="26" height="14" rx="4" transform="rotate(-48 313 316)"/>
+  <path class="hh" d="M318 302 L374 352"/>
+  <rect class="ham" x="300" y="289" width="26" height="14" rx="4" transform="rotate(-48 313 296)"/>
 
   <!-- 名前 -->
   <text class="lab" x="8" y="137">脊髄</text>
   <text class="lab" x="140" y="99">後根</text>
+  <text class="lab" x="108" y="58">脊髄神経節</text>
+  <path class="ld" d="M173 63 L180.5 103"/>
   <text class="lab" x="206" y="74">一次感覚ニューロン</text>
-  <path class="ld" d="M214 78 L192 101"/>
+  <path class="ld" d="M214 78 L185.5 107.5"/>
   <text class="lab" x="140" y="179">前根</text>
   <text class="lab" x="22" y="198">運動ニューロン</text>
-  <path class="ld" d="M96 184 L111 158"/>
+  <path class="ld" d="M96 184 L113 153.5"/>
   <text class="lab" x="244" y="176">脊髄神経</text>
   <text class="lab" x="36" y="222">大腿四頭筋</text>
   <path class="ld" d="M72 226 L80 238"/>
   <text class="lab" x="268" y="222">筋紡錘</text>
-  <path class="ld" d="M274 226 L258 246"/>
+  <path class="ld" d="M274 226 L254.5 250"/><circle class="ah" cx="254.5" cy="250" r="2"/>
   <text class="lab" x="316" y="262">膝蓋骨</text>
-  <path class="ld" d="M313 258 L304 263"/>
+  <path class="ld" d="M313 258 L299 265"/><circle class="ah" cx="299" cy="265" r="2"/>
   <text class="lab" x="278" y="289" text-anchor="end">膝蓋靭帯（膝蓋腱）</text>
   <path class="ld" d="M282 286 L293 294"/><circle class="soma" cx="293" cy="294" r="2.2"/>
 

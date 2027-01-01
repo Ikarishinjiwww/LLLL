@@ -1,93 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 848" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
-  <title id="t">免疫細胞を増やして体に戻す方法：免疫療法の一つ（模式図）</title>
-  <desc id="d">免疫療法の一つである、免疫細胞を増やして体に戻す方法の流れ。採血で免疫細胞を取り出し、培養施設で増やして活発にし、体内に戻して、がん細胞を攻撃させる。この図は、免疫細胞を取り出して増やし、体に戻す手順を示すもので、治療の効果が証明されたことを示すものではない。自由診療として行われる免疫療法は、効果が証明されていない。免疫療法の効果には個人差があり、保険が適用されないものは高額になる。免疫療法には、効果が証明されたものと、証明されていないものがある。効果が証明された免疫療法の主な薬は免疫チェックポイント阻害薬である。自由診療の免疫療法は、受ける前に慎重な確認が要る。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 432" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">免疫細胞を増やして体に戻す免疫療法（模式図）</title>
+  <desc id="d">免疫療法の手順を表した図。番号の付いた四つの絵が、上から下へ矢印でつながっている。1は、採血で免疫細胞を取り出すところ。2は、専門の施設（細胞培養加工施設）で免疫細胞を増やし、働きを活発にするところ。3は、増えた免疫細胞を体の中へ戻すところ。4は、免疫細胞が、がん細胞を攻撃するところ。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
     .h{fill:currentColor;font-size:16px;font-weight:700}
-    .hb{fill:currentColor;font-size:22px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .ttl{fill:currentColor;font-size:19px;font-weight:700}
-    .key{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:2.4}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .no{fill:none;stroke:currentColor;stroke-width:1.4}
+    .im{fill:#7E9AB8;stroke:#3F5268;stroke-width:1.2}
+    .bl{fill:#E6D9DF;stroke:#6A4759;stroke-width:1.5;stroke-linejoin:round}
+    .ds{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .bd{fill:#E3E0E9;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .cn{fill:#977E8D;stroke:#4B3742;stroke-width:1.5;stroke-linejoin:round}
+    .sa{fill:none;stroke:currentColor;stroke-width:1.6}
   </style>
-  <text class="ttl" x="200" y="28" text-anchor="middle">免疫細胞を増やして体に戻す方法</text>
-  <text class="lab" x="200" y="50" text-anchor="middle">（免疫療法の一つ）</text>
-  <g transform="translate(0,56)">
-  <circle class="fill1" cx="20" cy="50" r="12"/>
-  <text class="sm" x="20" y="55" text-anchor="middle">1</text>
-  <text class="h" x="160" y="46">採血で</text>
-  <text class="lab" x="160" y="70">免疫細胞を取り出す</text>
-  <circle class="fill1" cx="20" cy="146" r="12"/>
-  <text class="sm" x="20" y="151" text-anchor="middle">2</text>
-  <text class="h" x="160" y="142">培養施設で</text>
-  <text class="lab" x="160" y="166">増やし、活発にする</text>
-  <circle class="fill1" cx="20" cy="242" r="12"/>
-  <text class="sm" x="20" y="247" text-anchor="middle">3</text>
-  <text class="h" x="160" y="238">増えた免疫細胞を</text>
-  <text class="lab" x="160" y="262">体内に戻す</text>
-  <circle class="fill1" cx="20" cy="338" r="12"/>
-  <text class="sm" x="20" y="343" text-anchor="middle">4</text>
-  <text class="h" x="160" y="334">免疫細胞が</text>
-  <text class="lab" x="160" y="358">がん細胞を攻撃する</text>
-  <path class="fill1" d="M98 22 C88 38 80 48 80 58 A18 18 0 0 0 116 58 C116 48 108 38 98 22 Z"/>
-  <circle class="fill3" cx="92" cy="60" r="5"/><circle class="fill3" cx="105" cy="64" r="5"/>
-  <rect class="fill1" x="52" y="126" width="92" height="40" rx="6"/>
-  <circle class="fill3" cx="64" cy="138" r="5"/>
-  <circle class="fill3" cx="80" cy="136" r="5"/>
-  <circle class="fill3" cx="96" cy="139" r="5"/>
-  <circle class="fill3" cx="112" cy="136" r="5"/>
-  <circle class="fill3" cx="128" cy="138" r="5"/>
-  <circle class="fill3" cx="70" cy="153" r="5"/>
-  <circle class="fill3" cx="86" cy="155" r="5"/>
-  <circle class="fill3" cx="102" cy="152" r="5"/>
-  <circle class="fill3" cx="118" cy="155" r="5"/>
-  <circle class="fill3" cx="132" cy="153" r="5"/>
-  <circle class="fill1" cx="118" cy="222" r="11"/>
-  <path class="fill1" d="M96 270 C96 244 140 244 140 270 Z"/>
-  <circle class="fill3" cx="56" cy="236" r="5"/><circle class="fill3" cx="56" cy="252" r="5"/>
-  <path class="arr" marker-end="url(#ah)" d="M66 244 L92 252"/>
-  <path class="fill2" d="M124.0 338.0 L117.1 342.6 L120.2 349.9 L112.0 350.7 L110.0 358.0 L102.7 355.1 L96.6 359.8 L92.0 354.1 L84.3 354.6 L85.5 346.6 L77.0 344.2 L82.2 338.0 L77.0 331.8 L84.6 328.9 L84.3 321.4 L92.2 322.3 L96.6 316.2 L102.7 320.5 L110.0 318.0 L111.3 326.0 L120.2 326.1 L117.1 333.4 Z"/>
-  <circle class="fill3" cx="64" cy="326" r="6"/>
-  <circle class="fill3" cx="66" cy="352" r="6"/>
-  <circle class="fill3" cx="136" cy="324" r="6"/>
-  <circle class="fill3" cx="134" cy="352" r="6"/>
-  <path class="arr" marker-end="url(#ah)" d="M98 82 L98 120"/>
-  <path class="arr" marker-end="url(#ah)" d="M98 172 L98 206"/>
-  <path class="arr" marker-end="url(#ah)" d="M98 276 L98 300"/>
-  </g>
-  <text class="lab" x="200" y="446" text-anchor="middle">この図は、免疫細胞を取り出して増やし、</text>
-  <text class="lab" x="200" y="468" text-anchor="middle">体に戻す手順を示すもので、治療の効果が</text>
-  <text class="lab" x="200" y="490" text-anchor="middle">証明されたことを示すものではない。</text>
-  <text class="lab" x="200" y="516" text-anchor="middle">自由診療として行われる免疫療法は、</text>
-  <text class="lab" x="200" y="538" text-anchor="middle">効果が証明されていない。</text>
-  <g transform="translate(0,124)">
-  <rect class="box" x="8" y="434" width="384" height="58" rx="8"/>
-  <text class="lab" x="200" y="458" text-anchor="middle">免疫療法の効果には個人差があり、</text>
-  <text class="lab" x="200" y="480" text-anchor="middle">保険が適用されないものは高額になる</text>
-  <text class="h" x="200" y="522" text-anchor="middle">免疫療法には、効果が証明されたものと</text>
-  <text class="h" x="200" y="544" text-anchor="middle">証明されていないものがある</text>
-  <rect class="key" x="8" y="558" width="186" height="130" rx="8"/>
-  <text class="lab" x="101" y="584" text-anchor="middle">効果が証明された</text>
-  <text class="lab" x="101" y="606" text-anchor="middle">主な薬</text>
-  <text class="h" x="101" y="638" text-anchor="middle">免疫チェックポイント</text>
-  <text class="h" x="101" y="660" text-anchor="middle">阻害薬</text>
-  <rect class="boxd" x="206" y="558" width="186" height="130" rx="8"/>
-  <text class="lab" x="299" y="584" text-anchor="middle">自由診療の</text>
-  <text class="lab" x="299" y="606" text-anchor="middle">免疫療法は、</text>
-  <text class="h" x="299" y="638" text-anchor="middle">受ける前に慎重な</text>
-  <text class="h" x="299" y="660" text-anchor="middle">確認が要る</text>
-  </g>
+  <circle class="no" cx="22" cy="50" r="13"/>
+  <text class="lab" x="22" y="55.3" text-anchor="middle">1</text>
+  <text class="h" x="196" y="45">採血で</text>
+  <text class="h" x="196" y="68">免疫細胞を取り出す</text>
+  <circle class="no" cx="22" cy="160" r="13"/>
+  <text class="lab" x="22" y="165.3" text-anchor="middle">2</text>
+  <text class="h" x="196" y="155">培養施設で</text>
+  <text class="h" x="196" y="178">増やし、活発にする</text>
+  <circle class="no" cx="22" cy="270" r="13"/>
+  <text class="lab" x="22" y="275.3" text-anchor="middle">3</text>
+  <text class="h" x="196" y="265">増えた免疫細胞を</text>
+  <text class="h" x="196" y="288">体に戻す</text>
+  <circle class="no" cx="22" cy="380" r="13"/>
+  <text class="lab" x="22" y="385.3" text-anchor="middle">4</text>
+  <text class="h" x="196" y="375">免疫細胞が</text>
+  <text class="h" x="196" y="398">がん細胞を攻撃する</text>
+  <path class="bl" d="M112 10 C101 32 85 45 85 62 A27 27 0 0 0 139 62 C139 45 123 32 112 10 Z"/>
+  <circle class="im" cx="103" cy="66" r="6.5"/>
+  <circle class="im" cx="122" cy="60" r="6.5"/>
+  <rect class="ds" x="56" y="134" width="112" height="54" rx="8"/>
+  <circle class="im" cx="70" cy="149" r="6.5"/>
+  <circle class="im" cx="91" cy="146" r="6.5"/>
+  <circle class="im" cx="112" cy="150" r="6.5"/>
+  <circle class="im" cx="133" cy="146" r="6.5"/>
+  <circle class="im" cx="154" cy="150" r="6.5"/>
+  <circle class="im" cx="75" cy="173" r="6.5"/>
+  <circle class="im" cx="97" cy="170" r="6.5"/>
+  <circle class="im" cx="119" cy="175" r="6.5"/>
+  <circle class="im" cx="140" cy="171" r="6.5"/>
+  <circle class="im" cx="157" cy="174" r="6.5"/>
+  <circle class="bd" cx="134" cy="244" r="15"/>
+  <path class="bd" d="M100 302 C100 272 110 264 134 264 C158 264 168 272 168 302 Z"/>
+  <circle class="im" cx="52" cy="262" r="6.5"/>
+  <circle class="im" cx="68" cy="274" r="6.5"/>
+  <circle class="im" cx="51" cy="284" r="6.5"/>
+  <path class="sa" d="M79 276 L120 284" marker-end="url(#ah)"/>
+  <circle class="im" cx="134" cy="287" r="6.5"/>
+  <path class="cn" d="M137.0 378.0 L132.4 382.6 L134.1 388.7 L127.7 390.8 L126.2 396.9 L119.4 396.1 L115.0 400.8 L109.5 397.2 L103.1 399.5 L100.1 393.9 L93.3 393.3 L93.4 387.0 L87.7 383.5 L91.0 378.0 L87.7 372.5 L93.4 369.0 L93.3 362.7 L100.1 362.1 L103.1 356.5 L109.5 358.8 L115.0 355.2 L119.4 359.9 L126.2 359.1 L127.7 365.2 L134.1 367.3 L132.4 373.4 Z"/>
+  <circle class="im" cx="61.7705" cy="403" r="6.5"/>
+  <path class="sa" d="M70.8 398.5 L84.9 391.5" marker-end="url(#as)"/>
+  <circle class="im" cx="62.8132" cy="351.504" r="6.5"/>
+  <path class="sa" d="M71.7 356.3 L85.4 363.7" marker-end="url(#as)"/>
+  <circle class="im" cx="161.187" cy="351.504" r="6.5"/>
+  <path class="sa" d="M152.3 356.3 L138.6 363.7" marker-end="url(#as)"/>
+  <circle class="im" cx="162.229" cy="403" r="6.5"/>
+  <path class="sa" d="M153.2 398.5 L139.1 391.5" marker-end="url(#as)"/>
+  <path class="arr" d="M112 94 L112 128" marker-end="url(#ah)"/>
+  <path class="arr" d="M112 194 L112 223" marker-end="url(#ah)"/>
+  <path class="arr" d="M112 308 L112 340" marker-end="url(#ah)"/>
 </svg>

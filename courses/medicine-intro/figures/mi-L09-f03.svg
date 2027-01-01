@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 436" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 400 402" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">膵臓の二つの働き</title>
-  <desc id="d">膵臓の二つの働きを、左右に分けて示した図。左右どちらの区画にも膵臓の組織が描かれ、「膵臓」と名前が付いている。左は外分泌で、膵臓の中の腺房細胞で作られた膵液が細い管を通って十二指腸に出ていく。膵液の消化酵素は、アミラーゼがでんぷんを、リパーゼが脂肪を、トリプシンがたんぱく質を分解する。右は内分泌で、膵臓の中に散らばるランゲルハンス島の細胞が、ホルモンを血液に出す。ランゲルハンス島の中では、α細胞がグルカゴンを作って血糖値を上げ、β細胞がインスリンを作って血糖値を下げる。</desc>
+  <desc id="d">膵臓の組織を描いた二つの区画が、左右に並んでいる。どちらの組織にも「膵臓」と名前が付いている。一つ目の区画は外分泌で、腺房細胞から出た膵液が、細い管を通って十二指腸へ流れている。その下に消化酵素の欄があり、アミラーゼに「でんぷんを分解」、リパーゼに「脂肪を分解」、トリプシンに「たんぱく質を分解」と書いてある。二つ目の区画は内分泌で、膵臓の中に散らばるランゲルハンス島から、ホルモンが血液に出ている。ランゲルハンス島を拡大した所には、α細胞（グルカゴンを作る）に「血糖値を上げる」、β細胞（インスリンを作る）に「血糖値を下げる」と書いてある。</desc>
   <style>
     .hd{fill:currentColor;font-size:16px;font-weight:bold}
     .sub{fill:currentColor;font-size:15px;font-weight:bold}
@@ -21,8 +21,7 @@
     .ah{fill:currentColor}
     .big{fill:currentColor}
   </style>
-  <text class="hd" x="200" y="24" text-anchor="middle">膵臓の働き</text>
-  <line class="rule" x1="200" y1="40" x2="200" y2="428"/>
+  <line class="rule" x1="200" y1="40" x2="200" y2="432"/>
 
   <!-- 左：外分泌 -->
   <text class="hd" x="100" y="60" text-anchor="middle">外分泌</text>
@@ -30,14 +29,14 @@
   <path class="tis" d="M16 82 C 30 70, 70 72, 100 72 C 136 72, 178 68, 186 82 C 194 100, 190 136, 168 146 C 130 154, 74 152, 42 151 C 14 150, 2 106, 16 82 Z"/>
   <text class="lab" x="174" y="136" text-anchor="end">膵臓</text>
   <!-- 腺房 -->
-  <path class="cell" d="M50 78 A30 30 0 1 1 49.99 78 Z M50 101 A7 7 0 1 0 50.01 101 Z"/>
-  <path class="ln" d="M50 101 V78 M55.5 103.6 L73.4 89.3 M56.8 109.6 L79.2 114.7 M53 114.3 L63 135 M47 114.3 L37 135 M43.2 109.6 L20.8 114.7 M44.5 103.6 L26.6 89.3" opacity=".7"/>
-  <g class="drop"><circle cx="59.1" cy="89.1" r="2.6"/><circle cx="70.5" cy="103.3" r="2.6"/><circle cx="66.4" cy="121.1" r="2.6"/><circle cx="50" cy="129" r="2.6"/><circle cx="33.6" cy="121.1" r="2.6"/><circle cx="29.5" cy="103.3" r="2.6"/><circle cx="40.9" cy="89.1" r="2.6"/></g>
+  <path class="cell" d="M53 114.3 L63 135 A30 30 0 1 0 37 135 L47 114.3 A7 7 0 1 1 53 114.3 Z"/>
+  <path class="ln" d="M50 101 V78 M55.5 103.6 L73.4 89.3 M56.8 109.6 L79.2 114.7 M43.2 109.6 L20.8 114.7 M44.5 103.6 L26.6 89.3" opacity=".7"/>
+  <g class="drop"><circle cx="59.1" cy="89.1" r="2.6"/><circle cx="70.5" cy="103.3" r="2.6"/><circle cx="66.4" cy="121.1" r="2.6"/><circle cx="33.6" cy="121.1" r="2.6"/><circle cx="29.5" cy="103.3" r="2.6"/><circle cx="40.9" cy="89.1" r="2.6"/></g>
   <text class="lab" x="88" y="104">腺房細胞</text>
   <!-- 管 -->
-  <path class="tube" d="M46 138 H54 V206 H46 Z"/>
-  <path class="wall" d="M46 138 V206 M54 138 V206"/>
-  <circle class="drop" cx="50" cy="152" r="2.6"/><circle class="drop" cx="50" cy="168" r="2.6"/><circle class="drop" cx="50" cy="184" r="2.6"/><circle class="drop" cx="50" cy="198" r="2.6"/>
+  <path class="tube" d="M46 114 H54 V206 H46 Z"/>
+  <path class="wall" d="M46 114 V206 M54 114 V206"/>
+  <circle class="drop" cx="50" cy="120" r="2.6"/><circle class="drop" cx="50" cy="136" r="2.6"/><circle class="drop" cx="50" cy="152" r="2.6"/><circle class="drop" cx="50" cy="168" r="2.6"/><circle class="drop" cx="50" cy="184" r="2.6"/><circle class="drop" cx="50" cy="198" r="2.6"/>
   <path class="ar" d="M66 140 V 190"/><path class="ah" d="M66 200 L 60.5 189 L 71.5 189 Z"/>
   <text class="lab" x="78" y="176">膵液</text>
   <!-- 十二指腸 -->
@@ -47,7 +46,7 @@
   <circle class="drop" cx="50" cy="214" r="2.6"/><circle class="drop" cx="60" cy="222" r="2.6"/><circle class="drop" cx="44" cy="226" r="2.6"/>
   <text class="lab" x="128" y="229" text-anchor="middle">十二指腸</text>
   <!-- 消化酵素 -->
-  <rect class="box" x="6" y="256" width="188" height="164" rx="8"/>
+  <rect class="box" x="6" y="256" width="188" height="174" rx="8"/>
   <text class="sub" x="16" y="280">消化酵素</text>
   <text class="lab" x="16" y="308">アミラーゼ</text>
   <text class="lab" x="34" y="328">でんぷんを分解</text>

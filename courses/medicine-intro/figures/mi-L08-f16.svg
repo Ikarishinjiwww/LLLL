@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 368" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">眼球の断面（模式図）</title>
-  <desc id="d">この図は、眼圧が目の中から外へ向かってかかる圧力であることを示す。眼圧が高くなると、視神経が傷むことがある。眼球の断面の図で、結膜（けつまく）、強膜（きょうまく）、網膜（もうまく）、黄斑（おうはん）、視神経（ししんけい）、硝子体（しょうしたい）、水晶体（すいしょうたい）、虹彩（こうさい）、角膜（かくまく）が示されている。中央の眼圧から外向きに8本の矢印が出ている。視神経が眼球から出るところに×印がある。</desc>
+  <desc id="d">眼球を縦に切った断面の図。まん中に「眼圧」と書いてあり、そこから外側へ向かって、8本の矢印が出ている。まわりには、結膜（けつまく）、強膜（きょうまく）、網膜（もうまく）、黄斑（おうはん）、視神経（ししんけい）、硝子体（しょうしたい）、水晶体（すいしょうたい）、虹彩（こうさい）、角膜（かくまく）の名前がある。視神経が眼球から出ていく所に、×の印がある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -28,18 +28,19 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.8px}
+    .smb{fill:currentColor;font-size:14.8px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
   <path class="line" d="M318 196 L392 206 M318 228 L392 236"/>
-  <ellipse cx="206" cy="176" rx="120" ry="112" fill="currentColor" fill-opacity=".05"/>
-  <path class="thin" style="stroke-width:1.4" d="M98.1 127 A120 112 0 1 1 98.1 225"/>
-  <path class="faint" d="M109.5 127 A110 102 0 1 1 109.5 225"/>
-  <path class="line" d="M100 112 C70 128 62 160 64 176 C62 196 70 226 100 240"/>
+  <path d="M107.5 112 A120 112 0 1 1 107.5 240 Z" fill="currentColor" fill-opacity=".05"/>
+  <path class="thin" style="stroke-width:1.4" d="M107.5 112 A120 112 0 1 1 107.5 240"/>
+  <path d="M124 108 A110 102 0 1 1 124 244" fill="none" stroke="#6A4759" stroke-width="2.2"/>
+  <path class="line" d="M107.5 112 C72 126 62 158 62 176 C62 194 72 226 107.5 240"/>
   <path class="thin" d="M96 108 C110 74 140 56 172 50 L172 58 C146 64 122 80 108 110"/>
-  <ellipse class="fill1" cx="104" cy="176" rx="12" ry="30"/>
-  <path class="thick" d="M98 127 L87.5 158 M98 225 L87.5 194"/>
+  <ellipse cx="104" cy="176" rx="12" ry="30" fill="#D3D9E2" stroke="currentColor" stroke-width="1.4"/>
+  <path class="thin" d="M104 146 L117 111 M104 206 L117 241"/>
+  <path d="M104.5 115 L87 156 M104.5 237 L87 196" fill="none" stroke="#3F5268" stroke-width="4.4" stroke-linecap="round"/>
   <text class="ttl" x="206.0" y="184.0" text-anchor="middle">眼圧</text>
   <path class="fill2" d="M188.2 146.0 L176.3 130.3 L179.1 128.2 L168.1 125.2 L167.9 136.6 L170.7 134.5 L182.6 150.2 Z"/>
   <path class="fill2" d="M227.0 148.4 L237.2 131.8 L240.2 133.6 L239.0 122.3 L228.3 126.3 L231.3 128.1 L221.0 144.7 Z"/>
@@ -51,21 +52,21 @@
   <path class="fill2" d="M218.1 208.4 L226.7 225.7 L223.6 227.3 L233.9 232.2 L236.1 221.0 L233.0 222.6 L224.3 205.3 Z"/>
   <path class="cross" d="M306 196 L328 222 M328 196 L306 222"/>
   <text class="sm" x="150.0" y="32.0" text-anchor="middle">結膜</text>
-  <path class="lead" d="M150 36 L156 54"/>
+  <path class="lead" d="M150 37 L156 60"/><circle class="dot" cx="156" cy="60" r="2.2"/>
   <text class="sm" x="250.0" y="40.0" text-anchor="middle">強膜</text>
-  <path class="lead" d="M250 44 L246 66"/>
+  <path class="lead" d="M250 45 L245 74"/><circle class="dot" cx="245" cy="74" r="2.2"/>
   <text class="sm" x="356.0" y="72.0" text-anchor="middle">網膜</text>
-  <path class="lead" d="M350 78 L298 120"/>
+  <path class="lead" d="M350 78 L298.5 121"/><circle class="dot" cx="298.5" cy="121.2" r="2.2"/>
   <text class="sm" x="366.0" y="124.0" text-anchor="middle">黄斑</text>
-  <path class="lead" d="M356 130 L318 186"/>
+  <path class="lead" d="M356 130 L315.4 184"/><circle class="dot" cx="315.4" cy="184" r="2.2"/>
   <text class="sm" x="350.0" y="284.0" text-anchor="middle">視神経</text>
-  <path class="lead" d="M350 270 L366 226"/>
+  <path class="lead" d="M350 270 L362 218"/><circle class="dot" cx="362" cy="218" r="2.2"/>
   <text class="sm" x="232.0" y="330.0" text-anchor="middle">硝子体</text>
-  <path class="lead" d="M228 316 L214 248"/>
-  <text class="sm" x="40.0" y="318.0" text-anchor="middle">水晶体</text>
-  <path class="lead" d="M52 304 L104 196"/>
+  <path class="lead" d="M228 316 L214 248"/><circle class="dot" cx="214" cy="248" r="2.2"/>
+  <text class="sm" x="30.0" y="218.0" text-anchor="middle">水晶体</text>
+  <path class="lead" d="M54 209 L99 180"/><circle class="dot" cx="99" cy="180" r="2.2"/>
   <text class="sm" x="36.0" y="270.0" text-anchor="middle">虹彩</text>
-  <path class="lead" d="M48 258 L91.5 206"/>
+  <path class="lead" d="M54 255 L94 213"/><circle class="dot" cx="94" cy="213" r="2.2"/>
   <text class="sm" x="36.0" y="104.0" text-anchor="middle">角膜</text>
-  <path class="lead" d="M44 110 L68 150"/>
+  <path class="lead" d="M44 110 L69.5 148"/><circle class="dot" cx="69.5" cy="148" r="2.2"/>
 </svg>

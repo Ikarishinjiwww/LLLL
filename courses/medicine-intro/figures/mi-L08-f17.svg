@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 400 320" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">進行性の慢性疾患の経過（模式図）</title>
-  <desc id="d">3つの経過を上下に並べた図。縦軸は機能、横軸は時間経過で、目盛りはない。がんは高い所でほぼ横ばいが続き、最後に急に落ちる。心不全、呼吸不全は少しずつ下がりながら、途中で何度か鋭く落ちては戻り、最後に落ちる。図の落ちる回数は模式的に描いたもので、決まった回数ではない。老衰、認知症は低い所から始まり、ゆるやかに下がり続ける。</desc>
+  <desc id="d">三つの経過の線が、上から、がん、心不全・呼吸不全、老衰・認知症の順に並んだ図。どれも、縦軸は機能、横軸は時間経過で、目盛りはない。がんの線は、高い所でほぼ横ばいが続き、最後に急に落ちる。心不全・呼吸不全の線は、中ほどの高さから始まり、少しずつ下がりながら、途中で何度か鋭く落ちては戻り、最後に落ちる。老衰・認知症の線は、低い所から始まり、ゆるやかに下がり続ける。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -32,7 +32,6 @@
     .smb{fill:currentColor;font-size:14px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="h" x="200.0" y="22.0" text-anchor="middle">進行性の慢性疾患の経過</text>
   <rect class="fill1" x="4" y="66" width="120" height="26" rx="6"/>
   <text class="sm" x="64.0" y="84.0" text-anchor="middle">がん</text>
   <text class="sm" x="138.0" y="74.0" text-anchor="middle">機</text>

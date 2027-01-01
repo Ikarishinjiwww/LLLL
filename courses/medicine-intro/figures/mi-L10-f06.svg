@@ -18,8 +18,8 @@
     .ah{fill:currentColor}
   </style>
   <!-- 神経細胞（左）をくくる括弧 -->
-  <path class="bk" d="M10 62 V52 H300 V62"/>
-  <text class="lab" x="155" y="42" text-anchor="middle">神経細胞</text>
+  <path class="bk" d="M10 62 V52 H326 V62"/>
+  <text class="lab" x="168" y="42" text-anchor="middle">神経細胞</text>
 
   <!-- シナプス（強調） -->
   <circle class="syn" cx="304" cy="121.3" r="14"/>

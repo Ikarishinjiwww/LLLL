@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 400 374" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">ダウン症：運動ぎらいへの流れ（模式図）</title>
-  <desc id="d">低緊張で運動の発達が妨げられると、運動ぎらいになり、ますます運動しなくなる。この流れを断つために、運動を課す工夫が要る。「運動ぎらい」から「ますます運動しない」へ向かう矢印の二本線は、運動を課す工夫でこの流れを断つところを示す。</desc>
+  <desc id="d">「低緊張」「運動の発達が妨げられる」「運動ぎらい」「ますます運動しない」の四つの枠が、上から下へ一列に並び、矢印でつながっている。低緊張で運動の発達が妨げられると、運動ぎらいになり、ますます運動しなくなる。この流れを断つために、運動を課す工夫が要る。「運動ぎらい」から「ますます運動しない」へ向かう矢印の二本線は、運動を課す工夫でこの流れを断つところを示す。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -26,19 +26,19 @@
     .sm{fill:currentColor;font-size:14.8px}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <rect class="fill2" x="130" y="42" width="140" height="42" rx="8"/>
-  <text class="h" x="200" y="69" text-anchor="middle">低緊張</text>
-  <path class="arr" marker-end="url(#ah)" d="M200 86 L200 124"/>
-  <rect class="box" x="90" y="128" width="220" height="44" rx="8"/>
-  <text class="h" x="200" y="156" text-anchor="middle">運動の発達が妨げられる</text>
-  <rect class="box" x="228" y="254" width="152" height="44" rx="8"/>
-  <text class="h" x="304" y="282" text-anchor="middle">運動ぎらい</text>
-  <rect class="box" x="16" y="254" width="168" height="44" rx="8"/>
-  <text class="h" x="100" y="282" text-anchor="middle">ますます運動しない</text>
-  <path class="arr" marker-end="url(#ah)" d="M270 174 Q316 204 308 250"/>
-  <path class="arr" marker-end="url(#ah)" d="M250 300 Q200 340 150 302"/>
-  <path class="cross" d="M190 306 L200 334 M202 306 L212 334"/>
-  <path class="lead" d="M201 336 L201 352"/>
-  <rect class="boxd" x="110" y="354" width="182" height="40" rx="8"/>
-  <text class="h" x="201" y="380" text-anchor="middle">運動を課す工夫</text>
+  <rect class="fill2" x="8" y="6" width="224" height="44" rx="8"/>
+  <text class="h" x="120" y="34" text-anchor="middle">低緊張</text>
+  <path class="arr" marker-end="url(#ah)" d="M120 52 V90"/>
+  <rect class="box" x="8" y="94" width="224" height="44" rx="8"/>
+  <text class="h" x="120" y="122" text-anchor="middle">運動の発達が妨げられる</text>
+  <path class="arr" marker-end="url(#ah)" d="M120 140 V178"/>
+  <rect class="box" x="8" y="182" width="224" height="44" rx="8"/>
+  <text class="h" x="120" y="210" text-anchor="middle">運動ぎらい</text>
+  <path class="arr" marker-end="url(#ah)" d="M120 228 V296"/>
+  <path class="cross" d="M104 262 L136 250 M104 274 L136 262"/>
+  <path class="lead" d="M142 262 H242"/>
+  <rect class="boxd" x="244" y="241" width="148" height="42" rx="8"/>
+  <text class="h" x="318" y="268" text-anchor="middle">運動を課す工夫</text>
+  <rect class="box" x="8" y="300" width="224" height="44" rx="8"/>
+  <text class="h" x="120" y="328" text-anchor="middle">ますます運動しない</text>
 </svg>

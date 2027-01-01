@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 446" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">小さなMで作った大きなA：部分と全体の偏り</title>
-  <desc id="d">小さなMで作った大きなAを記憶で描かせたときの、描き方の偏りを示した図。ウィリアムズ症候群では部分のMに、ダウン症候群では全体のAに偏る。ウィリアムズ症候群の例では小さなMだけが集まり、ダウン症候群の例では大きなAだけが描かれている。</desc>
+  <desc id="d">上の枠には、「見せた図形：小さなMで作った大きなA」と書いてあり、小さなMが、大きなAの形に並んでいる。その下に「記憶で描かせると」と書いてあり、左下と右下へ向かう矢印が一本ずつある。左下の枠には、「ウィリアムズ症候群」「部分のMに偏る」と書いてあり、小さなMがばらばらに並んでいて、Aの形にはなっていない。右下の枠には、「ダウン症候群」「全体のAに偏る」と書いてあり、大きなAが一つ描かれていて、小さなMはない。</desc>
   <style>
     .ax{fill:none;stroke:currentColor;stroke-width:1.4}
     .lvl{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}

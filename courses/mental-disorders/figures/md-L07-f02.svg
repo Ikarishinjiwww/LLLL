@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 304" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">ボディイメージの歪み</title>
-  <desc id="d">やせた人が鏡の前に立っているが、鏡には太った姿が映って見えている。病的にやせているのに、自分はまだ太っていると感じることを表す。</desc>
+  <desc id="d">やせた人が鏡の前に立っていて、鏡の中には、太った姿が映っている。やせた人のそばには「実際の姿」「病的にやせている」、鏡の中の姿のそばには「本人に見える姿」「まだ太っていると感じる」と書いてある。やせた人と鏡の中の姿のあいだには点線の矢印があり、「本人の目には」と添えてある。</desc>
   <style>
     .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
     .mr{fill:none;stroke:currentColor;stroke-width:2.4}
@@ -11,17 +11,18 @@
   <!-- 実際の姿：細い棒状の人物（記号的） -->
   <circle class="hd" cx="90" cy="70" r="16"/>
   <path class="ln" d="M90 86 L90 170 M90 104 L74 146 M90 104 L106 146 M90 170 L80 236 M90 170 L100 236"/>
-  <text class="lab" x="90" y="266" text-anchor="middle">実際の姿</text>
-  <text class="sm" x="90" y="286" text-anchor="middle">病的にやせている</text>
+  <text class="lab" x="90" y="270" text-anchor="middle">実際の姿</text>
+  <text class="sm" x="90" y="290" text-anchor="middle">病的にやせている</text>
   <!-- 視線 -->
   <path class="ln" d="M120 72 L196 72" stroke-dasharray="4 5"/>
   <polygon fill="currentColor" points="204,72 194,67 194,77"/>
+  <text class="sm" x="162" y="58" text-anchor="middle">本人の目には</text>
   <!-- 鏡 -->
   <rect class="mr" x="214" y="28" width="170" height="220" rx="80"/>
   <!-- 鏡の中の姿：太った人物（記号的） -->
   <circle class="hd" cx="299" cy="74" r="20"/>
   <ellipse class="ln" cx="299" cy="146" rx="46" ry="50"/>
   <path class="ln" d="M256 130 L236 168 M342 130 L362 168 M282 194 L276 236 M316 194 L322 236"/>
-  <text class="lab" x="299" y="266" text-anchor="middle">本人に見える姿</text>
-  <text class="sm" x="299" y="286" text-anchor="middle">まだ太っていると感じる</text>
+  <text class="lab" x="299" y="270" text-anchor="middle">本人に見える姿</text>
+  <text class="sm" x="299" y="290" text-anchor="middle">まだ太っていると感じる</text>
 </svg>

@@ -1,127 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1118" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">部位別がん死亡数（2024年、男女別）</title>
   <desc id="d">2024年の部位別がん死亡数を男女別に並べた横棒グラフ。男性は、口腔・咽頭6,085人、食道8,572人、胃24,720人、結腸18,831人、直腸9,995人、大腸28,826人、肝臓15,133人、胆のう・胆管9,205人、膵臓20,371人、喉頭676人、肺52,333人、皮膚974人、乳房136人、前立腺13,670人、膀胱6,583人、腎・尿路（膀胱除く）6,582人、脳・中枢神経系1,773人、甲状腺597人、悪性リンパ腫7,685人、多発性骨髄腫2,222人、白血病6,077人。女性は、口腔・咽頭2,495人、食道2,066人、胃13,147人、結腸19,466人、直腸6,124人、大腸25,590人、肝臓7,332人、胆のう・胆管8,027人、膵臓20,864人、喉頭80人、肺23,236人、皮膚920人、乳房15,869人、子宮7,116人、子宮頸部2,751人、子宮体部3,136人、卵巣5,116人、膀胱3,142人、腎・尿路（膀胱除く）3,743人、脳・中枢神経系1,457人、甲状腺1,290人、悪性リンパ腫6,235人、多発性骨髄腫2,021人、白血病3,895人。男性では肺、女性では大腸が最も多く、喉頭や甲状腺は男女とも少ない。</desc>
-  <style>.h{fill:currentColor;font-size:16px;font-weight:700}.lab{fill:currentColor;font-size:14px}.b1{fill:currentColor;fill-opacity:.6}.b2{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1}.ax{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.5}</style>
-  <text class="h" x="8" y="24">部位別がん死亡数（2024年）</text>
-  <rect class="b1" x="8" y="40" width="22" height="14"/><text class="lab" x="36" y="52">男性</text>
-  <rect class="b2" x="96" y="40" width="22" height="14"/><text class="lab" x="124" y="52">女性</text>
-  <text class="lab" x="392" y="52" text-anchor="end">（人）</text>
-  <path class="ax" d="M154 82 L154 1042"/>
-  <text class="lab" x="148" y="114" text-anchor="end">口腔・咽頭</text>
-  <rect class="b1" x="154" y="92" width="20.0" height="12"/>
-  <text class="lab" x="178.0" y="103">6,085</text>
-  <rect class="b2" x="154" y="108" width="8.2" height="12"/>
-  <text class="lab" x="166.2" y="119">2,495</text>
-  <text class="lab" x="148" y="152" text-anchor="end">食道</text>
-  <rect class="b1" x="154" y="130" width="28.2" height="12"/>
-  <text class="lab" x="186.2" y="141">8,572</text>
-  <rect class="b2" x="154" y="146" width="6.8" height="12"/>
-  <text class="lab" x="164.8" y="157">2,066</text>
-  <text class="lab" x="148" y="190" text-anchor="end">胃</text>
-  <rect class="b1" x="154" y="168" width="81.2" height="12"/>
-  <text class="lab" x="239.2" y="179">24,720</text>
-  <rect class="b2" x="154" y="184" width="43.2" height="12"/>
-  <text class="lab" x="201.2" y="195">13,147</text>
-  <text class="lab" x="148" y="228" text-anchor="end">結腸</text>
-  <rect class="b1" x="154" y="206" width="61.9" height="12"/>
-  <text class="lab" x="219.9" y="217">18,831</text>
-  <rect class="b2" x="154" y="222" width="64.0" height="12"/>
-  <text class="lab" x="222.0" y="233">19,466</text>
-  <text class="lab" x="148" y="266" text-anchor="end">直腸</text>
-  <rect class="b1" x="154" y="244" width="32.9" height="12"/>
-  <text class="lab" x="190.9" y="255">9,995</text>
-  <rect class="b2" x="154" y="260" width="20.1" height="12"/>
-  <text class="lab" x="178.1" y="271">6,124</text>
-  <text class="lab" x="148" y="304" text-anchor="end">大腸</text>
-  <rect class="b1" x="154" y="282" width="94.7" height="12"/>
-  <text class="lab" x="252.7" y="293">28,826</text>
-  <rect class="b2" x="154" y="298" width="84.1" height="12"/>
-  <text class="lab" x="242.1" y="309">25,590</text>
-  <text class="lab" x="148" y="342" text-anchor="end">肝臓</text>
-  <rect class="b1" x="154" y="320" width="49.7" height="12"/>
-  <text class="lab" x="207.7" y="331">15,133</text>
-  <rect class="b2" x="154" y="336" width="24.1" height="12"/>
-  <text class="lab" x="182.1" y="347">7,332</text>
-  <text class="lab" x="148" y="380" text-anchor="end">胆のう・胆管</text>
-  <rect class="b1" x="154" y="358" width="30.3" height="12"/>
-  <text class="lab" x="188.3" y="369">9,205</text>
-  <rect class="b2" x="154" y="374" width="26.4" height="12"/>
-  <text class="lab" x="184.4" y="385">8,027</text>
-  <text class="lab" x="148" y="418" text-anchor="end">膵臓</text>
-  <rect class="b1" x="154" y="396" width="67.0" height="12"/>
-  <text class="lab" x="225.0" y="407">20,371</text>
-  <rect class="b2" x="154" y="412" width="68.6" height="12"/>
-  <text class="lab" x="226.6" y="423">20,864</text>
-  <text class="lab" x="148" y="456" text-anchor="end">喉頭</text>
-  <rect class="b1" x="154" y="434" width="2.2" height="12"/>
-  <text class="lab" x="160.2" y="445">676</text>
-  <rect class="b2" x="154" y="450" width="1.5" height="12"/>
-  <text class="lab" x="159.5" y="461">80</text>
-  <text class="lab" x="148" y="494" text-anchor="end">肺</text>
-  <rect class="b1" x="154" y="472" width="172.0" height="12"/>
-  <text class="lab" x="330.0" y="483">52,333</text>
-  <rect class="b2" x="154" y="488" width="76.4" height="12"/>
-  <text class="lab" x="234.4" y="499">23,236</text>
-  <text class="lab" x="148" y="532" text-anchor="end">皮膚</text>
-  <rect class="b1" x="154" y="510" width="3.2" height="12"/>
-  <text class="lab" x="161.2" y="521">974</text>
-  <rect class="b2" x="154" y="526" width="3.0" height="12"/>
-  <text class="lab" x="161.0" y="537">920</text>
-  <text class="lab" x="148" y="570" text-anchor="end">乳房</text>
-  <rect class="b1" x="154" y="548" width="1.5" height="12"/>
-  <text class="lab" x="159.5" y="559">136</text>
-  <rect class="b2" x="154" y="564" width="52.2" height="12"/>
-  <text class="lab" x="210.2" y="575">15,869</text>
-  <text class="lab" x="148" y="608" text-anchor="end">子宮</text>
-  <rect class="b2" x="154" y="602" width="23.4" height="12"/>
-  <text class="lab" x="181.4" y="613">7,116</text>
-  <text class="lab" x="148" y="646" text-anchor="end">子宮頸部</text>
-  <rect class="b2" x="154" y="640" width="9.0" height="12"/>
-  <text class="lab" x="167.0" y="651">2,751</text>
-  <text class="lab" x="148" y="684" text-anchor="end">子宮体部</text>
-  <rect class="b2" x="154" y="678" width="10.3" height="12"/>
-  <text class="lab" x="168.3" y="689">3,136</text>
-  <text class="lab" x="148" y="722" text-anchor="end">卵巣</text>
-  <rect class="b2" x="154" y="716" width="16.8" height="12"/>
-  <text class="lab" x="174.8" y="727">5,116</text>
-  <text class="lab" x="148" y="760" text-anchor="end">前立腺</text>
-  <rect class="b1" x="154" y="738" width="44.9" height="12"/>
-  <text class="lab" x="202.9" y="749">13,670</text>
-  <text class="lab" x="148" y="798" text-anchor="end">膀胱</text>
-  <rect class="b1" x="154" y="776" width="21.6" height="12"/>
-  <text class="lab" x="179.6" y="787">6,583</text>
-  <rect class="b2" x="154" y="792" width="10.3" height="12"/>
-  <text class="lab" x="168.3" y="803">3,142</text>
-  <text class="lab" x="148" y="836" text-anchor="end">腎・尿路（膀胱除く）</text>
-  <rect class="b1" x="154" y="814" width="21.6" height="12"/>
-  <text class="lab" x="179.6" y="825">6,582</text>
-  <rect class="b2" x="154" y="830" width="12.3" height="12"/>
-  <text class="lab" x="170.3" y="841">3,743</text>
-  <text class="lab" x="148" y="874" text-anchor="end">脳・中枢神経系</text>
-  <rect class="b1" x="154" y="852" width="5.8" height="12"/>
-  <text class="lab" x="163.8" y="863">1,773</text>
-  <rect class="b2" x="154" y="868" width="4.8" height="12"/>
-  <text class="lab" x="162.8" y="879">1,457</text>
-  <text class="lab" x="148" y="912" text-anchor="end">甲状腺</text>
-  <rect class="b1" x="154" y="890" width="2.0" height="12"/>
-  <text class="lab" x="160.0" y="901">597</text>
-  <rect class="b2" x="154" y="906" width="4.2" height="12"/>
-  <text class="lab" x="162.2" y="917">1,290</text>
-  <text class="lab" x="148" y="950" text-anchor="end">悪性リンパ腫</text>
-  <rect class="b1" x="154" y="928" width="25.3" height="12"/>
-  <text class="lab" x="183.3" y="939">7,685</text>
-  <rect class="b2" x="154" y="944" width="20.5" height="12"/>
-  <text class="lab" x="178.5" y="955">6,235</text>
-  <text class="lab" x="148" y="988" text-anchor="end">多発性骨髄腫</text>
-  <rect class="b1" x="154" y="966" width="7.3" height="12"/>
-  <text class="lab" x="165.3" y="977">2,222</text>
-  <rect class="b2" x="154" y="982" width="6.6" height="12"/>
-  <text class="lab" x="164.6" y="993">2,021</text>
-  <text class="lab" x="148" y="1026" text-anchor="end">白血病</text>
-  <rect class="b1" x="154" y="1004" width="20.0" height="12"/>
-  <text class="lab" x="178.0" y="1015">6,077</text>
-  <rect class="b2" x="154" y="1020" width="12.8" height="12"/>
-  <text class="lab" x="170.8" y="1031">3,895</text>
-  <text class="lab" x="8" y="1068">出典：国立がん研究センターがん情報サービス</text>
-  <text class="lab" x="8" y="1088">「がん統計」（厚生労働省人口動態統計）</text>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.7}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
+    .ml{fill:#2F6CA8} .fm{fill:#C46A8C}
+  </style>
+  <rect class="ml" x="89" y="8" width="14" height="14" rx="2"/>  <text class="b" x="143" y="20.5" text-anchor="end">男性</text>
+  <rect class="fm" x="257" y="8" width="14" height="14" rx="2"/>  <text class="b" x="277" y="20.5">女性</text>
+  <text class="sm" x="398" y="20.5" text-anchor="end">（人）</text>
+  <path class="lead" d="M143 30 V672 M257 30 V672"/>
+  <text class="sm" x="200" y="51.7" text-anchor="middle">口腔・咽頭</text>
+  <path class="ml" d="M143 39.5 H136.3 Q133.3 39.5 133.3 42.5 V50.5 Q133.3 53.5 136.3 53.5 H143 Z"/>
+  <text class="sm" x="129.349" y="51.7" text-anchor="end">6,085</text>
+  <path class="fm" d="M257 39.5 H259.0 Q261.0 39.5 261.0 41.5 V51.5 Q261.0 53.5 259.0 53.5 H257 Z"/>
+  <text class="sm" x="264.957" y="51.7">2,495</text>
+  <text class="sm" x="200" y="76.7" text-anchor="middle">食道</text>
+  <path class="ml" d="M143 64.5 H132.4 Q129.4 64.5 129.4 67.5 V75.5 Q129.4 78.5 132.4 78.5 H143 Z"/>
+  <text class="sm" x="125.405" y="76.7" text-anchor="end">8,572</text>
+  <path class="fm" d="M257 64.5 H258.6 Q260.3 64.5 260.3 66.1 V76.9 Q260.3 78.5 258.6 78.5 H257 Z"/>
+  <text class="sm" x="264.277" y="76.7">2,066</text>
+  <text class="sm" x="200" y="101.7" text-anchor="middle">胃</text>
+  <path class="ml" d="M143 89.5 H106.8 Q103.8 89.5 103.8 92.5 V100.5 Q103.8 103.5 106.8 103.5 H143 Z"/>
+  <text class="sm" x="99.7941" y="101.7" text-anchor="end">24,720</text>
+  <path class="fm" d="M257 89.5 H274.9 Q277.9 89.5 277.9 92.5 V100.5 Q277.9 103.5 274.9 103.5 H257 Z"/>
+  <text class="sm" x="281.851" y="101.7">13,147</text>
+  <text class="sm" x="200" y="126.7" text-anchor="middle">結腸</text>
+  <path class="ml" d="M143 114.5 H116.1 Q113.1 114.5 113.1 117.5 V125.5 Q113.1 128.5 116.1 128.5 H143 Z"/>
+  <text class="sm" x="109.134" y="126.7" text-anchor="end">18,831</text>
+  <path class="fm" d="M257 114.5 H284.9 Q287.9 114.5 287.9 117.5 V125.5 Q287.9 128.5 284.9 128.5 H257 Z"/>
+  <text class="sm" x="291.873" y="126.7">19,466</text>
+  <text class="sm" x="200" y="151.7" text-anchor="middle">直腸</text>
+  <path class="ml" d="M143 139.5 H130.1 Q127.1 139.5 127.1 142.5 V150.5 Q127.1 153.5 130.1 153.5 H143 Z"/>
+  <text class="sm" x="123.148" y="151.7" text-anchor="end">9,995</text>
+  <path class="fm" d="M257 139.5 H263.7 Q266.7 139.5 266.7 142.5 V150.5 Q266.7 153.5 263.7 153.5 H257 Z"/>
+  <text class="sm" x="270.713" y="151.7">6,124</text>
+  <text class="sm" x="200" y="176.7" text-anchor="middle">大腸</text>
+  <path class="ml" d="M143 164.5 H100.3 Q97.3 164.5 97.3 167.5 V175.5 Q97.3 178.5 100.3 178.5 H143 Z"/>
+  <text class="sm" x="93.282" y="176.7" text-anchor="end">28,826</text>
+  <path class="fm" d="M257 164.5 H294.6 Q297.6 164.5 297.6 167.5 V175.5 Q297.6 178.5 294.6 178.5 H257 Z"/>
+  <text class="sm" x="301.586" y="176.7">25,590</text>
+  <text class="sm" x="200" y="201.7" text-anchor="middle">肝臓</text>
+  <path class="ml" d="M143 189.5 H122.0 Q119.0 189.5 119.0 192.5 V200.5 Q119.0 203.5 122.0 203.5 H143 Z"/>
+  <text class="sm" x="114.999" y="201.7" text-anchor="end">15,133</text>
+  <path class="fm" d="M257 189.5 H265.6 Q268.6 189.5 268.6 192.5 V200.5 Q268.6 203.5 265.6 203.5 H257 Z"/>
+  <text class="sm" x="272.629" y="201.7">7,332</text>
+  <text class="sm" x="200" y="226.7" text-anchor="middle">胆のう・胆管</text>
+  <path class="ml" d="M143 214.5 H131.4 Q128.4 214.5 128.4 217.5 V225.5 Q128.4 228.5 131.4 228.5 H143 Z"/>
+  <text class="sm" x="124.401" y="226.7" text-anchor="end">9,205</text>
+  <path class="fm" d="M257 214.5 H266.7 Q269.7 214.5 269.7 217.5 V225.5 Q269.7 228.5 266.7 228.5 H257 Z"/>
+  <text class="sm" x="273.731" y="226.7">8,027</text>
+  <text class="sm" x="200" y="251.7" text-anchor="middle">膵臓</text>
+  <path class="ml" d="M143 239.5 H113.7 Q110.7 239.5 110.7 242.5 V250.5 Q110.7 253.5 113.7 253.5 H143 Z"/>
+  <text class="sm" x="106.692" y="251.7" text-anchor="end">20,371</text>
+  <path class="fm" d="M257 239.5 H287.1 Q290.1 239.5 290.1 242.5 V250.5 Q290.1 253.5 287.1 253.5 H257 Z"/>
+  <text class="sm" x="294.09" y="251.7">20,864</text>
+  <text class="sm" x="200" y="276.7" text-anchor="middle">喉頭</text>
+  <path class="ml" d="M143 264.5 H142.5 Q141.9 264.5 141.9 265.0 V278.0 Q141.9 278.5 142.5 278.5 H143 Z"/>
+  <text class="sm" x="137.928" y="276.7" text-anchor="end">676</text>
+  <path class="fm" d="M257 264.5 H257.1 Q257.1 264.5 257.1 264.6 V278.4 Q257.1 278.5 257.1 278.5 H257 Z"/>
+  <text class="sm" x="261.127" y="276.7">80</text>
+  <text class="sm" x="200" y="301.7" text-anchor="middle">肺</text>
+  <path class="ml" d="M143 289.5 H63.0 Q60.0 289.5 60.0 292.5 V300.5 Q60.0 303.5 63.0 303.5 H143 Z"/>
+  <text class="sm" x="56" y="301.7" text-anchor="end">52,333</text>
+  <path class="fm" d="M257 289.5 H290.9 Q293.9 289.5 293.9 292.5 V300.5 Q293.9 303.5 290.9 303.5 H257 Z"/>
+  <text class="sm" x="297.852" y="301.7">23,236</text>
+  <text class="sm" x="200" y="326.7" text-anchor="middle">皮膚</text>
+  <path class="ml" d="M143 314.5 H142.2 Q141.5 314.5 141.5 315.3 V327.7 Q141.5 328.5 142.2 328.5 H143 Z"/>
+  <text class="sm" x="137.455" y="326.7" text-anchor="end">974</text>
+  <path class="fm" d="M257 314.5 H257.7 Q258.5 314.5 258.5 315.2 V327.8 Q258.5 328.5 257.7 328.5 H257 Z"/>
+  <text class="sm" x="262.459" y="326.7">920</text>
+  <text class="sm" x="200" y="351.7" text-anchor="middle">乳房</text>
+  <path class="ml" d="M143 339.5 H142.9 Q142.8 339.5 142.8 339.6 V353.4 Q142.8 353.5 142.9 353.5 H143 Z"/>
+  <text class="sm" x="138.784" y="351.7" text-anchor="end">136</text>
+  <path class="fm" d="M257 339.5 H279.2 Q282.2 339.5 282.2 342.5 V350.5 Q282.2 353.5 279.2 353.5 H257 Z"/>
+  <text class="sm" x="286.168" y="351.7">15,869</text>
+  <text class="sm" x="200" y="376.7" text-anchor="middle">子宮</text>
+  <path class="fm" d="M257 364.5 H265.3 Q268.3 364.5 268.3 367.5 V375.5 Q268.3 378.5 265.3 378.5 H257 Z"/>
+  <text class="sm" x="272.286" y="376.7">7,116</text>
+  <text class="sm" x="200" y="401.7" text-anchor="middle">子宮頸部</text>
+  <path class="fm" d="M257 389.5 H259.2 Q261.4 389.5 261.4 391.7 V401.3 Q261.4 403.5 259.2 403.5 H257 Z"/>
+  <text class="sm" x="265.363" y="401.7">2,751</text>
+  <text class="sm" x="200" y="426.7" text-anchor="middle">子宮体部</text>
+  <path class="fm" d="M257 414.5 H259.5 Q262.0 414.5 262.0 417.0 V426.0 Q262.0 428.5 259.5 428.5 H257 Z"/>
+  <text class="sm" x="265.974" y="426.7">3,136</text>
+  <text class="sm" x="200" y="451.7" text-anchor="middle">卵巣</text>
+  <path class="fm" d="M257 439.5 H262.1 Q265.1 439.5 265.1 442.5 V450.5 Q265.1 453.5 262.1 453.5 H257 Z"/>
+  <text class="sm" x="269.114" y="451.7">5,116</text>
+  <text class="sm" x="200" y="476.7" text-anchor="middle">前立腺</text>
+  <path class="ml" d="M143 464.5 H124.3 Q121.3 464.5 121.3 467.5 V475.5 Q121.3 478.5 124.3 478.5 H143 Z"/>
+  <text class="sm" x="117.319" y="476.7" text-anchor="end">13,670</text>
+  <text class="sm" x="200" y="501.7" text-anchor="middle">膀胱</text>
+  <path class="ml" d="M143 489.5 H135.6 Q132.6 489.5 132.6 492.5 V500.5 Q132.6 503.5 135.6 503.5 H143 Z"/>
+  <text class="sm" x="128.559" y="501.7" text-anchor="end">6,583</text>
+  <path class="fm" d="M257 489.5 H259.5 Q262.0 489.5 262.0 492.0 V501.0 Q262.0 503.5 259.5 503.5 H257 Z"/>
+  <text class="sm" x="265.983" y="501.7">3,142</text>
+  <text class="sm" x="200" y="524" text-anchor="middle">腎・尿路</text>
+  <text class="sm" x="200" y="541" text-anchor="middle">（膀胱除く）</text>
+  <path class="ml" d="M143 520 H135.6 Q132.6 520 132.6 523.0 V531.0 Q132.6 534 135.6 534 H143 Z"/>
+  <text class="sm" x="128.561" y="532.2" text-anchor="end">6,582</text>
+  <path class="fm" d="M257 520 H260.0 Q262.9 520 262.9 523.0 V531.0 Q262.9 534 260.0 534 H257 Z"/>
+  <text class="sm" x="266.936" y="532.2">3,743</text>
+  <text class="sm" x="200" y="562.7" text-anchor="middle">脳・中枢神経系</text>
+  <path class="ml" d="M143 550.5 H141.6 Q140.2 550.5 140.2 551.9 V563.1 Q140.2 564.5 141.6 564.5 H143 Z"/>
+  <text class="sm" x="136.188" y="562.7" text-anchor="end">1,773</text>
+  <path class="fm" d="M257 550.5 H258.2 Q259.3 550.5 259.3 551.7 V563.3 Q259.3 564.5 258.2 564.5 H257 Z"/>
+  <text class="sm" x="263.311" y="562.7">1,457</text>
+  <text class="sm" x="200" y="587.7" text-anchor="middle">甲状腺</text>
+  <path class="ml" d="M143 575.5 H142.5 Q142.1 575.5 142.1 576.0 V589.0 Q142.1 589.5 142.5 589.5 H143 Z"/>
+  <text class="sm" x="138.053" y="587.7" text-anchor="end">597</text>
+  <path class="fm" d="M257 575.5 H258.0 Q259.0 575.5 259.0 576.5 V588.5 Q259.0 589.5 258.0 589.5 H257 Z"/>
+  <text class="sm" x="263.046" y="587.7">1,290</text>
+  <text class="sm" x="200" y="612.7" text-anchor="middle">悪性リンパ腫</text>
+  <path class="ml" d="M143 600.5 H133.8 Q130.8 600.5 130.8 603.5 V611.5 Q130.8 614.5 133.8 614.5 H143 Z"/>
+  <text class="sm" x="126.812" y="612.7" text-anchor="end">7,685</text>
+  <path class="fm" d="M257 600.5 H263.9 Q266.9 600.5 266.9 603.5 V611.5 Q266.9 614.5 263.9 614.5 H257 Z"/>
+  <text class="sm" x="270.889" y="612.7">6,235</text>
+  <text class="sm" x="200" y="637.7" text-anchor="middle">多発性骨髄腫</text>
+  <path class="ml" d="M143 625.5 H141.2 Q139.5 625.5 139.5 627.3 V637.7 Q139.5 639.5 141.2 639.5 H143 Z"/>
+  <text class="sm" x="135.476" y="637.7" text-anchor="end">2,222</text>
+  <path class="fm" d="M257 625.5 H258.6 Q260.2 625.5 260.2 627.1 V637.9 Q260.2 639.5 258.6 639.5 H257 Z"/>
+  <text class="sm" x="264.205" y="637.7">2,021</text>
+  <text class="sm" x="200" y="662.7" text-anchor="middle">白血病</text>
+  <path class="ml" d="M143 650.5 H136.4 Q133.4 650.5 133.4 653.5 V661.5 Q133.4 664.5 136.4 664.5 H143 Z"/>
+  <text class="sm" x="129.362" y="662.7" text-anchor="end">6,077</text>
+  <path class="fm" d="M257 650.5 H260.2 Q263.2 650.5 263.2 653.5 V661.5 Q263.2 664.5 260.2 664.5 H257 Z"/>
+  <text class="sm" x="267.177" y="662.7">3,895</text>
+  <text class="sm" x="2" y="694">出典：国立がん研究センターがん情報サービス</text>
+  <text class="sm" x="2" y="713">「がん統計」（厚生労働省人口動態統計）</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">体温の帯（模式図）</title>
-  <desc id="d">体温の帯の図。目盛りは29から44℃まで。36〜37℃が正常体温、36〜41℃は調節機能正常と示されている。35℃より下の側と、42℃より上の側は、外向きの矢印とともに中枢機能障害と示されている。目盛りの右端の上に、右向きの矢印と「死」がある。</desc>
+  <desc id="d">体温を、左から右へ高くなる横の帯で表した図。目盛りは29から44℃まである。帯の上には、36〜37℃の所に「正常体温」と書いてある。帯の下には、36〜41℃の所に「調節機能正常」と書いてある。35℃から左の側と、42℃から右の側には、外向きの矢印とともに「中枢機能障害」と書いてある。42℃より高い側の上に、右向きの矢印と「死」の字がある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>

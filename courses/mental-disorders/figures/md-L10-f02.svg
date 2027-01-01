@@ -1,37 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 526" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 596" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">風景構成法の手順</title>
-  <desc id="d">風景構成法の手順を、上から下へ矢印でつないだ図である。一段目は、カウンセラーがクライエントの前で、A4の画用紙に黒のサインペンで枠をつけるところ。二段目は、描いてもらうときの言葉。三段目は言われた順に描くところで、段の頭の「描く順番は決まっている」の下に、「川」に始まり「足りないと思うもの」で終わる11の項目が、左から右へ矢印でつながっている。順番が決まっていることを目立たせるため、この段だけ色がついている。四段目は色を塗るところ（塗らなくてもよい）、五段目は、描いた風景の季節や天気などを聞くところである。</desc>
+  <desc id="d">風景構成法の手順を五つの段に分け、上から下へ矢印でつないだ図である。一段目は、カウンセラーがクライエントの前で、A4の画用紙に黒のサインペンで枠をつけるところ。二段目は、描き始める前にクライエントに伝える言葉。三段目は、言われた順に描くところで、「描く順番は決まっている」という見出しの下に、四つの行が並んでいる。一行目は「広い景色」で、川、山、田、道。二行目は「中くらいのもの」で、家、木、人。三行目は「近くの小さなもの」で、花、動物、石。四行目は「最後に」で、足りないと思うもの。どれも、描く順に矢印でつながっている。この段にだけ、色がついている。四段目は、色を塗るところで、塗らなくてもよい。五段目は、描いた風景の季節や天気などを聞くところである。</desc>
   <style>
     .box{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.2}
-    .key{fill:var(--fig-alt,#7E9AB8);fill-opacity:.16;stroke:currentColor;stroke-width:1.2}
-    .hd{fill:currentColor;font-size:15px;font-weight:bold}
-    .lab{fill:currentColor;font-size:15px}
+    .key{fill:#7E9AB8;fill-opacity:.2;stroke:currentColor;stroke-width:1.2}
+    .hd{fill:currentColor;font-size:15.4px;font-weight:bold}
+    .lab{fill:currentColor;font-size:15.4px}
+    .it{fill:currentColor;font-size:17px}
+    .sub{fill:currentColor;font-size:14.6px}
     .ar{fill:none;stroke:currentColor;stroke-width:1.6}
+    .rt{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
     .ah{fill:currentColor}
   </style>
-  <rect class="box" x="8" y="8" width="384" height="76" rx="9"/>
+  <rect class="box" x="8" y="8" width="384" height="82" rx="9"/>
   <text class="hd" x="22" y="34">カウンセラーが枠をつける</text>
-  <text class="lab" x="22" y="56">（A4の画用紙・黒のサインペン・</text>
-  <text class="lab" x="22" y="76">クライエントの前で）</text>
-  <path class="ar" d="M200 86 V 104"/><path class="ah" d="M200 112 L 194 102 L 206 102 Z"/>
-
-  <rect class="box" x="8" y="114" width="384" height="84" rx="9"/>
-  <text class="lab" x="22" y="140">「今から私が言うものを、一つ一つ</text>
-  <text class="lab" x="22" y="162">枠の中に描いていって、全体として</text>
-  <text class="lab" x="22" y="184">一つの風景になるようにしてください」</text>
-  <path class="ar" d="M200 200 V 218"/><path class="ah" d="M200 226 L 194 216 L 206 216 Z"/>
-
-  <rect class="key" x="8" y="228" width="384" height="122" rx="9"/>
-  <text class="hd" x="22" y="256">描く順番は決まっている</text>
-  <text class="lab" x="22" y="282">川 → 山 → 田 → 道 → 家 → 木 →</text>
-  <text class="lab" x="22" y="308">人 → 花 → 動物 → 石 →</text>
-  <text class="lab" x="22" y="334">足りないと思うもの</text>
-  <path class="ar" d="M200 352 V 370"/><path class="ah" d="M200 378 L 194 368 L 206 368 Z"/>
-
-  <rect class="box" x="8" y="380" width="384" height="48" rx="9"/>
-  <text class="lab" x="22" y="409">色を塗る（塗らなくてもよい）</text>
-  <path class="ar" d="M200 430 V 448"/><path class="ah" d="M200 456 L 194 446 L 206 446 Z"/>
-
-  <rect class="box" x="8" y="458" width="384" height="48" rx="9"/>
-  <text class="lab" x="22" y="487">季節や天気などを聞く</text>
+  <text class="lab" x="15" y="57">（A4の画用紙・黒のサインペン・</text>
+  <text class="lab" x="22" y="78">クライエントの前で）</text>
+  <path class="ar" d="M200 92 V110"/><path class="ah" d="M200 118 L194 108 L206 108 Z"/>
+  <rect class="box" x="8" y="120" width="384" height="86" rx="9"/>
+  <text class="lab" x="15" y="146">「今から私が言うものを、一つ一つ</text>
+  <text class="lab" x="22" y="168">枠の中に描いていって、全体として</text>
+  <text class="lab" x="22" y="190">一つの風景になるようにしてください」</text>
+  <path class="ar" d="M200 208 V226"/><path class="ah" d="M200 234 L194 224 L206 224 Z"/>
+  <rect class="key" x="8" y="236" width="384" height="204" rx="9"/>
+  <text class="hd" x="22" y="264">描く順番は決まっている</text>
+  <text class="sub" x="22" y="298">広い景色</text>
+  <text class="it" x="160" y="298"><tspan x="160">川</tspan><tspan x="183">→</tspan><tspan x="206">山</tspan><tspan x="229">→</tspan><tspan x="252">田</tspan><tspan x="275">→</tspan><tspan x="298">道</tspan></text>
+  <path class="rt" d="M322 292 H344 V311 H168.5 V318"/><path class="ah" d="M168.5 323.5 l-4.5 -8.5 h9 Z"/>
+  <text class="sub" x="22" y="340">中くらいのもの</text>
+  <text class="it" x="160" y="340"><tspan x="160">家</tspan><tspan x="183">→</tspan><tspan x="206">木</tspan><tspan x="229">→</tspan><tspan x="252">人</tspan></text>
+  <path class="rt" d="M276 334 H344 V353 H168.5 V360"/><path class="ah" d="M168.5 365.5 l-4.5 -8.5 h9 Z"/>
+  <text class="sub" x="22" y="382">近くの小さなもの</text>
+  <text class="it" x="160" y="382"><tspan x="160">花</tspan><tspan x="183">→</tspan><tspan x="206">動物</tspan><tspan x="246">→</tspan><tspan x="269">石</tspan></text>
+  <path class="rt" d="M293 376 H344 V395 H168.5 V402"/><path class="ah" d="M168.5 407.5 l-4.5 -8.5 h9 Z"/>
+  <text class="sub" x="22" y="424">最後に</text>
+  <text class="it" x="160" y="424"><tspan x="160">足りないと思うもの</tspan></text>
+  <path class="ar" d="M200 442 V460"/><path class="ah" d="M200 468 L194 458 L206 458 Z"/>
+  <rect class="box" x="8" y="470" width="384" height="44" rx="9"/>
+  <text class="lab" x="22" y="498">色を塗る（塗らなくてもよい）</text>
+  <path class="ar" d="M200 516 V534"/><path class="ah" d="M200 542 L194 532 L206 532 Z"/>
+  <rect class="box" x="8" y="544" width="384" height="44" rx="9"/>
+  <text class="lab" x="22" y="572">季節や天気などを聞く</text>
 </svg>

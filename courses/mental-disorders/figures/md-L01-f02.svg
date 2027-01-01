@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">入院の形の決まり方</title>
-  <desc id="d">入院の形がどう決まるかを、上から下へ枝分かれで示した図。いちばん上は「入院が必要」で、そこから「本人の同意がある」と「本人の同意がない」の2つに分かれる。「本人の同意がある」の先は、任意入院である。「本人の同意がない」の先は、3つの枝に分かれる。1つ目の枝は「家族等の同意がある」で、その先は医療保護入院である。2つ目の枝は「急を要し、家族等の同意を得られない」で、その先は応急入院（72時間まで）である。3つ目の枝は「自傷他害のおそれがある（都道府県知事の権限）」で、その先はさらに2つに分かれる。1つは、そのまま措置入院に進む。もう1つは「急を要し、おそれが著しい」という枝で、その先は緊急措置入院（72時間まで）である。措置入院と緊急措置入院は、横に並んでいる。</desc>
+  <desc id="d">入院の形がどう決まるかを、上から下へ枝分かれで示した図。いちばん上は「入院が必要」で、そこから「本人の同意がある」と「本人の同意がない」の2つに分かれる。「本人の同意がある」の先は、任意入院である。「本人の同意がない」の先は、上から順に、3つの枝に分かれる。1つ目の枝は「自傷他害のおそれがある（都道府県知事の権限）」で、その先は措置入院である。この枝の下からは、「急を要し、おそれが著しい」という枝がもう1本出ていて、その先は緊急措置入院（72時間まで）である。2つ目の枝は「家族等の同意がある」で、その先は医療保護入院である。3つ目の枝は「急を要し、家族等の同意を得られない」で、その先は応急入院（72時間まで）である。緊急措置入院と応急入院の枠だけが、点線になっている。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
@@ -31,35 +31,35 @@
   <text class="b" x="330.5" y="80.4" text-anchor="middle">任意入院</text>
   <rect class="bx" x="32" y="112" width="136" height="34" rx="7"/>
   <text class="b" x="100" y="134.4" text-anchor="middle">本人の同意がない</text>
-  <path class="tr" d="M46 146 V319"/>
-  <path class="arr" d="M46 185 H60" marker-end="url(#ah)"/>
-  <rect class="bx" x="62" y="168" width="176" height="34" rx="7"/>
-  <text class="b" x="150" y="190.4" text-anchor="middle">家族等の同意がある</text>
-  <path class="arr" d="M238 185 H260" marker-end="url(#ah)"/>
-  <rect class="re" x="262" y="166" width="137" height="38" rx="7"/>
-  <text class="b" x="330.5" y="190.4" text-anchor="middle">医療保護入院</text>
-  <path class="arr" d="M46 249 H60" marker-end="url(#ah)"/>
-  <rect class="bx" x="62" y="224" width="176" height="50" rx="7"/>
-  <text class="b" x="150" y="244.9" text-anchor="middle">急を要し、家族等の</text>
-  <text class="b" x="150" y="263.9" text-anchor="middle">同意を得られない</text>
-  <path class="arr" d="M238 249 H260" marker-end="url(#ah)"/>
-  <rect class="em" x="262" y="224" width="137" height="50" rx="7"/>
-  <text class="b" x="330.5" y="245" text-anchor="middle">応急入院</text>
-  <text class="sm" x="330.5" y="264" text-anchor="middle">（72時間まで）</text>
-  <path class="arr" d="M46 319 H60" marker-end="url(#ah)"/>
-  <rect class="bx" x="62" y="294" width="176" height="50" rx="7"/>
-  <text class="b" x="150" y="315" text-anchor="middle">自傷他害のおそれがある</text>
-  <text class="sm" x="150" y="334" text-anchor="middle">（都道府県知事の権限）</text>
-  <path class="arr" d="M238 319 H260" marker-end="url(#ah)"/>
-  <rect class="re" x="262" y="300" width="137" height="38" rx="7"/>
-  <text class="b" x="330.5" y="324.4" text-anchor="middle">措置入院</text>
-  <path class="tr" d="M76 344 V391"/>
-  <path class="arr" d="M76 391 H90" marker-end="url(#ah)"/>
-  <rect class="bx" x="92" y="366" width="146" height="50" rx="7"/>
-  <text class="b" x="165" y="386.9" text-anchor="middle">急を要し、</text>
-  <text class="b" x="165" y="405.9" text-anchor="middle">おそれが著しい</text>
+  <path class="tr" d="M46 146 V391"/>
+  <path class="arr" d="M46 191 H60" marker-end="url(#ah)"/>
+  <rect class="bx" x="62" y="166" width="176" height="50" rx="7"/>
+  <text class="b" x="150" y="187" text-anchor="middle">自傷他害のおそれがある</text>
+  <text class="sm" x="150" y="206" text-anchor="middle">（都道府県知事の権限）</text>
+  <path class="arr" d="M238 191 H260" marker-end="url(#ah)"/>
+  <rect class="re" x="262" y="172" width="137" height="38" rx="7"/>
+  <text class="b" x="330.5" y="196.4" text-anchor="middle">措置入院</text>
+  <path class="tr" d="M76 216 V261"/>
+  <path class="arr" d="M76 261 H90" marker-end="url(#ah)"/>
+  <rect class="bx" x="92" y="236" width="146" height="50" rx="7"/>
+  <text class="b" x="165" y="256.9" text-anchor="middle">急を要し、</text>
+  <text class="b" x="165" y="275.9" text-anchor="middle">おそれが著しい</text>
+  <path class="arr" d="M238 261 H260" marker-end="url(#ah)"/>
+  <rect class="em" x="262" y="236" width="137" height="50" rx="7"/>
+  <text class="b" x="330.5" y="257" text-anchor="middle">緊急措置入院</text>
+  <text class="sm" x="330.5" y="276" text-anchor="middle">（72時間まで）</text>
+  <path class="arr" d="M46 327 H60" marker-end="url(#ah)"/>
+  <rect class="bx" x="62" y="310" width="176" height="34" rx="7"/>
+  <text class="b" x="150" y="332.4" text-anchor="middle">家族等の同意がある</text>
+  <path class="arr" d="M238 327 H260" marker-end="url(#ah)"/>
+  <rect class="re" x="262" y="308" width="137" height="38" rx="7"/>
+  <text class="b" x="330.5" y="332.4" text-anchor="middle">医療保護入院</text>
+  <path class="arr" d="M46 391 H60" marker-end="url(#ah)"/>
+  <rect class="bx" x="62" y="366" width="176" height="50" rx="7"/>
+  <text class="b" x="150" y="386.9" text-anchor="middle">急を要し、家族等の</text>
+  <text class="b" x="150" y="405.9" text-anchor="middle">同意を得られない</text>
   <path class="arr" d="M238 391 H260" marker-end="url(#ah)"/>
   <rect class="em" x="262" y="366" width="137" height="50" rx="7"/>
-  <text class="b" x="330.5" y="387" text-anchor="middle">緊急措置入院</text>
+  <text class="b" x="330.5" y="387" text-anchor="middle">応急入院</text>
   <text class="sm" x="330.5" y="406" text-anchor="middle">（72時間まで）</text>
 </svg>

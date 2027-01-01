@@ -86,33 +86,77 @@ function rxsScore(r,terms){ // 見出しが検索語そのもの → 見出し�
 function rxsSource(r,terms){ // 結果の下の一行：当たった部分（命題なら文 → 問い。考試行は rxsExam）
   if(r.g==='prop'){ const c=[r.text,r.recall].find(function(x){ return x && sHit(x,terms); }); return c||r.text; }
   if(r.g==='explain') return r.text;
+  if(r.g==='gloss' && terms.some(function(t){ return sHit(r.term,[t]); })) return r.mean[0]||''; // 語の名前に当たった：いつも意味から（補足の一文に同じ語があると、そちらが先に出ていた：清单 239）
   if(r.g==='gloss') return r.mean.find(function(x){ return sHit(x,terms); })||r.mean[0]||''; // 用語の行にはいつも意味を（清单 26、S6 12-24）：読みに当たると読みだけが出て、「がん」の先頭五行に意味が一つも無かった。読みは語の後ろに（rxsRow）
-  if(r.g==='card' && r.tbl) return (r.notes||[]).find(function(x){ return sHit(x,terms); })||''; // 表のカード：平たくした表の字は読めない（S6 11-23）。当たったます目は rxsRow が rxsCell で出す。注に当たったときはその一条を出す（文なので読める）
+  if(r.g==='card' && r.tbl){ const nt=(r.notes||[]).find(function(x){ return sHit(x,terms); }); if(nt || sHit(r.title,terms)) return nt||''; // 列の名前だけで当たった表は、下に何も出ず、なぜ出てきたのか分からなかった（清单 150）：解説にその語があればその文、無ければ表の列の名前を並べて出す
+    const ex=((App.rx.ix.explain&&App.rx.ix.explain[r.card])||[]).find(function(b){ return sHit(b.text,terms); }), cs=(r.tbl.cols||[]).map(function(x){ return String(x==null?'':x).replace(/\s*\n\s*/g,' ').trim(); }).filter(function(x){ return x && x!=='項目'; }); return ex?ex.text:terms.some(function(t){ return cs.some(function(x){ return sHit(x,[t]); }); })?cs.join('　'):''; } // 表のカード：平たくした表の字は読めない（S6 11-23）。当たったます目は rxsRow が rxsCell で出す。注に当たったときはその一条を出す（文なので読める）
   const p=r.parts.slice(1).find(function(x){ return sHit(x,terms); })||((r.alias||[]).find(function(a){ return sHit(a[0],terms); })||[])[1];
   return p||(r.g==='card'?'':r.parts.slice(1).join('　')); // カードが題だけで当たったときは下の行を出さない（欄名などを並べた字は読めない：S6 11-23 の表と同じ扱い）
 }
 
 /* 結果の分け方（清单 26・66④、S6 12-24）：用語の意味 → 回 → （概念の一覧へ行く一行）→ カード。語の名前が一つも当たらなければ、用語の意味はカードの後。 */
-function rxsGroups(all,terms){
-  const by=function(k){ return function(a,b){ return k(b)-k(a) || a.no-b.no; }; }, sc=function(r){ return rxsScore(r,terms); };
+/* 読みで打った語（清单 269）：用語表の読みとまるごと同じなら、その語（漢字の形）でも回とカードを探す：「とうにょうびょう」で用語の行しか出ず、カードが無いように見えた。読みの同じ語が二つあれば（真菌・心筋）両方。
+ * 戻り値＝探す語の組の並び。一つ目は打ったまま */
+function rxsSets(terms){ const Y={}; rxsCorpus().forEach(function(r){ if(r.g!=='gloss' || !r.yomi) return; const y=sNorm(r.yomi); if(terms.indexOf(y)<0) return; const w=sNorm(r.term), a=Y[y]||(Y[y]=[]); if(w!==y && a.indexOf(w)<0) a.push(w); });
+  let S=[[]]; terms.forEach(function(x){ const a=[x].concat(Y[x]||[]), n=[]; S.forEach(function(p){ a.forEach(function(w){ n.push(p.concat(w)); }); }); S=n.slice(0,24); }); return S; }
+function rxsGroups(all,terms,own){ // own：行ごとの、当たった語の組（rxsSets）
+  const by=function(k){ return function(a,b){ return k(b)-k(a) || a.no-b.no; }; }, sc=function(r){ return rxsScore(r,(own&&own.get(r))||terms); };
   const gl={}, gloss=[]; all.forEach(function(r){ if(r.g!=='gloss' || !terms.every(function(t){ return sHit(r.seen,[t]) || sNorm(r.yomi).indexOf(t)===0; })) return; const k=sNorm(r.term), e=gl[k]; if(!e){ gl[k]={r:r,at:[r.lec]}; gloss.push(gl[k]); return; } if(e.at.indexOf(r.lec)<0) e.at.push(r.lec); if(r.kai<e.r.kai) e.r=r; }); // 同じ語は一行だけ：意味は一番早い回のもの、右にほか何回にあるか。読みは頭からの一致だけ（「がん」で外眼筋麻痺＝がいがんきんまひ が出ていた）
+  gloss.forEach(function(e){ e.r=rxsGlossHome(e.r,e.at); }); // どの回を出すか（清单 180）
   const seen={}; all.forEach(function(r){ if(r.g==='card') seen[r.card]=1; });
   let card=all.filter(function(r){ if(r.g==='card' || r.g==='prop') return true; if(r.g!=='explain' || seen[r.card]) return false; seen[r.card]=1; return true; }); // 讲解块はカードごとに一行（カード自体が当たっていればカードの行だけ）
   const best={}; card.forEach(function(r){ if(r.g!=='prop' || !r.pcard || seen[r.pcard]) return; const e=App.rx.ix.props[r.prop], imp=e?(e.prop.imp|0):0; if(!best[r.pcard] || imp>best[r.pcard].imp) best[r.pcard]={r:r,imp:imp}; });
   card=card.filter(function(r){ return r.g!=='prop' || !r.pcard || (!seen[r.pcard] && best[r.pcard].r===r); }); // 同じカードは一度だけ（S6 11-23）：カード（題・欄・讲解块）が当たっていればカードの行、無ければそのカードの命題の中で ★ の多い一行
-  const G=gloss.map(function(e){ return Object.assign({},e.r,{also:e.at.length-1}); }).sort(by(sc)), nm=G.filter(function(r){ return rxsNamed(r,terms); }); // 語の名前（読みは頭から）に当たったものが先。意味の中で触れているだけの語は「さらに表示」の中（S6 12-24：「アルツハイマー型認知症」で「根治療法薬」が一番上に出ていた）
+  const G=gloss.map(function(e){ return Object.assign({},e.r,{also:e.at.length-(e.at.indexOf(e.r.lec)>=0?1:0)}); }).sort(by(sc)), nm=G.filter(function(r){ return rxsNamed(r,terms); }); // 語の名前（読みは頭から）に当たったものが先。意味の中で触れているだけの語は「さらに表示」の中（S6 12-24：「アルツハイマー型認知症」で「根治療法薬」が一番上に出ていた）
   return { gloss:nm.concat(G.filter(function(r){ return nm.indexOf(r)<0; })), named:nm.length, lec:all.filter(function(r){ return r.g==='lec'; }).sort(by(sc)),
     card:card.map(function(r){ return {r:r,s:Math.max(0,sc(r))}; }).sort(function(a,b){ return b.s-a.s || b.r.imp-a.r.imp || a.r.no-b.r.no; }).map(function(x){ return x.r; }) }; // カード：題に当たったもの（近い順）→ カードの中で一番多い ★ の順 → 回の順
 }
 function rxsNamed(r,terms){ return terms.every(function(t){ return sHit(r.term,[t]) || sNorm(r.yomi).indexOf(t)===0; }); }
+/* 用語の行が連れて行く回（清单 180）：以前は一番早い回だったので、「ADHD」が一言触れただけの第12回へ行き、本題の第4回へは行かなかった。
+ * 回名にその語がある回 → カード名に語のあるカードが一番多い回 → 一番早い回。同じ数なら、用語表にその語のある回、次に早い回。回名だけで、カード名にも用語表にも無い回は選ばない（着く所が無い）。
+ * 意味の文は、選んだ回の用語表に語があればその回のもの、無ければ一番早い回のもの。カード名に語があれば、その最初のカードへ */
+function rxsHasWord(s,w){ const z0=function(x){ return String(x||'').normalize('NFKC').toLowerCase(); }; s=z0(s); w=z0(w); for(let i=s.indexOf(w);w && i>=0;i=s.indexOf(w,i+1)){ const a=rxGwKind(w.charAt(0)), z=rxGwKind(w.charAt(w.length-1)); if(!(a && rxGwKind(s.charAt(i-1))===a) && !(z && rxGwKind(s.charAt(i+w.length))===z) && !(z==='k' && /[0-9]/.test(s.charAt(i+w.length)))) return true; } return false; } // 語として：「IQ」は「CIQ」に、「CT」は「CTZ」に、「症例」は「症例1：…」に当てない
+function rxsGlossHome(r,at){
+  const M=App.rx.glHome||(App.rx.glHome={}), k=sNorm(r.term); let h=M[k];
+  if(h===undefined){ h=null; let best=null; App.rx.ix.lectures.forEach(function(Lc){
+      const cs=RX.orderOf(Lc).filter(function(id){ const c=App.rx.ix.cards[id]&&App.rx.ix.cards[id].card; return c && !rxIsFig(c) && rxsHasWord(c.title||'',r.term); }), g=rxGlossRows(Lc).filter(function(x){ return sNorm(x.term)===k; })[0]||null, nm=rxsHasWord(Lc.title||'',r.term);
+      if(!cs.length && !(nm && g)) return; const v=[nm?1:0,cs.length,g?1:0,-Lc.kai]; if(!best || v.reduce(function(d,x,i){ return d||x-best.v[i]; },0)>0) best={v:v,lec:Lc.id,kai:Lc.kai,card:cs[0]||null,g:g}; });
+    h=M[k]=best; }
+  if(!h) return r; const o=Object.assign({},r,{lec:h.lec,kai:h.kai,go:h.card});
+  if(h.g){ o.yomi=h.g.yomi||''; o.mean=[h.g.gloss,h.g.note].filter(Boolean).map(String); } return o; }
+/* 「この回の用語」の語 → 説明しているカード（清单 235）。語の出てくるカードの段・表の行・学習項目のうち、「…とは」と説明している所、用語表の意味といちばん重なる所を選ぶ。カードの名がその語なら、そのカードを先に */
+function rxGlossTx(Lc){ const M=App.rx.glTx||(App.rx.glTx={}), z=function(x){ return String(x||'').normalize('NFKC').toLowerCase(); }, ix=App.rx.ix; if(M[Lc.id]) return M[Lc.id]; // カードの字をまとめて一つに（語が出てくるかだけを見る）
+  const cell=function(x){ return x && typeof x==='object'?Object.keys(x).filter(function(k){ return !/^(?:id|props|kind|refs?|src)$/.test(k); }).map(function(k){ return cell(x[k]); }).join('\n'):typeof x==='string'?x:''; };
+  return M[Lc.id]=RX.orderOf(Lc).filter(function(id){ return ix.cards[id] && !rxIsFig(ix.cards[id].card); }).map(function(id){ const c=ix.cards[id].card; return {id:id,s:z([c.title,cell(c.rows),cell(c.fields),cell(c.blocks),cell(c.note),((ix.explain&&ix.explain[id])||[]).map(function(b){ return b.text; }).join('\n'),RX.cardProps(c).map(function(p){ return ix.props[p]?ix.props[p].prop.text:''; }).join('\n')].join('\n'))}; }); }
+function rxGlossAt(Lc){ const M=App.rx.glAt||(App.rx.glAt={}); if(M[Lc.id]) return M[Lc.id]; const T=rxGlossTx(Lc), F=RX.orderOf(Lc), o={}; rxGlossRows(Lc).forEach(function(g){ const w=g.term.normalize('NFKC').toLowerCase(); let h=T.filter(function(x){ return x.s.indexOf(w)>=0 && rxsHasWord(x.s,w); })[0]; h=h?h.id:(rxGlossMore(Lc,g)||{}).card; o[g.term]=h?F.indexOf(h):-1; }); return M[Lc.id]=o; } // {語：初めて出てくるのは何枚目か}。出てこない語は -1（押せない）
+function rxGlossBest(Lc,g){ return rxGlossPick(Lc,g,rxsHasWord)||rxGlossMore(Lc,g); }
+/* 語としては出てこない語の退路（清单 235、S6 01-01）。上から順に、当たった所で止める：① ほかの漢字とつながった形（「溶血性」＝「溶血性貧血」。「…群」は別の語なので除く） ② 「・」で並べた語・「名（別名）」は分けて ③ 答え方の比較（triple） ④ 図・写真のカードの名・説明・図の中の字 */
+function rxGlossMore(Lc,g){ const M=App.rx.glMore||(App.rx.glMore={}), k=Lc.id+'\u0001'+g.term; if(k in M) return M[k]; const ix=App.rx.ix, z=function(x){ return String(x||'').normalize('NFKC').toLowerCase(); },
+    inn=function(s,w){ s=z(s); w=z(w); for(let i=w?s.indexOf(w):-1;i>=0;i=s.indexOf(w,i+1)) if(s.charAt(i+w.length)!=='群') return true; return false; },
+    pr=/^([^（]+)（([^）]+)）$/.exec(g.term), ps=pr?[pr[1],pr[2]]:g.term.split('・').filter(Boolean), sp=ps.length<2?null:pr?function(s){ return ps.some(function(p){ return inn(s,p); }); }:function(s){ return ps.every(function(p){ return inn(s,p); }); }, any=function(s){ return inn(s,g.term) || !!sp && sp(s); };
+  let b=rxGlossPick(Lc,g,inn)||(sp?rxGlossPick(Lc,g,sp):null);
+  if(!b) RX.orderOf(Lc).some(function(id){ const c=ix.cards[id]&&ix.cards[id].card, p=c&&RX.cardProps(c).filter(function(x){ const t=ix.props[x]&&ix.props[x].prop.triple; return !!t && any(Object.keys(t).map(function(y){ return t[y]; }).filter(function(y){ return typeof y==='string'; }).join('\n')); })[0]; if(!p) return false; b={s:.1,card:rxHomeOf(p)||id,block:null,prop:p}; return true; });
+  if(!b) [function(c){ return c.title; },function(c){ return c.alt; },function(c){ return c.caption; }].some(function(f){ return RX.orderOf(Lc).some(function(id){ const c=ix.cards[id]&&ix.cards[id].card; if(!c || !rxIsFig(c) || !any(f(c))) return false; b={s:.1,card:id,block:null}; return true; }); });
+  if(b) b.w=sp && !rxGlossPick(Lc,g,inn)?ps:[g.term]; return M[k]=b||null; }
+function rxGlossPick(Lc,g,has){ const ix=App.rx.ix, w=g.term, e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), B=[], mean=g.gloss; for(let i=0;i<mean.length-1;i++){ const b=mean.substr(i,2); if(/[^ぁ-ん]/.test(b) && !/[、。「」（）・\s]/.test(b) && B.indexOf(b)<0) B.push(b); }
+  const cov=function(s){ return B.length?B.filter(function(b){ return s.indexOf(b)>=0; }).length/B.length:0; }, nm='[」』]?(?:（[^）]*）)?[」』]?', df=new RegExp('(?:(?:^|[。、「」『』（）・\\s])'+e+nm+'(?:とは|は|をいう)|'+e+nm+'(?:という|と呼|のこと))'), hd=new RegExp('^'+e+'(?:（[^）]*）)?(?:とは|$)'); let best=null;
+  const put=function(s,card,b){ if(!best || s>best.s+1e-9) best={s:s,card:card,block:b||null}; };
+  rxGlossTx(Lc).forEach(function(x){ if(!has(x.s,w)) return; const c=ix.cards[x.id].card, tt=c.title||'', nt=has(tt,w)?(hd.test(tt)?1.4:tt.indexOf(w)===0?.7:.45):0; put(nt?nt+.1:.05,x.id);
+    ((ix.explain&&ix.explain[x.id])||[]).forEach(function(b){ const ss=String(b.text||'').replace(/。/g,'。\u0001').split('\u0001'); let m=0; ss.forEach(function(z,i){ if(has(z,w)) m=Math.max(m,.2+(df.test(z)?.5:0)+cov(z+(ss[i+1]||''))); }); if(m) put(m+nt,x.id,b.id); });
+    (c.rows||[]).forEach(function(r){ const cs=(r.cells||[r.label]).map(function(y){ return String(y==null?'':y); }), s=cs.join('　'); if(has(s,w)) put((has(cs[0],w)?.6:.15)+cov(s)+nt,x.id); });
+    RX.cardProps(c).forEach(function(p){ const s=ix.props[p]?String(ix.props[p].prop.text||''):''; if(has(s,w)) put(.1+(df.test(s)?.4:0)+cov(s)+nt,x.id); }); });
+  return best; }
+function rxGlossGo(Lc,term){ const g=rxGlossRows(Lc).filter(function(x){ return x.term===term; })[0], b=g&&rxGlossBest(Lc,g); if(!b) return; rxJumpMark(Lc,b.card,true); if(App.rxJump && App.rxJump.lec===Lc.id){ App.rxJump.st.f=term; App.rxJump.st.g=true; } // 戻ったら、押した語の行へ
+  const a={lec:Lc.id,card:b.card,block:b.block,terms:sTerms((b.w||[term]).join(' '))}; if(b.block) rxsLandExplain(a); else rxSearchLand(b.prop?{lec:Lc.id,prop:b.prop,inTriple:true,terms:a.terms}:a); }
 function rxsConcept(raw){ // 検索語がそのまま概念の名前（「・」「（」で分けた一つでもよい）なら、その学習項目の一覧。二件までなら「カード」の組で足りるので出さない
   const flat=function(x){ return String(x).replace(/[\s　]+/g,''); }, q=sNorm(flat(raw)), cs=App.rx.content.concepts||{}; let best=null; if(!q) return null;
   Object.keys(cs).forEach(function(g){ const nm=L(cs[g])||''; if(!nm) return; let k=sSameWord(flat(nm),q)?0:-1;
     if(k<0){ k=flat(nm).replace(/([ァ-ヶー])・(?=[ァ-ヶー])/g,'$1\u0001').split(/[（）()、／\/・]/).findIndex(function(x){ return x && sSameWord(x.replace(/\u0001/g,'・'),q); }); if(k<0) return; k+=1; } // 片仮名どうしの間の「・」は一語の中（ロールシャッハ・テスト）：分けない
-    const n=rxConceptN(g); if(n>=3 && (!best || k<best.k || (k===best.k && n>best.n))) best={g:g,name:nm,k:k,n:n}; });
+    const N=rxConceptN(g), n=N.n; if(n>=3 && (!best || k<best.k || (k===best.k && n>best.n))) best={g:g,name:nm,k:k,n:n,m:N.m}; });
   return best;
 }
-function rxsConceptRow(c){ return el('button',{class:'srow srow-con','data-g':'concept','data-concept':c.g,onclick:function(){ renderRxConcept(c.g); }},[ el('span',{class:'sr-m jp',text:tf('rxSrCon',{x:c.name,n:c.n})}) ]); }
+function rxsTailKids(s){ const m=/^([\s\S]+)(（[^（）]*）)$/.exec(s); return m?rxPhraseKids(m[1],true).concat([ el('wbr'), el('span',{class:'rx-nb',text:m[2]}) ]):rxPhraseKids(s,true); } // 件数の括弧は中で折らない（「（2コースで｜18 件）」）
+function rxsConceptRow(c){ /* 件数はほかの課の分まで数えてから（届く前は数なしの一行：清单 224） */ return el('button',{class:'srow srow-con','data-g':'concept','data-concept':c.g,onclick:function(){ renderRxConcept(c.g); }},[ el('span',{class:'sr-m jp'},[ el('span',{class:'rx-bwd'},rxsTailKids(tf(!rxOthersKnown()?'rxSrCon0':c.m>1?'rxSrCon2':'rxSrCon',{x:c.name,n:c.n,m:c.m}))) ]) ]); }
 
 function rxSearchOpen(q){
   registerFrame(function(){ rxSearchOpen(App.rxSearchQ||''); },'rx-search');
@@ -126,9 +170,9 @@ function rxSearchOpen(q){
     const terms=sTerms(input.value);
     out.innerHTML='';
     if(!terms.length){ out.appendChild(el('div',{class:'gnone jp',text:sHasTooShort(input.value)?t('srTooShort'):t('rxSearchHint')})); return; }
-    const all=rxsCorpus().filter(function(r){ return rxsHit(r,terms); }), G=rxsGroups(all,terms), n=G.gloss.length+G.lec.length+G.card.length, con=rxsConcept(input.value);
+    const sets=rxsSets(terms), own=new Map(), all=rxsCorpus().filter(function(r){ const k=(r.g==='gloss'?sets.slice(0,1):sets).filter(function(x){ return rxsHit(r,x); })[0]; if(k) own.set(r,k); return !!k; }), G=rxsGroups(all,terms,own), n=G.gloss.length+G.lec.length+G.card.length, con=rxsConcept(input.value)||sets.slice(1).map(function(x){ return rxsConcept(x.join(' ')); }).filter(Boolean)[0]||null;
     if(!n && !con){ out.appendChild(el('div',{class:'gnone jp',text:t('rxSearchNone')})); return; }
-    if(n) out.appendChild(el('div',{class:'srsum jp',text:tf('srHits',{n:n})+(terms.length>1?t('srAllTerms'):'')}));
+    if(n && terms.length>1) out.appendChild(el('div',{class:'srsum jp',text:t('srAllTerms').replace(/[（）]/g,'')})); // 件数は分け目ごとに書いてある。全部を足した数は、下のどの数とも合わず役に立たない（清单 239）
     const list1=function(k,sc){
       if(k==='card' && con) out.appendChild(rxsConceptRow(con));
       if(!sc.length) return;
@@ -136,7 +180,7 @@ function rxSearchOpen(q){
       let shown=0, more=null;
       const page=function(){ // RXS_CAP 件ずつ。組の見出しに総数を出しているので、残りは組尾の「さらに表示」で出す（黙って切らない：S6 009・総指挥 11-16）
         const batch=sc.slice(shown,shown+(k!=='gloss'?RXS_CAP:shown?sc.length:Math.min(G.named||RXS_CAP_GLOSS,RXS_CAP_GLOSS))), at=(more&&more.parentNode)?more:null; let first=null;
-        batch.forEach(function(x){ const row=rxsRow(x,terms); out.insertBefore(row,at); if(!first) first=row; });
+        batch.forEach(function(x){ const row=rxsRow(x,own.get(x)||terms); out.insertBefore(row,at); if(!first) first=row; });
         shown+=batch.length; return first; };
       page();
       if(shown<sc.length){
@@ -162,16 +206,18 @@ function rxSearchOpen(q){
   if(!back && !App.rxSearchQ){ try{ input.focus({preventScroll:true}); }catch(e){} }
 }
 function rxsRow(r,terms){ // 行の印は data-pid（data-prop は回のページの命題行の印なので使わない）
+  const to=r.g==='gloss'?terms.map(function(x){ return !sHit(r.term,[x]) && sNorm(r.yomi).indexOf(x)===0?sNorm(r.term):x; }):terms; // 用語の行に読みで当たった：着いた所では、その語に色を付ける（読みの字はカードに無い）
   const b=el('button',{class:'srow','data-g':r.g,'data-lec':r.lec||null,'data-card':r.card||null,'data-pid':r.prop||null,'data-block':r.block||null,'data-term':r.g==='gloss'?r.term:null,
     onclick:function(){
       if(r.g==='lec'){ rxOpenLec(r.lec); return; }
       if(r.g==='explain'){ rxsLandExplain({lec:r.lec,card:r.card,block:r.block,terms:terms}); return; }
-      if(r.g==='gloss'){ rxsLandGloss({lec:r.lec,term:r.term,terms:terms}); return; }
+      if(r.g==='gloss' && r.go){ rxSearchLand({lec:r.lec,card:r.go,terms:to}); return; }
+      if(r.g==='gloss'){ rxsLandGloss({lec:r.lec,term:r.term,terms:to}); return; }
       rxSearchLand({lec:r.lec,card:r.card,prop:r.prop,terms:terms,
         inTriple:r.g==='prop' && !sHit(r.text,terms) && !sHit(r.recall,terms) && sHit(r.tri,terms), inSum:r.g==='prop' && !sHit(r.text,terms) && sHit(r.recall,terms) && !sHit(r.tri,terms)});
     }});
   const main=el('span',{class:'sr-m'});
-  const tm=markNode(r.title,terms,'sr-term jp'); main.appendChild(tm);
+  const tm=el('span',{class:'sr-term jp'},rxPhraseKids(r.title||'',true)); rxsMarkAcross(tm,terms); main.appendChild(tm); // 折り所はカード名と同じ（清单 212）。色は折り所をまたいで付ける
   if(r.g==='gloss' && r.yomi && !sHit(r.term,terms) && terms.some(function(t){ return sNorm(r.yomi).indexOf(t)===0; })) tm.appendChild(el('span',{class:'sr-y'},[ document.createTextNode('（'), markNode(r.yomi,terms), document.createTextNode('）') ])); // 読みで当たった語だけ、読みを語の後ろに
   const ex=rxsExam(r,terms);
   if(ex) ex.forEach(function(x){ main.appendChild(el('small',{class:'jp'},[ x.label?document.createTextNode(x.label+'：'):null, markNode(snippet(String(x.text).replace(/\s*\n\s*/g,' ').trim(),terms,56,rxsCut),terms) ].filter(Boolean))); });
@@ -206,7 +252,7 @@ function rxSearchLand(a){
     if(!node && all[0]){ rxsLandSummary(all[0],a.terms); return; } // 要点にしか出ない命題（CR-09）
   }
   if(node) cardId=node.closest('[id^="rxc-"]').id.slice(4);
-  else if(a.card && document.getElementById('rxc-'+a.card)) cardId=a.card;
+  else if(a.card && ix.cards[a.card] && (!a.prop || document.getElementById('rxc-'+a.card))) cardId=a.card; // 同じ回の別の頁にあるカードなら、すぐ下でその頁を出す（手机で用語を押しても何も起きなかった）
   else if(a.prop) cardId=home;
   if(!cardId) return;
   if(!document.getElementById('rxc-'+cardId)){ renderRxLecture(a.lec,cardId); if(!document.getElementById('rxc-'+cardId)) return; // 回のページは出ているがカードは別の頁（翻頁）：その頁を出してから。無ければそこで止める
@@ -217,8 +263,16 @@ function rxSearchLand(a){
     const tog=(w && w.querySelector('.rx-tri-tog')) || (a.prop && document.querySelector('#rxc-'+cardId+' .rx-tri-tog[data-tog-for="'+((window.CSS&&CSS.escape)?CSS.escape(a.prop):a.prop)+'"]')); if(tog && tog.getAttribute('aria-expanded')!=='true' && tog.__set) tog.__set(true); } // 考試行の下の比較（S6 12-04）も同じく開く // 三栏に当たった：比較を開いて当たった語が見えるように（ux/render）
   // 命中の行を顶栏の下 1/3 に置き、強調は利用者が動くまで（最長約 3 秒）残す（C-N01）。隠した答えを開けるのは検索の着地だけ：reveal で明示する（N-B）
   rxGoCard(cardId,a.prop||null,a.prop?{anchor:'prop',hold:true,reveal:true}:{reveal:true});
-  rxsMarkLanded(a.terms,cardId);
+  rxsMarkLanded(a.terms,cardId); if(!a.prop || a.inTriple) rxsSeeHit(a.lec,(App.rxLand&&App.rxLand.card)||cardId,!!a.prop,a.prop); // 比較の中で当たった：開いた比較は学習項目の行より上にあり、当たった語が画面の外だった
 }
+/* カードに着いたのに、当たった語がその画面に無い（長い表・畳みの中）：清单 179。カードの頭と最初の当たりが一緒に見えるなら頭のまま。見えなければ、当たりの行を画面の上から三分の一へ。合わせ続けるのは利用者が動かすまで（ほかの着地と同じ） */
+function rxsSeeHit(lec,cardId,row,pid){ // row：カードの頭ではなく行に着いている。pid：その学習項目の比較（解説・表の下の考試行の下にも出る）と枠の中の当たりを先に（同じ語がカードの上のほうにもある）
+  const card=function(){ return document.querySelector('#view .rx-lec-main #rxc-'+cardId); }, open=function(m){ for(let d=m.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) if(!d.open && !rxInSum(d,m)) return false; return m.getClientRects().length>0; },
+    hit=function(){ const c=card(); if(!c) return null; const W=!pid?[]:[].filter.call(c.querySelectorAll('.rx-tri-tog'),function(n){ return n.getAttribute('data-tog-for')===pid; }).map(function(n){ return n.nextElementSibling; }).concat([].filter.call(c.querySelectorAll('[data-prop]'),function(n){ return n.getAttribute('data-prop')===pid; }).map(function(n){ return n.closest('.rx-prop-w'); })).filter(Boolean); return W.map(function(w){ return [].filter.call(w.querySelectorAll('mark'),open)[0]; }).filter(Boolean)[0]||[].filter.call(c.querySelectorAll('mark'),open)[0]||null; };
+  const c=card(); if(!c) return; let m=hit(); if(!m){ m=c.querySelector('mark'); if(!m) return; for(let d=m.closest('details');d && c.contains(d);d=d.parentElement&&d.parentElement.closest('details')) d.open=true; if(!m.getClientRects().length) return; }
+  const top=c.getBoundingClientRect().top, mr=m.getBoundingClientRect(); if(row?mr.top>=rxLine() && mr.bottom<=window.innerHeight-16:mr.bottom-top<=window.innerHeight-rxLine()-16) return;
+  const place=rxPlacer(function(){ const x=hit(); return x?x.getBoundingClientRect().top-rxRowTarget():null; }); place(); rxAlignLanding(null,null,null,lec,place);
+  rxFocusLanding(m.closest('tr,li,p')||c); }
 /* 讲解块・用語表への着地（4.3.3 #1・HF1-02）：どちらも「読む」にだけ出る。表示が「覚える」なら臨時に「読む」（App.rxViewTmp：偏好 rx:view には書かない）。着地の高亮・保持・錨止めは命題への着地と同じ部品（rxGoCard の opts.row／rxAlignLanding） */
 function rxsAttrSel(name,v){ return '['+name+'="'+String(v).replace(/["\\]/g,'\\$&')+'"]'; } // 値に引用符・逆斜線があっても壊れない属性選択子
 function rxsReadView(Lc){ if(rxViewOf(Lc)!=='read') App.rxViewTmp={lec:Lc.id,view:'read'}; }
@@ -231,15 +285,15 @@ function rxsLandExplain(a){
   rxGoCard(a.card,null,{reveal:true,row:sel,hold:true});
   if(App.rxLand && App.rxLand.card===a.card) App.rxLand.terms=a.terms||null; // 描き直し（rxMarkLanding）でも検索語の色を付け直す
   const n=document.querySelector('#view #rxc-'+a.card+' '+sel);
-  if(n && a.terms && a.terms.length) rxsMarkIn(n,a.terms);
+  if(n && a.terms && a.terms.length) rxsMarkIn(n.closest('.rx-card')||n,a.terms); // 当たりの色は着いたカードの全部に：着いた段だけだと、同じ語に色のある所と無い所ができる（清单 239）
 }
 function rxsLandGloss(a){
   const ix=App.rx.ix, Lc=ix.lecById[a.lec]; if(!Lc) return;
   rxsReadView(Lc);
   renderRxLecture(Lc.id,null,{page:0}); // 用語表は 1 頁目（窄幅の翻頁）
-  rxHoldAt(Lc.id,null); // 検索から来た：読んだ所はまだ書き換えない（長回 3）
+  rxHoldAt(Lc.id,null); rxRetAt(Lc.id,null); // 検索から来た：読んだ所はまだ書き換えない（長回 3）
   const box=document.querySelector('#view #rx-gloss'); if(!box) return;
-  box.open=true; App.rxGlossOpen=Lc.id; // 描き直しても開いたまま（rxGlossBlock）
+  rxDtOpen(box); App.rxGlossOpen=Lc.id; // 描き直しても開いたまま（rxGlossBlock）
   const sel=rxsAttrSel('data-gloss-term',a.term), r=box.querySelector(sel); if(!r) return;
   window.scrollBy(0,r.getBoundingClientRect().top-rxRowTarget());
   if(a.terms && a.terms.length) rxsMarkIn(r,a.terms);
@@ -265,7 +319,7 @@ function rxsMarkLanded(terms,cardId){
  * ページ自身のボタンで開いてから（開閉の表示・aria と食い違わない）、行を顶栏の下約 1/3 に置き、
  * 強調は利用者が動かすまで（最長約 3 秒）残す：カードへの着地（rxGoCard の anchor・hold）と同じ振る舞い。 */
 function rxsLandSummary(n,terms){
-  const row=n.closest('.rx-sum-i'), box=n.closest('.rx-sum'); if(App.rxTocLec) rxHoldAt(App.rxTocLec.id,null);
+  const row=n.closest('.rx-sum-i'), box=n.closest('.rx-sum'); if(App.rxTocLec){ rxHoldAt(App.rxTocLec.id,null); rxRetAt(App.rxTocLec.id,null); rxRetDraw(); }
   if(row && row.classList.contains('rx-sum-x')){ const more=box&&box.querySelector('.rx-sum-more'); if(more) more.click(); else row.classList.remove('rx-sum-x'); }
   const ans=n.closest('.rx-sum-a'), q=row&&row.querySelector('.rx-sum-q');
   if(ans && ans.classList.contains('hide')){ if(q) q.click(); else ans.classList.remove('hide'); }
@@ -274,13 +328,14 @@ function rxsLandSummary(n,terms){
   if(terms && terms.length) rxsMarkIn(n,terms);
   rxsHold(n);
 }
-const RXS_UI='summary,.rx-rel-lb,.rx-fig-ah,.rx-prq-l,.rx-of-tag'; // カードの中の界面の字（畳みの見出し・「概念を押すと…」・「この図に関係する学習項目」・「先に確認」・印）：検索語の色を付けない
+const RXS_UI='summary:not(.rx-bd-s),.rx-rel-lb,.rx-fig-ah,.rx-prq-l,.rx-of-tag,.rx-ui,.rx-sym>.rx-f-l'; // カードの中の界面の字（畳みの見出し・「概念を押すと…」・「この画像に関係する学習項目」・「先に確認」・印・「講義以外の資料から：」・「主な症状」：清单 163・195）：検索語の色を付けない。補足の栏の見出し（.rx-bd-s）は、題が稿の字なので付ける
+const RXS_BTN='button:not(.rx-gl-go)'; // ボタンの字は界面の字なので色を付けない。用語表の語だけは、押せるが教材の字
 function rxsMarkIn(root,terms){ // 着いたカードの中の検索語に色を付ける（次に描き直すまで）
   if(!root) return;
-  root.querySelectorAll('.rx-card-hd h3').forEach(function(h){ [].slice.call(h.querySelectorAll('wbr')).forEach(function(x){ x.remove(); }); [].slice.call(h.querySelectorAll('.rx-nb,.rx-kn')).forEach(function(x){ x.replaceWith(document.createTextNode(x.textContent)); }); h.normalize(); }); // カード名は折り所で字が分かれている（rxPhraseKids）：つないでから当て、下で折り所を戻す
-  [].map.call(root.querySelectorAll('.rx-gw'),function(x){ return x.parentNode; }).filter(function(p,i,a){ return p && a.indexOf(p)===i; }).forEach(function(p){ rxsMarkAcross(p,terms); }); // 点線の語（.rx-gw）で字が分かれている段：続けて一つの文として当てる
+  root.querySelectorAll('.rx-card-hd h3').forEach(function(h){ rxLnOff(h); [].slice.call(h.querySelectorAll('wbr')).forEach(function(x){ x.remove(); }); [].slice.call(h.querySelectorAll('.rx-nb,.rx-kn,rx-t')).forEach(function(x){ x.replaceWith(document.createTextNode(x.textContent)); }); h.normalize(); }); // カード名は折り所で字が分かれている（rxPhraseKids）：つないでから当て、下で折り所を戻す
+  [].map.call(root.querySelectorAll('.rx-gw,[data-rxtail],rx-w,.rx-cref'),function(x){ return x.closest(RX_TIE)||x.parentNode; }).concat([].slice.call(root.querySelectorAll('.rx-cb,th,rx-t,.rx-sym .rx-f-tx,.rx-f-l,.rx-bd-t,.rx-gl-term,.rx-gl-gloss,.rx-gl-note'))).filter(function(p,i,a){ return p && a.indexOf(p)===i && !p.closest(RXS_BTN+',svg,'+RXS_UI); }).forEach(function(p){ rxsMarkAcross(p,terms); }); // 点線の語（.rx-gw）・表のセルと栏名（rxTblTok）・割らない語のある文（EL_TEXT）は、字が分かれて入っている：続けて一つの文として当てる
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-    return (n.nodeValue.trim() && !(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('mark,button,svg,style,script,'+RXS_UI))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+    return (n.nodeValue.trim() && !(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('mark,'+RXS_BTN+',svg,style,script,'+RXS_UI))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
   const list=[]; while(w.nextNode()) list.push(w.currentNode);
   list.forEach(function(n){
     if(!terms.some(function(x){ return sHit(n.nodeValue,[x]); })) return; // 当たらない文字列は組み直さない
@@ -289,14 +344,14 @@ function rxsMarkIn(root,terms){ // 着いたカードの中の検索語に色を
     const q=n.parentNode, box=/^T[DH]$/.test(q.tagName) || /grid|flex/.test(getComputedStyle(q).display), to=box?document.createElement('span'):document.createDocumentFragment(); while(m.firstChild) to.appendChild(m.firstChild); // 縦に積んだ表の一格は grid：字をばらのまま入れると、色の付いた字とその前後が別々の格になる（清单 163）。一つに包む
     q.replaceChild(to,n);
   });
-  root.querySelectorAll('.rx-card-hd h3').forEach(function(h){ [].slice.call(h.childNodes).forEach(function(n){ if(n.nodeType===3) n.replaceWith.apply(n,rxPhraseKids(n.nodeValue,true)); }); });
+  root.querySelectorAll('.rx-card-hd h3').forEach(function(h){ [].slice.call(h.childNodes).forEach(function(n){ if(n.nodeType===3) n.replaceWith.apply(n,rxPhraseKids(n.nodeValue,true).map(function(x){ return typeof x==='string'?rxTxt(x):x; })); }); }); rxLnFit([].slice.call(root.querySelectorAll('.rx-card-hd>h3')));
 }
 
 function rxsMarkAcross(p,terms){ // 一段の中が点線の語で幾つかの文字節点に分かれていても、当たりの範囲を段の字全体で求め、節点ごとに色を付ける（点線はそのまま残る）
   const m=markNode(p.textContent,terms), rg=[]; let o=0; [].forEach.call(m.childNodes,function(n){ const l=n.textContent.length; if(n.nodeName==='MARK') rg.push([o,o+l]); o+=l; }); if(!rg.length) return;
   const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT), list=[]; while(w.nextNode()) list.push(w.currentNode); o=0;
-  list.forEach(function(n){ const s=n.nodeValue, a=o, z=o+s.length; o=z; const hit=rg.filter(function(r){ return r[0]<z && r[1]>a; }); if(!hit.length || n.parentNode.closest('mark')) return;
-    const f=document.createDocumentFragment(); let c=0; hit.forEach(function(r){ const i=Math.max(0,r[0]-a), j=Math.min(s.length,r[1]-a); if(i>c) f.appendChild(document.createTextNode(s.slice(c,i))); f.appendChild(el('mark',{class:'hl-hit',text:s.slice(i,j)})); c=j; });
+  list.forEach(function(n){ const s=n.nodeValue, a=o, z=o+s.length; o=z; const hit=rg.filter(function(r){ return r[0]<z && r[1]>a; }); if(!hit.length || n.parentNode.closest('mark,'+RXS_UI)) return;
+    const f=document.createDocumentFragment(); let c=0; hit.forEach(function(r){ const i=Math.max(0,r[0]-a), j=Math.min(s.length,r[1]-a); if(i>c) f.appendChild(document.createTextNode(s.slice(c,i))); f.appendChild(el('mark',{class:'hl-hit'+(r[0]<a+i?' hl-a':'')+(r[1]>a+j?' hl-z':''),text:s.slice(i,j)})); c=j; }); // hl-a・hl-z：一つの語が折り所の部品（.rx-kn など）で分かれて入っているとき、つなぎ目に隙間を作らない（清单 270）
     if(c<s.length) f.appendChild(document.createTextNode(s.slice(c))); n.parentNode.replaceChild(f,n); }); }
 
 /* 書き出しに添える AI 提示（新課）：まだ覚えていない命題のうち、間違えた・自信のなかったものから、回・カード・概念と、

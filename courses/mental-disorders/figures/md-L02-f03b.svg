@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 392" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 26 400 366" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">期間による鑑別の目安（DSM-5）</title>
   <desc id="d">上は、各疾患の期間の条件を示すものさしである。短期精神病性障害では、精神病症状が1日以上1か月未満続き、最終的には機能が病前の水準まで回復する。統合失調症様障害では、前駆期・残遺期を含めた期間が1か月以上6か月未満である。統合失調症では、前駆期・残遺期も含めて障害の徴候が6か月以上続く。下は、統合失調症の6か月の内訳の例である。前駆期・残遺期がある場合はそれも含めて6か月以上で、A基準を満たす活動期は1か月以上ある。治療が成功した場合、活動期は1か月より短くてよい。期間だけで診断は決まらず、症状・機能・除外の条件も確認する。目盛りは等間隔ではない。</desc>
   <style>
@@ -13,7 +13,6 @@
   </style>
 
   <!-- 期間のものさし -->
-  <text class="h" x="16" y="22">期間による鑑別の目安（DSM-5）</text>
   <text class="sm" x="16" y="44">各疾患の期間の条件</text>
   <rect class="b1" x="56" y="52" width="104" height="48"/>
   <rect class="b2" x="160" y="52" width="130" height="48"/>

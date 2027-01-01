@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">狭くなった冠動脈のカテーテル治療（バルーンとステント）</title>
-  <desc id="d">狭くなった冠動脈を、胸を開かずにカテーテルで治療する方法の一例を示した模式図。①カテーテルでバルーンとステントを狭い部分まで進める。②バルーンを膨らませて、ステントを広げる。③バルーンをしぼませて抜くと、ステントが残り、血管が広がったままになる。</desc>
+  <desc id="d">狭くなった冠動脈を、胸を開かずにカテーテルで治療する方法の一例を示した模式図。①カテーテルでバルーンとステントを狭い部分まで進める。①の絵では、血管の狭い所に、しぼんだバルーンと、その上にかぶせたステントがある。②バルーンを膨らませて、ステントを広げる。③バルーンをしぼませて抜くと、ステントが残り、血管が広がったままになる。</desc>
   <style>
     .wall{fill:none;stroke:currentColor;stroke-width:2.4}
     .plq{fill:currentColor;opacity:.28}
@@ -9,15 +9,22 @@
     .bal{fill:currentColor;opacity:.14;stroke:currentColor;stroke-width:1.4}
     .lab{fill:currentColor;font-size:15px}
     .sm{fill:currentColor;font-size:15px;opacity:.9}
+    .lead{fill:none;stroke:currentColor;stroke-width:1.2}
   </style>
-  <text class="sm" x="16" y="20">↓ は治療の手順（一例・模式）</text>
-  <text class="lab" x="16" y="46">① カテーテルで、バルーンとステントを</text>
-  <text class="lab" x="40" y="66">狭い部分まで進める</text>
-  <path class="wall" d="M20 84 H380 M20 136 H380"/>
-  <path class="plq" d="M150 84 Q200 104 250 84 Z M150 136 Q200 116 250 136 Z"/>
-  <path class="cath" d="M20 110 H170"/>
-  <rect class="bal" x="170" y="104" width="64" height="12" rx="6"/>
-  <path class="stent" d="M172 104 L180 116 L188 104 L196 116 L204 104 L212 116 L220 104 L228 116"/>
+  <text class="lab" x="16" y="20">① カテーテルで、バルーンとステントを</text>
+  <text class="lab" x="40" y="40">狭い部分まで進める</text>
+  <text class="sm" x="62" y="70">血管の狭い所</text>
+  <path class="wall" d="M20 88 H380 M20 146 H380"/>
+  <path class="plq" d="M144 88 Q200 116 256 88 Z M144 146 Q200 118 256 146 Z"/>
+  <path class="lead" d="M155 66 H170 L188 101"/>
+  <path class="cath" d="M20 117 H158"/>
+  <rect class="bal" x="158" y="110" width="88" height="14" rx="7"/>
+  <path class="stent" d="M174 110 L182 124 L190 110 L198 124 L206 110 L214 124 L222 110 L230 124"/>
+  <text class="sm" x="124" y="176">ステント</text>
+  <path class="lead" d="M172 160 L188 121"/>
+  <text class="sm" x="262" y="176">バルーン</text>
+  <path class="lead" d="M274 160 L241 120"/>
+  <g transform="translate(0 36)">
   <text class="lab" x="190" y="164">↓</text>
   <text class="lab" x="16" y="196">② バルーンを膨らませて、ステントを広げる</text>
   <path class="wall" d="M20 214 H380 M20 270 H380"/>
@@ -31,5 +38,7 @@
   <path class="wall" d="M20 368 H380 M20 424 H380"/>
   <path class="plq" d="M150 368 Q200 373 250 368 Z M150 424 Q200 419 250 424 Z"/>
   <path class="stent" d="M156 372 L166 420 L176 372 L186 420 L196 372 L206 420 L216 372 L226 420 L236 372 L246 420"/>
-  <text class="sm" x="16" y="452">胸を開かずに、血管の中から広げる治療</text>
+  </g>
+  <text class="sm" x="16" y="488">胸を開かずに、血管の中から広げる治療</text>
+  <text class="sm" x="16" y="510">↓ は治療の手順（一例・模式）</text>
 </svg>

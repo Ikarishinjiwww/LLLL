@@ -77,7 +77,7 @@ var RX = (function () {
    * 跳过＝diag に記して表示しない：図・写真・発展のカードの块、explain が配列でないカード全体、text が空の块、
    * props が配列でない块、このカードに無い・存在しない命題を挂けた块。role が四値にない・hashes は、diag だけ記して照常表示（hashes は見ない）。
    * 残缺データは致命にしない（HF1-01・03）：kind・role・id・props の要素は own property／文字列として扱い、オブジェクトの toString に頼らない；
-   * 収めるのは正規化した写し {id, role, text, props[, prereq]}（prereq は 4.3.3 #13：あるときだけ。描画側 rx-views が読むのはこれだけ）。 */
+   * 収めるのは正規化した写し {id, role, text, props[, prereq][, after][, field]}（after＝データの after_table：true のときだけ。表のあるカードで、その段を表の後ろに描く。清单 188）（prereq は 4.3.3 #13：あるときだけ。描画側 rx-views が読むのはこれだけ）。 */
   var EXPLAIN_KINDS = { disease: 1, body: 1, topic: 1, contrast: 1, timeline: 1, drug: 1 }; // timeline・drug も表卡（第1〜3回の書き直しで、表の上に讲解を置く）。contrast：表卡も讲解块を持てる（S3・S2 11-21：主題卡＋同内容の表卡を一枚の表卡に並べ、表の上に二三句。図卡は不可のまま）。描画（rxCardRead）は kind を見ない＝讲解が表の上
   var EXPLAIN_ROLES = { '機序': 1, '症状のつながり': 1, '臨床の筋道': 1, '心理職': 1 };
   function own(map, key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key); }
@@ -105,6 +105,8 @@ var RX = (function () {
           if (pre.length > 3) ix.diag.push(bid + ': prereq が ' + pre.length + ' 個（札は最多 3：4 個目からは出ない）'); // 外さない（描く側が核心・位置で絞ってから 3 個に切る）。作者が気づけるように記すだけ（CR433-20）
           if (pre.length) o.prereq = pre; }
       }
+      if (b.after_table === true) o.after = true;
+      if (strOf(b.field)) o.field = strOf(b.field); // 「発展：…」の下に書かれた段：その欄の label（数据规格 §5.4、清单 251）。描く側が欄と突き合わせ、合わなければ印の無い段と同じ
       kept.push(o);
     });
     if (kept.length) ix.explain[cid] = kept;
@@ -334,9 +336,108 @@ var RX = (function () {
       .map(function (k) { return { code: k, n: by[k] }; });
   }
 
+  /* 「覚える」で答えを隠したとき、一つの文のどこを見せておくか（清单 169・170、S6 12-27）。
+     問い（recall）のある項目は問いを上に出す。無ければ文の出だし（「扁桃体は、」）と句尾（「に関わる。」）を見せて、あいだだけを隠す（清单 232、S6 12-31：出だしだけでは、二つに一つは何を聞かれているのか分からなかった）。どちらも切り出せない文は、まるごと隠す（カードの題が手がかり）。 */
+  function leadLen(s) { // 出だしの長さ（0＝切り出せない）。最初に出てくる主題の「は」まで（「、」が続けばそこまで）：長く見せると、前半に答えが入る（「交感神経の末端の多くからはノルアドレナリンが、」）。後ろが 6 字に足りなければ、出だしだけで答えが読めるので切らない
+    s = String(s || ''); var i, h, nx, d = 0;
+    for (i = 0; i < Math.min(s.length, 36); i++) {
+      if (s[i] === '。') break;
+      if ('（「『('.indexOf(s[i]) >= 0) d++; else if ('）」』)'.indexOf(s[i]) >= 0) d--;
+      if (s[i] !== 'は' || d || !i) continue; // 括弧の中の「は」では切らない
+      h = s.slice(0, i + 1); nx = s[i + 1] || '';
+      if (nx === '、') { if (s.length - i - 2 >= 6) return i + 2; continue; }
+      if (s.length - i - 1 < 6 || /[ぁ-ん。]/.test(nx)) continue; // 後ろがひらがな：「はっきり」「はず」など、語の中の「は」かもしれない
+      if (/とは$/.test(h) ? !/[異違別限]/.test(nx) : /(?:[\u3400-\u9FFF々ァ-ヶーA-Za-z0-9０-９）」』] ?|の|から|まで|で|に)は$/.test(h)) return i + 1;
+    }
+    var m = /^([^。]{2,34}?(?:として|から|まで|と|も|に|で|が)、)/.exec(s); return m && s.length - m[1].length >= 8 ? m[1].length : 0; // そのほかの前半（「小脳が傷つくと、」）
+  }
+  function terms(s) { return String(s || '').match(/[一-龥々]{2,}|[ァ-ヶー]{3,}|[A-Za-z][A-Za-z0-9\-]{2,}|[0-9０-９][0-9０-９.,〜~]*[%％年歳人時間分回mgLkcm]*/g) || []; }
+  /* 句尾をどこから見せるか（清单 232）：語の頭（助詞・「こと」「もの」など・読点や「・」のあと・送り仮名のあとの名詞）を後ろから順に見て、「何がどうなる」が分かる最初の所。「がある」「ことが多い」「である」だけなら一つ前へ。
+     0＝見せない：隠す所が短い・句尾がもう答え（名前や数）を言ってしまう・切る所が見つからない */
+  var T_FN = 'こと|もの|ため|よう|ほう|とき|ころ|ところ|うち|まま|わけ|はず|あと|まえ|なか|たび|ごと',
+    T_HN = 'がん|うつ|めまい|けいれん|しびれ|ふるえ|むくみ|まひ|せき|たん|あざ|かぜ|かび|けが|やけど|いびき|こぶ|ひだ|ひも|いぼ|つば|まぶた|まばたき|あくび|ずれ|ゆがみ|つながり|かかわり|はたらき|ふるまい|やりとり|ふつう|それぞれ|いくつか|ひとり|たばこ|てんかん|りんぱ|これ|それ|どれ|ここ|そこ|どこ|だれ|なに|みな|ほか|ひと|子ども|くすり|たんぱく|ぜんそく|かゆみ|だるさ|つらさ|みぞ|くぼみ|ふくらみ|くびれ|しわ|つくり|もと|おなか|ひざ|ひじ|のど|あご|ほお|くも|さび|かたち|からだ|こころ|きっかけ|めやす|まとまり|こだわり|かたより|ばらつき|むら|とおり|まわり|となり|あいだ|はじめ|おわり|つぎ|かわり|手がかり|心がけ|しるし|まとめ',
+    T_GN = 'もの|こと|場合|人|者|患者|例|病気|疾患|症状|状態|薬|薬剤|治療|治療法|療法|方法|検査|手術|処置|考え方|考え|働き|役割|特徴|性質|違い|差|関係|影響|効果|傾向|おそれ|危険|危険性|可能性|必要|目的|理由|原因|段階|時期|型|種類|分類|部分|場所|部位|器官|臓器|細胞|組織|物質|成分|行為|行動|反応|現象|能力|力|技能|仕事|職種|資格|制度|法律|基準|課題|問題|練習|意味|言葉|名前|用語|概念|理論|仮説|見方|立場|研究|数|量|割合|時間|期間|年齢|一つ|両方|すべて|全部|形|色|発疹|痛み|感じ|感覚|気持ち|変化|動き|波|骨|筋肉|神経|血管|場面|環境|習慣|ねらい|見通し|大切|重要|有効|可能|まれ|容易|困難|不明|複雑|さまざま|別|同じ|逆|主|中心|程度|くらい|ほど|説|図|表|線|点|面|層|膜|管|穴|袋|技法|手法|試み|取り組み|支援|援助|施設|機関|場|係|専門家|取組|原則|基本|中心|典型|例外|医師|学者|研究者|テスト|モデル|グループ|サイン|ホルモン|タンパク質|たんぱく質',
+    T_P = /^(?:には|では|とは|へは|からは|までは|よりは|にも|でも|とも|へも|からも|までも|よりも|として|について|によって|により|による|に対して|にとって|において|など|から|まで|より|だけ|ほど|[をがにとでへもはやの])/,
+    T_C = /[一-龥々〇ァ-ヶーA-Za-zα-ωΑ-Ω0-9０-９%％℃）」』〉》]/, T_X = /[一-龥々〇ァ-ヶA-Za-zα-ωΑ-Ω0-9０-９]/, T_K = /[一-龥々]/,
+    T_ADV = /(?:特|更|既|主|常|共|単|仮|実|次第|徐々|非常|十分|急|急速|急激|同時|実際|一般|直接|自然|完全|頻繁|正確|簡単|容易|明らか|絶対|本当|確実|大幅|過度|[^目]的|密接|いう間|一度|一緒|別々|互い|正常|安全|自由|慎重|適切|丁寧|異常|極端|平均|詳細|早期|無理|順|直ち|一気|次々|楽|大切|盛ん|同様|別|新た|上手|下手|ほか|早め|多め|少なめ|高め|低め|先|後)$/,
+    T_LIGHT = /(?:である|であった|ではない|ではなかった|でもある|でもない|とはいえない|だった|だ|という|といわれる|といわれている|とされる|とされている|とされた|とされてきた|と考えられている|と考えられる|と考えられてきた|と考えられた|といえる|がある|もある|はある|にある|がいる|もいる|がない|はない|もない|が多い|も多い|が少ない|も少ない|は少ない|になる|にもなる|もなる|となる|となった|になった|になっていく|になってきた|になっている|となっている|になっていた|にする|とする|とした|にした|をする|する|した|できる|がよい|もよい|とよい|ばよい|てよい|でよい|てもよい|ている|ていた|ていない|てある|てくる|ていく|なる|なった|ない|なかった|いる|ある|あった|よい|多い|される|された|されている|がみられる|もみられる|がみられた|が出る|も出る|が起こる|も起こる|てもらう|にすぎない|予定|など)$/,
+    T_CLEAR = /^(?:に多い|に少ない|より多い|より少ない|と呼ばれる|とよばれる|と呼ぶ|とも呼ばれる|という|をいう|からなる|に分かれる|に分けられる|に分かれている|によって起こる|によっても起こる|が必要である|も必要である)$/,
+    T_FNR = new RegExp('^(?:' + T_FN + ')'), T_NAME = new RegExp('(?:(?:' + T_FN + '|[^すまでがた]さ)|(?:^|[^ぁ-ん]|[をがにでともはのなるたいうくすつ])(?:' + T_HN + '))$'), T_GNR = new RegExp('^(?:' + T_GN + ')$'),
+    T_FNE = new RegExp('[るたいなうのくすぬぶむつぐ](?:' + T_FN + ')$'),
+    T_FE = new RegExp('^(?:' + T_FN + '|の|場合|例|傾向|おそれ|可能性|人|者|ほか|割|分|予定)?$'), T_FS = new RegExp('(^|[るたいなうの])(?:' + T_FN + '|場合|傾向|おそれ|可能性|予定)$');
+  function tailP(b, i) { // i から助詞が始まるなら、その長さ（「こと」「よう」などのあとでは切らない：そちらを頭にする）
+    var m = T_P.exec(b.slice(i)); if (!m) return 0; var p = m[0], r = b.slice(i + p.length), x = r.charAt(0), h = b.slice(0, i), c = h.slice(-1); if (!r || x === '、') return 0;
+    if (T_FNE.test(h)) return 0;
+    if (/(?:これ|それ|どれ|あれ|ここ|そこ)$/.test(h) && /^(?:まで|ほど|より|から|だけ|など)/.test(p)) return 0;
+    if (!(T_C.test(c) || p === 'を' || T_NAME.test(h) || (/[一-龥々][いきぎちみびりえけげせねべめれ]$/.test(h) && p !== 'と' && p !== 'で'))) return 0;
+    if (/(?:^|[ぁ-ん、])[気役身]$/.test(h) && /^[をがに]$/.test(p)) return 0; // 気をつける・役に立つ
+    switch (p) {
+      case 'が': return /^(?:い|け|かり|た[いくか])/.test(r) || (T_K.test(c) && /[るらりれろっいう]/.test(x)) ? 0 : 1;
+      case 'に': return /^く[いくか]/.test(r) || T_ADV.test(h) ? 0 : 1;
+      case 'で': return x === 'き' || /^[るてた]/.test(r) || /突然$/.test(h) ? 0 : 1;
+      case 'も': return /[のつらとしっち]/.test(x) || /最$/.test(h) ? 0 : 1;
+      case 'は': return /[ずっじ]/.test(x) || /(?:又|或|実)$/.test(h) ? 0 : 1;
+      case 'へ': return /[っるこらりれ]/.test(x) ? 0 : 1;
+      case 'と': return (/[すさしせそるらりれっろめん]/.test(x) && !/^(?:する|した|して|しな|され|さら)/.test(r)) || (/^(?:する|した|して|しな|され)/.test(r) && /落$/.test(h)) ? 0 : 1;
+      case 'や': return /[かすめっむく]/.test(x) ? 0 : 1;
+      case 'の': return x === 'く' || /(?:ほか|その他)$/.test(h) || (/[びばべぼみむめ]/.test(x) && /[伸延飲]$/.test(h)) ? 0 : 1; }
+    return p.length; }
+  function tailH(b, i) { // 送り仮名・助詞のあとの、名詞や動詞の頭か
+    var h = b.slice(0, i), m = /[ぁ-ん]+$/.exec(h); if (!m || !/^[一-龥々〇ァ-ヶA-Za-zα-ωΑ-Ω0-9０-９（「『]/.test(b.slice(i))) return false;
+    if (!/(?:[のなるたうくすつぬぶむぐてでにをはがもとや]|から|まで|より|など|ほど|だけ|らず|ない|しい|たい|すい|くい|きい|さい|よい|いい|ずつ|まり|たり)$/.test(h) || /(?:[一二三四五六七八九十数いくう]つ|子ども|[おご]|[そこあど]の)$/.test(h) || (/という$/.test(h) && b.charAt(i) === '間') || (/やる$/.test(h) && b.charAt(i) === '気') || (/ある$/.test(h) && b.substr(i, 2) === '程度')) return false;
+    return true; }
+  function tailClosed(t) { var d = 0, i; for (i = 0; i < t.length; i++) { if ('（「『〈《('.indexOf(t[i]) >= 0) d++; else if ('）」』〉》)'.indexOf(t[i]) >= 0 && --d < 0) return false; } return !d; }
+  function tailSays(t) { // 句尾だけで「どうなる・何か」が分かるか
+    if (T_CLEAR.test(t)) return true; var r = t.replace(T_P, ''), z;
+    do { z = r; r = r.replace(T_LIGHT, ''); r = r.replace(/(が|も|は|に|を|の|で|[^こ]と)$/, function (m) { return m.length > 1 ? m[0] : ''; }); r = r.replace(T_FS, '$1'); } while (r !== z);
+    return !(T_FE.test(r) || (!T_X.test(r) && r.length < 2)); }
+  function tailCross(m, t) { // m＝隠す中ほど、t＝句尾。隠した中で「、」「。」のあとに別の主題（…は・では・には）が立つなら、見えている両端は別々の話で、続けて読むと逆のことになる（「プロラクチンは▒▒を縮ませる」）。句尾が「は」で始まるのも同じ
+    if (/^(?:に|で)?は/.test(t)) return true; var i, d = 0, on = false, h, c;
+    for (i = 0; i < m.length; i++) { c = m[i]; if ('（「『('.indexOf(c) >= 0) d++; else if ('）」』)'.indexOf(c) >= 0) d--; if (c === '、' || c === '。') { on = true; continue; }
+      if (c !== 'は' || d > 0 || !on) continue; h = m.slice(0, i); if (/(?:また|あるい|もしく|ひいて|ときに|実|又|或)$/.test(h) || /^は(?:ず|じめ|じま|っき|たら|な[くいかけらし]|限ら|いえ|言え|ならな)/.test(m.slice(i) + t)) continue;
+      if (/(?:[\u3400-\u9FFF々ァ-ヶーA-Za-z0-9０-９%％）」』]|の|から|まで|で|に|と|より|へ|ほう|こと|もの|とき|ころ|ため|うち|ほか|[るたいな]うち|さ|み|び|れ|ん|か|の多く|のほとんど|\s)$/.test(h)) return true; }
+    return false; }
+  function tailLen(s, n, title, min, loose) { // s＝一文（句点つき）、n＝見せている出だしの長さ → 句尾を何字見せるか。min＝それより長く、loose＝「がある」だけでもよい（同じカードに同じ見え方の文があるとき）
+    s = String(s || ''); var b = s.replace(/。$/, ''), ls = b.lastIndexOf('。') + 1, lo = Math.max(n + 4, ls), see = b.slice(0, n) + (title || ''), ext = /(?:である|になる|がある|もある|にある|にする|とする|という|とされる|がない|はない|もない|もいる|がいる)$/.test(b), i, t, k, w, m, h;
+    for (i = b.length - 1; i > lo; i--) { t = b.slice(i); h = b.slice(0, i); if (t.length > 24) return 0; if (!tailClosed(t)) continue;
+      k = h.slice(-1) === '、' ? 3 : tailP(b, i) ? 1 : T_FNR.test(t) && /[るたいなうのくすぬぶむつぐ]$/.test(h) && !/^(?:よう[やす]|ためら|ものがた|もとも|うちわ|あとず|ことに|ころ[がぶ]|なかな|ところが)/.test(t) && !/(?:その|この|あの|どの)$/.test(h) ? 2 : h.slice(-1) === '・' || tailH(b, i) ? 4 : 0;
+      if (/^\s|\s$/.test(t.charAt(0) + h.slice(-1))) continue; // 空白のわきで切ると、折り目が動く
+      if (!k || (k === 4 && !ext) || (min && t.length < min)) continue; if (!loose && !tailSays(t)) { ext = true; continue; }
+      if (/[0-9０-９]/.test(t.replace(/の[0-9０-９]つ/, ''))) return 0; // 数は、たいてい答え
+      if (k === 4) { for (w = 1; w < 6 && i - w > lo; w++) if (tailP(b, i - w) === w) break; if (w < 6 && i - w > lo) continue; } // すぐ前が助詞なら、助詞から
+      m = /^の?((?:[^ぁ-ん、]|の|がん|うつ|てんかん|めまい|けいれん|たんぱく)+)(である|であった|だった|になる|にもなる|となる|がある|もある|などがある|がみられる|もみられる|が出る|がいる|もいる|とされる|があるとされる)$/.exec(t); // 句尾が「名前や数＋である／がある」だけなら、それが答え
+      if (m) { w = m[1].replace(/^.*の/, ''); 
+        if (!T_GNR.test(w) && !/的$/.test(w) && see.indexOf(w) < 0) { // ありふれた名（薬・検査…）と、もう見えている名は、見せてよい。ほかは
+          if (/^(?:が|もある|もみ|など|もい)/.test(m[2])) { if (!/[・、や]$/.test(h)) return 0; } // 並びの最後の一つだけ
+          else if (/[るたいなの]$/.test(h + (t.charAt(0) === 'の' ? 'の' : '')) && !/(?:最も|いちばん|ほとんど|多い|の)は/.test(b.slice(0, n)) && n) { if (t.charAt(0) !== 'の') continue; } // 「〜で起こる副作用である」：何の仲間かは言ってよい
+          else return 0; } }
+      w = see + t; if (!terms(b.slice(n, i)).concat(b.slice(n, i).match(/[一-龥々]/g) || []).some(function (y) { return w.indexOf(y) < 0; })) return 0; // 隠した所に新しい語が無い
+      return tailCross(n ? b.slice(n, i) : '', t) ? 0 : s.length - i; } // 出だしが無い文は、つながって読める相手が無いので句尾だけ残す
+    return 0; }
+  function hideCues(list, title) { // list＝一枚のカードの文 [{text, q, imp}]（画く順）→ [{q:問い} | {n:出だしの長さ, t:句尾の長さ} | {}]
+    var out = list.map(function (x) { if (x.q) return { q: x.q }; var o = {}, n = leadLen(x.text), t; while (n && /\s/.test(x.text.charAt(n))) n++; t = tailLen(x.text, n, title); if (n) o.n = n; if (t) o.t = t; return o; });
+    var head = function (i) { return out[i].n ? list[i].text.slice(0, out[i].n) : ''; }, foot = function (i) { return out[i].t ? list[i].text.slice(-out[i].t) : ''; };
+    // 答えの語の半分以上が、同じカードの別の文の見えている所に出ていたら、そこは見せない（精神第4回「発達障害の主な4つは何か」の下に「ASD・ADHD・LD・DCDは、」が見えていた）。出だしは ★★★ の答えだけ、句尾は問いのある項目の答えも
+    var leak = function (i, part, off) { var x = list[i], known = terms(out[i].q || head(i) + foot(i)).concat(terms(title)), key = {}, src = {}, hit = {}, n;
+      terms(out[i].q ? x.text : x.text.slice(out[i].n | 0, x.text.length - (out[i].t | 0))).forEach(function (w) { if (known.indexOf(w) < 0) key[w] = 1; });
+      list.forEach(function (y, j) { if (j !== i) terms(part(j)).forEach(function (w) { if (key[w]) { hit[w] = 1; src[j] = 1; } }); });
+      n = Object.keys(key).length; if (n && Object.keys(hit).length * 2 >= n) Object.keys(src).forEach(off); };
+    list.forEach(function (x, i) { if ((x.imp | 0) >= 3) leak(i, head, function (j) { delete out[j].n; }); });
+    list.forEach(function (x, i) { if (out[i].q || (x.imp | 0) >= 3) leak(i, foot, function (j) { delete out[j].t; }); });
+    list.forEach(function (x, i) { if ((x.imp | 0) >= 3) leak(i, function (j) { return head(j) + '\n' + foot(j); }, function (j) { delete out[j].t; }); }); // 出だしと句尾を合わせると半分になるとき
+    // 隠すと同じに見える文が二つあれば、句尾をもう少し長く
+    var seen = {}, key = function (i) { return head(i) + '\n' + foot(i); }, twin = function (i) { var j = seen[key(i)]; return j != null && j !== i && list[j].text !== list[i].text ? j : -1; };
+    var wider = function (i) { var o = out[i], x = list[i].text, n = o.n | 0, a = n && (leadLen(x.slice(n)) || (/^[^。、]{1,24}?[」』][がはをにも]/.exec(x.slice(n)) || [''])[0].length); if (!a || x.length - n - a - (o.t | 0) < 5) return false; o.n = n + a; return true; }; // 句尾で分かれなければ、出だしを次の切れ目まで
+    list.forEach(function (x, i) { if (out[i].q) return; var a, j, t0 = out[i].t, w;
+      for (w = 0; w < 2 && twin(i) >= 0; w++) { a = tailLen(x.text, out[i].n | 0, title, (out[i].t | 0) + 1, true); if (!a) break; out[i].t = a; }
+      if ((j = twin(i)) >= 0) { if (t0) out[i].t = t0; else delete out[i].t; if ((j = twin(i)) >= 0 && !wider(i) && wider(j)) seen[key(j)] = j; }
+      seen[key(i)] = i; });
+    return out;
+  }
+
   return { CONTRACT: CONTRACT, validate: validate, buildIndex: buildIndex, orderOf: orderOf,
            INTERVALS: INTERVALS, dayIndex: dayIndex, schedUpdate: schedUpdate, status: status,
-           dueQueue: dueQueue, dailyCan: dailyCan, mastery: mastery, qnone: qnone, nowrong: nowrong, noPractice: noPractice, practiceProps: practiceProps, examSegs: examSegs, examSplit: examSplit, wrongOnes: wrongOnes, topTamper: topTamper, wrongSpans: wrongSpans,
+           dueQueue: dueQueue, dailyCan: dailyCan, mastery: mastery, qnone: qnone, nowrong: nowrong, noPractice: noPractice, practiceProps: practiceProps, examSegs: examSegs, leadLen: leadLen, tailLen: tailLen, hideCues: hideCues, examSplit: examSplit, wrongOnes: wrongOnes, topTamper: topTamper, wrongSpans: wrongSpans,
            cardProps: cardProps, tableProps: tableProps, firstCardOf: firstCardOf,
            shuffledOrder: shuffledOrder, correctIdx: correctIdx, judge: judge,
            optionFeedback: optionFeedback, questionParts: questionParts };

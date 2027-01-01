@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">血液脳関門を通るもの・通りにくいもの</title>
-  <desc id="d">脳の血管と脳の神経の間に血液脳関門がある。栄養分などは通る一方、有害なものは通りにくい。覚醒剤はこの関門を通り抜けて、脳の神経に届く。</desc>
+  <desc id="d">脳の血管と脳の神経の間に、血液脳関門がある。血管の中の栄養分は、関門を通って脳の神経に届く。有害なものは、関門を通りにくい。覚醒剤は、関門を通り抜けて脳の神経に届く。</desc>
   <style>
     .fr{fill:none;stroke:currentColor;stroke-width:1;opacity:.45}
     .f1{fill:currentColor;fill-opacity:.07;stroke:none}
@@ -16,15 +16,15 @@
     .itb{fill:currentColor;font-size:15px;font-weight:700}
   </style>
   <!-- 三つの帯：左＝脳の血管（血液）、中＝血液脳関門、右＝脳の神経 -->
-  <text class="lab" x="77" y="28" text-anchor="middle">脳の血管</text>
-  <text class="lab" x="77" y="50" text-anchor="middle">（血液）</text>
+  <text class="lab" x="96" y="28" text-anchor="middle">脳の血管</text>
+  <text class="lab" x="96" y="50" text-anchor="middle">（血液）</text>
   <text class="lab" x="200" y="50" text-anchor="middle">血液脳関門</text>
-  <text class="lab" x="323" y="50" text-anchor="middle">脳の神経</text>
-  <rect class="f1" x="12" y="64" width="150" height="224" rx="6"/>
-  <rect class="fr" x="12" y="64" width="150" height="224" rx="6"/>
-  <rect class="wall" x="180" y="64" width="40" height="224" rx="3"/>
-  <rect class="f1" x="238" y="64" width="150" height="224" rx="6"/>
-  <rect class="fr" x="238" y="64" width="150" height="224" rx="6"/>
+  <text class="lab" x="304" y="50" text-anchor="middle">脳の神経</text>
+  <path class="f1" d="M180 64 H18 A6 6 0 0 0 12 70 V282 A6 6 0 0 0 18 288 H180 Z"/>
+  <path class="fr" d="M180 64 H18 A6 6 0 0 0 12 70 V282 A6 6 0 0 0 18 288 H180"/>
+  <rect class="wall" x="180" y="64" width="40" height="224"/>
+  <path class="f1" d="M220 64 H382 A6 6 0 0 1 388 70 V282 A6 6 0 0 1 382 288 H220 Z"/>
+  <path class="fr" d="M220 64 H382 A6 6 0 0 1 388 70 V282 A6 6 0 0 1 382 288 H220"/>
   <!-- 脳の神経（細胞体と突起） -->
   <path class="nl" d="M352 176 L352 104 M352 176 L352 252 M352 176 L384 150 M352 176 L384 206"/>
   <circle class="nv" cx="352" cy="176" r="18"/>
@@ -32,12 +32,12 @@
   <text class="it" x="24" y="104">栄養分</text>
   <path class="ar" d="M24 118 L318 118"/>
   <polygon class="ah" points="330,118 316,111 316,125"/>
-  <!-- 2：有害なものは関門を通りにくい（矢印は関門の手前まで、関門の中から先は薄い破線） -->
+  <!-- 2：有害なものは関門を通りにくい（矢印は関門の手前まで、関門の中は薄い破線。「通りにくい」はこの矢印の先に置く：下の「覚醒剤」に付いて読まれないように） -->
   <text class="it" x="24" y="174">有害なもの</text>
   <path class="ar" d="M24 188 L160 188"/>
   <polygon class="ah" points="172,188 158,181 158,195"/>
-  <path class="ard" d="M180 188 L236 188"/>
-  <text class="it" x="24" y="212">通りにくい</text>
+  <path class="ard" d="M180 188 L220 188"/>
+  <text class="it" x="232" y="193.4">通りにくい</text>
   <!-- 3：覚醒剤は関門を通り抜けて神経へ（太線） -->
   <text class="itb" x="24" y="242">覚醒剤</text>
   <path class="arx" d="M24 258 L314 258"/>

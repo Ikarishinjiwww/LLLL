@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 454" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">神経ピラミッドと、知能検査が見ている範囲</title>
+  <desc id="d">三角形を横に9段に区切った図。いちばん下の段から順に、「リハビリテーションに取り組む意欲」「覚醒・警戒態勢・心的エネルギー」「制御・発動性」「注意と集中」「コミュニケーションと情報処理」「記憶」「論理的思考力・実行機能」「受容」「自己同一性」と書いてある。三角形の横に、上下にのびる矢印があり、上の端に「高次レベル」、下の端に「基礎レベル」と書いてある。「注意と集中」の段の下から、「論理的思考力・実行機能」の段の途中までが、かぎかっこでくくられ、「知能検査が見ているのはここだけ」と書いてある。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35} .c1{fill:#C9D5E2} .c2{fill:#E3D2DB} .c0{fill:#F4F2F7} .st{stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round} .nf{fill:none}
+  </style>
+  <path class="st c0" d="M168.0 30 L168.0 30 L192.4 94 L143.6 94 Z"/>
+  <path class="st c0" d="M143.6 94 L192.4 94 L216.7 158 L119.3 158 Z"/>
+  <path class="st c0" d="M119.3 158 L216.7 158 L235.0 206 L101.0 206 Z"/>
+  <text class="sm" x="171" y="179.4" text-anchor="middle">論理的思考力・</text>
+  <text class="sm" x="168" y="198.4" text-anchor="middle">実行機能</text>
+  <path class="st c1" d="M101.0 206 L235.0 206 L247.9 240 L88.1 240 Z"/>
+  <text class="sm" x="168" y="228.4" text-anchor="middle">記憶</text>
+  <path class="st c1" d="M88.1 240 L247.9 240 L266.2 288 L69.8 288 Z"/>
+  <text class="sm" x="168" y="261.4" text-anchor="middle">コミュニケーション</text>
+  <text class="sm" x="168" y="280.4" text-anchor="middle">と情報処理</text>
+  <path class="st c1" d="M69.8 288 L266.2 288 L279.2 322 L56.8 322 Z"/>
+  <text class="sm" x="168" y="310.4" text-anchor="middle">注意と集中</text>
+  <path class="st c0" d="M56.8 322 L279.2 322 L292.1 356 L43.9 356 Z"/>
+  <text class="sm" x="168" y="344.4" text-anchor="middle">制御・発動性</text>
+  <path class="st c0" d="M43.9 356 L292.1 356 L305.1 390 L30.9 390 Z"/>
+  <text class="sm" x="168" y="378.4" text-anchor="middle">覚醒・警戒態勢・心的エネルギー</text>
+  <path class="st c0" d="M30.9 390 L305.1 390 L318.0 424 L18.0 424 Z"/>
+  <text class="sm" x="168" y="412.4" text-anchor="middle">リハビリテーションに取り組む意欲</text>
+  <path class="halo" d="M226 58 L169 73"/><circle class="dh" cx="169" cy="73" r="3.2"/><path class="lead" d="M226 58 L169 73"/><circle class="dot" cx="169" cy="73" r="2"/>
+  <text class="sm" x="230" y="63">自己同一性</text>
+  <path class="halo" d="M226 112 L171 128"/><circle class="dh" cx="171" cy="128" r="3.2"/><path class="lead" d="M226 112 L171 128"/><circle class="dot" cx="171" cy="128" r="2"/>
+  <text class="sm" x="230" y="117">受容</text>
+  <path class="nf st" d="M230.9 182 H288.2 V322 H282.2"/>
+  <text class="b" x="296.2" y="238">知能検査が</text>
+  <text class="b" x="296.2" y="258">見ているのは</text>
+  <text class="b" x="296.2" y="278">ここだけ</text>
+  <path class="arr" d="M9 28 V422" marker-end="url(#as)" marker-start="url(#as)"/>
+  <text class="sm" x="2" y="18">高次レベル</text>
+  <text class="sm" x="2" y="444">基礎レベル</text>
+</svg>

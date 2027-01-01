@@ -1,45 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">病原性と抵抗力（模式図）</title>
-  <desc id="d">宿主（ヒト）の抵抗力と、病原微生物の病原性を天秤の両側に置いた図。ワクチン接種や体力をつけることで、抵抗力は高まる。抵抗力が落ちている人には、高齢者や乳幼児、がん・白血病・糖尿病の人がいる。感染症になるかどうかには、病原性と抵抗力の両方が関わる。</desc>
+  <desc id="d">天びんが二つ並んでいる。どちらの天びんも、一方の皿に「病原性」、もう一方の皿に「宿主の抵抗力」と名前が付き、両方の皿に玉がのっている。一つ目の天びんは、病原性の玉のほうが多く、病原性の側に傾いている。その下に「感染症になる」と書いてある。二つ目の天びんは、抵抗力の玉のほうが多く、抵抗力の側に傾いている。その下に「感染症にならない」と書いてある。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .beam{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .ttl{fill:currentColor;font-size:19px;font-weight:700}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .bm{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+    .st{fill:#D3D0DB;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+    .str{fill:none;stroke:currentColor;stroke-width:1.1}
+    .pan{fill:#ECEAF0;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+    .im{fill:#7E9AB8;stroke:#3F5268;stroke-width:1.2}
+    .vi{fill:#977E8D;stroke:#4B3742;stroke-width:1.2}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
   </style>
-  <text class="ttl" x="200" y="30" text-anchor="middle">病原性と抵抗力</text>
-  <text class="h" x="90" y="72" text-anchor="middle">宿主の抵抗力</text>
-  <text class="h" x="310" y="72" text-anchor="middle">病原性</text>
-  <path class="beam" d="M60 100 L340 100"/>
-  <path class="fill2" d="M200 100 L182 146 L218 146 Z"/>
-  <path class="thin" d="M168 146 L232 146"/>
-  <path class="thin" d="M90 100 L62 140 M90 100 L118 140"/>
-  <path class="fill1" d="M56 140 L124 140 Q90 166 56 140 Z"/>
-  <path class="thin" d="M310 100 L282 140 M310 100 L338 140"/>
-  <path class="fill1" d="M276 140 L344 140 Q310 166 276 140 Z"/>
-  <circle class="fill2" cx="298" cy="132" r="6"/><circle class="fill2" cx="314" cy="130" r="6"/><circle class="fill2" cx="324" cy="134" r="5"/>
-  <text class="lab" x="90" y="196" text-anchor="middle">ワクチン接種・</text>
-  <text class="lab" x="90" y="218" text-anchor="middle">体力をつける</text>
-  <text class="lab" x="90" y="240" text-anchor="middle">→ 抵抗力が高まる</text>
-  <text class="lab" x="310" y="196" text-anchor="middle">病原微生物が</text>
-  <text class="lab" x="310" y="218" text-anchor="middle">病気を起こす力</text>
-  <rect class="boxd" x="40" y="264" width="320" height="92" rx="8"/>
-  <text class="h" x="200" y="290" text-anchor="middle">抵抗力が落ちている人</text>
-  <text class="lab" x="200" y="316" text-anchor="middle">高齢者・乳幼児</text>
-  <text class="lab" x="200" y="340" text-anchor="middle">がん・白血病・糖尿病の人</text>
-  <rect class="box" x="8" y="372" width="384" height="62" rx="8"/>
-  <text class="h" x="200" y="398" text-anchor="middle">感染症になるかどうかには、</text>
-  <text class="h" x="200" y="422" text-anchor="middle">病原性と抵抗力の両方が関わる</text>
+  <path class="st" d="M200 34 L228 126 H172 Z"/>
+  <path class="str" d="M79.9 12.8 L43.9 62.8 M79.9 12.8 L115.9 62.8"/>
+  <circle class="im" cx="79.8535" cy="57.8149" r="9"/>
+  <path class="pan" d="M39.9 62.8 H119.9 C111.9 80.8 47.9 80.8 39.9 62.8 Z"/>
+  <text class="lab" x="79.9" y="98.8" text-anchor="middle">宿主の抵抗力</text>
+  <path class="str" d="M320.1 55.2 L284.1 105.2 M320.1 55.2 L356.1 105.2"/>
+  <circle class="vi" cx="301.147" cy="98.1851" r="9"/>
+  <circle class="vi" cx="320.147" cy="100.185" r="9"/>
+  <circle class="vi" cx="339.147" cy="98.1851" r="9"/>
+  <circle class="vi" cx="310.147" cy="84.1851" r="9"/>
+  <circle class="vi" cx="330.147" cy="84.1851" r="9"/>
+  <path class="pan" d="M280.1 105.2 H360.1 C352.1 123.2 288.1 123.2 280.1 105.2 Z"/>
+  <text class="lab" x="320.1" y="141.2" text-anchor="middle">病原性</text>
+  <path class="bm" d="M79.9 12.8 L320.1 55.2"/>
+  <circle class="pan" cx="200" cy="34" r="4.5"/>
+  <text class="h" x="200" y="158" text-anchor="middle">感染症になる</text>
+  <line class="ru" x1="16" y1="182" x2="384" y2="182"/>
+  <path class="st" d="M200 220 L228 312 H172 Z"/>
+  <path class="str" d="M79.9 241.2 L43.9 291.2 M79.9 241.2 L115.9 291.2"/>
+  <circle class="im" cx="60.8535" cy="284.185" r="9"/>
+  <circle class="im" cx="79.8535" cy="286.185" r="9"/>
+  <circle class="im" cx="98.8535" cy="284.185" r="9"/>
+  <circle class="im" cx="69.8535" cy="270.185" r="9"/>
+  <circle class="im" cx="89.8535" cy="270.185" r="9"/>
+  <path class="pan" d="M39.9 291.2 H119.9 C111.9 309.2 47.9 309.2 39.9 291.2 Z"/>
+  <text class="lab" x="79.9" y="327.2" text-anchor="middle">宿主の抵抗力</text>
+  <path class="str" d="M320.1 198.8 L284.1 248.8 M320.1 198.8 L356.1 248.8"/>
+  <circle class="vi" cx="320.147" cy="243.815" r="9"/>
+  <path class="pan" d="M280.1 248.8 H360.1 C352.1 266.8 288.1 266.8 280.1 248.8 Z"/>
+  <text class="lab" x="320.1" y="284.8" text-anchor="middle">病原性</text>
+  <path class="bm" d="M79.9 241.2 L320.1 198.8"/>
+  <circle class="pan" cx="200" cy="220" r="4.5"/>
+  <text class="h" x="200" y="360" text-anchor="middle">感染症にならない</text>
 </svg>

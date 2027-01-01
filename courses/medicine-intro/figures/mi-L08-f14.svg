@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 386" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 26 400 360" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">正常な心電図（模式図）</title>
-  <desc id="d">正常な心電図の図。波形の上にP、Q、R、S、Tの字がある。Pの始まりからQまでは「心房が興奮し収縮　心室へと伝わる」区間、QからSまでは「心室が興奮し収縮」する区間である。そのあと、Sから少し離れた所からTの終わりに向かう右向きの矢印に「心室の興奮が収まる」とある。</desc>
+  <desc id="d">正常な心電図の、一回の拍動の波を描いた図。左から順に、低い山の P、小さくへこむ Q、高くとがった R、またへこむ S、なだらかな山の T がある。P の始まりから Q までには「心房が興奮し収縮　心室へと伝わる」、Q から S までには「心室が興奮し収縮」、S のあとから T の終わりに向かう矢印には「心室の興奮が収まる」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -33,7 +33,6 @@
     .smb{fill:currentColor;font-size:14px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="h" x="200.0" y="24.0" text-anchor="middle">正常な心電図</text>
   <path class="thick" d="M10.0 230.0 L40.8 230.0 L46.9 218.5 L55.1 204.2 L67.4 195.2 L79.7 202.1 L87.9 216.5 L92.8 230.0 L141.2 230.0 L147.3 241.9 L168.7 52.5 L182.2 246.0 L188.3 230.8 L243.7 230.0 L260.1 212.4 L280.6 179.6 L301.1 166.0 L321.6 179.6 L342.1 212.4 L356.4 230.0 L391.3 230.0"/>
   <text class="sm" x="67.4" y="185.7" text-anchor="middle">P</text>
   <text class="sm" x="133.0" y="216.5" text-anchor="middle">Q</text>
@@ -47,8 +46,8 @@
   <path class="arr" marker-start="url(#ahs)" marker-end="url(#ah)" d="M43.8 267.7 L138.2 267.7"/>
   <path class="arr" marker-start="url(#ahs)" marker-end="url(#ah)" d="M144.2 267.7 L192.3 267.7"/>
   <path class="arr" marker-end="url(#ah)" d="M227.3 267.7 L331.8 267.7"/>
-  <text class="sm" x="90.8" y="293.7" text-anchor="middle">心房が興奮</text>
-  <text class="sm" x="90.8" y="311.7" text-anchor="middle">し収縮</text>
+  <text class="sm" x="90.8" y="293.7" text-anchor="middle">心房が</text>
+  <text class="sm" x="90.8" y="311.7" text-anchor="middle">興奮し収縮</text>
   <text class="sm" x="90.8" y="329.7" text-anchor="middle">心室へと</text>
   <text class="sm" x="90.8" y="347.7" text-anchor="middle">伝わる</text>
   <text class="sm" x="168.3" y="293.7" text-anchor="middle">心室が</text>

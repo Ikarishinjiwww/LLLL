@@ -1,80 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 426" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 506" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">がんのステージⅠ〜Ⅳと進み方（模式図）</title>
-  <desc id="d">がんはできた場所で深く広がり、リンパ節へ、さらに他の臓器へと進む。ステージⅠでは筋肉層にとどまり、リンパ節への転移はない。ステージⅡでは、リンパ節に転移せずに筋肉層を超えるか、腫瘍は広がらずにリンパ節に少し転移する。ステージⅢでは浸潤し、リンパ節にも転移している。ステージⅣでは他の臓器へ転移している。TNMの基準は、部位ごとに細かく定められている。</desc>
+  <desc id="d">胃や大腸の壁を横から見た断面に、がんの進み方をステージⅠ〜Ⅳの順に並べた図。壁の中ほどに筋肉の層がある。ステージⅠでは、がんは筋肉の層を超えず、リンパ節への転移もない。ステージⅡには、絵が二つ並んでいる。一つは筋肉の層を超えているがリンパ節には転移していないもの、もう一つは筋肉の層を超えていないがリンパ節に少し転移しているもの。ステージⅢでは筋肉の層を超え、リンパ節にも転移している。ステージⅣでは他の臓器（肺）へ転移している。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
     .h{fill:currentColor;font-size:16px;font-weight:700}
-    .hb{fill:currentColor;font-size:22px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .no{fill:currentColor;font-size:23px;font-weight:700}
+    .in{fill:#ECEAF0} .mu{fill:#A9BCD1} .out{fill:#F7F5F9}
+    .fr{fill:none;stroke:currentColor;stroke-width:1.3}
+    .ln{fill:none;stroke:#5E7187;stroke-width:1}
+    .cn{fill:#977E8D;stroke:#4B3742;stroke-width:1.5;stroke-linejoin:round}
+    .nd{fill:#FFFFFF;stroke:currentColor;stroke-width:1.3}
+    .mt{fill:#977E8D;stroke:#4B3742;stroke-width:1}
+    .lu{fill:#E3E0E9;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
   </style>
-  <rect class="box" x="6" y="8" width="72" height="88" rx="8"/>
-  <text class="sm" x="42" y="42" text-anchor="middle">ステージ</text>
-  <text class="hb" x="42" y="74" text-anchor="middle">Ⅰ</text>
-  <rect class="faint" x="88" y="24" width="148" height="66"/>
-  <rect x="88" y="44" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
-  <path class="thin" d="M88 24 L236 24"/>
-  <path class="fill2" d="M132.0 38.0 L128.9 43.3 L128.3 49.6 L122.4 50.5 L118.8 55.7 L113.7 52.4 L108.0 53.6 L105.8 47.6 L101.0 44.2 L102.5 38.0 L101.0 31.8 L105.5 28.0 L108.0 22.4 L113.8 23.8 L118.8 20.3 L122.5 25.3 L128.3 26.4 L128.5 32.9 Z"/>
-  <text class="sm" x="150" y="59">筋肉層</text>
-  <text class="lab" x="246" y="38">筋肉層にとどまる</text>
-  <text class="lab" x="246" y="60">リンパ節転移なし</text>
-  <rect class="box" x="6" y="106" width="72" height="88" rx="8"/>
-  <text class="sm" x="42" y="140" text-anchor="middle">ステージ</text>
-  <text class="hb" x="42" y="172" text-anchor="middle">Ⅱ</text>
-  <rect class="faint" x="88" y="122" width="148" height="66"/>
-  <rect x="88" y="142" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
-  <path class="thin" d="M88 122 L236 122"/>
-  <path class="fill2" d="M140.0 148.0 L135.9 155.2 L136.5 164.2 L129.2 165.7 L127.1 175.3 L120.5 171.7 L114.9 177.7 L110.6 170.2 L103.6 170.7 L102.6 161.5 L96.9 156.5 L99.4 148.0 L96.9 139.5 L103.6 135.3 L103.6 125.3 L110.7 126.3 L114.9 118.3 L120.5 123.9 L127.1 120.7 L130.0 129.2 L136.5 131.8 L135.9 140.8 Z"/>
-  <text class="lab" x="246" y="114">リンパ節転移なしで</text>
-  <text class="lab" x="246" y="131">筋肉層を超える</text>
-  <text class="sm" x="318" y="154" text-anchor="middle">または</text>
-  <text class="lab" x="246" y="177">広がらずに</text>
-  <text class="lab" x="246" y="194">リンパ節に少し転移</text>
-  <rect class="box" x="6" y="204" width="72" height="88" rx="8"/>
-  <text class="sm" x="42" y="238" text-anchor="middle">ステージ</text>
-  <text class="hb" x="42" y="270" text-anchor="middle">Ⅲ</text>
-  <rect class="faint" x="88" y="220" width="148" height="66"/>
-  <rect x="88" y="240" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
-  <path class="thin" d="M88 220 L236 220"/>
-  <path class="fill2" d="M140.0 246.0 L134.8 252.7 L136.5 262.2 L129.7 264.4 L127.1 273.3 L120.6 270.6 L114.9 275.7 L110.3 269.1 L103.6 268.7 L103.6 258.7 L96.9 254.5 L100.5 246.0 L96.9 237.5 L103.0 232.8 L103.6 223.3 L110.4 223.4 L114.9 216.3 L120.6 220.9 L127.1 218.7 L129.2 228.3 L136.5 229.8 L134.8 239.3 Z"/>
-  <ellipse class="fill1" cx="178" cy="270" rx="16" ry="10"/>
-  <circle class="fill3" cx="172" cy="272" r="2.6"/>
-  <circle class="fill3" cx="178" cy="268" r="2.6"/>
-  <circle class="fill3" cx="184" cy="272" r="2.6"/>
-  <path class="lead" d="M140 262 L162 268"/>
-  <text class="lab" x="246" y="234">浸潤し、</text>
-  <text class="lab" x="246" y="256">リンパ節にも転移</text>
-  <rect class="box" x="6" y="302" width="72" height="88" rx="8"/>
-  <text class="sm" x="42" y="336" text-anchor="middle">ステージ</text>
-  <text class="hb" x="42" y="368" text-anchor="middle">Ⅳ</text>
-  <rect class="faint" x="88" y="318" width="148" height="66"/>
-  <rect x="88" y="338" width="148" height="20" fill="currentColor" fill-opacity=".14"/>
-  <path class="thin" d="M88 318 L236 318"/>
-  <path class="fill2" d="M140.0 344.0 L135.5 351.0 L136.5 360.2 L130.2 363.2 L127.1 371.3 L120.4 367.2 L114.9 373.7 L110.7 365.7 L103.6 366.7 L103.0 357.2 L96.9 352.5 L99.8 344.0 L96.9 335.5 L102.3 330.3 L103.6 321.3 L110.9 322.7 L114.9 314.3 L120.5 320.3 L127.1 316.7 L129.7 325.6 L136.5 327.8 L135.5 337.0 Z"/>
-  <ellipse class="fill1" cx="178" cy="368" rx="16" ry="10"/>
-  <circle class="fill3" cx="172" cy="370" r="2.6"/>
-  <circle class="fill3" cx="178" cy="366" r="2.6"/>
-  <circle class="fill3" cx="184" cy="370" r="2.6"/>
-  <path class="lead" d="M140 360 L162 366"/>
-  <ellipse class="fill1" cx="216" cy="338" rx="16" ry="18"/>
-  <circle class="fill3" cx="211" cy="334" r="2.6"/>
-  <circle class="fill3" cx="221" cy="340" r="2.6"/>
-  <circle class="fill3" cx="214" cy="346" r="2.6"/>
-  <path class="arr" marker-end="url(#ah)" d="M188 360 L204 352"/>
-  <text class="lab" x="246" y="332">他の臓器へ</text>
-  <text class="lab" x="246" y="354">転移する</text>
-  <text class="sm" x="200" y="414" text-anchor="middle">TNMの基準は、部位ごとに細かく定められている。</text>
+  <text class="no" x="14" y="78">Ⅰ</text>
+  <text class="no" x="14" y="202">Ⅱ</text>
+  <text class="no" x="14" y="326">Ⅲ</text>
+  <text class="no" x="14" y="450">Ⅳ</text>
+  <rect class="in" x="50" y="26" width="136" height="24"/><rect class="mu" x="50" y="50" width="136" height="18"/><rect class="out" x="50" y="68" width="136" height="46"/>
+  <path class="ln" d="M50 50 H186 M50 68 H186"/>
+  <rect class="fr" x="50" y="26" width="136" height="88"/>
+  <path class="cn" d="M112.0 38.0 L108.5 43.1 L108.8 49.4 L103.3 51.6 L100.3 57.1 L94.4 55.9 L89.2 58.8 L84.9 54.4 L78.9 53.9 L77.5 47.8 L72.8 43.9 L74.8 38.0 L72.8 32.1 L77.5 28.2 L78.9 22.1 L84.9 21.6 L89.2 17.2 L94.4 20.1 L100.3 18.9 L103.3 24.4 L108.8 26.6 L108.5 32.9 Z"/>
+  <ellipse class="nd" cx="139" cy="94" rx="12.5" ry="9"/>
+  <ellipse class="nd" cx="167" cy="88" rx="12.5" ry="9"/>
+  <path class="lead" d="M228 59 L176 59"/>
+  <text class="lab" x="232" y="64">筋肉の層</text>
+  <path class="lead" d="M228 94 L176 89"/>
+  <text class="lab" x="232" y="99">リンパ節</text>
+  <rect class="in" x="50" y="150" width="136" height="24"/><rect class="mu" x="50" y="174" width="136" height="18"/><rect class="out" x="50" y="192" width="136" height="46"/>
+  <path class="ln" d="M50 174 H186 M50 192 H186"/>
+  <rect class="fr" x="50" y="150" width="136" height="88"/>
+  <path class="cn" d="M124.0 171.0 L119.5 177.6 L121.2 185.6 L114.8 189.6 L113.4 197.8 L106.1 198.4 L101.9 205.2 L94.9 202.5 L88.7 206.8 L83.3 201.1 L76.0 202.2 L73.2 194.5 L66.1 192.2 L66.3 183.9 L60.7 178.5 L63.8 171.0 L60.7 163.5 L66.3 158.1 L66.1 149.8 L73.2 147.5 L76.0 139.8 L83.3 140.9 L88.7 135.2 L94.9 139.5 L101.9 136.8 L106.1 143.6 L113.4 144.2 L114.8 152.4 L121.2 156.4 L119.5 164.4 Z"/>
+  <ellipse class="nd" cx="139" cy="218" rx="12.5" ry="9"/>
+  <ellipse class="nd" cx="167" cy="212" rx="12.5" ry="9"/>
+  <text class="h" x="223" y="199" text-anchor="middle">または</text>
+  <rect class="in" x="260" y="150" width="136" height="24"/><rect class="mu" x="260" y="174" width="136" height="18"/><rect class="out" x="260" y="192" width="136" height="46"/>
+  <path class="ln" d="M260 174 H396 M260 192 H396"/>
+  <rect class="fr" x="260" y="150" width="136" height="88"/>
+  <path class="cn" d="M322.0 162.0 L318.5 167.1 L318.8 173.4 L313.3 175.6 L310.3 181.1 L304.4 179.9 L299.2 182.8 L294.9 178.4 L288.9 177.9 L287.5 171.8 L282.8 167.9 L284.8 162.0 L282.8 156.1 L287.5 152.2 L288.9 146.1 L294.9 145.6 L299.2 141.2 L304.4 144.1 L310.3 142.9 L313.3 148.4 L318.8 150.6 L318.5 156.9 Z"/>
+  <ellipse class="nd" cx="349" cy="218" rx="12.5" ry="9"/>
+  <circle class="mt" cx="344" cy="219" r="2.7"/>
+  <circle class="mt" cx="353" cy="215.5" r="2.7"/>
+  <ellipse class="nd" cx="377" cy="212" rx="12.5" ry="9"/>
+  <rect class="in" x="50" y="274" width="136" height="24"/><rect class="mu" x="50" y="298" width="136" height="18"/><rect class="out" x="50" y="316" width="136" height="46"/>
+  <path class="ln" d="M50 298 H186 M50 316 H186"/>
+  <rect class="fr" x="50" y="274" width="136" height="88"/>
+  <path class="cn" d="M124.0 295.0 L119.5 301.6 L121.2 309.6 L114.8 313.6 L113.4 321.8 L106.1 322.4 L101.9 329.2 L94.9 326.5 L88.7 330.8 L83.3 325.1 L76.0 326.2 L73.2 318.5 L66.1 316.2 L66.3 307.9 L60.7 302.5 L63.8 295.0 L60.7 287.5 L66.3 282.1 L66.1 273.8 L73.2 271.5 L76.0 263.8 L83.3 264.9 L88.7 259.2 L94.9 263.5 L101.9 260.8 L106.1 267.6 L113.4 268.2 L114.8 276.4 L121.2 280.4 L119.5 288.4 Z"/>
+  <ellipse class="nd" cx="139" cy="342" rx="12.5" ry="9"/>
+  <circle class="mt" cx="134" cy="343" r="2.7"/>
+  <circle class="mt" cx="143" cy="339.5" r="2.7"/>
+  <circle class="mt" cx="142" cy="345.8" r="2.7"/>
+  <ellipse class="nd" cx="167" cy="336" rx="12.5" ry="9"/>
+  <circle class="mt" cx="162" cy="337" r="2.7"/>
+  <circle class="mt" cx="171" cy="333.5" r="2.7"/>
+  <rect class="in" x="50" y="398" width="136" height="24"/><rect class="mu" x="50" y="422" width="136" height="18"/><rect class="out" x="50" y="440" width="136" height="46"/>
+  <path class="ln" d="M50 422 H186 M50 440 H186"/>
+  <rect class="fr" x="50" y="398" width="136" height="88"/>
+  <path class="cn" d="M124.0 419.0 L119.5 425.6 L121.2 433.6 L114.8 437.6 L113.4 445.8 L106.1 446.4 L101.9 453.2 L94.9 450.5 L88.7 454.8 L83.3 449.1 L76.0 450.2 L73.2 442.5 L66.1 440.2 L66.3 431.9 L60.7 426.5 L63.8 419.0 L60.7 411.5 L66.3 406.1 L66.1 397.8 L73.2 395.5 L76.0 387.8 L83.3 388.9 L88.7 383.2 L94.9 387.5 L101.9 384.8 L106.1 391.6 L113.4 392.2 L114.8 400.4 L121.2 404.4 L119.5 412.4 Z"/>
+  <ellipse class="nd" cx="139" cy="466" rx="12.5" ry="9"/>
+  <circle class="mt" cx="134" cy="467" r="2.7"/>
+  <circle class="mt" cx="143" cy="463.5" r="2.7"/>
+  <circle class="mt" cx="142" cy="469.8" r="2.7"/>
+  <ellipse class="nd" cx="167" cy="460" rx="12.5" ry="9"/>
+  <circle class="mt" cx="162" cy="461" r="2.7"/>
+  <circle class="mt" cx="171" cy="457.5" r="2.7"/>
+  <circle class="mt" cx="170" cy="463.8" r="2.7"/>
+  <path class="arr" d="M194 434 L250 434" marker-end="url(#ah)"/>
+  <g transform="translate(316 378)">
+  <path class="lu" d="M-4 0 H4 V22 C10 24 14 28 18 34 L13 39 C9 33 5 30 0 30 C-5 30 -9 33 -13 39 L-18 34 C-14 28 -10 24 -4 22 Z"/>
+  <path class="lu" d="M-10 32 C-12 20 -20 14 -28 20 C-42 32 -50 58 -50 82 C-50 92 -44 94 -36 90 C-26 85 -14 84 -9 80 C-5 66 -8 46 -10 32 Z"/>
+  <path class="lu" d="M10 32 C12 20 20 14 28 20 C42 32 50 58 50 82 C50 92 44 94 36 90 C26 85 14 84 9 80 C5 66 8 46 10 32 Z"/>
+  <circle class="mt" cx="-26" cy="40" r="4.5"/>
+  <circle class="mt" cx="-34" cy="68" r="5.5"/>
+  <circle class="mt" cx="-17" cy="64" r="4"/>
+  <circle class="mt" cx="25" cy="50" r="5"/>
+  <circle class="mt" cx="36" cy="72" r="4.5"/>
+  </g>
+  <text class="lab" x="316" y="492" text-anchor="middle">他の臓器（肺）</text>
 </svg>

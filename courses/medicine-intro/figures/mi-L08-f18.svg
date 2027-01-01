@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 400 280" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">接種回数と抗体の量（模式図）</title>
-  <desc id="d">この図は、生ワクチンは1回の接種で抗体の量が感染予防レベルより上に保たれ、不活化ワクチンは何回か接種を重ねて抗体の量を上げていくことを示す。左は生ワクチンで、「接種」の矢印は1つである。抗体の量は点線の感染予防レベルの下から急に上がって山になり、下がったあとも感染予防レベルより上で保たれる。右は不活化ワクチンで、「初回接種」の矢印が2つ（最初の接種を2回受ける）、「追加接種」の矢印が2つある。抗体の量は、接種のたびに上がっては感染予防レベルの近くまで戻り、2回目の追加接種のあとは大きく上がる。</desc>
+  <desc id="d">生ワクチンと不活化ワクチンの、抗体の量の変わり方を左右に並べた図。どちらも縦軸は抗体の量で、横に「感染予防レベル」の点線が引いてある。左の生ワクチンでは、「接種」の矢印が1つある。抗体の量は、点線より下から急に上がって山になり、少し下がったあとも、点線より上に保たれる。右の不活化ワクチンでは、「初回接種」の矢印が2つ、「追加接種」の矢印が2つある。抗体の量は、初回接種のあとに点線を超えるが、また点線の近くまで下がる。追加接種をすると再び上がり、2回目の追加接種のあとは大きく上がる。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -32,7 +32,6 @@
     .smb{fill:currentColor;font-size:14px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <text class="h" x="200.0" y="22.0" text-anchor="middle">接種回数と抗体の量</text>
   <text class="smb" x="80.0" y="48.0" text-anchor="middle">生ワクチン</text>
   <text class="sm" x="12.0" y="70.0">抗体の量</text>
   <path class="thin" d="M12 76 L12 210 L152 210"/>

@@ -1,80 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 502" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
-  <title id="t">耳の構造：外耳・中耳・内耳と耳管</title>
-  <desc id="d">上は耳の断面の模式図で、左が頭の外側である。耳は外耳・中耳・内耳からなり、内耳には半規管や蝸牛がある。中耳には、鼓膜・耳小骨・鼓室・耳管がある。鼻の奥と中耳は耳管でつながっている。風邪のときに鼻の菌やウイルスが耳管を通って中耳に入ると、中耳炎を起こす。破線の矢印は、菌やウイルスが鼻の奥から中耳へ入る向きを表す。メニエール病は、内耳にリンパ液が過剰にたまる内リンパ水腫で起こる。下は耳管の形を比べた図である。3歳以下の子どもは、耳管が太く（広く）、水平に近いため、中耳炎になりやすい。成長すると耳管は斜めに傾くので、大人は子どもより鼻の菌が中耳に入りにくい。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">耳の断面と、子どもと大人の耳管</title>
+  <desc id="d">上に耳の断面図があり、その下に、耳管の形を比べる図がある。上の図は、左が頭の外側で、左から外耳・中耳・内耳の三つに分けてある。外耳には、外に出た「耳介」と、そこから奥へ続く管の「外耳道」がある。管の突き当たりの膜に「鼓膜」、その奥の空間に「鼓室」、鼓室の中で鼓膜と内耳をつなぐ小さな骨に「耳小骨」、中耳から鼻の奥へ斜めに下りる管に「耳管」と書いてある。内耳には、三つの輪の形をした「半規管（三半規管）」、その付け根にある「前庭」、渦巻きの形をした「蝸牛」がある。耳管の先には「鼻の奥」と書いてあり、そこから中耳へ、「菌やウイルスの通り道」と書かれた破線の矢印がのびている。下の図では、3歳以下の子どもと大人の耳管が、左右に並んでいる。どちらも中耳と鼻の奥を結ぶ管で、子どもの管は太く、水平に近い。大人の管は細く、斜めに傾いている。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
     </marker>
   </defs>
   <style>
-    .wall{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-    .drum{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
-    .inner{fill:none;stroke:currentColor;stroke-width:2.2}
-    .ves{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1.6}
-    .tubef{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:1.6}
-    .box{fill:none;stroke:currentColor;stroke-width:1.6}
+    .wall{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+    .thin{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;opacity:.55}
+    .mid{fill:#7E9AB8;fill-opacity:.38;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+    .drum{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+    .bone{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .ring{fill:none;stroke:currentColor;stroke-width:1.8}
+    .io{fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+    .ito{fill:none;stroke:currentColor;stroke-width:9.4;stroke-linecap:round;stroke-linejoin:round}
+    .if{fill:#A99AA5;stroke:none}
+    .it2{fill:none;stroke:#A99AA5;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round}
     .brk{fill:none;stroke:currentColor;stroke-width:1.4}
     .bac{fill:none;stroke:currentColor;stroke-width:2.2;stroke-dasharray:5 4}
     .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
     .lab{fill:currentColor;font-size:16px;font-weight:600}
     .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.8px}
   </style>
-  <text class="sm" x="16" y="22">耳の断面（模式）。左が頭の外側</text>
 
-  <!-- 外耳・中耳・内耳の範囲 -->
-  <path class="brk" d="M18 68 L18 62 L140 62 L140 68 M146 68 L146 62 L206 62 L206 68 M212 68 L212 62 L282 62 L282 68"/>
-  <text class="lab" x="79" y="52" text-anchor="middle">外耳</text>
-  <text class="lab" x="176" y="52" text-anchor="middle">中耳</text>
-  <text class="lab" x="247" y="52" text-anchor="middle">内耳</text>
+  <!-- 外耳：耳介・外耳道 -->
+  <path class="wall" d="M106 118 C104 98 96 80 74 78 C48 76 32 104 32 134 C32 156 36 166 36 184 C36 214 48 230 56 250 C62 270 72 286 86 284 C104 280 110 262 110 240 L112 212"/>
+  <path class="thin" d="M44 152 C42 122 52 98 72 96 C84 96 88 106 90 116 M56 214 C62 230 72 240 84 244"/>
+  <path class="wall" d="M106 118 C104 132 94 136 94 148 C94 160 106 164 116 162 C140 154 164 152 190 154"/>
+  <path class="wall" d="M112 212 C104 206 100 198 106 192 C124 184 150 186 199 200"/>
 
-  <!-- 外耳 -->
-  <path class="wall" d="M58 106 C48 98 46 82 36 78 C22 74 16 102 20 130 C24 160 32 180 44 190 C52 196 60 190 60 178 L60 140"/>
-  <path class="wall" d="M58 106 C90 102 120 102 148 100 M60 140 C92 138 122 140 152 144"/>
-  <!-- 鼓膜・中耳・耳管 -->
-  <path class="drum" d="M148 98 L154 146"/>
-  <path class="wall" d="M150 98 L196 90 Q206 89 206 99 L206 150 L306 226 M153 146 L186 160 L294 240"/>
-  <!-- 内耳 -->
-  <ellipse class="inner" cx="234" cy="84" rx="15" ry="11"/>
-  <ellipse class="inner" cx="252" cy="93" rx="10" ry="15"/>
-  <ellipse class="inner" cx="231" cy="101" rx="13" ry="7" transform="rotate(20 231 101)"/>
-  <ellipse class="ves" cx="236" cy="116" rx="12" ry="7"/>
-  <path class="inner" d="M254 140 A4 4 0 0 1 262 140 A8 8 0 0 1 246 140 A12 12 0 0 1 270 140 A16 16 0 0 1 238 140"/>
-  <!-- 鼻の奥から中耳へ -->
-  <path class="bac" d="M292 228 L206 163" marker-end="url(#ah)"/>
+  <!-- 中耳：鼓室と耳管（ひと続き） -->
+  <path class="mid" d="M190 154 C186 134 196 116 216 116 C234 116 244 130 247 148 L249 172 C252 190 264 200 280 212 L324 246 L312 264 L268 232 C250 218 238 206 222 204 C212 203 205 202 199 200 Z"/>
+  <path class="drum" d="M190 154 L199 200"/>
+  <path class="bone" d="M196 180 L205 146 M219 146 L225 163 L236 163 M236 163 C239 157 243 156 247 157 M236 163 C239 169 243 170 247 169"/>
+  <circle cx="207" cy="141" r="6" fill="currentColor"/>
+  <circle cx="218" cy="142" r="6" fill="currentColor"/>
+  <path class="bac" d="M314 251 L250 201" marker-end="url(#ah)"/>
 
-  <!-- 耳小骨・鼓室・外耳道（S3 11-22） -->
-  <path class="inner" d="M151 117 L165 105 L179 110 L190 106 L205 111"/>
-  <circle cx="165" cy="105" r="3" fill="currentColor"/>
-  <circle cx="179" cy="110" r="3" fill="currentColor"/>
-  <circle cx="190" cy="106" r="3" fill="currentColor"/>
-  <path class="lead" d="M178 88 L178 106"/>
-  <text class="it" x="152" y="84">耳小骨</text>
-  <text class="it" x="168" y="142">鼓室</text>
-  <text class="it" x="76" y="128">外耳道</text>
-  <path class="lead" d="M134 172 L151 138"/>
-  <text class="it" x="104" y="186">鼓膜</text>
-  <text class="it" x="272" y="82">半規管など</text>
-  <text class="it" x="278" y="146">蝸牛</text>
-  <text class="it" x="200" y="228">耳管</text>
-  <text class="it" x="290" y="264">鼻の奥</text>
+  <!-- 内耳：半規管・蝸牛 -->
+  <path class="ito" d="M260 148 C238 118 250 86 272 86 C296 86 300 120 278 148 M274 148 C286 120 316 108 322 124 C326 140 304 150 280 156 M262 152 C250 144 241 124 247 114 C256 104 270 122 271 146 M268 172 L284.2 168.8 L286 165 L288.3 161.6 L291 158.6 L294.1 156 L297.6 154 L301.3 152.5 L305.1 151.5 L308.9 151.2 L312.8 151.5 L316.5 152.3 L320 153.6 L323.3 155.5 L326.2 157.7 L328.7 160.4 L330.7 163.3 L332.3 166.6 L333.4 169.9 L333.9 173.4 L333.9 176.8 L333.4 180.2 L332.5 183.4 L331 186.4 L329.2 189.2 L327 191.5 L324.5 193.6 L321.7 195.1 L318.8 196.3 L315.8 197 L312.7 197.2 L309.7 197 L306.8 196.3 L304.1 195.2 L301.6 193.7 L299.4 191.9 L297.5 189.9 L295.9 187.6 L294.8 185.1 L294 182.5 L293.6 179.9 L293.7 177.2 L294.1 174.7 L294.9 172.3 L296 170 L297.4 168 L299.1 166.3 L301 164.9 L303.1 163.7 L305.2 162.9 L307.4 162.5 L309.7 162.4 L311.8 162.6 L313.9 163.2 L315.8 164 L317.6 165.1 L319.1 166.4 L320.4 167.9 L321.4 169.6 L322.2 171.4 L322.7 173.2 L322.8 175 L322.7 176.8 L322.4 178.5 L321.8 180.1 L320.9 181.5 L319.9 182.8 L318.8 183.9 L317.5 184.8 L316.1 185.4 L314.7 185.9 L313.3 186.1 L311.9 186 L310.5 185.8 L309.3 185.4 L308.2 184.8 L307.2 184 L306.3 183.2 L305.6 182.2 L305.2 181.2 L304.8 180.2 L304.7 179.1 L304.7 178.1 L304.9 177.2 L305.2 176.3 L305.6 175.5 L306.1 174.8 L306.7 174.3 L307.4 173.8 L308.1 173.5 L308.8 173.4 L309.4 173.3"/>
+  <path class="io" d="M252 154 C257 144 272 140 282 147 C294 153 293 169 283 176 C275 186 262 184 255 176 C251 170 250 162 252 154 Z"/>
+  <path class="it2" d="M260 148 C238 118 250 86 272 86 C296 86 300 120 278 148 M274 148 C286 120 316 108 322 124 C326 140 304 150 280 156 M262 152 C250 144 241 124 247 114 C256 104 270 122 271 146 M268 172 L284.2 168.8 L286 165 L288.3 161.6 L291 158.6 L294.1 156 L297.6 154 L301.3 152.5 L305.1 151.5 L308.9 151.2 L312.8 151.5 L316.5 152.3 L320 153.6 L323.3 155.5 L326.2 157.7 L328.7 160.4 L330.7 163.3 L332.3 166.6 L333.4 169.9 L333.9 173.4 L333.9 176.8 L333.4 180.2 L332.5 183.4 L331 186.4 L329.2 189.2 L327 191.5 L324.5 193.6 L321.7 195.1 L318.8 196.3 L315.8 197 L312.7 197.2 L309.7 197 L306.8 196.3 L304.1 195.2 L301.6 193.7 L299.4 191.9 L297.5 189.9 L295.9 187.6 L294.8 185.1 L294 182.5 L293.6 179.9 L293.7 177.2 L294.1 174.7 L294.9 172.3 L296 170 L297.4 168 L299.1 166.3 L301 164.9 L303.1 163.7 L305.2 162.9 L307.4 162.5 L309.7 162.4 L311.8 162.6 L313.9 163.2 L315.8 164 L317.6 165.1 L319.1 166.4 L320.4 167.9 L321.4 169.6 L322.2 171.4 L322.7 173.2 L322.8 175 L322.7 176.8 L322.4 178.5 L321.8 180.1 L320.9 181.5 L319.9 182.8 L318.8 183.9 L317.5 184.8 L316.1 185.4 L314.7 185.9 L313.3 186.1 L311.9 186 L310.5 185.8 L309.3 185.4 L308.2 184.8 L307.2 184 L306.3 183.2 L305.6 182.2 L305.2 181.2 L304.8 180.2 L304.7 179.1 L304.7 178.1 L304.9 177.2 L305.2 176.3 L305.6 175.5 L306.1 174.8 L306.7 174.3 L307.4 173.8 L308.1 173.5 L308.8 173.4 L309.4 173.3"/>
+  <path class="if" d="M252 154 C257 144 272 140 282 147 C294 153 293 169 283 176 C275 186 262 184 255 176 C251 170 250 162 252 154 Z"/>
 
-  <text class="sm" x="16" y="296">破線の矢印：風邪のとき、鼻の菌やウイルスが</text>
-  <text class="sm" x="16" y="315">耳管を通って中耳に入ると、中耳炎を起こす。</text>
-  <text class="sm" x="16" y="340">メニエール病は、内耳にリンパ液が過剰に</text>
-  <text class="sm" x="16" y="359">たまる内リンパ水腫で起こる。</text>
+  <!-- 名前とまとまり -->
+  <path class="brk" d="M18 58 L18 52 L176 52 L176 58 M236 58 L236 52 L392 52 L392 58"/>
+  <text class="lab" x="97" y="46" text-anchor="middle">外耳</text>
+  <text class="lab" x="314" y="46" text-anchor="middle">内耳</text>
+  <path class="lead" d="M132 124 L140 168 M58 296 L66 262 M304 92 L296 102 M350 178 L336 178 M128 292 L195 186 M178 292 L224 166 M224 292 L232 188 M268 292 L275 226 M334 262 L322 256 M314 300 L303 243 M268 178 L288 211 L334 222"/>
+  <text class="it" x="112" y="118">外耳道</text>
+  <text class="it" x="58" y="312" text-anchor="middle">耳介</text>
+  <text class="it" x="313" y="74">半規管</text>
+  <text class="sm" x="306" y="93">（三半規管）</text>
+  <text class="it" x="338" y="228">前庭</text>
+  <text class="it" x="355" y="183">蝸牛</text>
+  <text class="it" x="126" y="308" text-anchor="middle">鼓膜</text>
+  <text class="it" x="175" y="308" text-anchor="middle">耳小骨</text>
+  <text class="it" x="224" y="308" text-anchor="middle">鼓室</text>
+  <text class="it" x="268" y="308" text-anchor="middle">耳管</text>
+  <text class="it" x="338" y="270">鼻の奥</text>
+  <text class="sm" x="294" y="316">菌やウイルスの</text>
+  <text class="sm" x="294" y="335">通り道</text>
+  <path class="brk" d="M108 316 L108 322 L288 322 L288 316"/>
+  <text class="lab" x="198" y="342" text-anchor="middle">中耳</text>
 
   <!-- 子どもと大人の耳管 -->
-  <text class="lab" x="16" y="394">3歳以下の子ども</text>
-  <rect class="box" x="18" y="404" width="40" height="26" rx="4"/>
-  <text class="sm" x="24" y="422">中耳</text>
-  <polygon class="tubef" points="58,409 118,411 118,427 58,425"/>
-  <text class="sm" x="124" y="424">鼻の奥</text>
-  <text class="lab" x="214" y="394">大人</text>
-  <rect class="box" x="214" y="400" width="40" height="26" rx="4"/>
-  <text class="sm" x="220" y="418">中耳</text>
-  <polygon class="tubef" points="255.4,408.3 333.4,438.3 330.6,445.7 252.6,415.7"/>
-  <text class="sm" x="338" y="452">鼻の奥</text>
-  <text class="sm" x="16" y="474">子ども：太く（広く）、水平に近い → 中耳炎になりやすい</text>
-  <text class="sm" x="16" y="494">大人：斜めに傾く → 子どもより鼻の菌が中耳に入りにくい</text>
+  <path class="thin" d="M16 362 L384 362"/>
+  <text class="lab" x="16" y="388">3歳以下の子ども</text>
+  <path class="mid" d="M24 400 L54 400 Q62 400 62 408 L62 411 L134 417 L132 439 L62 433 L62 434 Q62 442 54 442 L24 442 Q16 442 16 434 L16 408 Q16 400 24 400 Z"/>
+  <text class="it" x="39" y="427" text-anchor="middle">中耳</text>
+  <text class="it" x="140" y="434">鼻の奥</text>
+  <text class="lab" x="206" y="388">大人</text>
+  <path class="mid" d="M214 400 L244 400 Q252 400 252 408 L252 416 L338 448 L335 457 L252 427 L252 434 Q252 442 244 442 L214 442 Q206 442 206 434 L206 408 Q206 400 214 400 Z"/>
+  <text class="it" x="229" y="427" text-anchor="middle">中耳</text>
+  <text class="it" x="344" y="462">鼻の奥</text>
 </svg>

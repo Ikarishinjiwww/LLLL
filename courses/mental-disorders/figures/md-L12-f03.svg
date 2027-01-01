@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 402" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 420 402" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">脳機能のレベルと検査</title>
   <desc id="d">9つの段が下から上へ積み重なったピラミッドの図である。下から、リハビリテーションに取り組む意欲、覚醒・警戒態勢・心的エネルギー、制御・発動性、注意と集中、コミュニケーションと情報処理、記憶、論理的思考力・実行機能、受容、自己同一性の順に並ぶ。左には、下の「基礎レベル」から上の「高次レベル」へ向かう矢印がある。右側には、どの検査がどの段を測るかを示す括弧がついている。「性格検査」はいちばん上の2段（自己同一性・受容）、「神経心理学的検査」は制御・発動性の段から論理的思考力・実行機能の段まで、「生理検査」は覚醒の段にかかる。左側には「知能検査」の括弧があり、注意と集中の段から記憶の段までと、論理的思考力・実行機能の段のごく一部にかかる。神経心理学的検査は、知能検査より一つ下の段から始まり、論理的思考力・実行機能の段の全体にかかる点が違う。</desc>
   <style>
@@ -21,7 +21,7 @@
   <text class="lab" text-anchor="middle"><tspan x="201" y="199.0">コミュニケーションと</tspan><tspan x="201" y="216.0">情報処理</tspan></text>
   <path class="lv" d="M119.8 178 L282.2 178 L275.9 138 L126.1 138 Z"/>
   <text class="lab" x="201" y="163.0" text-anchor="middle">記憶</text>
-  <path class="lv" d="M126.8 134 L275.2 134 L268.9 94 L133.1 94 Z"/>
+  <path class="lv hi" d="M126.8 134 L275.2 134 L268.9 94 L133.1 94 Z"/>
   <text class="lab" text-anchor="middle"><tspan x="201" y="111.0">論理的思考力、</tspan><tspan x="201" y="128.0">実行機能</tspan></text>
   <path class="lv hi" d="M133.7 90 L268.3 90 L262.0 50 L140.0 50 Z"/>
   <text class="lab" x="201" y="75.0" text-anchor="middle">受容</text>
@@ -35,7 +35,9 @@
   <text class="lab" x="334" y="339.0">生理検査</text>
   <path class="br" d="M78 124.0 H74 V264.0 H78 M74 194.0 H69"/>
   <text class="lab" text-anchor="end"><tspan x="66" y="191.0">知能</tspan><tspan x="66" y="208.0">検査</tspan></text>
-  <text class="lab" x="2" y="18">高次レベル</text>
-  <text class="lab" x="2" y="397">基礎レベル</text>
+  <rect x="-5" y="2" width="85" height="21" fill="currentColor" fill-opacity=".06"/>
+  <text class="lab" x="0" y="18">高次レベル</text>
+  <rect x="-5" y="381" width="85" height="21" fill="currentColor" fill-opacity=".14"/>
+  <text class="lab" x="0" y="397">基礎レベル</text>
   <path class="ln" d="M14 376 V36"/><path class="ah" d="M14 28 l-5 9 h10 z"/>
 </svg>

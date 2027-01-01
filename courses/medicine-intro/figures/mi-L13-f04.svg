@@ -51,13 +51,14 @@
   <circle class="pm" cx="252" cy="410" r="21"/>
   <path class="ah" d="M261.5 410 L244.5 401.5 L244.5 418.5 Z"/>
   <text class="hd" x="320" y="38" text-anchor="middle">ダイアライザー</text>
+  <path class="ld" d="M344 44 V91"/><circle class="ah" cx="344" cy="91" r="2.2"/>
   <text class="lab" x="252" y="450" text-anchor="middle">ポンプ</text>
   <text class="lab" text-anchor="middle"><tspan x="222" y="172">老廃物と</tspan><tspan x="222" y="191">余分な水分</tspan></text>
   <path class="ld" d="M262 178 L289 178"/>
   <text class="lab" x="238" y="279.4" text-anchor="middle">透析液</text>
   <path class="ld" d="M262 274 L290 252"/><circle class="ah" cx="290" cy="252" r="2.2"/>
   <text class="hd" x="122" y="294" text-anchor="start">シャント</text>
-  <path class="ld" d="M119 289 L74 280"/><circle class="ah" cx="74" cy="279.6" r="2.4"/>
+  <path class="ld" d="M119 289 L71.9 277.5"/><circle class="ah" cx="71.9" cy="277.5" r="2.4"/>
   <text class="lab" x="120" y="27" text-anchor="start">静脈</text>
   <path class="ld" d="M117 21.6 H91"/><circle class="ah" cx="90.5" cy="21.6" r="2.2"/>
   <text class="lab" x="120" y="53" text-anchor="start">動脈</text>

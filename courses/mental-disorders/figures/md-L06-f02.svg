@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 7 411 301" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">フラッシュバックの経過の一例</title>
-  <desc id="d">症状が再燃し、固定する経過の一例を示す。縦軸の上側は症状の程度、下側は症状の発現・再燃しやすさ、横軸は時間の経過を示す。破線の高さ（症状発現レベル）を越えると症状が出る。薬物の乱用で症状が出たあと、治療で治まっても、少量の再使用や疲労・飲酒で再燃する。治療のたびの谷はだんだん浅くなり、覚醒剤使用前のレベルには戻らない。この例では、最後にストレスで再燃し、症状が出たまま続く。図では、この最後の再燃に「自然再燃」と記してある。</desc>
+  <desc id="d">覚醒剤による症状が再燃し、固定していく経過の一例を示す。横軸は時間の経過である。縦軸は、破線の高さ（症状発現レベル）を境に二つに分かれ、上は症状の程度、下は症状の発現・再燃しやすさを表す。線が破線を越えている間は、症状が出ている。はじめに、薬物の乱用によって幻覚・被害妄想が発現し、一つめの山ができる。治療を受けると症状は治まるが、少量の再使用で再燃する（二つめの山）。治療のあと、疲労・飲酒でも再燃する（三つめの山）。治療のあとの谷は三つあり、だんだん浅くなって、点線の高さ（覚醒剤使用前のレベル）には戻らない。最後は右端で、ストレスによって症状が現れ、破線より上のまま平らに続く（症状固定）。「自然再燃」の字は、この右端の、ストレスと症状固定の上に書いてある。</desc>
   <style>
-    .ax{fill:none;stroke:currentColor;stroke-width:1.4}
-    .ah{fill:currentColor;stroke:none}
-    .th{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:6 4;opacity:.75}
-    .bs{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:2 4;opacity:.75}
+    .ax{fill:none;stroke:currentColor;stroke-width:1.4} .ah{fill:currentColor;stroke:none}
+    .th{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:6 4;opacity:.8} .bs{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:2 4;opacity:.8}
+    .zn{fill:currentColor;fill-opacity:.06;stroke:none}
     .ln{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-    .lab{fill:currentColor;font-size:13px;font-weight:600}
-    .sm{fill:currentColor;font-size:12px}
+    .lab{fill:currentColor;font-size:15px} .hd{fill:currentColor;font-size:15px;font-weight:700}
   </style>
-  <!-- この図は一つの例（一本の経路）であることを図の中に書く -->
-  <text class="sm" x="230" y="15" text-anchor="middle">症状が固定する経過の一例</text>
-  <!-- 軸：縦の上側＝症状の程度、下側＝症状の発現・再燃しやすさ（スライド18 の軸の標示どおり）、横＝時間の経過 -->
-  <path class="ax" d="M56 262 L56 30"/>
-  <polygon class="ah" points="56,22 51,32 61,32"/>
-  <text class="sm" transform="translate(40 72) rotate(-90)" text-anchor="middle">症状の程度</text>
-  <text class="sm" transform="translate(40 196) rotate(-90)" text-anchor="middle" style="font-size:11px">症状の発現・再燃しやすさ</text>
-  <path class="ax" d="M56 262 L404 262"/>
-  <polygon class="ah" points="412,262 402,257 402,267"/>
-  <text class="sm" x="230" y="288" text-anchor="middle">時間の経過</text>
-  <!-- 症状発現レベル（一定の高さの破線）と使用前のレベル（点線） -->
-  <path class="th" d="M56 112 L404 112"/>
-  <text class="sm" x="404" y="128" text-anchor="end">症状発現レベル</text>
-  <path class="bs" d="M56 244 L404 244"/>
-  <text class="sm" x="404" y="238" text-anchor="end">覚醒剤使用前のレベル</text>
-  <!-- 曲線：乱用→治療→少量再使用で再燃→治療→疲労・飲酒で再燃→治療→ストレスで再燃し症状固定。谷はだんだん浅く、使用前のレベルに戻らない -->
-  <path class="ln" d="M60 244 L100 70 L138 204 L176 80 L214 176 L252 84 L290 148 L322 94 L404 94"/>
-  <text class="lab" x="100" y="58" text-anchor="middle">乱用</text>
-  <text class="lab" x="176" y="50" text-anchor="middle">少量の</text>
-  <text class="lab" x="176" y="66" text-anchor="middle">再使用</text>
-  <text class="lab" x="252" y="56" text-anchor="middle">疲労・</text>
-  <text class="lab" x="252" y="72" text-anchor="middle">飲酒</text>
-  <!-- 「自然再燃」：スライド18 の図の上段、最後の欄（ストレス・症状固定の上）の標示 -->
-  <text class="lab" x="356" y="44" text-anchor="middle">自然再燃</text>
-  <text class="lab" x="330" y="66" text-anchor="middle">ストレス</text>
-  <text class="lab" x="372" y="86" text-anchor="middle">症状固定</text>
-  <text class="sm" x="194" y="98">再燃</text>
-  <text class="sm" x="270" y="102">再燃</text>
-  <text class="sm" x="138" y="222" text-anchor="middle">治療</text>
-  <text class="sm" x="214" y="194" text-anchor="middle">治療</text>
-  <text class="sm" x="290" y="166" text-anchor="middle">治療</text>
+  <rect class="zn" x="34" y="60" width="358" height="90"/>
+  <!-- 軸：縦の名前は破線を境に二つ（上は程度、下は発現・再燃しやすさ）、横は時間の経過 -->
+  <path class="ax" d="M34 278 L34 68"/><polygon class="ah" points="34,58 29,69 39,69"/>
+  <text class="lab" transform="translate(21 105) rotate(-90)" text-anchor="middle">症状の程度</text>
+  <text class="lab" transform="translate(4 214) rotate(-90)" text-anchor="middle">症状の発現・</text>
+  <text class="lab" transform="translate(22 214) rotate(-90)" text-anchor="middle">再燃しやすさ</text>
+  <path class="ax" d="M34 278 L386 278"/><polygon class="ah" points="396,278 385,273 385,283"/>
+  <text class="lab" x="214" y="300" text-anchor="middle">時間の経過</text>
+  <!-- 症状発現レベル（破線）と覚醒剤使用前のレベル（点線） -->
+  <path class="th" d="M-10 150 L392 150"/>
+  <text class="lab" x="392" y="169" text-anchor="end">症状発現</text>
+  <text class="lab" x="392" y="187" text-anchor="end">レベル</text>
+  <path class="bs" d="M34 262 L392 262"/>
+  <text class="lab" x="392" y="254" text-anchor="end">覚醒剤使用前のレベル</text>
+  <!-- 経過：山は同じ高さ、治療のたびの谷はだんだん浅く、最後は症状発現レベルの少し上で続く（スライド18 の線の形） -->
+  <path class="ln" d="M44 262 C66 240 72 112 100 112 C120 112 120 196 140 196 C160 196 160 112 180 112 C199.5 112 199.5 180 219 180 C238.5 180 238.5 112 258 112 C278 112 278 164 298 164 C314 164 314 134 330 134 L390 134"/>
+  <!-- きっかけ（上の段）と、再燃（山の頂） -->
+  <text class="lab" x="100" y="50" text-anchor="middle">乱用</text>
+  <text class="lab" x="180" y="32" text-anchor="middle">少量の</text>
+  <text class="lab" x="180" y="50" text-anchor="middle">再使用</text>
+  <text class="lab" x="258" y="32" text-anchor="middle">疲労・</text>
+  <text class="lab" x="258" y="50" text-anchor="middle">飲酒</text>
+  <text class="lab" x="350" y="50" text-anchor="middle">ストレス</text>
+  <text class="hd" x="100" y="84" text-anchor="middle">発現</text>
+  <text class="lab" x="100" y="103" text-anchor="middle">幻覚・被害妄想</text>
+  <text class="hd" x="180" y="103" text-anchor="middle">再燃</text>
+  <text class="hd" x="258" y="103" text-anchor="middle">再燃</text>
+  <text class="hd" x="352" y="124" text-anchor="middle">症状固定</text>
+  <!-- 自然再燃：右端の「ストレス」の上（スライド18 と同じ所） -->
+  <text class="hd" x="350" y="25" text-anchor="middle">自然再燃</text>
+  <text class="lab" x="140" y="216" text-anchor="middle">治療</text>
+  <text class="lab" x="219" y="200" text-anchor="middle">治療</text>
+  <text class="lab" x="298" y="184" text-anchor="middle">治療</text>
 </svg>

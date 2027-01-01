@@ -8,7 +8,9 @@ const SW={ ok:('serviceWorker' in navigator) && window.isSecureContext, reg:null
 function swInit(){
   window.addEventListener('online',swNetChip); window.addEventListener('offline',swNetChip); swNetChip();
   if(!SW.ok) return;
+  let went=false;
   const go=function(){
+    if(went) return; went=true;
     navigator.serviceWorker.register('sw.js').then(function(reg){
       SW.reg=reg;
       if(reg.waiting && navigator.serviceWorker.controller) swSetWaiting(reg.waiting);
@@ -17,10 +19,10 @@ function swInit(){
     }).catch(function(){}); // 注册失败＝在线照常，只是没有离线
     if(navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'rx-sweep'});
   };
-  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+  if(document.readyState==='complete') go(); else { window.addEventListener('load',go); setTimeout(go,10000); } // load は外の書体の返事も待つ：返事が来ないままだと、いつまでも離線の用意が始まらない（清单 203）
   navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(SW.mine){ location.reload(); return; }       // 点了「更新」的这个标签
-    SW.waiting=null; SW.reloadOnly=true; swPrompt(); // 别的标签：继续用旧版，到首页时提示重新载入
+    if(SW.mine && swSafeNow()){ location.reload(); return; } // 点了「更新」的这个标签。按下以后切换可能要等几秒（新版在搬教材和图）：人已经开始做题就不重载，和别的标签一样回到安全点再提示（S4 CR1218-2 3.1）
+    SW.mine=false; SW.waiting=null; SW.reloadOnly=true; swPrompt(); // 别的标签：继续用旧版，到首页时提示重新载入
   });
   window.addEventListener('pageshow',function(e){ if(e.persisted) swSync(); }); // bfcache から戻った：凍結中の切り替えを拾う
   document.addEventListener('visibilitychange',function(){ // 长开着的主屏幕形态也能发现新版（至多 30 分钟一次）
@@ -48,6 +50,7 @@ function swSetWaiting(w){ SW.waiting=w; SW.reloadOnly=false; swPrompt(); } // �
 function swSync(){ // 戻り値（Promise）：true＝新版がある（waiting か、本ページより新しい active）／false＝無い／null＝確かめられない（登録・active が無い・版が読めない・答えない）
   const reg=SW.reg; if(!reg) return Promise.resolve(null);
   if(reg.installing) swWatch(reg.installing); // 凍結中に updatefound を取りこぼし、戻った時にまだ装っている新版：以後の状態の変化を追う（S4 CR1218-2 1.2）
+  const old=SW.waiting; if(old && old!==reg.waiting && old.state!=='installed'){ SW.waiting=null; if(old.state!=='redundant') SW.reloadOnly=true; swPrompt(); } // 凍結中にほかのタブが先に切り替えていた：残っている waiting はもう待っていない。ボタンは「更新する」でなく「再読み込み」（S4 CR1218-2 4.1）
   if(reg.waiting && navigator.serviceWorker.controller && SW.waiting!==reg.waiting){ swSetWaiting(reg.waiting); return Promise.resolve(true); }
   if(SW.waiting || SW.reloadOnly) return Promise.resolve(true);
   return swActiveVer(reg).then(function(v){
@@ -131,33 +134,35 @@ function swPackList(meta,snap){
   }
   return urls.filter(function(u,i){ return urls.indexOf(u)===i; });
 }
-/* 已保存的状态：读缓存里那份快照推清单，再在同一个缓存里逐件核对 */
+const SW_OLD='X-RX-Old'; // sw.js 的记号：从旧版带来、没能换成这一版的。算「缺」（清单 208）
+async function swHas(cache,u){ const r=await cache.match(u); return !!r && !r.headers.has(SW_OLD); }
+/* 已保存的状态：读缓存里那份快照推清单，再在同一个缓存里逐件核对。带记号的算缺；fp 里连同是哪几件、哪一版：清单没变，也按每一版提示一次 */
 async function swPackStatus(meta){
   if(!window.caches) return null;
-  const cache=await caches.open(await swDataCache()), base=swBase(meta), snap={};
+  const name=await swDataCache(), cache=await caches.open(name), base=swBase(meta), snap={}, old=[];
   for(const n of swCoreNames(meta)){
     const r=await cache.match(base+n); if(!r) return { have:0, total:1, complete:false };
     try{ snap[n]=await r.json(); }catch(e){ return { have:0, total:1, complete:false }; }
   }
   const list=swPackList(meta,snap); let have=0;
-  for(const u of list){ if(await cache.match(u)) have++; }
-  return { have:have, total:list.length, complete:have===list.length, fp:swPackFp(list) }; // fp＝这份清单的指纹（重存提示用）
+  for(const u of list){ const r=await cache.match(u); if(!r) continue; if(r.headers.has(SW_OLD)) old.push('old '+u); else have++; }
+  return { have:have, total:list.length, complete:have===list.length, fp:swPackFp(old.length?list.concat(old,name):list) }; // fp＝这份清单的指纹（重存提示用）
 }
 /* 保存：先取核心数据（这就是要保存的快照）→ 由它推清单 → 存快照・取图 → 按同一清单核对 */
 async function swSavePack(meta,onProgress){
   if(!window.caches) throw new Error('nocache');
   try{ if(navigator.storage && navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
-  const cache=await caches.open(await swDataCache()), base=swBase(meta), snap={}, resps={};
-  for(const n of swCoreNames(meta)){
-    const r=await fetch(base+n,{cache:'no-store'});
-    if(!r.ok) throw new Error(n+' '+r.status);
-    resps[n]=r; snap[n]=await r.clone().json();
-  }
+  const cache=await caches.open(await swDataCache()), base=swBase(meta), snap={};
+  const grab=async function(u,need){ // 这一版的已经在手里就不再取；没有的、带记号的，向网上要（reload：不管有没有旧的，都先等网络）。拿回来还是旧的＝没取到，不写
+    if(await swHas(cache,u)) return need?cache.match(u):null;
+    const r=await fetch(u,{cache:'reload'}); if(!r.ok){ if(need) throw new Error(u+' '+r.status); return null; }
+    if(/\.json$/i.test(u)) await r.clone().json(); else if(!/^image\//i.test(r.headers.get('content-type')||'')) return null; // 要登录的 wifi 回的 200 网页，不存
+    if(!r.headers.has(SW_OLD)) await cache.put(u,need?r.clone():r); return need?r:null; }; // QuotaExceededError はそのまま上へ
+  let late=false; for(const n of swCoreNames(meta)){ const r=await grab(base+n,true); if(r.headers.has(SW_OLD)) late=true; snap[n]=await r.json(); } // late＝核心数据还是旧的：清单也是旧的，不能算存齐
   const list=swPackList(meta,snap);
-  for(const n of swCoreNames(meta)) await cache.put(base+n,resps[n]); // QuotaExceededError はそのまま上へ
   let done=0;
   const one=async function(u){
-    try{ const r=await fetch(u,{cache:'no-store'}); if(r.ok) await cache.put(u,r); }
+    try{ await grab(u); }
     catch(e){ if(e && e.name==='QuotaExceededError') throw e; }
     done++; if(onProgress) onProgress(done,list.length);
   };
@@ -166,13 +171,13 @@ async function swSavePack(meta,onProgress){
   const worker=async function(){ while(queue.length) await one(queue.shift()); };
   await Promise.all([worker(),worker(),worker(),worker()]);
   if(meta.contract===RX.CONTRACT){ // 真题层（密文）：有就一起存，没有不算缺
-    try{ const r=await fetch(base+'quiz.enc.json',{cache:'no-store'}); if(r.ok) await cache.put(base+'quiz.enc.json',r); }catch(e){ if(e && e.name==='QuotaExceededError') throw e; }
+    try{ await grab(base+'quiz.enc.json'); }catch(e){ if(e && e.name==='QuotaExceededError') throw e; }
   }
   let have=0;
-  for(const u of list){ if(await cache.match(u)) have++; }
+  for(const u of list){ if(await swHas(cache,u)) have++; }
   const fp=swPackFp(list);
-  if(have===list.length) swPackMark(meta.id,'saved',fp); // 保存完整＝「用户保存过这课」（重存提示的判据）
-  return { have:have, total:list.length, complete:have===list.length, fp:fp };
+  const all=have===list.length && !late; if(all) swPackMark(meta.id,'saved',fp); // 保存完整＝「用户保存过这课」（重存提示的判据）
+  return { have:have, total:list.length, complete:all, fp:fp };
 }
 
 /* ---------- 重存提示（积压 二-8）：保存过离线包的课，课程新增内容后离线包缺新文件 → 打开该课时提示一次 ----------
@@ -293,7 +298,7 @@ function swSettingsBlock(){
     }catch(e){ msg.textContent=(e && e.name==='QuotaExceededError')?t('swQuota'):t('swSaveFail'); }
     save.disabled=false;
   }});
-  const check=el('button',{class:'btn ghost sm jp',text:t('swCheck'),onclick:async function(){
+  const check=el('button',{class:'btn ghost sm jp',text:t('swCheck'),onclick:async function(){ const no=check.__no=(check.__no||0)+1;
     if(!SW.reg){ msg.textContent=t('swCheckFail'); return; }
     check.disabled=true;
     try{
@@ -301,7 +306,7 @@ function swSettingsBlock(){
       const w=SW.reg.installing||SW.reg.waiting;
       const r=await swSync(); // 一律に突き合わせる：装っている新版を追い始め、installing・waiting が無くても本ページより新しい active を拾う（不受控のページ：S4 12-18・CR1218-2 1.2）
       msg.textContent=(w || r===true)?t('swFound'):(r===false?t('swLatest'):t('swCheckFail')); // 版が確かめられないときは「最新」と言わない（CR1218-2 1.3）
-      if(w && w===SW.reg.installing) w.addEventListener('statechange',function(){ if(w.state==='redundant') msg.textContent=t('swCheckFail'); });
+      if(w && w===SW.reg.installing) w.addEventListener('statechange',function(){ if(w.state==='redundant' && check.__no===no) msg.textContent=t('swCheckFail'); }); // もう一度押した後の結果は書き換えない（CR1218-2 4.3）
     }catch(e){ const r=await swSync(); msg.textContent=(r===true)?t('swFound'):t('swCheckFail'); } // update() が失敗しても（オフライン）、手元に来ている新版は拾う（CR1218-2 1.4）
     check.disabled=false;
   }});

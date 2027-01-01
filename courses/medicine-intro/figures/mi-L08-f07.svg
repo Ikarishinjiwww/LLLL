@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 592" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">心臓のしくみと不整脈（模式図）</title>
-  <desc id="d">2つの心臓を上下に並べた図。上の心臓には「正常な心臓」とあり、洞結節から房室結節へ、そこから心室へと電気信号が流れる道筋を実線の矢印で示す。下の心臓には「異常な電気信号で脈が乱れる」とあり、心房の中を回る矢印が描かれている。矢印の見本に「電気信号の流れ」とある。</desc>
+  <desc id="d">心臓の絵が上下に二つある。上の心臓には「正常な心臓」と書いてある。洞結節から房室結節へ、そこから心室へと、電気信号の流れる道筋が矢印で描いてある。下の心臓には「異常な電気信号で脈が乱れる」と書いてあり、心房の中を回る矢印が描いてある。矢印の見本には「電気信号の流れ」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>

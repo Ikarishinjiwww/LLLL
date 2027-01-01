@@ -1,25 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 234" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 252" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">下まぶたの裏の色</title>
-  <desc id="d">下まぶたを下に引いて、その裏（眼瞼結膜）の色を比べた模式図。普段は薄いピンク色で、貧血では白っぽくなる。</desc>
+  <desc id="d">二つの目を並べた模式図。どちらの目も、下まぶたを指で下に引いて、その裏（眼瞼結膜）を見せている。裏の色は、普段の目では薄いピンク色で、貧血の目では白っぽい。</desc>
   <style>
     .ln{fill:none;stroke:currentColor;stroke-width:1.8}
     .iris{fill:#555555}
+    .sk{fill:#F1EFF4;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+    .ft{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
     .lab{fill:currentColor;font-size:16px}
     .sm{fill:currentColor;font-size:15px;opacity:.9}
   </style>
   <text class="sm" x="16" y="20">下まぶたを下に引いて、<tspan x="16" dy="21">裏（眼瞼結膜）の色を見る（模式）</tspan></text>
-  <g transform="translate(20 60)">
-    <path d="M10 70 Q80 0 150 70 Q80 112 10 70 Z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>
-    <circle class="iris" cx="80" cy="66" r="22"/>
-    <path d="M14 82 Q80 120 146 82 Q80 150 14 82 Z" fill="#F2BCC2" stroke="currentColor" stroke-width="1.4"/>
-    <text class="lab" x="20" y="148">普段</text>
-    <text class="sm" x="20" y="168">薄いピンク色</text>
+  <g transform="translate(12 56)">
+    <path class="ft" d="M20 40 Q80 -8 142 42"/>
+    <path d="M8 72 Q80 4 152 72 Q132 112 84 114 Q34 112 8 72 Z" fill="#F2BCC2" stroke="none"/>
+    <path d="M8 72 Q80 4 152 72 Q82 112 8 72 Z" fill="#FFFFFF" stroke="none"/>
+    <circle class="iris" cx="80" cy="64" r="23"/>
+    <path class="ft" d="M10 73 Q82 112 150 73"/>
+    <path class="ln" d="M8 72 Q80 4 152 72"/>
+    <path class="ln" d="M8 72 Q34 112 84 114 Q132 112 152 72" stroke-width="2.6"/>
+    <g transform="translate(94 116) rotate(-42)">
+      <path class="sk" d="M-13 78 V13 C-13 -4 13 -4 13 13 V78"/>
+      <path class="ft" d="M-7.5 17 V9 C-7.5 1.5 7.5 1.5 7.5 9 V17 C4 19.5 -4 19.5 -7.5 17 Z"/>
+      <path class="ft" d="M-7 40 Q0 43 7 40"/>
+    </g>
+    <text class="lab" x="8" y="158">普段</text>
+    <text class="sm" x="8" y="180">薄いピンク色</text>
   </g>
-  <g transform="translate(220 60)">
-    <path d="M10 70 Q80 0 150 70 Q80 112 10 70 Z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>
-    <circle class="iris" cx="80" cy="66" r="22"/>
-    <path d="M14 82 Q80 120 146 82 Q80 150 14 82 Z" fill="#FCF8F6" stroke="currentColor" stroke-width="1.4"/>
-    <text class="lab" x="20" y="148">貧血</text>
-    <text class="sm" x="20" y="168">白っぽい</text>
+  <g transform="translate(214 56)">
+    <path class="ft" d="M20 40 Q80 -8 142 42"/>
+    <path d="M8 72 Q80 4 152 72 Q132 112 84 114 Q34 112 8 72 Z" fill="#FCF8F6" stroke="none"/>
+    <path d="M8 72 Q80 4 152 72 Q82 112 8 72 Z" fill="#FFFFFF" stroke="none"/>
+    <circle class="iris" cx="80" cy="64" r="23"/>
+    <path class="ft" d="M10 73 Q82 112 150 73"/>
+    <path class="ln" d="M8 72 Q80 4 152 72"/>
+    <path class="ln" d="M8 72 Q34 112 84 114 Q132 112 152 72" stroke-width="2.6"/>
+    <g transform="translate(94 116) rotate(-42)">
+      <path class="sk" d="M-13 78 V13 C-13 -4 13 -4 13 13 V78"/>
+      <path class="ft" d="M-7.5 17 V9 C-7.5 1.5 7.5 1.5 7.5 9 V17 C4 19.5 -4 19.5 -7.5 17 Z"/>
+      <path class="ft" d="M-7 40 Q0 43 7 40"/>
+    </g>
+    <text class="lab" x="8" y="158">貧血</text>
+    <text class="sm" x="8" y="180">白っぽい</text>
   </g>
 </svg>

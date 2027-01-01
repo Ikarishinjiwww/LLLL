@@ -3,6 +3,7 @@
 function renderHome(){
   if(!document.querySelector('#view .h2pad')) homeLine.h=null; // いま首页が画かれていない＝新しく入った：一言を抽き直す（戻るは先に currentView を換えるので画面で見る）
   if(isRxCourse()) return renderRxHome();
+  App.rxHomeOf=null; // 旧課の首页：ここで替えた側は新課に持ち込まない。次に新課の首页を描くとき、その課の側を読み直す
   registerFrame(renderHome,'home');
   clearCareTimer(); clearRunnerTimer();
   const m=App.course;
@@ -786,7 +787,7 @@ function commitSubjective(q){ if(!canWrite() || quotaStopped()) return; if(!quot
 /* reveal layer (breadcrumb + tags + explain + provenance) */
 function pick(arr){ return (Array.isArray(arr)&&arr.length)?arr[Math.floor(Math.random()*arr.length)]:''; }
 function homeLine(k,draw){ const id=App.lang+'|'+((App.course&&App.course.id)||''); let H=homeLine.h; if(!H || H.id!==id) H=homeLine.h={id:id}; if(H[k]==null) H[k]=draw(); return H[k]; } // 首页の一言（挨拶・頁脚）：同じ首页にいるあいだは一度だけ抽く。過去問の層を読み終えて描き直すと、0.4 秒ほどで別の一言に替わり、下の中身が跳ねていた（小改清单 118）。首页に入り直す・言語や課を換えると抽き直す（renderHome）
-function greetMsg(){ const p=t('greetPool'); return (Array.isArray(p)&&p.length)?pick(p):t('greet'); }
+function greetMsg(){ let p=t('greetPool'); let ks=[]; try{ ks=Object.keys(localStorage); }catch(e){} /* 読めない所（保存を止めた Safari など）では記録なしと同じ。ここで抛げると、首页が一度も出なかった（清单 254） */ if(Array.isArray(p) && !ks.some(function(k){ return /^quiz:.+:(?:rx:sched|rx:read|progress|lastRead|sched|examHistory|bookmarks)$/.test(k); })){ const again=t('greetAgain'); p=p.filter(function(x){ return again.indexOf(x)<0; }); } /* まだ何の記録も無い人に「また会えたね」と言わない。四つの課とも（清单 242） */ return (Array.isArray(p)&&p.length)?pick(p):t('greet'); }
 /* 颜文字换行保护: 把颜文字整体包进 .kao{white-space:nowrap}, 避免 CJK 逐字断行把颜文字劈成两半(如问候大标题). 未命中则原样返回纯文本节点(优雅降级) */
 var KAOS=['( ˘▽˘ )','( ˘ω˘ )','(๑•ω•๑)','(｡•ω•｡)','(〃ω〃)','(〃▽〃)','( ˘ω˘ )♡','(｡•ω•｡)♡','(๑>◡<๑)','٩(^‿^)۶','(♡ >ω< ♡)','(｡♡‿♡｡)','( ˘ ³˘)♥','( ˘ ³˘ )','(っ˘ω˘ς )','(｡･ω･｡)','(=^･ω･^=)','(=^･ｪ･^=)','♪( ˘▽˘ )','(≧◡≦)','(^▽^)','(^ω^)','(^◇^)','o(^▽^)o','o(≧▽≦)o','ヾ(≧▽≦*)o','(((o(*ﾟ▽ﾟ*)o)))','٩(♡ε♡ )۶','٩(^ω^)۶','＼(^o^)／','(´▽｀)','♪(´▽｀)','(´ω｀)','(o´∀`o)','(*´ω｀*)','(´ε｀ )♡','(❁´◡`❁)','(๑❛ᴗ❛๑)','( ᵕᴗᵕ )','(ღ˘⌣˘ღ)','(ෆ˙ᵕ˙ෆ)','୧(๑•̀⌄•́๑)૭','(♡´▽`♡)','☆〜（ゝ。∂）','ฅ^•ﻌ•^ฅ'].sort(function(a,b){return b.length-a.length;});
 var KAO_RE=new RegExp(KAOS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');
@@ -926,7 +927,7 @@ function spPrefetchIds(){ // ほかの旧課の題 ID を背景で取る（切�
       if(!v || !Array.isArray(v.data)) return;
       const ids={}; v.data.forEach(function(q){ if(q && typeof q.id==='string') ids[q.id]=true; });
       App.oldIds[c.id]=ids; rxCourseRowRefresh(c.id);
-    }).catch(function(){});
+    }).catch(function(){ rxCourseRowGiveUp(c.id); });
   });
 }
 function spItem(id){ const x=spLoad().items[id]; return x?Object.assign({},x):null; }

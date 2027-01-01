@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 400 518" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">神経細胞とシナプス（模式図）</title>
-  <desc id="d">神経細胞は、細胞体・軸索・樹状突起からなる。電気信号が神経細胞の末端に届くと、化学物質がシナプスの隙間に放出され、次の細胞の受容体がそれを受け取る。神経細胞の間では、電気信号と化学的な信号を交互に用いて情報が伝えられる。</desc>
+  <desc id="d">神経細胞は、細胞体・軸索・樹状突起からなる。つなぎ目を拡大した図では、神経細胞の末端の中に、化学物質をためた小さな袋がいくつもある。電気信号が神経細胞の末端に届くと、化学物質がシナプスの隙間に放出され、次の細胞の受容体がそれを受け取る。神経細胞の間では、電気信号と化学的な信号を交互に用いて情報が伝えられる。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -67,6 +67,9 @@
   <path class="lead" d="M288 306 L240 290"/>
   <path class="lead" d="M220 317 L214 366"/>
   <text class="h" x="212" y="384" text-anchor="middle">化学物質</text>
+  <text class="sm" x="16" y="368">化学物質を</text>
+  <text class="sm" x="16" y="387">ためた小さな袋</text>
+  <path class="lead" d="M94 360 L145.5 310"/>
   <text class="h" x="118" y="298" text-anchor="middle">①</text>
   <text class="h" x="213" y="249" text-anchor="middle">②</text>
   <text class="h" x="262" y="336" text-anchor="middle">③</text>

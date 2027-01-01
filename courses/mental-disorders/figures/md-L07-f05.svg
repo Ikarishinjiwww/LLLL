@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 494" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 468" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">強迫観念と強迫行為、曝露反応妨害法</title>
-  <desc id="d">上の段は、強迫観念が浮かんで不安になり、その不安を下げようとして強迫行為を繰り返すという流れである。下の段は、不安を起こす状況に身をさらし、強迫行為をせずにいると、曝露で生じた不安が慣れと学習によって次第に和らぐことを示す。目盛りはない。</desc>
+  <desc id="d">二つの部分に分かれた図である。一つ目の部分には、「強迫行為をすると」という見出しがある。「強迫観念」の箱から「不安」の箱へ、「不安」の箱から「強迫行為」の箱へ、矢印が出ている。「不安」から「強迫行為」への矢印には「不安を下げようとして」と添えてある。「強迫行為」の箱からは「不安」の箱へ矢印が戻り、「下がるのは一時的」と添えてある。二つ目の部分には、「強迫行為をせずに我慢すると」という見出しと、縦の軸に「不安」、横の軸に「時間」と書いたグラフがある。線は、高いところから始まり、時間がたつにつれて、なだらかに下がっていく。目盛りはない。</desc>
   <style>
     .bx{fill:none;stroke:currentColor;stroke-width:1.6}
     .ln{fill:none;stroke:currentColor;stroke-width:1.8}
@@ -10,27 +10,24 @@
     .lab{fill:currentColor;font-size:15px;font-weight:600}
     .sm{fill:currentColor;font-size:14px}
   </style>
-  <!-- 上段：流れ -->
-  <text class="lab" x="200" y="20" text-anchor="middle">強迫観念と強迫行為</text>
-  <rect class="bx" x="20" y="34" width="150" height="40" rx="6"/>
-  <text class="lab" x="95" y="60" text-anchor="middle">強迫観念</text>
-  <rect class="bx" x="230" y="34" width="150" height="40" rx="6"/>
-  <text class="lab" x="305" y="60" text-anchor="middle">不安</text>
-  <rect class="bx" x="230" y="124" width="150" height="40" rx="6"/>
-  <text class="lab" x="305" y="150" text-anchor="middle">強迫行為</text>
-  <path class="ln" d="M170 54 L222 54"/><polygon class="ah" points="230,54 220,49 220,59"/>
-  <path class="ln" d="M305 74 L305 116"/><polygon class="ah" points="305,124 300,114 310,114"/>
-  <text class="sm" x="120" y="140" text-anchor="middle">不安を下げようとして</text>
-  <text class="sm" x="120" y="160" text-anchor="middle">繰り返す</text>
-  <!-- 下段：曲線 -->
-  <text class="lab" x="200" y="214" text-anchor="middle">不安を起こす状況に身をさらし、</text>
-  <text class="lab" x="200" y="234" text-anchor="middle">強迫行為をせずに我慢する。</text>
-  <path class="ax" d="M44 442 L44 260"/><polygon class="ah" points="44,252 39,262 49,262"/>
-  <text class="sm" x="52" y="268">不安</text>
-  <path class="ax" d="M44 442 L380 442"/><polygon class="ah" points="388,442 378,437 378,447"/>
-  <text class="sm" x="380" y="468" text-anchor="end">時間</text>
-  <path class="cv" d="M48 292 C 150 296, 230 384, 380 420"/>
-  <text class="sm" x="384" y="302" text-anchor="end">そこで生じた不安は、</text>
-  <text class="sm" x="384" y="322" text-anchor="end">慣れと学習によって</text>
-  <text class="sm" x="384" y="342" text-anchor="end">次第に和らぐ。</text>
+  <!-- 上：強迫行為をすると（不安 ⇄ 強迫行為） -->
+  <text class="lab" x="200" y="20" text-anchor="middle">強迫行為をすると</text>
+  <rect class="bx" x="4" y="38" width="96" height="40" rx="6"/>
+  <text class="lab" x="52" y="64" text-anchor="middle">強迫観念</text>
+  <rect class="bx" x="142" y="38" width="156" height="40" rx="6"/>
+  <text class="lab" x="220" y="64" text-anchor="middle">不安</text>
+  <rect class="bx" x="142" y="146" width="156" height="40" rx="6"/>
+  <text class="lab" x="220" y="172" text-anchor="middle">強迫行為</text>
+  <path class="ln" d="M100 58 L131 58"/><polygon class="ah" points="141,58 131,53 131,63"/>
+  <path class="ln" d="M166 78 L166 135"/><polygon class="ah" points="166,145 161,135 171,135"/>
+  <text class="sm" x="154" y="117" text-anchor="end">不安を下げようとして</text>
+  <path class="ln" d="M274 146 L274 89"/><polygon class="ah" points="274,79 279,89 269,89"/>
+  <text class="sm" x="284" y="117">下がるのは一時的</text>
+  <!-- 下：強迫行為をせずに我慢すると（時間とともに下がる線） -->
+  <text class="lab" x="200" y="240" text-anchor="middle">強迫行為をせずに我慢すると</text>
+  <path class="ax" d="M44 434 L44 270"/><polygon class="ah" points="44,260 39,270 49,270"/>
+  <text class="sm" x="54" y="272">不安</text>
+  <path class="ax" d="M44 434 L378 434"/><polygon class="ah" points="388,434 378,429 378,439"/>
+  <text class="sm" x="380" y="458" text-anchor="end">時間</text>
+  <path class="cv" d="M50 292 C 150 296, 230 376, 376 412"/>
 </svg>

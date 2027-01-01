@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 446" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">記号さがしと、くるくる星座</title>
+  <desc id="d">二つの課題の例を並べた図。一つめは「記号さがし」で、太陽、りんご、雲、星、魚、車、音符などの小さな絵が、何列にも並んでいる。りんごには、印がついているものと、ついていないものがある。印のないりんごは、どれも、すぐ左に雲、魚、音符のどれかがある。印のないりんごの一つは丸で囲まれ、「数えないりんご」と書いてある。二つめは「くるくる星座」で、円が二つ並んでいる。お手本の円には、星の点がいくつも散らばり、そのうちのいくつかが線で結ばれている。結ばれた点のうち、端の一つは、丸い点ではなく、星の形をした印になっている。もう一つの円には「回転させた円に写す」と書いてあり、同じ星の並びが、回転した向きで描かれていて、線はまだない。星の形をした印は、どちらの円にも一つずつあり、向きの手がかりになる。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
+  <style>
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35} .g{fill:#FBFAF8;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round} .g0{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round} .ap{fill:#D9A9B4;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round} .k{fill:currentColor} .ck{fill:none;stroke:#3F5268;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round} .cw{fill:none;stroke:#FBFAF8;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round} .rg{fill:none;stroke:#6A4759;stroke-width:2.4} .sky{fill:#F4F2F7;stroke:currentColor;stroke-width:1.6} .ln{fill:none;stroke:#3F5268;stroke-width:2.2;stroke-linejoin:round}
+  </style>
+  <text class="h" x="4" y="20">記号さがし</text>
+  <g transform="translate(28 70)"><circle class="g" r="7.5"/><path class="g0" d="M10.5 0.0 L14.5 0.0 M7.4 7.4 L10.3 10.3 M0.0 10.5 L0.0 14.5 M-7.4 7.4 L-10.3 10.3 M-10.5 0.0 L-14.5 0.0 M-7.4 -7.4 L-10.3 -10.3 M-0.0 -10.5 L-0.0 -14.5 M7.4 -7.4 L10.3 -10.3"/></g>
+  <g transform="translate(77.2 70)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/><path class="cw" d="M-7 0 L-1 7 L14 -11"/><path class="ck" d="M-7 0 L-1 7 L14 -11"/></g>
+  <g transform="translate(126.4 70)"><path class="g" d="M0.0 -14.0 L3.7 -5.1 L13.3 -4.3 L6.0 1.9 L8.2 11.3 L0.0 6.3 L-8.2 11.3 L-6.0 1.9 L-13.3 -4.3 L-3.7 -5.1 Z"/></g>
+  <g transform="translate(175.6 70)"><path class="g" d="M-10 8 C-17 8 -17 -1 -10 -2 C-10 -10 1 -12 4 -5 C12 -8 17 1 11 4 C12 8 8 9 5 8 Z"/></g>
+  <g transform="translate(224.8 70)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/></g>
+  <g transform="translate(274 70)"><path class="g" d="M-15 6 V-1 L-9 -2 L-5 -9 H5 L9 -2 L15 0 V6 Z"/><path class="g0" d="M-7 -2.5 H8 M0 -9 V-2.5"/><circle class="g" cx="-8" cy="7" r="3.8"/><circle class="g" cx="8" cy="7" r="3.8"/></g>
+  <g transform="translate(323.2 70)"><path class="g" d="M5 -13 C-10 -11 -13 9 3 13 C8 14 11 11 12 9 C0 9 -3 -5 5 -13 Z"/></g>
+  <g transform="translate(372.4 70)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/><path class="cw" d="M-7 0 L-1 7 L14 -11"/><path class="ck" d="M-7 0 L-1 7 L14 -11"/></g>
+  <g transform="translate(28 116)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/><path class="cw" d="M-7 0 L-1 7 L14 -11"/><path class="ck" d="M-7 0 L-1 7 L14 -11"/></g>
+  <g transform="translate(77.2 116)"><path class="g" d="M-14 -1 L0 -13 L14 -1 M-10 -3 V12 H10 V-3" /><path class="g" d="M-3 12 V3 H3 V12"/></g>
+  <g transform="translate(126.4 116)"><path class="g" d="M-14 0 C-8 -9 3 -9 8 0 C3 9 -8 9 -14 0 Z"/><path class="g" d="M8 0 L15 -7 V7 Z"/><circle class="k" cx="-8" cy="-1.5" r="1.5"/></g>
+  <g transform="translate(175.6 116)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/></g>
+  <g transform="translate(224.8 116)"><circle class="g" cx="0.0" cy="-7.2" r="5.6"/><circle class="g" cx="6.8" cy="-2.2" r="5.6"/><circle class="g" cx="4.2" cy="5.8" r="5.6"/><circle class="g" cx="-4.2" cy="5.8" r="5.6"/><circle class="g" cx="-6.8" cy="-2.2" r="5.6"/><circle class="ap" r="4"/></g>
+  <g transform="translate(274 116)"><circle class="g" r="7.5"/><path class="g0" d="M10.5 0.0 L14.5 0.0 M7.4 7.4 L10.3 10.3 M0.0 10.5 L0.0 14.5 M-7.4 7.4 L-10.3 10.3 M-10.5 0.0 L-14.5 0.0 M-7.4 -7.4 L-10.3 -10.3 M-0.0 -10.5 L-0.0 -14.5 M7.4 -7.4 L10.3 -10.3"/></g>
+  <g transform="translate(323.2 116)"><path class="g0" d="M-3 9 V-12 L9 -14 V6" style="stroke-width:2"/><path class="g0" d="M-3 -8 L9 -10" style="stroke-width:2"/><ellipse class="k" cx="-6.5" cy="9.5" rx="4.6" ry="3.4" transform="rotate(-18 -6.5 9.5)"/><ellipse class="k" cx="5.5" cy="6.5" rx="4.6" ry="3.4" transform="rotate(-18 5.5 6.5)"/></g>
+  <g transform="translate(372.4 116)"><path class="g" d="M-15 6 V-1 L-9 -2 L-5 -9 H5 L9 -2 L15 0 V6 Z"/><path class="g0" d="M-7 -2.5 H8 M0 -9 V-2.5"/><circle class="g" cx="-8" cy="7" r="3.8"/><circle class="g" cx="8" cy="7" r="3.8"/></g>
+  <g transform="translate(28 162)"><path class="g" d="M5 -13 C-10 -11 -13 9 3 13 C8 14 11 11 12 9 C0 9 -3 -5 5 -13 Z"/></g>
+  <g transform="translate(77.2 162)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/><path class="cw" d="M-7 0 L-1 7 L14 -11"/><path class="ck" d="M-7 0 L-1 7 L14 -11"/></g>
+  <g transform="translate(126.4 162)"><circle class="g" cx="0.0" cy="-7.2" r="5.6"/><circle class="g" cx="6.8" cy="-2.2" r="5.6"/><circle class="g" cx="4.2" cy="5.8" r="5.6"/><circle class="g" cx="-4.2" cy="5.8" r="5.6"/><circle class="g" cx="-6.8" cy="-2.2" r="5.6"/><circle class="ap" r="4"/></g>
+  <g transform="translate(175.6 162)"><path class="g" d="M0.0 -14.0 L3.7 -5.1 L13.3 -4.3 L6.0 1.9 L8.2 11.3 L0.0 6.3 L-8.2 11.3 L-6.0 1.9 L-13.3 -4.3 L-3.7 -5.1 Z"/></g>
+  <g transform="translate(224.8 162)"><path class="g0" d="M-3 9 V-12 L9 -14 V6" style="stroke-width:2"/><path class="g0" d="M-3 -8 L9 -10" style="stroke-width:2"/><ellipse class="k" cx="-6.5" cy="9.5" rx="4.6" ry="3.4" transform="rotate(-18 -6.5 9.5)"/><ellipse class="k" cx="5.5" cy="6.5" rx="4.6" ry="3.4" transform="rotate(-18 5.5 6.5)"/></g>
+  <g transform="translate(274 162)"><path class="ap" d="M0 -8 C-5 -12 -14 -9 -13 1 C-12 10 -5 14 0 11 C5 14 12 10 13 1 C14 -9 5 -12 0 -8 Z"/><path class="g0" d="M0 -8 C0 -12 1 -14 3 -16"/><path class="g" d="M3 -12 C6 -16 10 -16 12 -14 C9 -11 6 -10 3 -12 Z"/></g>
+  <g transform="translate(323.2 162)"><path class="g" d="M-10 8 C-17 8 -17 -1 -10 -2 C-10 -10 1 -12 4 -5 C12 -8 17 1 11 4 C12 8 8 9 5 8 Z"/></g>
+  <g transform="translate(372.4 162)"><path class="g" d="M0.0 -14.0 L3.7 -5.1 L13.3 -4.3 L6.0 1.9 L8.2 11.3 L0.0 6.3 L-8.2 11.3 L-6.0 1.9 L-13.3 -4.3 L-3.7 -5.1 Z"/></g>
+  <circle class="rg" cx="224.8" cy="69" r="21.5"/>
+  <path class="lead" d="M232.8 49 L242.8 27"/>
+  <text class="lab" x="246.8" y="28">数えないりんご</text>
+  <path class="ru" d="M4 196 H396"/>
+  <text class="h" x="4" y="224">くるくる星座</text>
+  <circle class="sky" cx="100" cy="336" r="84"/>
+  <path class="ln" d="M66.0 276.0 L48.0 302.0 L70.0 332.0 L90.0 366.0 L118.0 326.0 L130.0 292.0 L156.0 328.0"/>
+  <circle cx="48.0" cy="302.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="86.0" cy="278.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="130.0" cy="292.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="156.0" cy="328.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="118.0" cy="326.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="70.0" cy="332.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="42.0" cy="360.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="90.0" cy="366.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="134.0" cy="372.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="104.0" cy="398.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M0.0 -8.5 L2.2 -3.1 L8.1 -2.6 L3.6 1.2 L5.0 6.9 L0.0 3.8 L-5.0 6.9 L-3.6 1.2 L-8.1 -2.6 L-2.2 -3.1 Z" transform="translate(66.0 276.0)" fill="#E3C25A" stroke="#7A6420" stroke-width="1.2"/>
+  <circle class="sky" cx="300" cy="336" r="84"/>
+  <circle cx="334.0" cy="284.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="358.0" cy="322.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="344.0" cy="366.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="308.0" cy="392.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="310.0" cy="354.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="304.0" cy="306.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="276.0" cy="278.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="270.0" cy="326.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="264.0" cy="370.0" r="4" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="238.0" cy="340.0" r="4" fill="#FBFAF8" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M0.0 -8.5 L2.2 -3.1 L8.1 -2.6 L3.6 1.2 L5.0 6.9 L0.0 3.8 L-5.0 6.9 L-3.6 1.2 L-8.1 -2.6 L-2.2 -3.1 Z" transform="translate(360.0 302.0) rotate(90)" fill="#E3C25A" stroke="#7A6420" stroke-width="1.2"/>
+  <path d="M188.0 336.0 L189.2 336.0 L190.4 336.0 L191.6 336.0 L192.8 336.0 L194.0 336.0 L195.2 336.0 L196.4 336.0 L197.6 336.0 L198.8 336.0 L200.0 336.0 L202.0 336.0" fill="none" stroke="#3F5268" stroke-width="5" stroke-linejoin="round"/><path d="M212.0 336.0 L201.0 343.0 L201.0 329.0 Z" fill="#3F5268"/>
+  <text class="sm" x="100" y="441" text-anchor="middle">お手本</text>
+  <text class="sm" x="300" y="441" text-anchor="middle">回転させた円に写す</text>
+</svg>

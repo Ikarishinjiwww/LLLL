@@ -30,25 +30,27 @@
   <path class="arr" marker-end="url(#ah)" d="M70 300 L70 96"/>
   <text class="sm" x="78" y="82">出生頻度</text>
   <text class="sm" x="78" y="102">（高い）</text>
-  <path class="line" d="M101.0 296.4 L207.0 294.3 L313.0 243.0 L366.0 110.0"/>
-  <circle class="dot" cx="101.0" cy="296.4" r="5"/>
-  <path class="faint" d="M101.0 296.4 L101.0 300"/>
-  <text class="lab" x="101.0" y="322" text-anchor="middle">20歳</text>
-  <circle class="dot" cx="207.0" cy="294.3" r="5"/>
-  <path class="faint" d="M207.0 294.3 L207.0 300"/>
-  <text class="lab" x="207.0" y="322" text-anchor="middle">30歳</text>
-  <circle class="dot" cx="313.0" cy="243.0" r="5"/>
-  <path class="faint" d="M313.0 243.0 L313.0 300"/>
-  <text class="lab" x="313.0" y="322" text-anchor="middle">40歳</text>
+  <path class="line" d="M122.0 296.4 L219.6 294.3 L317.2 243.0 L366.0 110.0"/>
+  <circle class="dot" cx="122.0" cy="296.4" r="5"/>
+  <path class="faint" d="M122.0 296.4 L122.0 300"/>
+  <text class="lab" x="122.0" y="322" text-anchor="middle">20歳</text>
+  <circle class="dot" cx="219.6" cy="294.3" r="5"/>
+  <path class="faint" d="M219.6 294.3 L219.6 300"/>
+  <text class="lab" x="219.6" y="322" text-anchor="middle">30歳</text>
+  <circle class="dot" cx="317.2" cy="243.0" r="5"/>
+  <path class="faint" d="M317.2 243.0 L317.2 300"/>
+  <text class="lab" x="317.2" y="322" text-anchor="middle">40歳</text>
   <circle class="dot" cx="366.0" cy="110.0" r="5"/>
   <path class="faint" d="M366.0 110.0 L366.0 300"/>
   <text class="lab" x="366.0" y="322" text-anchor="middle">45歳</text>
-  <text class="h" x="79" y="284">約1600人に1人</text>
-  <path class="faint" d="M207.0 233.0 L207.0 289.0"/>
-  <text class="h" x="207.0" y="228.0" text-anchor="middle">約1000人に1人</text>
-  <path class="faint" d="M308.0 204.0 L313.0 238.0"/>
-  <text class="h" x="305.0" y="200.0" text-anchor="end">約100人に1人</text>
-  <text class="h" x="354.0" y="112.0" text-anchor="end">約30人に1人</text>
+  <path class="lead" d="M122.0 274 V289"/>
+  <text class="h" x="122.0" y="250" text-anchor="middle">約1600人に</text>
+  <text class="h" x="122.0" y="269" text-anchor="middle">1人</text>
+  <path class="lead" d="M219.6 224 V287"/>
+  <text class="h" x="219.6" y="218" text-anchor="middle">約1000人に1人</text>
+  <path class="lead" d="M311.2 196 L316.6 236"/>
+  <text class="h" x="309.2" y="190" text-anchor="end">約100人に1人</text>
+  <text class="h" x="354" y="112" text-anchor="end">約30人に1人</text>
   <text class="sm" x="200" y="346" text-anchor="middle">母親の年齢</text>
   <text class="lab" x="200" y="380" text-anchor="middle">母親の年齢が高いほど、出生頻度は高い</text>
   <text class="lab" x="200" y="404" text-anchor="middle">40歳を超えると、急に上がる</text>

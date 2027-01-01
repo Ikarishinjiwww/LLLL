@@ -36,7 +36,7 @@
     <text class="lab" x="169" y="54">髄液</text>
     <path class="ld" d="M166 84 L155.0 84"/><circle class="dt" cx="153.5" cy="84" r="1.8"/>
     <text class="lab" x="169" y="89">髄膜</text>
-    <path class="ld" d="M170 121 L143.5 137.5"/><circle class="dt" cx="143.5" cy="137.5" r="1.8"/>
+    <path class="ld" d="M170 121 L141.3 148"/><circle class="dt" cx="141.3" cy="148" r="1.8"/>
     <text class="lab" x="172" y="117">閉じていない所</text>
     <path class="ld" d="M231 148 H226"/>
     <text class="lab"><tspan x="234" y="143">椎骨の</tspan><tspan x="234" y="161">後ろの部分</tspan></text>

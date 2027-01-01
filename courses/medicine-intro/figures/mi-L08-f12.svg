@@ -1,55 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 376" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">覚醒のしくみ（模式図）</title>
-  <desc id="d">この図は、脳幹網様体から出た活性化インパルスが大脳へ送られて、覚醒状態が保たれることを示す。脳を正面から切った断面の図で、脳幹網様体から上へ矢印が出ている。実線の矢印は視床（ししょう：脳の中心近くにあり、信号を大脳へ中継する所）に入り、視床の左右から大脳の上と外側へ向かう。破線の矢印は視床を通らずに、左右の大脳の外側へ向かう。</desc>
+  <desc id="d">脳を正面から切った断面の図。下のほうの脳幹の中に、「脳幹網様体」と書いた丸がある。脳のまん中には、「視床」と書いた丸が、左右に一つずつある。脳幹網様体からは、上へ向かって矢印が出ている。実線の矢印は視床に入り、視床から大脳の上と外側へのびている。破線の矢印は、視床を通らずに、左右の大脳の外側へのびている。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
-    <radialGradient id="rg"><stop offset="0" stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
-    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
-    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
-    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
-    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
-    .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
-    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .bd{fill:#F4F2F7;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .in{fill:none;stroke:currentColor;stroke-width:1.1;stroke-opacity:.45;stroke-linecap:round}
+    .th{fill:#A9BCD1;stroke:#3F5268;stroke-width:1.2}
+    .vt{fill:#FBFAF8;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+    .rf{fill:#977E8D;stroke:#4B3742;stroke-width:1.2}
+    .up{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+    .da{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:6 5}
   </style>
-  <path class="body" d="M200 30 C150 8 72 18 52 78 C32 120 40 170 62 202 C84 240 140 240 180 234 L180 350 L220 350 L220 234 C260 240 316 240 338 202 C360 170 368 120 348 78 C328 18 250 8 200 30 Z"/>
-  <path class="faint" d="M200 30 L200 96"/>
-  <ellipse cx="177" cy="178" rx="28" ry="25" fill="url(#rg)" opacity=".75"/><ellipse cx="223" cy="178" rx="28" ry="25" fill="url(#rg)" opacity=".75"/>
-  <path class="fill1" d="M178 150 C188 156 196 162 200 168 C204 162 212 156 222 150 C214 166 206 176 204 196 L196 196 C194 176 186 166 178 150 Z"/>
-  <circle cx="200" cy="272" r="22" fill="url(#rg)"/>
-  <path class="arr" marker-end="url(#ah)" d="M196.0 260.0 L190.0 202.0"/>
-  <path class="arr" marker-end="url(#ah)" d="M204.0 260.0 L212.0 202.0"/>
-  <path class="line" d="M182 152 C176 136 172 120 170 104"/>
-  <path class="arr" marker-end="url(#ah)" d="M170.0 104.0 L168.0 56.0"/>
-  <path class="line" marker-end="url(#ah)" d="M170 104 C152 86 132 80 112 82"/>
-  <path class="arrd" marker-end="url(#ah)" d="M196 262 C170 230 120 200 76 182"/>
-  <path class="line" d="M218 152 C224 136 228 120 230 104"/>
-  <path class="arr" marker-end="url(#ah)" d="M230.0 104.0 L232.0 56.0"/>
-  <path class="line" marker-end="url(#ah)" d="M230 104 C248 86 268 80 288 82"/>
-  <path class="arrd" marker-end="url(#ah)" d="M204 262 C230 230 280 200 324 182"/>
-  <text class="sm" x="338.0" y="66.0">視床</text>
-  <path class="lead" d="M336 66 L223 178"/>
-  <text class="sm" x="270.0" y="330.0">脳幹網様体</text>
-  <path class="lead" d="M268 324 L206 276"/>
+  <path class="bd" d="M190.0 22.0 Q155.2 13.3 128.2 31.9 Q92.9 33.9 78.8 58.3 Q47.4 70.5 47.2 97.0 Q24.6 117.5 38.2 142.0 Q28.1 167.4 53.4 186.0 Q56.5 211.5 88.3 220.7 Q101.4 242.3 133.1 241.7 Q152 250 166 240 C160 250 157 262 157 278 C157 296 164 306 170 314 C172 330 175 344 177 360 Q190 366 203 360 C205 344 208 330 210 314 C216 306 223 296 223 278 C223 262 220 250 214 240 Q228 250 246.9 241.7 Q278.6 242.3 291.7 220.7 Q323.5 211.5 326.6 186.0 Q351.9 167.4 341.8 142.0 Q355.4 117.5 332.8 97.0 Q332.6 70.5 301.2 58.3 Q287.1 33.9 251.8 31.9 Q224.8 13.3 190.0 22.0 Z"/>
+  <path class="in" d="M190 22.0 L190 104 M128.2 31.9 Q130.2 43.9 136.2 51.9 M78.8 58.3 Q88.8 61.3 93.8 72.3 M47.2 97.0 Q59.2 93.0 67.2 103.0 M38.2 142.0 Q48.2 134.0 58.2 136.0 M88.3 220.7 Q89.3 211.7 98.3 205.7"/>
+  <path class="in" d="M251.8 31.9 Q249.8 43.9 243.8 51.9 M301.2 58.3 Q291.2 61.3 286.2 72.3 M332.8 97.0 Q320.8 93.0 312.8 103.0 M341.8 142.0 Q331.8 134.0 321.8 136.0 M291.7 220.7 Q290.7 211.7 281.7 205.7"/>
+  <path class="in" d="M177 360 Q190 354 203 360"/>
+  <ellipse class="th" cx="166" cy="184" rx="17" ry="15"/><ellipse class="th" cx="214" cy="184" rx="17" ry="15"/>
+  <path class="vt" d="M160 146 C172 150 184 158 190 166 C196 158 208 150 220 146 C212 158 198 170 194 182 L193 206 H187 L186 182 C182 170 168 158 160 146 Z"/>
+  <ellipse class="rf" cx="190" cy="284" rx="13" ry="17"/>
+  <path class="up" d="M182 268 L170 203" marker-end="url(#ah)"/>
+  <path class="up" d="M198 268 L210 203" marker-end="url(#ah)"/>
+  <path class="up" d="M160 168 C156 150 154 132 154 114 L154 62" marker-end="url(#ah)"/>
+  <path class="up" d="M220 168 C224 150 226 132 226 114 L226 62" marker-end="url(#ah)"/>
+  <path class="up" d="M154 116 C142 98 124 90 100 90" marker-end="url(#ah)"/>
+  <path class="up" d="M226 116 C238 98 256 90 280 90" marker-end="url(#ah)"/>
+  <path class="da" d="M180 274 C180 226 134 206 62 180" marker-end="url(#ah)"/>
+  <path class="da" d="M200 274 C200 226 246 206 318 180" marker-end="url(#ah)"/>
+  <text class="lab" x="366" y="86">視床</text>
+  <path class="halo" d="M364 82 L219 183"/><circle class="dh" cx="219" cy="183" r="3.2"/><path class="lead" d="M364 82 L219 183"/><circle class="dot" cx="219" cy="183" r="2"/>
+  <text class="lab" x="262" y="322">脳幹網様体</text>
+  <path class="halo" d="M260 316 L194 288"/><circle class="dh" cx="194" cy="288" r="3.2"/><path class="lead" d="M260 316 L194 288"/><circle class="dot" cx="194" cy="288" r="2"/>
 </svg>

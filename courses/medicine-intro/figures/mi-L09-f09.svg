@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">視床下部と下垂体</title>
-  <desc id="d">上から下へ、ホルモンの命令の流れを示した図。いちばん上の視床下部から下りる線が行ごとに分かれ、行の頭のTRH、CRH、GnRH、GHRHが、それぞれ同じ行のホルモンを下垂体前葉から出させる。行ごとに見ると、TRHが出させたTSHは甲状腺に、CRHが出させたACTHは副腎皮質に、GnRHが出させたFSHとLHは女性と男性の両方の生殖器に、GHRHが出させたGHは全身に働く。PRLの行では、視床下部からのドーパミンが、前葉からPRLが出るのを抑える。前葉から出たPRLは乳腺に働く。甲状腺からはT3とT4が出て代謝が高まり、副腎皮質からは糖質コルチコイドが出てブドウ糖をつくる働き（糖新生）が高まる。FSHとLHの行のすぐ下には、FSHもLHも女性と男性の両方の生殖器に働く、という注がある。視床下部からは後葉にも線がのびていて、後葉からは、オキシトシンが乳腺と子宮へ、バソプレシンが腎臓へ出る。この二つの行は一つの括弧でくくられていて、オキシトシンもバソプレシンも視床下部でつくられ、後葉から出る、と添えてある。</desc>
+  <desc id="d">ホルモンの命令の流れを示した図。いちばん上に視床下部、その下に下垂体前葉と後葉がある。視床下部から前葉へは、TRH、CRH、GnRH、GHRHの矢印がのびている。前葉からは、TRHの行にTSH、CRHの行にACTH、GnRHの行にFSH・LH、GHRHの行にGHが出ている。それぞれの先に、TSHは甲状腺、ACTHは副腎皮質、FSH・LHは女性生殖器・男性生殖器、GHは全身と書いてある。甲状腺の先にはT3、T4と代謝亢進、副腎皮質の先には糖質コルチコイドと糖新生促進、全身の先には身体の成長促進がある。もう一つの行には、視床下部から前葉へ「ドーパミン（抑える）」の線があり、前葉から出たPRLの先に、乳腺と乳汁産生促進がある。後葉からは、オキシトシンが乳腺（乳汁分泌）と子宮（子宮平滑筋収縮）へ、バソプレシンが腎臓（水の再吸収促進、尿量減少）へ出ている。</desc>
   <style>
     .hd{fill:currentColor;font-size:16px;font-weight:bold}
     .lab{fill:currentColor;font-size:15px}
@@ -16,25 +16,25 @@
   </style>
   <rect class="top" x="0.7" y="4" width="398.6" height="34" rx="8"/>
   <text class="hd" x="200" y="27" text-anchor="middle">視床下部</text>
-  <rect class="band" x="102" y="50" width="22" height="342" rx="6"/>
-  <text class="hd" x="113" text-anchor="middle"><tspan x="113" y="191">下</tspan><tspan x="113" y="209">垂</tspan><tspan x="113" y="227">体</tspan><tspan x="113" y="245">前</tspan><tspan x="113" y="263">葉</tspan></text>
-  <path class="ar" d="M19 38 V376"/>
+  <rect class="band" x="102" y="50" width="22" height="316" rx="6"/>
+  <text class="hd" x="113" text-anchor="middle"><tspan x="113" y="178">下</tspan><tspan x="113" y="196">垂</tspan><tspan x="113" y="214">体</tspan><tspan x="113" y="232">前</tspan><tspan x="113" y="250">葉</tspan></text>
+  <path class="ar" d="M19 38 V350"/>
   <path class="ar" d="M19 66 H96"/><path class="ah" d="M102 66 L95 62 V70 Z"/>
   <text class="lab" x="23" y="60">TRH</text>
   <path class="ar" d="M19 141 H96"/><path class="ah" d="M102 141 L95 137 V145 Z"/>
   <text class="lab" x="23" y="135">CRH</text>
   <path class="ar" d="M19 249 H96"/><path class="ah" d="M102 249 L95 245 V253 Z"/>
   <text class="lab" x="23" y="243">GnRH</text>
-  <path class="ar" d="M19 327 H96"/><path class="ah" d="M102 327 L95 323 V331 Z"/>
-  <text class="lab" x="23" y="321">GHRH</text>
-  <path class="ar" d="M19 376 H99"/><path class="stop" d="M99 369 V383"/>
-  <text class="lab" x="23" y="351">ドーパミン</text>
-  <text class="lab" x="23" y="370">（抑える）</text>
+  <path class="ar" d="M19 301 H96"/><path class="ah" d="M102 301 L95 297 V305 Z"/>
+  <text class="lab" x="23" y="295">GHRH</text>
+  <path class="ar" d="M19 350 H99"/><path class="stop" d="M99 343 V357"/>
+  <text class="lab" x="23" y="325">ドーパミン</text>
+  <text class="lab" x="23" y="344">（抑える）</text>
   <path class="ar" d="M124 66 H129"/><path class="ah" d="M135 66 L128 62 V70 Z"/>
   <path class="ar" d="M124 141 H129"/><path class="ah" d="M135 141 L128 137 V145 Z"/>
   <path class="ar" d="M124 249 H129"/><path class="ah" d="M135 249 L128 245 V253 Z"/>
-  <path class="ar" d="M124 327 H129"/><path class="ah" d="M135 327 L128 323 V331 Z"/>
-  <path class="ar" d="M124 376 H129"/><path class="ah" d="M135 376 L128 372 V380 Z"/>
+  <path class="ar" d="M124 301 H129"/><path class="ah" d="M135 301 L128 297 V305 Z"/>
+  <path class="ar" d="M124 350 H129"/><path class="ah" d="M135 350 L128 346 V354 Z"/>
   <text class="hm" x="137" y="71">TSH</text>
   <path class="ar" d="M173.9 66 H177.9"/><path class="ah" d="M183.9 66 L176.9 62 V70 Z"/>
   <text class="lab" x="185.9" y="71">甲状腺</text>
@@ -58,42 +58,36 @@
   <rect class="fr" x="232.5" y="227" width="100" height="44" rx="4"/>
   <text class="lab" x="282.5" y="245" text-anchor="middle">女性生殖器・</text>
   <text class="lab" x="282.5" y="264" text-anchor="middle">男性生殖器</text>
-  <text class="lab" x="137" y="290">FSHもLHも、女性と男性の</text>
-  <text class="lab" x="137" y="309">両方の生殖器に働く。</text>
-  <text class="hm" x="137" y="332">GH</text>
-  <path class="ar" d="M164 327 H168"/><path class="ah" d="M174 327 L167 323 V331 Z"/>
-  <text class="lab" x="176" y="332">全身</text>
-  <path class="ar" d="M208 327 H212"/><path class="ah" d="M218 327 L211 323 V331 Z"/>
-  <text class="lab" x="220" y="332">身体の成長促進</text>
-  <text class="hm" x="137" y="381">PRL</text>
-  <path class="ar" d="M172 376 H176"/><path class="ah" d="M182 376 L175 372 V380 Z"/>
-  <text class="lab" x="184" y="381">乳腺</text>
-  <path class="ar" d="M216 376 H220"/><path class="ah" d="M226 376 L219 372 V380 Z"/>
-  <text class="lab" x="228" y="381">乳汁産生促進</text>
-  <text class="lab" x="273" y="400" text-anchor="middle">（乳をつくる働きが高まる）</text>
-  <rect class="band" x="0.7" y="410" width="51.3" height="114" rx="6"/>
-  <text class="hd" x="31" y="488" text-anchor="middle">後葉</text>
+  <text class="hm" x="137" y="306">GH</text>
+  <path class="ar" d="M164 301 H168"/><path class="ah" d="M174 301 L167 297 V305 Z"/>
+  <text class="lab" x="176" y="306">全身</text>
+  <path class="ar" d="M208 301 H212"/><path class="ah" d="M218 301 L211 297 V305 Z"/>
+  <text class="lab" x="220" y="306">身体の成長促進</text>
+  <text class="hm" x="137" y="355">PRL</text>
+  <path class="ar" d="M172 350 H176"/><path class="ah" d="M182 350 L175 346 V354 Z"/>
+  <text class="lab" x="184" y="355">乳腺</text>
+  <path class="ar" d="M216 350 H220"/><path class="ah" d="M226 350 L219 346 V354 Z"/>
+  <text class="lab" x="228" y="355">乳汁産生促進</text>
+  <text class="lab" x="273" y="374" text-anchor="middle">（乳をつくる働きが高まる）</text>
+  <rect class="band" x="0.7" y="384" width="51.3" height="114" rx="6"/>
+  <text class="hd" x="31" y="462" text-anchor="middle">後葉</text>
   <circle class="dot" cx="12" cy="21" r="2.8"/><circle class="dot" cx="5" cy="21" r="2.8"/>
-  <path class="nv" d="M12 21 V453 H58"/><path class="ah" d="M64 453 L57 449 V457 Z"/>
-  <path class="nv" d="M5 21 V512 H58"/><path class="ah" d="M64 512 L57 508 V516 Z"/>
-  <text class="hm" x="66" y="458">オキシトシン</text>
-  <path class="ar" d="M159 450 L172.5 437.7"/><path class="ah" d="M178 434 L169.9 435.4 L174.9 441.6 Z"/>
-  <path class="ar" d="M159 456 L172.5 468.3"/><path class="ah" d="M178 472 L169.9 470.6 L174.9 464.4 Z"/>
-  <text class="lab" x="180" y="437">乳腺</text>
-  <path class="ar" d="M212 432 H216"/><path class="ah" d="M222 432 L215 428 V436 Z"/>
-  <text class="lab" x="224" y="437">乳汁分泌</text>
-  <text class="lab" x="254" y="456" text-anchor="middle">（乳を出させる）</text>
-  <text class="lab" x="180" y="479">子宮</text>
-  <path class="ar" d="M212 474 H216"/><path class="ah" d="M222 474 L215 470 V478 Z"/>
-  <text class="lab" x="224" y="479">子宮平滑筋収縮</text>
-  <text class="hm" x="66" y="517">バソプレシン</text>
-  <path class="ar" d="M158 512 H172"/><path class="ah" d="M178 512 L171 508 V516 Z"/>
-  <text class="lab" x="180" y="517">腎臓</text>
-  <path class="ar" d="M212 512 H216"/><path class="ah" d="M222 512 L215 508 V516 Z"/>
-  <text class="lab" x="224" y="517">水の再吸収促進、</text>
-  <text class="lab" x="224" y="536">尿量減少</text>
-  <path class="nv" d="M350 425 q6 0 6 6 V478 q0 6 6 6 q-6 0 -6 6 V539 q0 6 -6 6"/>
-  <path class="ar" d="M362 484 H376 V555"/>
-  <text class="lab" x="396" y="574" text-anchor="end">オキシトシンもバソプレシンも、</text>
-  <text class="lab" x="396" y="593" text-anchor="end">視床下部でつくられ、後葉から出る</text>
+  <path class="nv" d="M12 21 V427 H58"/><path class="ah" d="M64 427 L57 423 V431 Z"/>
+  <path class="nv" d="M5 21 V486 H58"/><path class="ah" d="M64 486 L57 482 V490 Z"/>
+  <text class="hm" x="66" y="432">オキシトシン</text>
+  <path class="ar" d="M159 424 L172.5 411.7"/><path class="ah" d="M178 408 L169.9 409.4 L174.9 415.6 Z"/>
+  <path class="ar" d="M159 430 L172.5 442.3"/><path class="ah" d="M178 446 L169.9 444.6 L174.9 438.4 Z"/>
+  <text class="lab" x="180" y="411">乳腺</text>
+  <path class="ar" d="M212 406 H216"/><path class="ah" d="M222 406 L215 402 V410 Z"/>
+  <text class="lab" x="224" y="411">乳汁分泌</text>
+  <text class="lab" x="254" y="430" text-anchor="middle">（乳を出させる）</text>
+  <text class="lab" x="180" y="453">子宮</text>
+  <path class="ar" d="M212 448 H216"/><path class="ah" d="M222 448 L215 444 V452 Z"/>
+  <text class="lab" x="224" y="453">子宮平滑筋収縮</text>
+  <text class="hm" x="66" y="491">バソプレシン</text>
+  <path class="ar" d="M158 486 H172"/><path class="ah" d="M178 486 L171 482 V490 Z"/>
+  <text class="lab" x="180" y="491">腎臓</text>
+  <path class="ar" d="M212 486 H216"/><path class="ah" d="M222 486 L215 482 V490 Z"/>
+  <text class="lab" x="224" y="491">水の再吸収促進、</text>
+  <text class="lab" x="224" y="510">尿量減少</text>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 410 742" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 410 574" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">血液の流れ</title>
-  <desc id="d">心臓を中心に、血液の通り道を描いた図である。心臓は、仕切りで右側と左側の二つに分けて描かれている。全身から上大静脈と下大静脈で戻った血液は、心臓の右側に入り、肺動脈で肺へ送られる。肺へ向かう血液は100%と書かれている。肺から肺静脈で戻った血液は、心臓の左側に入り、大動脈で全身へ送られる。全身へ向かう血液は95%で、脳、消化管、肝臓、腎臓、皮膚、筋肉へと分かれて流れる。消化管を通った血液は、門脈を通って肝臓に入る。心臓自身にも、冠動脈（冠状動脈）を通して5%が流れる。動脈は実線、静脈は点線で描かれ、凡例がある。図の下には注が二つある。一つは、心臓が送り出す血液は毎分約5リットルで、同じ血液がまず肺へ、肺から戻ると全身へ送られる、という注。もう一つは、肝臓の約28%は動脈から入る約8%と門脈から入る約20%を足した数で、どれも心臓が送り出す血液全体に対する割合であることと、門脈の約20%は消化管の30%前後と同じ血液を数えているので、割合を足すと100%をこえることを書いた注である。図の下の左の端に「体の右」、右の端に「体の左」と書いてある。</desc>
+  <desc id="d">心臓を中心に、血液の通り道を描いた図である。心臓は、仕切りで右側と左側の二つに分けて描かれている。全身から上大静脈と下大静脈で戻った血液は、心臓の右側に入り、肺動脈で肺へ送られる。肺へ向かう血液は100%と書かれている。肺から肺静脈で戻った血液は、心臓の左側に入り、大動脈で全身へ送られる。全身へ向かう血液は95%で、脳、消化管、肝臓、腎臓、皮膚、筋肉へと分かれて流れる。消化管から出る道は二本ある。太いほうは門脈で、肝臓に入る。細いほうには「食道・肛門周囲」と書かれていて、肝臓を通らずに、上大静脈・下大静脈に合流する。肝臓には、固有肝動脈からも血液が入る。残りの5%は、冠動脈（冠状動脈）を通って心臓自身へ流れる。動脈は実線、静脈は点線で描かれ、凡例がある。図の下の左の端に「体の右」、右の端に「体の左」と書いてある。</desc>
   <style>
     .lab{fill:currentColor;font-size:15px}
     .box{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.2}
@@ -8,6 +8,8 @@
     .heart{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
     .ar{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
     .vn{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:6 3}
+    .pv{stroke-width:2.6;stroke-dasharray:7 3.5}
+    .th{stroke-width:1.1;stroke-dasharray:4 2.5}
     .ah{fill:currentColor}
     .ld{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
     .sep{fill:none;stroke:currentColor;stroke-width:1.6}
@@ -38,15 +40,15 @@
   <!-- 肺の輪：右側→肺動脈→肺→肺静脈→左側 -->
   <path class="ar" d="M138 147 V88"/>
   <path class="ah" d="M138 77 L132 89 L144 89 Z"/>
-  <text class="lab" x="132" y="96" text-anchor="end">肺動脈</text>
-  <text class="lab" x="132" y="116" text-anchor="end">肺へ（100%）</text>
-  <text class="lab" x="132" y="136" text-anchor="end">毎分約5リットル</text>
+  <text class="lab" x="128" y="96" text-anchor="end">肺動脈</text>
+  <text class="lab" x="128" y="116" text-anchor="end">肺へ（100%）</text>
+  <text class="lab" x="128" y="136" text-anchor="end">毎分約5リットル</text>
   <path class="vn" d="M202 77 V136"/>
   <path class="ah" d="M202 147 L196 135 L208 135 Z"/>
   <text class="lab" x="208" y="108">肺静脈</text>
 
   <!-- 大動脈と枝 -->
-  <path class="ar" d="M235 176 H382 V38 M382 176 V525"/>
+  <path class="ar" d="M235 176 H382 V32 M382 176 V525"/>
   <path class="ah" d="M373 32 L385 26 L385 38 Z"/>
   <path class="ah" d="M300 176 L288 170 L288 182 Z"/>
   <path class="ah" d="M382 112 L376 124 L388 124 Z"/>
@@ -67,7 +69,7 @@
   <text class="lab" x="232" y="320" text-anchor="middle">消化管（30%前後）</text>
   <rect class="box" x="106" y="382" width="252" height="56" rx="6"/>
   <text class="lab" x="232" y="404" text-anchor="middle">肝臓（約28%）毎分約1.4リットル</text>
-  <text class="lab" x="350" y="428" text-anchor="end">肝臓（動脈から約8%）</text>
+  <text class="lab" x="350" y="428" text-anchor="end">肝臓（固有肝動脈から約8%）</text>
   <rect class="box" x="106" y="442" width="252" height="30" rx="6"/>
   <text class="lab" x="232" y="462" text-anchor="middle">腎臓（約23%）毎分約1.2リットル</text>
   <rect class="box" x="106" y="476" width="252" height="30" rx="6"/>
@@ -84,10 +86,17 @@
   <path class="ah" d="M359 525 L371 519 L371 531 Z"/>
 
   <!-- 門脈 -->
-  <path class="vn" d="M140 331 V371"/>
+  <path class="vn pv" d="M140 331 V371"/>
   <path class="ah" d="M140 382 L134 370 L146 370 Z"/>
   <text class="lab" x="150" y="351">門脈</text>
   <text class="lab" x="150" y="373">肝臓（門脈から約20%）</text>
+
+  <!-- 門脈を通らない細い道：下大静脈をまたいで左へ出て、上大静脈と下大静脈に分かれて入る -->
+  <path class="vn th" d="M105 306 H94"/><path class="vn" style="stroke-width:1.1;stroke-dasharray:none" d="M94 306 A6 6 0 0 0 82 306"/><path class="vn th" d="M82 306 H62 V186"/><path class="vn th" d="M62 252 H79"/>
+  <path class="ah" d="M62 177 L57 187 L67 187 Z"/>
+  <path class="ah" d="M87.5 252 L77.5 247 L77.5 257 Z"/>
+  <text class="lab" x="56" y="274" text-anchor="end">食道・</text>
+  <text class="lab" x="56" y="293" text-anchor="end">肛門周囲</text>
 
   <!-- 下大静脈 -->
   <path class="vn" d="M105 410 H88 M105 457 H88 M105 491 H88 M105 525 H88 V206 H113"/>
@@ -97,21 +106,11 @@
   <text class="lab" x="20" y="348">下大静脈</text>
   <text class="lab" x="36" y="488">心臓へ</text>
 
-  <!-- 凡例と注 -->
+  <!-- 凡例 -->
   <text class="lab" x="-8" y="563">体の右</text>
   <path class="ar" d="M66 558 H96"/>
   <text class="lab" x="104" y="563">実線：動脈</text>
   <path class="vn" d="M206 558 H236"/>
   <text class="lab" x="244" y="563">点線：静脈</text>
   <text class="lab" x="398" y="563" text-anchor="end">体の左</text>
-  <text class="lab" x="-8" y="586">心臓が送り出す血液は毎分約5リットルで、</text>
-  <text class="lab" x="-8" y="604">同じ血液がまず肺へ、肺から戻ると全身へ送られる。</text>
-  <text class="lab" x="-8" y="626">肝臓の約28%は、動脈から入る約8%と門脈から入る</text>
-  <text class="lab" x="-8" y="644">約20%を足した数で、三つとも、心臓が送り出す血液</text>
-  <text class="lab" x="-8" y="662">全体に対する割合である。門脈の約20%は消化管を</text>
-  <text class="lab" x="-8" y="680">通ってきた血液で、消化管の30%前後と同じ血液を</text>
-  <text class="lab" x="-8" y="698">数えているので、臓器ごとの割合を足すと100%を</text>
-  <text class="lab" x="-8" y="716">こえる。どの数も別々に見積もったおおよその数なので、</text>
-  <text class="lab" x="-8" y="734">消化管と門脈の数もぴったりは合わない。</text>
-
 </svg>

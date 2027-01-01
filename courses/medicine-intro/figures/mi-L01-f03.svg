@@ -13,7 +13,6 @@
     .arr{fill:none;stroke:currentColor;stroke-width:1.8}
     .lead{fill:none;stroke:currentColor;stroke-width:1}
     .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
-    .dot{fill:currentColor} .dh{fill:#f6f4ef}
     .ru{stroke:currentColor;stroke-width:1;opacity:.35}
     .gl{fill:#F9F8FB;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
     .go{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round} .gs{fill:#F9F8FB}
@@ -86,10 +85,10 @@
   <path d="M370.0 58.0 L370.0 60.5 L370.0 63.0 L370.0 65.5 L370.0 68.0 L370.0 70.5 L370.0 73.0 L370.0 75.5 L370.0 78.0 L370.0 80.5 L370.0 83.0 L370.0 85.5 L370.0 88.0 L370.0 90.5 L370.0 93.0 L370.0 95.5 L370.0 97.0" fill="none" stroke="#3F5268" stroke-width="4" stroke-linejoin="round"/><path d="M370.0 108.0 L363.0 96.0 L377.0 96.0 Z" fill="#3F5268"/>
   <text class="sm" x="362" y="74" text-anchor="end">空気</text>
   <text class="sm" x="2" y="126">微生物</text>
-  <path class="halo" d="M48 121 L86.5 122"/><circle class="dh" cx="86.5" cy="122" r="3.2"/><path class="lead" d="M48 121 L86.5 122"/><circle class="dot" cx="86.5" cy="122" r="2"/>
+  <path class="halo" d="M48 121 L89 122"/><path class="lead" d="M48 121 L92.2 122"/>
   <text class="sm" x="330" y="206">ここで</text>
   <text class="sm" x="330" y="225">止まる</text>
-  <path class="halo" d="M344 192 L341 180"/><circle class="dh" cx="341" cy="180" r="3.2"/><path class="lead" d="M344 192 L341 180"/><circle class="dot" cx="341" cy="180" r="2"/>
+  <path class="halo" d="M345 191 L343.3 175"/><path class="lead" d="M345 191 L343.2 172.2"/>
   <text class="hb" x="92" y="252" text-anchor="middle">煮た肉汁</text>
   <text class="hb" x="258" y="252" text-anchor="middle">煮た肉汁</text>
   <text class="h" x="92" y="312" text-anchor="middle">腐る</text>

@@ -1,44 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 606" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">機能プロフィールの形：知的障害・境界知能・学習障害・自閉スペクトラム症</title>
-  <desc id="d">機能ごとの発達レベルを折れ線で示し、定型（破線）と比べた図。知的障害はどの機能も全体に低く、境界知能は全体に、定型と知的障害の中間の高さに位置する。学習障害は特定の機能だけが著しく低く、ほかの機能は定型とほぼ同じ水準である。自閉スペクトラム症は機能間の凸凹が大きく、とても苦手な機能がある一方、定型を上回る機能をもつこともある。境界知能に1つだけ苦手な領域が重なると、境界知能とみるか学習障害とみるかの判断が難しい。</desc>
+  <desc id="d">折れ線の図が、縦に4つ並んでいる。どの図も、縦の軸は機能ごとの発達レベルで、上に行くほど高い。横の軸には、いろいろな機能が並ぶ。1つ目の図には、縦の軸に「発達レベル」、横の軸に「機能」と書いてある。どの図にも、比べるための破線が1本あり、「定型」と書いてある。破線は、ほぼ平らである。1つ目の図の見出しは「知的障害と境界知能」で、実線が2本ある。「知的障害」の線は、全体が低いところにある。「境界知能」の線は、全体が、定型の線と知的障害の線の中間にある。2つ目の図の見出しは「学習障害」である。実線は、定型の線とほぼ同じ高さだが、1か所だけ深く落ちている。3つ目の図の見出しは「自閉スペクトラム症」である。実線は大きく上下していて、とても低いところもあれば、定型の線より高いところもある。4つ目の図の見出しは「どの機能も低めで、1つだけ大きく落ちているとき」である。実線は、全体が低めで、そのうえ1か所だけ、さらに低くなっている。</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+  </defs>
   <style>
-    .ax{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.6}
-    .ref{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:6 4}
-    .ln{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round}
-    .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .h{fill:currentColor;font-size:16px;font-weight:700}
+    .lab{fill:currentColor;font-size:15px}
+    .b{fill:currentColor;font-size:15px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bx{fill:#F4F2F7;stroke:currentColor;stroke-width:1.5}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35} .axx{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.6} .ref{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:6 4} .ln{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round}
   </style>
-  <text class="sm" x="16" y="26">縦：機能ごとの発達レベル（上ほど高い）</text>
-  <text class="sm" x="16" y="46">横：機能（破線は定型）</text>
-  <!-- 段1 -->
-  <text class="it" x="16" y="78"><tspan font-weight="600">知的障害</tspan>：どの機能も全体に低い</text>
-  <text class="it" x="16" y="98"><tspan font-weight="600">境界知能</tspan>：全体に、定型と知的障害の中間</text>
-  <path class="ax" d="M44 104 L44 176 L300 176"/>
-  <polyline class="ref" points="52,120 100,117 148,122 196,118 244,123 292,119"/>
-  <text class="sm" x="308" y="124">定型</text>
-  <polyline class="ln" points="52,142 100,139 148,144 196,140 244,145 292,141"/>
-  <polyline class="ln" points="52,164 100,161 148,166 196,162 244,167 292,163"/>
-  <text class="sm" x="308" y="146">境界知能</text>
-  <text class="sm" x="308" y="168">知的障害</text>
-  <!-- 段2 -->
-  <text class="it" x="16" y="208"><tspan font-weight="600">学習障害</tspan>：特定の機能だけが著しく低い</text>
-  <text class="sm" x="16" y="228">（ほかの機能は定型とほぼ同じ水準）</text>
-  <path class="ax" d="M44 234 L44 306 L300 306"/>
-  <polyline class="ref" points="52,250 100,247 148,252 196,248 244,253 292,249"/>
-  <text class="sm" x="308" y="254">定型</text>
-  <polyline class="ln" points="52,253 100,250 148,255 196,294 244,256 292,252"/>
-  <!-- 段3 -->
-  <text class="it" x="16" y="338"><tspan font-weight="600">自閉スペクトラム症</tspan>：機能間の凸凹が大きい</text>
-  <text class="sm" x="16" y="358"><tspan>（とても苦手な機能があり、</tspan><tspan x="30" dy="20">定型を上回る機能をもつこともある）</tspan></text>
-  <path class="ax" d="M44 384 L44 456 L300 456"/>
-  <polyline class="ref" points="52,400 100,397 148,402 196,398 244,403 292,399"/>
-  <text class="sm" x="308" y="404">定型</text>
-  <polyline class="ln" points="52,414 100,388 148,442 196,404 244,428 292,392"/>
-  <!-- 段4 -->
-  <text class="it" x="16" y="488"><tspan font-weight="600">境界知能</tspan>に1つだけ苦手な領域が重なると、</text>
-  <text class="sm" x="16" y="508">境界知能とみるか学習障害とみるかの判断が難しい</text>
-  <path class="ax" d="M44 514 L44 586 L300 586"/>
-  <polyline class="ref" points="52,530 100,527 148,532 196,528 244,533 292,529"/>
-  <text class="sm" x="308" y="534">定型</text>
-  <polyline class="ln" points="52,552 100,549 148,554 196,574 244,555 292,551"/>
+  <text class="b" x="12" y="20">知的障害と境界知能</text>
+  <path class="axx" d="M44 32 V104 H300"/>
+  <polyline class="ref" points="52,48 100,45 148,50 196,46 244,51 292,47"/>
+  <polyline class="ln" points="52,70 100,67 148,72 196,68 244,73 292,69"/>
+  <polyline class="ln" points="52,92 100,89 148,94 196,90 244,95 292,91"/>
+  <text class="sm" x="308" y="52">定型</text>
+  <text class="sm" x="308" y="74">境界知能</text>
+  <text class="sm" x="308" y="96">知的障害</text>
+  <text class="sm" x="26" y="44" text-anchor="middle">発</text>
+  <text class="sm" x="26" y="59.2" text-anchor="middle">達</text>
+  <text class="sm" x="26" y="74.4" text-anchor="middle">レ</text>
+  <text class="sm" x="26" y="89.6" text-anchor="middle">ベ</text>
+  <text class="sm" x="26" y="104.8" text-anchor="middle">ル</text>
+  <text class="sm" x="300" y="124" text-anchor="end">機能</text>
+  <text class="b" x="12" y="160">学習障害</text>
+  <path class="axx" d="M44 172 V244 H300"/>
+  <polyline class="ref" points="52,188 100,185 148,190 196,186 244,191 292,187"/>
+  <polyline class="ln" points="52,191 100,188 148,193 196,232 244,194 292,190"/>
+  <text class="sm" x="308" y="192">定型</text>
+  <text class="b" x="12" y="282">自閉スペクトラム症</text>
+  <path class="axx" d="M44 294 V366 H300"/>
+  <polyline class="ref" points="52,310 100,307 148,312 196,308 244,313 292,309"/>
+  <polyline class="ln" points="52,324 100,298 148,352 196,314 244,338 292,302"/>
+  <text class="sm" x="308" y="314">定型</text>
+  <text class="b" x="12" y="404">どの機能も低めで、1つだけ大きく落ちているとき</text>
+  <path class="axx" d="M44 416 V488 H300"/>
+  <polyline class="ref" points="52,432 100,429 148,434 196,430 244,435 292,431"/>
+  <polyline class="ln" points="52,454 100,451 148,456 196,476 244,457 292,453"/>
+  <text class="sm" x="308" y="436">定型</text>
 </svg>

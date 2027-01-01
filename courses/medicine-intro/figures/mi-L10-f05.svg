@@ -29,9 +29,9 @@
   <text class="hd" x="45" y="134" text-anchor="end">髄膜</text>
 
   <path class="ld" d="M298 44 H308 M298 87 H308 M298 105 L308 108"/>
-  <path class="ld" d="M286 125 L308 128 M270 148 L308 168 M298 177 L308 190"/>
+  <path class="ld" d="M286 125 L308 128 M262 143 L308 168 M298 177 L308 190"/>
   <path class="ld" d="M298 240 H308"/>
-  <circle class="dt" cx="286" cy="125" r="2"/><circle class="dt" cx="270" cy="148" r="2"/>
+  <circle class="dt" cx="286" cy="125" r="2"/><circle class="dt" cx="262" cy="143" r="2"/>
   <text class="lab" x="312" y="49">頭蓋骨</text>
   <text class="lab" x="312" y="92">硬膜</text>
   <text class="lab" x="312" y="113">クモ膜</text>

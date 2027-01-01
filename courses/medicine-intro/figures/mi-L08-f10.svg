@@ -1,126 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 654" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 676" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">腰椎と頸椎の図（模式図）</title>
-  <desc id="d">この図は、背骨の椎間板や骨、靱帯（じんたい）が変化すると、その近くの神経が押されることを示す。押された神経の先に、しびれや痛みが出る。二つの図がある。腰椎拡大図は変化の前と後を並べる。前の図には脊柱管、馬尾神経、椎間板、後縦靱帯、黄色靱帯が示されている。後の図には馬尾神経、椎間板の突出、靱帯の肥厚、骨・関節の変形、脊椎骨のずれが示されている。頸椎横断図では、椎間板変性により生じた骨の出っ張り（骨棘）が神経根を圧迫している（圧迫された神経根）。図の下に「神経根症」とある。頸椎横断図には椎間板、脊髄、神経根、棘突起も示されている。</desc>
+  <desc id="d">背骨の図が二つある。一つは、腰の背骨（腰椎）を拡大した図で、変化の前と後が矢印でつながっている。前の図には、脊柱管、馬尾神経、椎間板、後縦靱帯、黄色靱帯の名前がある。後の図では、椎間板が突き出し、靱帯が厚くなり、骨や関節の形が変わり、骨の位置がずれて、馬尾神経の通る所が狭くなっている。それぞれに「椎間板の突出」「靱帯の肥厚」「骨・関節の変形」「脊椎骨のずれ」と書いてある。もう一つは、首の背骨（頸椎）を横に切った図で、椎間板、脊髄、神経根、棘突起の名前がある。椎間板のふちから「骨の出っ張り（骨棘）」がのびて神経根を押していて、「圧迫された神経根」「神経根症」と書いてある。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
   <style>
-    .box{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-width:1.6}
-    .boxd{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
-    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
-    .arrd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}
-    .dash{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4}
-    .dots{fill:none;stroke:currentColor;stroke-width:2.4;stroke-dasharray:0.1 6;stroke-linecap:round}
-    .thin{fill:none;stroke:currentColor;stroke-width:1.2}
-    .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .thick{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .peri{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:2.6}
-    .cross{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-    .faint{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1}
-    .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .body{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.4}
-    .fill1{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:1.4}
-    .fill2{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.6}
-    .fill3{fill:currentColor;fill-opacity:.55;stroke:currentColor;stroke-width:1}
-    .shade{fill:currentColor;fill-opacity:.4;stroke:none}
-    .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
-    .ttl{fill:currentColor;font-size:18px;font-weight:700}
+    .lead{fill:none;stroke:currentColor;stroke-width:1}
+    .halo{fill:none;stroke:#f6f4ef;stroke-width:3.6;stroke-opacity:.9}
+    .dot{fill:currentColor} .dh{fill:#f6f4ef}
+    .arr{fill:none;stroke:currentColor;stroke-width:1.8}
+    .sm{fill:currentColor;font-size:14.6px}
+    .bn{fill:#ECEAF0;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+    .bx{fill:#C9C4D3;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+    .cn{fill:#FBFAF8;stroke:none}
+    .dk{fill:#B4C4D6;stroke:#3F5268;stroke-width:1.2;stroke-linejoin:round}
+    .lg{fill:#F1D98A;stroke:#7A6420;stroke-width:1.1;stroke-linejoin:round}
+    .pl{fill:#FBFAF8;stroke:#4A4752;stroke-width:1.1;stroke-linejoin:round}
+    .nv{fill:#977E8D;stroke:#4B3742;stroke-width:1.1;stroke-linejoin:round}
+    .nf{fill:none;stroke:#4B3742;stroke-width:.8;stroke-opacity:.6}
+    .cd{fill:#977E8D;stroke:#4B3742;stroke-width:1.3}
+    .bad{fill:#E0402E;stroke:#FBFAF8;stroke-width:1.4}
+    .big{fill:#D3D0DB;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+    .ru{stroke:currentColor;stroke-width:1;opacity:.35}
   </style>
-  <text class="h" x="200.0" y="22.0" text-anchor="middle">腰椎拡大図</text>
-  <text class="sm" x="316.0" y="44.0" text-anchor="middle">馬尾神経</text>
-  <path class="lead" d="M316 48 L308 100"/>
-  <text class="sm" x="222.0" y="66.0">椎間板の突出</text>
-  <path class="lead" d="M262 70 L292 138"/>
-  <text class="sm" x="394.0" y="66.0" text-anchor="end">靱帯の肥厚</text>
-  <path class="lead" d="M360 70 L320 134"/>
-  <g transform="translate(0 30)">
-  <rect class="fill1" x="62" y="52" width="46" height="50" rx="5"/>
-  <rect class="body" x="144" y="58" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="62" y="112" width="46" height="50" rx="5"/>
-  <rect class="body" x="144" y="118" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="62" y="172" width="46" height="50" rx="5"/>
-  <rect class="body" x="144" y="178" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="62" y="232" width="46" height="50" rx="5"/>
-  <rect class="body" x="144" y="238" width="28" height="38" rx="8"/>
-  <rect class="fill2" x="62" y="102" width="46" height="10"/>
-  <rect class="fill2" x="62" y="162" width="46" height="10"/>
-  <rect class="fill2" x="62" y="222" width="46" height="10"/>
-  <path class="thin" d="M108 50 L108 282"/>
-  <rect class="fill3" x="108" y="50" width="4" height="232"/>
-  <path class="thin" d="M140 50 L140 282"/>
-  <path class="faint" d="M118 50 L118 282"/>
-  <path class="faint" d="M124 50 L124 282"/>
-  <path class="faint" d="M130 50 L130 282"/>
-  <rect class="fill3" x="140" y="90.5" width="5" height="33"/>
-  <rect class="fill3" x="140" y="150.5" width="5" height="33"/>
-  <rect class="fill3" x="140" y="210.5" width="5" height="33"/>
-  <text class="sm" x="121.0" y="44.0" text-anchor="middle">脊柱管</text>
-  <path class="lead" d="M121 48 L121 62"/>
-  <text class="sm" x="4.0" y="84.0">馬尾</text>
-  <text class="sm" x="4.0" y="100.0">神経</text>
-  <path class="lead" d="M34 90 L122 90"/>
-  <text class="sm" x="4.0" y="172.0">椎間板</text>
-  <path class="lead" d="M48 168 L82 166"/>
-  <text class="sm" x="4.0" y="244.0">後縦</text>
-  <text class="sm" x="4.0" y="260.0">靱帯</text>
-  <path class="lead" d="M34 250 L110 250"/>
-  <text class="sm" x="142.0" y="304.0" text-anchor="middle">黄色靱帯</text>
-  <path class="lead" d="M142 290 L142.5 230"/><circle class="dot" cx="142.5" cy="230" r="1.8"/>
-  <path class="fill2" d="M184.0 166.0 L200.0 166.0 L200.0 172.0 L212.0 160.0 L200.0 148.0 L200.0 154.0 L184.0 154.0 Z"/>
-  <rect class="fill1" x="238" y="52" width="46" height="50" rx="5"/>
-  <rect class="body" x="320" y="58" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="238" y="112" width="46" height="50" rx="5"/>
-  <rect class="body" x="320" y="118" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="246" y="172" width="46" height="50" rx="5"/>
-  <rect class="body" x="328" y="178" width="28" height="38" rx="8"/>
-  <rect class="fill1" x="246" y="232" width="46" height="50" rx="5"/>
-  <rect class="body" x="328" y="238" width="28" height="38" rx="8"/>
-  <rect class="fill2" x="238" y="102" width="46" height="10"/>
-  <rect class="fill2" x="246" y="162" width="46" height="10"/>
-  <rect class="fill2" x="246" y="222" width="46" height="10"/>
-  <path class="fill2" d="M284 100 C300 102 300 114 284 114 Z"/>
-  <path class="thin" d="M286 50 L286 104 C302 106 302 116 288 118 L294 282"/>
-  <path class="thin" d="M316 50 L316 98 C306 104 306 120 316 126 L324 282"/>
-  <path class="faint" d="M300 50 L300 100 C302 112 304 120 304 140 L308 282"/>
-  <path class="faint" d="M304 50 L304 100 C306 112 308 120 308 140 L312 282"/>
-  <path class="faint" d="M308 50 L308 100 C310 112 312 120 312 140 L316 282"/>
-  <ellipse class="fill3" cx="318" cy="108" rx="8" ry="12"/>
-  <path class="fill2" d="M328 158 C338 150 348 160 342 170 C336 178 326 172 328 158 Z"/>
-  <text class="sm" x="394.0" y="320.0" text-anchor="end">骨・関節の変形</text>
-  <path class="lead" d="M350 306 L334 172"/>
-  <text class="sm" x="222.0" y="304.0">脊椎骨のずれ</text>
-  <path class="lead" d="M232 290 L245 140 M262 290 L264 200"/><circle class="dot" cx="245" cy="140" r="1.8"/><circle class="dot" cx="264" cy="200" r="1.8"/>
-  <path class="faint" d="M0 336 L400 336"/>
-  <text class="h" x="200.0" y="360.0" text-anchor="middle">頸椎横断図</text>
-  <ellipse class="body" cx="236" cy="414" rx="56" ry="30"/>
-  <ellipse class="fill1" cx="236" cy="414" rx="38" ry="18"/>
-  <text class="sm" x="236.0" y="419.0" text-anchor="middle">椎間板</text>
-  <path class="line" d="M170 432 C162 470 206 500 226 512 L218 556 L254 556 L246 512 C266 500 310 470 302 432"/>
-  <path class="line" d="M180 420 L136 412 L130 436 L174 446 M292 420 L336 412 L342 436 L298 446"/>
-  <circle class="thin" cx="156" cy="426" r="7"/><circle class="thin" cx="316" cy="426" r="7"/>
-  <ellipse class="fill1" cx="150" cy="462" rx="20" ry="11"/><ellipse class="fill1" cx="322" cy="462" rx="20" ry="11"/>
-  <ellipse class="fill2" cx="240" cy="466" rx="24" ry="16"/>
-  <text class="sm" x="240.0" y="471.0" text-anchor="middle">脊髄</text>
-  <path class="thin" d="M216 462 L184 452 L116 420 M216 468 L184 458 L116 426"/>
-  <path class="thin" d="M264 462 L296 450 L356 418 M264 468 L296 456 L356 424"/>
-  <path class="thick" d="M182 438 C186 444 184 450 178 452"/>
-  <ellipse class="fill3" cx="180" cy="455" rx="6" ry="4"/>
-  <text class="sm" x="8.0" y="384.0">椎間板変性により生じた</text>
-  <text class="sm" x="8.0" y="402.0">骨の出っ張り（骨棘）</text>
-  <path class="arr" marker-end="url(#ah)" d="M150.0 406.0 L180.0 446.0"/>
-  <text class="sm" x="60.0" y="434.0" text-anchor="end">神経根</text>
-  <path class="lead" d="M62 430 L116 424"/>
-  <text class="sm" x="8.0" y="498.0">圧迫された</text>
-  <text class="sm" x="8.0" y="516.0">神経根</text>
-  <path class="lead" d="M78 500 L178 458"/>
-  <text class="sm" x="296.0" y="540.0">棘突起</text>
-  <path class="thin" marker-end="url(#ah)" d="M292.0 535.0 L240.0 532.0"/>
-  <text class="h" x="236.0" y="588.0" text-anchor="middle">神経根症</text>
-  </g>
+  <text class="h" x="200" y="20" text-anchor="middle">腰椎拡大図</text>
+  <path class="cn" d="M104 76 H144 V324 H104 Z"/>
+  <path class="nv" d="M129.5 76.0 L129.5 98.3 L129.5 130.2 L129.5 166.1 L129.5 200.0 L129.5 233.9 L129.5 269.8 L129.5 301.7 L129.5 324.0 L112.5 324.0 L112.5 301.7 L112.5 269.8 L112.5 233.9 L112.5 200.0 L112.5 166.1 L112.5 130.2 L112.5 98.3 L112.5 76.0 Z"/>
+  <path class="nf" d="M117 76 V324 M121 76 V324 M125 76 V324"/>
+  <rect class="bn" x="56" y="86" width="48" height="48" rx="5"/><rect class="bn" x="144" y="92" width="30" height="36" rx="8"/>
+  <rect class="bn" x="56" y="146" width="48" height="48" rx="5"/><rect class="bn" x="144" y="152" width="30" height="36" rx="8"/>
+  <rect class="bn" x="56" y="206" width="48" height="48" rx="5"/><rect class="bn" x="144" y="212" width="30" height="36" rx="8"/>
+  <rect class="bn" x="56" y="266" width="48" height="48" rx="5"/><rect class="bn" x="144" y="272" width="30" height="36" rx="8"/>
+  <rect class="dk" x="56" y="134" width="48" height="12" rx="3"/><rect class="lg" x="139.5" y="123" width="5.5" height="34" rx="2"/>
+  <rect class="dk" x="56" y="194" width="48" height="12" rx="3"/><rect class="lg" x="139.5" y="183" width="5.5" height="34" rx="2"/>
+  <rect class="dk" x="56" y="254" width="48" height="12" rx="3"/><rect class="lg" x="139.5" y="243" width="5.5" height="34" rx="2"/>
+  <rect class="pl" x="104" y="76" width="4.4" height="248"/>
+  <path class="lead" d="M144 76 V324"/>
+  <text class="sm" x="134" y="60" text-anchor="middle">脊柱管</text>
+  <path class="halo" d="M134 65 L134 104"/><circle class="dh" cx="134" cy="104" r="3.2"/><path class="lead" d="M134 65 L134 104"/><circle class="dot" cx="134" cy="104" r="2"/>
+  <text class="sm" x="2" y="104">馬尾</text>
+  <text class="sm" x="2" y="121">神経</text>
+  <path class="halo" d="M34 107 L121 118"/><circle class="dh" cx="121" cy="118" r="3.2"/><path class="lead" d="M34 107 L121 118"/><circle class="dot" cx="121" cy="118" r="2"/>
+  <text class="sm" x="2" y="205">椎間板</text>
+  <path class="halo" d="M47 200 L78 200"/><circle class="dh" cx="78" cy="200" r="3.2"/><path class="lead" d="M47 200 L78 200"/><circle class="dot" cx="78" cy="200" r="2"/>
+  <text class="sm" x="2" y="278">後縦</text>
+  <text class="sm" x="2" y="295">靱帯</text>
+  <path class="halo" d="M34 282 L106.2 290"/><circle class="dh" cx="106.2" cy="290" r="3.2"/><path class="lead" d="M34 282 L106.2 290"/><circle class="dot" cx="106.2" cy="290" r="2"/>
+  <text class="sm" x="142" y="350" text-anchor="middle">黄色靱帯</text>
+  <path class="halo" d="M142.5 335 L142.2 260"/><circle class="dh" cx="142.2" cy="260" r="3.2"/><path class="lead" d="M142.5 335 L142.2 260"/><circle class="dot" cx="142.2" cy="260" r="2"/>
+  <path class="big" d="M180 206 H194 V197 L208 212 L194 227 V218 H180 Z"/>
+  <path class="cn" d="M264 76 H300 V190 L312 206 V324 H276 V206 H264 Z"/>
+  <path class="nv" d="M289.0 76.0 L289.0 78.6 L289.0 82.1 L289.0 86.4 L289.0 91.0 L289.0 95.8 L289.0 100.4 L289.0 104.5 L289.0 107.9 L289.0 110.7 L288.9 113.1 L288.9 115.1 L288.9 116.8 L288.8 118.4 L288.7 119.9 L288.6 121.6 L288.5 123.3 L288.3 125.0 L288.0 126.9 L287.8 128.9 L287.6 131.1 L287.4 133.3 L287.1 135.6 L286.9 137.8 L286.7 140.0 L286.6 142.2 L286.4 144.2 L286.3 146.3 L286.2 148.3 L286.1 150.3 L285.9 152.3 L285.7 154.2 L285.3 156.2 L284.9 158.2 L284.2 160.2 L283.5 162.2 L282.8 164.0 L282.1 165.8 L281.6 167.5 L281.2 169.1 L280.9 170.7 L280.9 172.3 L280.9 173.9 L281.1 175.5 L281.3 176.9 L281.6 178.4 L282.0 179.7 L282.4 181.1 L282.8 182.4 L283.2 183.8 L283.7 185.2 L284.3 186.7 L285.0 188.3 L285.8 190.0 L286.6 191.7 L287.6 193.4 L288.6 194.9 L289.5 196.2 L290.7 197.4 L292.2 198.8 L293.9 200.3 L295.8 202.2 L297.6 204.4 L299.4 207.0 L300.7 210.1 L301.6 213.2 L302.2 216.3 L302.5 219.3 L302.7 222.3 L302.8 225.4 L302.9 228.6 L302.9 232.1 L303.0 236.0 L303.1 240.5 L303.1 245.6 L303.1 251.0 L303.1 256.8 L303.1 262.6 L303.0 268.5 L303.0 274.4 L303.0 280.0 L303.0 285.8 L303.0 292.0 L303.0 298.4 L303.0 304.8 L303.0 310.7 L303.0 316.1 L303.0 320.6 L303.0 324.0 L287.0 324.0 L287.0 320.6 L287.0 316.1 L287.0 310.7 L287.0 304.8 L287.0 298.4 L287.0 292.0 L287.0 285.8 L287.0 280.0 L287.0 274.4 L287.0 268.5 L287.0 262.6 L286.9 256.7 L286.9 251.0 L286.9 245.6 L287.0 240.6 L287.0 236.0 L287.2 231.8 L287.4 228.1 L287.8 224.8 L288.1 221.9 L288.4 219.5 L288.5 217.4 L288.5 215.5 L288.3 213.9 L287.9 212.5 L287.4 211.2 L286.5 209.9 L285.4 208.4 L284.0 206.8 L282.5 205.1 L280.9 203.1 L279.4 201.1 L278.2 199.1 L277.1 197.3 L275.9 195.5 L274.8 193.7 L273.7 191.8 L272.7 189.8 L271.8 187.7 L271.2 185.6 L270.8 183.4 L270.6 181.3 L270.6 179.2 L270.8 177.2 L271.0 175.2 L271.3 173.2 L271.7 171.3 L272.1 169.3 L272.5 167.2 L273.0 165.1 L273.6 163.1 L274.3 161.1 L274.9 159.2 L275.5 157.3 L276.1 155.6 L276.7 153.8 L277.3 152.0 L278.1 150.2 L278.9 148.5 L279.7 146.8 L280.4 145.1 L280.9 143.4 L281.2 141.7 L281.3 140.0 L280.9 138.3 L280.3 136.6 L279.4 134.8 L278.4 133.0 L277.3 131.2 L276.2 129.2 L275.2 127.0 L274.5 124.7 L274.1 122.7 L273.7 120.8 L273.5 119.0 L273.3 117.2 L273.2 115.3 L273.1 113.2 L273.1 110.8 L273.0 108.1 L272.9 104.6 L272.9 100.4 L272.9 95.8 L272.9 91.0 L272.9 86.3 L273.0 82.1 L273.0 78.6 L273.0 76.0 Z"/>
+  <path class="nf" d="M277.0 76.0 L277.0 78.6 L277.0 82.1 L277.0 86.4 L276.9 91.0 L276.9 95.8 L276.9 100.4 L277.0 104.5 L277.0 108.0 L277.1 110.8 L277.1 113.1 L277.1 115.2 L277.2 117.0 L277.3 118.7 L277.5 120.4 L277.7 122.1 L278.0 124.0 L278.5 126.0 L279.1 128.0 L279.8 130.0 L280.6 132.1 L281.4 134.1 L282.0 136.1 L282.4 138.0 L282.6 140.0 L282.6 141.9 L282.3 143.8 L281.8 145.7 L281.3 147.6 L280.6 149.4 L280.0 151.3 L279.3 153.1 L278.8 155.0 L278.2 156.9 L277.6 158.8 L276.9 160.7 L276.3 162.6 L275.7 164.4 L275.1 166.3 L274.6 168.2 L274.2 170.0 L274.0 171.8 L273.7 173.6 L273.5 175.3 L273.4 177.1 L273.4 178.8 L273.4 180.5 L273.6 182.3 L274.0 184.0 L274.5 185.8 L275.2 187.5 L276.0 189.2 L277.0 191.0 L278.0 192.8 L279.1 194.5 L280.2 196.2 L281.2 198.0 L282.4 199.7 L283.8 201.3 L285.2 202.8 L286.7 204.4 L288.1 206.0 L289.4 207.8 L290.5 209.8 L291.2 212.0 L291.7 214.4 L291.9 216.8 L291.9 219.4 L291.8 222.1 L291.5 225.1 L291.3 228.4 L291.1 232.0 L291.0 236.0 L291.0 240.5 L291.0 245.6 L291.0 251.0 L291.0 256.8 L291.0 262.6 L291.0 268.5 L291.0 274.4 L291.0 280.0 L291.0 285.8 L291.0 292.0 L291.0 298.4 L291.0 304.8 L291.0 310.7 L291.0 316.1 L291.0 320.6 L291.0 324.0"/>
+  <path class="nf" d="M281.0 76.0 L281.0 78.6 L281.0 82.1 L281.0 86.4 L281.0 91.0 L281.0 95.8 L281.0 100.4 L281.0 104.5 L281.0 108.0 L281.0 110.8 L281.0 113.1 L281.1 115.2 L281.1 117.0 L281.1 118.7 L281.2 120.4 L281.3 122.1 L281.5 124.0 L281.8 126.0 L282.1 128.0 L282.5 130.0 L283.0 132.1 L283.4 134.1 L283.7 136.1 L283.9 138.0 L284.0 140.0 L283.9 141.9 L283.7 143.8 L283.3 145.7 L282.9 147.6 L282.5 149.4 L282.0 151.3 L281.5 153.1 L281.0 155.0 L280.5 156.9 L279.9 158.8 L279.2 160.7 L278.5 162.6 L277.9 164.4 L277.3 166.3 L276.8 168.2 L276.5 170.0 L276.3 171.8 L276.1 173.6 L276.0 175.3 L276.0 177.1 L276.1 178.8 L276.3 180.5 L276.6 182.3 L277.0 184.0 L277.5 185.8 L278.2 187.5 L279.0 189.2 L279.9 191.0 L280.8 192.8 L281.9 194.5 L282.9 196.2 L284.0 198.0 L285.2 199.7 L286.6 201.3 L288.1 202.8 L289.7 204.4 L291.1 206.0 L292.5 207.8 L293.6 209.8 L294.5 212.0 L295.0 214.4 L295.3 216.8 L295.4 219.4 L295.4 222.1 L295.3 225.1 L295.1 228.4 L295.0 232.0 L295.0 236.0 L295.0 240.5 L295.0 245.6 L295.0 251.0 L295.0 256.8 L295.0 262.6 L295.0 268.5 L295.0 274.4 L295.0 280.0 L295.0 285.8 L295.0 292.0 L295.0 298.4 L295.0 304.8 L295.0 310.7 L295.0 316.1 L295.0 320.6 L295.0 324.0"/>
+  <path class="nf" d="M285.0 76.0 L285.0 78.6 L285.0 82.1 L285.0 86.4 L285.0 91.0 L285.0 95.8 L285.0 100.4 L285.0 104.5 L285.0 108.0 L285.0 110.8 L285.0 113.1 L285.0 115.2 L285.0 117.0 L285.0 118.7 L285.0 120.4 L285.0 122.1 L285.0 124.0 L285.0 126.0 L285.1 128.0 L285.2 130.0 L285.3 132.1 L285.4 134.1 L285.4 136.1 L285.4 138.0 L285.4 140.0 L285.2 141.9 L285.1 143.8 L284.9 145.7 L284.6 147.6 L284.3 149.4 L284.0 151.3 L283.6 153.1 L283.2 155.0 L282.8 156.9 L282.2 158.8 L281.5 160.7 L280.8 162.6 L280.1 164.4 L279.5 166.3 L279.1 168.2 L278.8 170.0 L278.6 171.8 L278.5 173.6 L278.6 175.3 L278.7 177.1 L278.9 178.8 L279.2 180.5 L279.5 182.3 L280.0 184.0 L280.6 185.8 L281.2 187.5 L281.9 189.2 L282.8 191.0 L283.7 192.8 L284.6 194.5 L285.7 196.2 L286.8 198.0 L288.0 199.7 L289.4 201.3 L291.0 202.8 L292.6 204.4 L294.2 206.0 L295.6 207.8 L296.8 209.8 L297.8 212.0 L298.4 214.4 L298.8 216.8 L299.0 219.4 L299.1 222.1 L299.1 225.1 L299.0 228.4 L299.0 232.0 L299.0 236.0 L299.1 240.5 L299.1 245.6 L299.1 251.0 L299.1 256.8 L299.1 262.6 L299.0 268.5 L299.0 274.4 L299.0 280.0 L299.0 285.8 L299.0 292.0 L299.0 298.4 L299.0 304.8 L299.0 310.7 L299.0 316.1 L299.0 320.6 L299.0 324.0"/>
+  <rect class="bn" x="216" y="86" width="48" height="48" rx="5"/>
+  <rect class="bn" x="300" y="92" width="30" height="36" rx="8"/>
+  <rect class="bn" x="216" y="146" width="48" height="48" rx="5"/>
+  <rect class="bn" x="228" y="206" width="48" height="48" rx="5"/>
+  <rect class="bn" x="312" y="212" width="30" height="36" rx="8"/>
+  <rect class="bn" x="228" y="266" width="48" height="48" rx="5"/>
+  <rect class="bn" x="312" y="272" width="30" height="36" rx="8"/>
+  <path class="bx" d="M306 151 L324 151 Q331 151 331 159 L331 180 Q331 188 324 188 L306 188 C300 187 283 184 283 170 C283 156 299 152 306 151 Z"/>
+  <path class="dk" d="M219 134 H262 C272 132 281 135 281 140 C281 145 272 148 262 146 H219 Q216 146 216 143 V137 Q216 134 219 134 Z"/>
+  <rect class="dk" x="222.0" y="194" width="54.0" height="12" rx="3"/><rect class="dk" x="228" y="254" width="48" height="12" rx="3"/>
+  <path class="lg" d="M300 122 C290 125 287.5 133 287.5 140 C287.5 147 291 152 301 153 C304 146 304 130 300 122 Z"/>
+  <rect class="lg" x="307.5" y="243" width="5.5" height="34" rx="2"/><path class="lg" d="M299 187 L304 187 L312 213 L307 215 Z"/>
+  <path class="pl" d="M264 76 L268 76 L268 128 C276 130 284.5 133 284.5 140 C284.5 147 276 150 268 152 L268 194 C272 200 280 204 280 210 L280 324 L276 324 L276 212 L264 196 L264 148 C274 148 281 145 281 140 C281 135 274 132 264 132 Z"/>
+  <path class="lead" d="M300 76 V122 M312 215 V324"/>
+  <text class="sm" x="290" y="40" text-anchor="middle">馬尾神経</text>
+  <path class="halo" d="M288 45 L281 92"/><circle class="dh" cx="281" cy="92" r="3.2"/><path class="lead" d="M288 45 L281 92"/><circle class="dot" cx="281" cy="92" r="2"/>
+  <text class="sm" x="186" y="62">椎間板の突出</text>
+  <path class="halo" d="M246 67 L274 140"/><circle class="dh" cx="274" cy="140" r="3.2"/><path class="lead" d="M246 67 L274 140"/><circle class="dot" cx="274" cy="140" r="2"/>
+  <text class="sm" x="341" y="122">靱帯の</text>
+  <text class="sm" x="341" y="139">肥厚</text>
+  <path class="halo" d="M339 128 L294 138"/><circle class="dh" cx="294" cy="138" r="3.2"/><path class="lead" d="M339 128 L294 138"/><circle class="dot" cx="294" cy="138" r="2"/>
+  <text class="sm" x="341" y="176">骨・関節</text>
+  <text class="sm" x="341" y="193">の変形</text>
+  <path class="halo" d="M339 171 L296 170"/><circle class="dh" cx="296" cy="170" r="3.2"/><path class="lead" d="M339 171 L296 170"/><circle class="dot" cx="296" cy="170" r="2"/>
+  <text class="sm" x="204" y="350">脊椎骨のずれ</text>
+  <path class="halo" d="M226 335 L240 174"/><circle class="dh" cx="240" cy="174" r="3.2"/><path class="lead" d="M226 335 L240 174"/><circle class="dot" cx="240" cy="174" r="2"/>
+  <path class="halo" d="M248 335 L252 234"/><circle class="dh" cx="252" cy="234" r="3.2"/><path class="lead" d="M248 335 L252 234"/><circle class="dot" cx="252" cy="234" r="2"/>
+  <line class="ru" x1="0" y1="368" x2="400" y2="368"/>
+  <text class="h" x="200" y="392" text-anchor="middle">頸椎横断図</text>
+  <path class="bn" d="M196 448 L160 440 C142 438 136 452 146 462 L160 474 L196 480 Z"/>
+  <path class="bn" d="M296 448 L332 440 C350 438 356 452 346 462 L332 474 L296 480 Z"/>
+  <circle class="cn" cx="161" cy="457" r="8" style="stroke:currentColor;stroke-width:1.2"/><circle class="cn" cx="331" cy="457" r="8" style="stroke:currentColor;stroke-width:1.2"/>
+  <path class="bn" d="M146 520 C142 508 156 500 172 502 C186 503 196 508 200 516 C204 534 222 552 246 552 C270 552 288 534 292 516 C296 508 306 503 320 502 C336 500 350 508 346 520 C340 544 300 556 268 578 L272 622 Q246 638 220 622 L224 578 C192 556 152 544 146 520 Z"/>
+  <ellipse class="bn" cx="246" cy="456" rx="66" ry="38"/>
+  <ellipse class="dk" cx="246" cy="454" rx="46" ry="23"/>
+  <path class="nv" d="M268.0 508.0 L269.2 507.3 L270.8 506.5 L272.7 505.5 L274.8 504.4 L277.0 503.2 L279.3 502.0 L281.5 500.8 L283.5 499.6 L285.5 498.5 L287.5 497.2 L289.6 495.9 L291.8 494.5 L294.0 493.0 L296.4 491.5 L299.0 490.0 L301.6 488.6 L304.4 487.2 L307.2 485.7 L310.1 484.2 L313.1 482.8 L316.2 481.3 L319.5 479.9 L322.9 478.5 L326.4 477.3 L330.1 476.1 L333.9 475.1 L337.9 474.2 L341.8 473.4 L345.7 472.6 L349.5 471.7 L353.1 470.8 L356.5 469.8 L360.0 468.5 L363.6 467.0 L367.4 465.4 L371.0 463.7 L374.5 462.1 L377.6 460.6 L380.2 459.3 L382.3 458.4 L385.7 465.6 L383.8 466.6 L381.2 467.9 L378.2 469.5 L374.7 471.3 L371.0 473.2 L367.2 475.0 L363.3 476.7 L359.5 478.2 L355.7 479.5 L351.8 480.7 L347.9 481.7 L343.9 482.7 L340.1 483.7 L336.4 484.6 L332.9 485.6 L329.6 486.7 L326.5 487.9 L323.4 489.2 L320.4 490.5 L317.4 491.9 L314.5 493.2 L311.7 494.6 L309.0 496.0 L306.4 497.4 L303.9 498.7 L301.6 500.1 L299.4 501.5 L297.2 502.9 L295.1 504.3 L292.9 505.7 L290.7 507.1 L288.5 508.4 L286.1 509.6 L283.7 510.8 L281.3 511.9 L279.0 513.0 L276.8 513.9 L274.8 514.8 L273.2 515.5 L272.0 516.0 Z"/>
+  <path class="nv" d="M220.0 516.0 L218.9 515.5 L217.5 514.7 L215.7 513.9 L213.8 512.9 L211.8 511.8 L209.8 510.7 L207.8 509.6 L206.1 508.5 L204.5 507.4 L203.0 506.3 L201.6 505.1 L200.3 503.9 L199.0 502.8 L197.7 501.7 L196.4 500.7 L195.1 499.8 L193.7 499.0 L192.3 498.3 L190.9 497.6 L189.4 497.0 L187.9 496.4 L186.4 495.8 L184.8 495.2 L183.2 494.6 L181.7 494.1 L180.2 493.5 L178.7 493.0 L177.3 492.6 L175.8 492.1 L174.2 491.7 L172.5 491.2 L170.6 490.7 L168.3 490.2 L165.9 489.6 L163.2 489.0 L160.3 488.4 L157.3 487.7 L154.3 486.9 L151.3 486.1 L148.3 485.2 L145.5 484.3 L142.5 483.3 L139.5 482.3 L136.5 481.2 L133.4 480.0 L130.3 478.8 L127.2 477.5 L124.2 476.1 L121.1 474.6 L117.8 472.8 L114.6 471.0 L111.4 469.1 L108.5 467.4 L105.8 465.8 L103.7 464.4 L102.0 463.5 L106.0 456.5 L107.7 457.5 L110.0 458.7 L112.6 460.2 L115.6 461.9 L118.7 463.5 L121.9 465.2 L124.9 466.6 L127.8 467.9 L130.6 468.9 L133.5 469.8 L136.5 470.6 L139.5 471.4 L142.6 472.2 L145.7 473.0 L148.7 473.8 L151.7 474.8 L154.5 475.7 L157.4 476.8 L160.3 477.8 L163.2 478.9 L166.0 480.0 L168.6 481.1 L171.1 482.2 L173.4 483.3 L175.5 484.4 L177.2 485.5 L178.7 486.6 L180.0 487.7 L181.2 488.7 L182.3 489.7 L183.5 490.6 L184.8 491.4 L186.2 492.1 L187.6 492.8 L189.1 493.3 L190.6 493.9 L192.1 494.5 L193.7 495.0 L195.3 495.6 L196.9 496.2 L198.5 496.9 L200.2 497.5 L201.8 498.2 L203.4 498.8 L205.1 499.5 L206.7 500.1 L208.3 500.8 L209.9 501.5 L211.7 502.3 L213.6 503.1 L215.6 504.1 L217.7 505.0 L219.6 505.9 L221.4 506.7 L222.9 507.4 L224.0 508.0 Z"/>
+  <ellipse class="bad" cx="191" cy="496.3" rx="12" ry="5.6" transform="rotate(24 191 496.3)"/>
+  <path fill="#C9C4D3" stroke="none" d="M190 472 C187 478 183 482 181 487 C186 493 192 494.5 198 495 C206 494 212 491 217 487 C208 484 197 478 190 472 Z"/>
+  <path class="lead" d="M189 474 C187 479 183 482 181 487 C186 493 192 494.5 198 495 C206 494 212 491 217 487.5" style="stroke-width:1.8;stroke-linejoin:round"/>
+  <ellipse class="cd" cx="246" cy="516" rx="29" ry="18"/>
+  <text class="sm" x="246" y="459" text-anchor="middle">椎間板</text>
+  <text class="sm" x="246" y="521.5" text-anchor="middle">脊髄</text>
+  <text class="sm" x="2" y="414">椎間板変性により生じた</text>
+  <text class="sm" x="2" y="432">骨の出っ張り（骨棘）</text>
+  <path class="halo" d="M160 438 L193 481"/><path class="arr" marker-end="url(#ah)" d="M160 438 L195 483.5"/>
+  <text class="sm" x="2" y="482">神経根</text>
+  <path class="halo" d="M48 477 L124 471"/><circle class="dh" cx="124" cy="471" r="3.2"/><path class="lead" d="M48 477 L124 471"/><circle class="dot" cx="124" cy="471" r="2"/>
+  <text class="sm" x="2" y="560">圧迫された</text>
+  <text class="sm" x="2" y="577">神経根</text>
+  <path class="halo" d="M76 551 L190 496.5"/><circle class="dh" cx="190" cy="496.5" r="3.2"/><path class="lead" d="M76 551 L190 496.5"/><circle class="dot" cx="190" cy="496.5" r="2"/>
+  <text class="sm" x="318" y="618">棘突起</text>
+  <path class="halo" d="M314 613 L256 606"/><path class="arr" marker-end="url(#ah)" d="M314 613 L254 606" style="stroke-width:1.2"/>
+  <text class="h" x="246" y="664" text-anchor="middle">神経根症</text>
 </svg>

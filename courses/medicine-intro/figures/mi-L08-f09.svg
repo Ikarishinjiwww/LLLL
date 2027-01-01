@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 434" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 400 412" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">しびれの6分類（模式図）</title>
-  <desc id="d">しびれの6分類の図。「しびれ（感覚障害）」の下に「しびれの分布・病歴・身体所見から、障害部位を考える（6分類）」とある。6つの障害部位と、それぞれのしびれの分布を人の形で示す。①大脳は対側半身や感覚野の領域、②脳幹は障害側顔面と対側頸部以下である。③脊髄は障害レベル以下、④神経根はデルマトームに一致である。⑤神経絞扼（単神経）は限局性障害、⑥末梢神経は手袋靴下型である。①から⑤の上には「外側脊髄視床路」の帯がある。</desc>
+  <desc id="d">「しびれ（感覚障害）」という見出しの下に、「しびれの分布・病歴・身体所見から、障害部位を考える（6分類）」と書いてある。その下に、人の形が六つ並び、しびれる所が塗ってある。①大脳（対側半身や感覚野の領域）は、体の片側の半分。②脳幹（障害側顔面と対側頸部以下）は、顔の片側と、首から下の反対側。③脊髄（障害レベル以下）は、胸の下から下の全体。④神経根（デルマトームに一致）は、片腕の外側に沿った帯。⑤神経絞扼（単神経）（限局性障害）は、片方の手首のあたり。⑥末梢神経（手袋靴下型）は、両方の手首から先と、両方のひざから下。①から⑤の上には「外側脊髄視床路」と書いた帯があり、①から⑤へ順に矢印でつながっている。⑥だけは、帯の外にある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
@@ -29,14 +29,14 @@
     .dot{fill:currentColor}
     .h{fill:currentColor;font-size:16px;font-weight:700}
     .lab{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
-    .smb{fill:currentColor;font-size:14px;font-weight:700}
+    .sm{fill:currentColor;font-size:14.6px}
+    .smb{fill:currentColor;font-size:14.6px;font-weight:700}
     .ttl{fill:currentColor;font-size:18px;font-weight:700}
   </style>
-  <rect class="box" x="130" y="6" width="140" height="28"/>
-  <text class="lab" x="200.0" y="26.0" text-anchor="middle">しびれ（感覚障害）</text>
-  <path class="arr" marker-end="url(#ah)" d="M200.0 34.0 L200.0 48.0"/>
-  <text class="smb" x="200.0" y="66.0" text-anchor="middle" textLength="390" lengthAdjust="spacingAndGlyphs">しびれの分布・病歴・身体所見から、障害部位を考える（6分類）</text>
+  <rect class="box" x="122" y="-20" width="156" height="30"/>
+  <text class="lab" x="200.0" y="0.5" text-anchor="middle">しびれ（感覚障害）</text>
+  <path class="arr" marker-end="url(#ah)" d="M200 10 L200 27"/>
+  <text class="smb" x="200" y="46" text-anchor="middle">しびれの分布・病歴・身体所見から、<tspan x="200" y="66">障害部位を考える（6分類）</tspan></text>
   <path class="thin" d="M35 78 L365 78 M200 72 L200 78"/>
   <path class="arr" marker-end="url(#ah)" d="M35.0 78.0 L35.0 98.0"/>
   <path class="arr" marker-end="url(#ah)" d="M101.0 78.0 L101.0 98.0"/>
@@ -44,31 +44,31 @@
   <path class="arr" marker-end="url(#ah)" d="M233.0 78.0 L233.0 98.0"/>
   <path class="arr" marker-end="url(#ah)" d="M299.0 78.0 L299.0 98.0"/>
   <path class="arr" marker-end="url(#ah)" d="M365.0 78.0 L365.0 120.0"/>
-  <rect class="fill2" x="4" y="99" width="326" height="20"/>
+  <rect class="fill2" x="9" y="99" width="326" height="20"/>
   <text class="sm" x="167.0" y="114.5" text-anchor="middle">外側脊髄視床路</text>
-  <rect class="fill1" x="5" y="122" width="60" height="52"/>
-  <text class="sm" x="8.0" y="137.0">①</text>
+  <rect class="fill1" x="9" y="122" width="52" height="52"/>
+  <text class="sm" x="10.5" y="137">①</text>
   <text class="sm" x="35.0" y="160.0" text-anchor="middle">大脳</text>
-  <rect class="fill1" x="71" y="122" width="60" height="52"/>
-  <text class="sm" x="74.0" y="137.0">②</text>
+  <rect class="fill1" x="75" y="122" width="52" height="52"/>
+  <text class="sm" x="76.5" y="137">②</text>
   <text class="sm" x="101.0" y="160.0" text-anchor="middle">脳幹</text>
-  <rect class="fill1" x="137" y="122" width="60" height="52"/>
-  <text class="sm" x="140.0" y="137.0">③</text>
+  <rect class="fill1" x="141" y="122" width="52" height="52"/>
+  <text class="sm" x="142.5" y="137">③</text>
   <text class="sm" x="167.0" y="160.0" text-anchor="middle">脊髄</text>
-  <rect class="fill1" x="203" y="122" width="60" height="52"/>
-  <text class="sm" x="206.0" y="137.0">④</text>
+  <rect class="fill1" x="207" y="122" width="52" height="52"/>
+  <text class="sm" x="208.5" y="137">④</text>
   <text class="sm" x="233.0" y="160.0" text-anchor="middle">神経根</text>
-  <rect class="fill1" x="267" y="122" width="64" height="52"/>
-  <text class="sm" x="272.0" y="137.0">⑤</text>
-  <text class="sm" x="299.0" y="152.0" text-anchor="middle" textLength="52" lengthAdjust="spacingAndGlyphs">神経絞扼</text>
-  <text class="sm" x="299.0" y="169.0" text-anchor="middle" textLength="54" lengthAdjust="spacingAndGlyphs">（単神経）</text>
-  <rect class="fill1" x="335" y="122" width="60" height="52"/>
-  <text class="sm" x="338.0" y="137.0">⑥</text>
-  <text class="sm" x="365.0" y="160.0" text-anchor="middle">末梢神経</text>
-  <path class="box" d="M61 144 L66 144 L66 139 L74 148 L66 157 L66 152 L61 152 Z"/>
-  <path class="box" d="M127 144 L132 144 L132 139 L140 148 L132 157 L132 152 L127 152 Z"/>
-  <path class="box" d="M193 144 L198 144 L198 139 L206 148 L198 157 L198 152 L193 152 Z"/>
-  <path class="box" d="M259 144 L264 144 L264 139 L272 148 L264 157 L264 152 L259 152 Z"/>
+  <rect class="fill1" x="268" y="122" width="67" height="52"/>
+  <text class="sm" x="269.5" y="137">⑤</text>
+  <text class="sm" x="301.5" y="153.5" text-anchor="middle">神経絞扼</text>
+  <text class="sm" x="301.5" y="170" text-anchor="middle">（単神経）</text>
+  <rect class="fill1" x="339" y="122" width="56" height="52"/>
+  <text class="sm" x="341" y="137">⑥</text>
+  <text class="sm" x="367" y="153.5" text-anchor="middle">末梢<tspan x="367" y="170">神経</tspan></text>
+  <path class="box" d="M63.5 145 h4 v-4 l5 7 l-5 7 v-4 h-4 Z"/>
+  <path class="box" d="M129.5 145 h4 v-4 l5 7 l-5 7 v-4 h-4 Z"/>
+  <path class="box" d="M195.5 145 h4 v-4 l5 7 l-5 7 v-4 h-4 Z"/>
+  <path class="box" d="M259 145 h4 v-4 l5 7 l-5 7 v-4 h-4 Z"/>
   <g transform="translate(7 184)">
   <clipPath id="k00"><rect x="28" y="-2" width="30" height="125"/></clipPath>
   <use href="#bd" class="shade" clip-path="url(#k00)"/>
@@ -87,7 +87,7 @@
   <use href="#bd" class="body"/>
   </g>
   <g transform="translate(205 184)">
-  <path class="shade" d="M12 26 L9 30 L4 58 L0 66 L2.4 66.7 L6.8 58.6 L11.6 31 L13.2 27 Z"/>
+  <path class="shade" d="M17 24.5 L12 26 L9 30 L4 58 L0 66 L4 67 L7.2 61.8 L12 38 L14.5 31 L20 24 Z"/>
   <use href="#bd" class="body"/>
   </g>
   <g transform="translate(271 184)">

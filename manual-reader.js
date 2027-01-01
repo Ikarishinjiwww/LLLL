@@ -344,7 +344,7 @@ function firstProse(sec){ const p=(sec.blocks||[]).find(function(b){return b.typ
 function readerCover(unit,secs){
   const ja=App.lang==='ja', wrap=el('div');
   wrap.appendChild(el('div',{class:'rdr-kick',text:tf('rdrKick',{n:unit.kai})}));
-  wrap.appendChild(el('h1',{class:'rdr-title jp',text:[dupKaiTitle(unit.kai,unit.title)?null:unit.title, unit.subtitle].filter(Boolean).join(' ')}));
+  wrap.appendChild(el('h1',{class:'rdr-title jp',lang:'ja',text:[dupKaiTitle(unit.kai,unit.title)?null:unit.title, unit.subtitle].filter(Boolean).join(' ')}));
   const totalQ=secs.reduce(function(a,s){return a+practiceCount(s);},0);
   wrap.appendChild(el('div',{class:'rdr-meta'},[
     el('b',{text:tf('rdrSecs',{n:secs.length})}), el('span',{class:'dot',text:'·'}),
@@ -364,7 +364,7 @@ function readerCover(unit,secs){
   return wrap;
 }
 function readerSection(sec){
-  const wrap=el('div',{class:'rdr-sec'},[ el('div',{class:'rdr-sh'},[ el('span',{class:'sn',text:sec.sectionId}), el('h2',{class:'jp',text:sec.title}) ]) ]);
+  const wrap=el('div',{class:'rdr-sec'},[ el('div',{class:'rdr-sh'},[ el('span',{class:'sn',text:sec.sectionId}), el('h2',{class:'jp',lang:'ja',text:sec.title}) ]) ]);
   (sec.blocks||[]).forEach(function(b){ const n=readerBlock(b); if(n) wrap.appendChild(n); });
   return wrap;
 }
@@ -693,7 +693,7 @@ function readerPractice(b){
   if(ids.length>3) idsRow.appendChild(el('span',{class:'qid more',text:'+'+(ids.length-3)}));
   return el('div',{class:'rprac'},[
     el('span',{class:'ric',html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'}),
-    el('div',{class:'rprac-h'},[ el('span',{class:'sub jp',text:b.title||t('pracTitle')}), el('span',{class:'cnt jp',text:tf((App.course&&App.course.shape==='reader')?'pracReaderCnt':'pracSecCnt',{n:(App.course&&App.course.shape==='reader')?readerKaiCount():ids.length})}) ]), // 読む型（神経）：押すと開く一覧はその回の題なので、件数もその回（内容の回）の題数（V-17：1問と書いて 11 題の一覧が開いた）
+    el('div',{class:'rprac-h'},[ el('span',Object.assign({class:'sub jp',text:b.title||t('pracTitle')},b.title?{lang:'ja'}:{})), el('span',{class:'cnt jp',text:tf((App.course&&App.course.shape==='reader')?'pracReaderCnt':'pracSecCnt',{n:(App.course&&App.course.shape==='reader')?readerKaiCount():ids.length})}) ]), // 読む型（神経）：押すと開く一覧はその回の題なので、件数もその回（内容の回）の題数（V-17：1問と書いて 11 題の一覧が開いた）
     idsRow,
     /* 神経(読む/さがす型)は臨床の「出題→採点」フローを使わない。答えと解説が開いた一覧へ渡す。 */
     (App.course&&App.course.shape==='reader')
@@ -713,7 +713,7 @@ function startPracticeIdsNow(ids){ const list=ids.map(function(id){ return App.i
   if(!newSession('review',list,inReader?{from:'reader'}:{})){ App.readerReturn=null; return; }
   renderRunner(); }
 function readerFigure(b){
-  const fig=el('figure',{class:'rfig'},[ el('figcaption',{class:'rfig-cap'},[ el('span',{class:'tag',text:tf('figTag',{k:((t('figKind')||{})[b.kind]||b.kind)})}), el('span',{class:'tt jp',text:b.title||''}) ]) ]);
+  const fig=el('figure',{class:'rfig'},[ el('figcaption',{class:'rfig-cap'},[ el('span',{class:'tag',text:tf('figTag',{k:((t('figKind')||{})[b.kind]||b.kind)})}), el('span',{class:'tt jp',lang:'ja',text:b.title||''}) ]) ]);
   const body=figBody(b);
   fig.appendChild(body||el('div',{class:'rfig-ph',text:'['+b.kind+']'}));
   if(b.caption) fig.appendChild(el('div',{class:'rfig-desc jp',text:b.caption}));

@@ -1,65 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 516" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
-  <title id="t">房水の流れと眼圧：緑内障のしくみ</title>
-  <desc id="d">眼球を横から見た断面の模式図で、左が目の前側である。房水は、水晶体と虹彩の間を通って前へ流れ、シュレム管という出口から眼の外へ出ていく。矢印は房水の流れを表す。房水の作られる量と出ていく量が釣り合って、眼圧が一定に保たれる。房水が吸収されにくくなって眼圧が亢進すると、視神経が圧迫され、視野が欠損していく。失った視野は戻らない。急に房水の出口が詰まると、目に激しい痛みが起こり、頭にも激しい痛みが走る。頭痛の原因が目にあることもある。水晶体は角膜の内側にあって、目のレンズの役割をする。白内障ではこの水晶体が濁り、緑内障では視神経が傷む。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 352" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+  <title id="t">目の断面と房水の流れ</title>
+  <desc id="d">眼球を縦に切って横から見た断面で、左が目の前側である。いちばん前の、丸く張り出した膜に「角膜」と書いてある。その内側で上下から伸びる薄い板が「虹彩」、上下の虹彩のあいだの空いた所が「瞳孔」である。虹彩のすぐ後ろにあるレンズの形が「水晶体」、その輪郭が「水晶体嚢」、水晶体を上下で支える細い線が「チン氏帯」である。角膜と虹彩のあいだは「前房水」、水晶体より奥の広いところは「硝子体」、奥の内壁は「網膜」で、眼球の後ろからは「視神経」の束が出ている。虹彩の付け根につながる、すぐ後ろのふくらみには「毛様体（房水を作る所）」、角膜と虹彩が交わるところの小さな穴には「シュレム管（房水の出口）」と書いてある。毛様体から出た矢印は、水晶体と虹彩のあいだを通って前へ回り、シュレム管から眼の外へ出ていく。水晶体のそばに「白内障で濁る所」、視神経のそばに「緑内障で傷む所」と書いてある。</desc>
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8.5" markerHeight="8.5" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
     </marker>
   </defs>
   <style>
-    .wall{fill:none;stroke:currentColor;stroke-width:2}
-    .cor{fill:none;stroke:currentColor;stroke-width:2.4}
-    .iris{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-    .cil{fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.2}
-    .lens{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-width:1.6}
-    .sch{fill:currentColor;stroke:none}
-    .nerve{fill:none;stroke:currentColor;stroke-width:2}
-    .aq{fill:none;stroke:currentColor;stroke-width:2}
+    .wall{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .nv{fill:#977E8D;fill-opacity:.45;stroke:none}
+    .edge{fill:none;stroke:currentColor;stroke-width:1.6}
+    .ret{fill:none;stroke:#977E8D;stroke-width:5}
+    .aqs{fill:#7E9AB8;fill-opacity:.3;stroke:none}
+    .iris{fill:currentColor;fill-opacity:.75;stroke:currentColor;stroke-width:1}
+    .cil{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+    .lens{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-width:1.8}
+    .zon{fill:none;stroke:currentColor;stroke-width:1.1}
+    .sch{fill:#7E9AB8;stroke:currentColor;stroke-width:1.3}
+    .aq{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
     .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
-    .lab{fill:currentColor;font-size:16px;font-weight:600}
-    .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .it{fill:currentColor;font-size:15.5px;font-weight:600}
+    .sm{fill:currentColor;font-size:14.8px}
   </style>
 
   <!-- 眼球（左が前） -->
-  <path class="wall" d="M122.9 105 A85 85 0 1 1 122.9 195"/>
-  <path class="cor" d="M122.9 105 A46.5 46.5 0 0 0 122.9 195"/>
-  <path class="nerve" d="M279 140 L330 140 M279 160 L330 160"/>
-  <polygon class="cil" points="128,98 150,78 152,108"/>
-  <polygon class="cil" points="128,202 150,222 152,192"/>
-  <path class="iris" d="M130 106 L134 136 M130 194 L134 164"/>
-  <ellipse class="lens" cx="158" cy="150" rx="11" ry="32"/>
-  <ellipse class="sch" cx="121" cy="103" rx="3.8" ry="2.4" transform="rotate(-40 121 103)"/>
-  <ellipse class="sch" cx="121" cy="197" rx="3.8" ry="2.4" transform="rotate(40 121 197)"/>
+  <path class="aqs" d="M124.7 134 A87 87 0 0 0 124.7 278 L128 282.1 C 127 266 131 263 135 262 C 142 259 149 261 152 267 L163 251 C140 228 140 184 163 161 L152 145 C149 151 142 153 135 150 C131 149 127 146 128 129.9 Z"/>
+  <path class="nv" d="M340.4 180.8 L349.6 181.2 L384.8 188.7 L385.6 233.8 L350.4 226.3 L341.2 227 Q337.4 203.9 340.4 180.8 Z"/>
+  <path class="wall" d="M119.6 126 A130 130 0 0 1 349.6 181.2 L340.4 180.8 A121 121 0 0 0 124.7 134 Z"/>
+  <path class="wall" d="M119.6 286 A130 130 0 0 0 350.4 226.3 L341.2 227 A121 121 0 0 1 124.7 278 Z"/>
+  <path class="edge" d="M349.6 181.2 L384.8 188.7 M350.4 226.3 L385.6 233.8"/>
+  <path class="wall" d="M119.6 126 A94 94 0 0 0 119.6 286 L124.7 278 A87 87 0 0 1 124.7 134 Z"/>
+  <path class="ret" d="M170.7 100.8 A117 117 0 0 1 336.4 181.7 M337.2 226.3 A117 117 0 0 1 170.7 311.2"/>
+  <path class="zon" d="M151 147 L163 161 M152.5 145 L169 158.5 M154 141 L176 160"/>
+  <path class="iris" d="M128.5 141 C126.5 152 128 166 129.5 179 C130 185 137 185 137 179 C137 168 137 160 139 151 L135 150.2 C131.5 149.2 128.8 147 128.5 141 Z"/>
+  <path class="cil" d="M128 129.9 C127 146 131 149 135 150 C142 153 149 151 152 145 C156 137 162 119 167.1 98.2 A121 121 0 0 0 128 129.9 Z"/>
+  <path class="zon" d="M 151 265 L 163 251 M 152.5 267 L 169 253.5 M 154 271 L 176 252"/>
+  <path class="iris" d="M 128.5 271 C 126.5 260 128 246 129.5 233 C 130 227 137 227 137 233 C 137 244 137 252 139 261 L 135 261.8 C 131.5 262.8 128.8 265 128.5 271 Z"/>
+  <path class="cil" d="M 128 282.1 C 127 266 131 263 135 262 C 142 259 149 261 152 267 C 156 275 162 293 167.1 313.8 A121 121 0 0 1 128 282.1 Z"/>
+  <ellipse class="lens" cx="170" cy="206" rx="25" ry="48"/>
+  <ellipse class="sch" cx="122.8" cy="129.9" rx="5" ry="2.8" transform="rotate(-52.5 122.8 129.9)"/>
+  <ellipse class="sch" cx="122.8" cy="282.1" rx="5" ry="2.8" transform="rotate(52.5 122.8 282.1)"/>
 
   <!-- 房水の流れ -->
-  <path class="aq" d="M149 110 C143 120 140 130 139 140 C137 154 118 156 110 146 C104 136 110 120 124 111" marker-end="url(#ah)"/>
-  <path class="aq" d="M118 99 L104 91" marker-end="url(#ah)"/>
+  <path class="aq" d="M146 155 C143 163 142 172 142 187" marker-end="url(#ah)"/>
+  <path class="aq" d="M139 194 C132 200 116 200 110 186 C106 174 110 160 117 146" marker-end="url(#ah)"/>
+  <path class="aq" d="M115 121 L94 105" marker-end="url(#ah)"/>
 
   <!-- 名前 -->
-  <path class="lead" d="M108 58 L121 102 M172 60 L146 90 M76 139 L89 139 M76 191 L106 178 M76 217 L132 184 M162 174 L174 247"/>
-  <text class="it" x="16" y="36">シュレム管</text>
-  <text class="sm" x="16" y="55">（房水の出口）</text>
-  <text class="sm" x="96" y="96" text-anchor="end">眼の外へ</text>
-  <text class="it" x="160" y="36">房水産生</text>
-  <text class="it" x="74" y="144" text-anchor="end">角膜</text>
-  <text class="it" x="74" y="196" text-anchor="end">房水</text>
-  <text class="it" x="74" y="222" text-anchor="end">虹彩</text>
-  <text class="it" x="288" y="130">視神経</text>
-  <text class="sm" x="288" y="184">緑内障では、</text>
-  <text class="sm" x="288" y="203">ここが傷む</text>
-  <text class="it" x="150" y="262">水晶体（目のレンズ）</text>
-  <text class="sm" x="150" y="281">白内障では、ここが濁る</text>
-  <text class="sm" x="16" y="306">矢印は房水の流れ。作られる量と出ていく量が</text>
-  <text class="sm" x="16" y="325">釣り合って、眼圧が一定に保たれる。</text>
-
-  <!-- 流出が滞ると -->
-  <text class="lab" x="16" y="354">房水が吸収されにくくなると</text>
-  <text class="sm" x="16" y="374">眼圧が亢進する → 視神経が圧迫される</text>
-  <text class="sm" x="16" y="393">→ 視野が欠損していく（失った視野は戻らない）</text>
-  <text class="lab" x="16" y="421">急に房水の出口が詰まると</text>
-  <text class="sm" x="16" y="442">激しい目の痛みが起こり、頭痛や吐き気・嘔吐を</text>
-  <text class="sm" x="16" y="461">伴うことがある（頭痛の原因が目にあることもある）</text>
-  <text class="sm" x="16" y="487">※眼圧が正常範囲のままでも緑内障は起こり、</text>
-  <text class="sm" x="16" y="506">日本では正常眼圧緑内障が最も多い。</text>
+  <path class="lead" d="M104 56 L122 128 M196 56 L152 134 M52 180 L79 184 M58 244 L102 226 M58 300 L131 252 M206 204 L186 204 M206 179 L191.5 179 M52 214 L132 207 M196 262 L160 257 M280 112 L303 125 M370 301 L366 221"/>
+  <text class="it" x="16" y="30">シュレム管</text>
+  <text class="sm" x="9" y="49">（房水の出口）</text>
+  <text class="it" x="190" y="30">毛様体</text>
+  <text class="sm" x="183" y="49">（房水を作る所）</text>
+  <text class="sm" x="86" y="106" text-anchor="end">眼の外へ</text>
+  <text class="it" x="48" y="186" text-anchor="end">角膜</text>
+  <text class="it" x="48" y="220" text-anchor="end">瞳孔</text>
+  <text class="it" x="56" y="254" text-anchor="end">前房水</text>
+  <text class="it" x="54" y="310" text-anchor="end">虹彩</text>
+  <text class="it" x="210" y="184">水晶体嚢</text>
+  <text class="it" x="210" y="209">水晶体</text>
+  <text class="sm" x="210" y="229">白内障で濁る所</text>
+  <text class="it" x="200" y="267">チン氏帯</text>
+  <text class="it" x="246" y="117">網膜</text>
+  <text class="it" x="262" y="151">硝子体</text>
+  <text class="it" x="392" y="316" text-anchor="end">視神経</text>
+  <text class="sm" x="392" y="337" text-anchor="end">緑内障で傷む所</text>
 </svg>

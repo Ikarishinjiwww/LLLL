@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 481" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 488" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">統合失調症の典型的な経過</title>
-  <desc id="d">統合失調症の典型的な経過を、1本の線で示した図である。縦軸は、上が「健康」、下が「症状や障害の悪化」で、線が下にあるほど状態が悪い。横軸は年齢で、出生、10歳、20歳、30歳、40歳、50歳の目盛りがあり、11歳ごろから17歳ごろまでに「思春期」と書いてある。図は左から右へ、四つの時期に分かれている。病前期は出生から17歳ごろまでで、「ほとんど無症状」と書いてある。線はいちばん上で平らである。前駆期は23歳ごろまでで、「軽度（閾値下）の症状」と書いてある。線は20歳ごろから、ゆっくり下がり始める。症状期は33歳ごろまでで、「進行性の悪化」「陽性症状」と書いてある。線は、深く下がっては少し戻ることをくり返し、戻る高さもしだいに低くなる。慢性期（残遺期）はそのあとで、「陽性症状」「陰性症状」「認知機能障害」「機能低下」と書いてある。線は低いところで横ばいになり、浅いへこみが三つある。病前期の高さには戻らない。年齢の目盛りの下には、前駆期の始まりから慢性期の終わりまでにわたる横線があり、「DSM-5のC基準：この範囲で、障害の徴候が6か月以上」「前駆期・残遺期も数える。うち活動期の症状は1か月以上」「治療が成功した場合、活動期は1か月より短くてもよい」と書いてある。</desc>
+  <desc id="d">統合失調症の典型的な経過を、1本の線で示した図である。縦軸は、上が「健康」、下が「症状や障害の悪化」で、線が下にあるほど状態が悪い。横軸は年齢で、出生、10歳、20歳、30歳、40歳、50歳の目盛りがあり、11歳ごろから17歳ごろまでに「思春期」と書いてある。図は左から右へ、四つの時期に分かれている。病前期は出生から17歳ごろまでで、「ほとんど無症状」と書いてある。線はいちばん上で平らである。前駆期は23歳ごろまでで、「軽度（閾値下）の症状」と書いてある。線は20歳ごろから、ゆっくり下がり始める。症状期は33歳ごろまでで、「進行性の悪化」「陽性症状」と書いてある。線は、深く下がっては少し戻ることをくり返し、戻る高さもしだいに低くなる。慢性期（残遺期）はそのあとで、「陽性症状」「陰性症状」「認知機能障害」「機能低下」と書いてある。線は低いところで横ばいになり、浅いへこみが三つある。病前期の高さには戻らない。年齢の目盛りの下には、前駆期の始まりから慢性期（残遺期）の終わりまで引いた横線があり、その下に「障害の徴候が、前駆期・残遺期も含めて、6か月以上（DSM-5のC基準）」「うち活動期の症状は1か月以上（治療が成功した場合は、短くてもよい）」と書いてある。</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
   </defs>
@@ -63,7 +63,9 @@
   <text class="sm" x="99.4" y="370" text-anchor="middle">思春期</text>
   <text class="sm" x="247" y="362" text-anchor="middle">年齢</text>
   <path class="br" d="M118 382 V394 M118 388 H396 M396 382 V394"/>
-  <text class="sm" x="12" y="414">DSM-5のC基準：この範囲で、障害の徴候が6か月以上</text>
-  <text class="sm"><tspan x="5" y="433">（前駆期・残遺期も数える。</tspan><tspan x="20" y="452">うち活動期の症状は1か月以上）</tspan></text>
-  <text class="sm" x="12" y="473">※治療が成功した場合、活動期は1か月より短くてもよい</text>
+  <path class="br" d="M257 388 V397"/>
+  <text class="sm" x="84" y="414">障害の徴候が、前駆期・残遺期も含めて、</text>
+  <text class="sm" x="84" y="434"><tspan font-weight="700">6か月以上</tspan>（DSM-5のC基準）</text>
+  <text class="sm" x="84" y="460">うち活動期の症状は<tspan font-weight="700">1か月以上</tspan></text>
+  <text class="sm" x="77" y="480">（治療が成功した場合は、短くてもよい）</text>
 </svg>

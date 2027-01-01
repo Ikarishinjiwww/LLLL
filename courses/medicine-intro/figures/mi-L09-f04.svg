@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 400 412" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">肺胞のガス交換</title>
-  <desc id="d">一つの肺胞を大きく描いた図。上の気管支から空気が出入りする。肺胞の壁は、U字形の毛細血管に取り巻かれている。血液は右上から静脈血として入り、肺胞の下を回って、左上から動脈血として出ていく。そのあいだに、肺胞の中の酸素は毛細血管へ移り、毛細血管の二酸化炭素は肺胞へ移る。この二つの動きは、U字の底（肺胞の下）に左右に離して置いた二本の矢印で、逆の向きに示してある。二酸化炭素の矢印は右寄りにあり、まだ二酸化炭素の多い血液から上へ、肺胞の中に向かう。酸素の矢印は左寄りにあり、肺胞の中から下へ、酸素の増えていく血液に向かう。</desc>
+  <desc id="d">一つの肺胞を大きく描いた図。上の気管支から空気が出入りする。肺胞の壁は、U字形の毛細血管に取り巻かれている。血液は、一方の端から静脈血として入り、肺胞の下を回って、もう一方の端から動脈血として出ていく。肺胞の下には、向きが逆の二本の矢印がある。静脈血が入ってくる側の矢印には「二酸化炭素が肺胞へ」と書いてあり、血液から肺胞の中へ向いている。動脈血が出ていく側の矢印には「酸素が毛細血管へ」と書いてあり、肺胞の中から血液へ向いている。</desc>
   <style>
-    .hd{fill:currentColor;font-size:16px;font-weight:bold}
     .sub{fill:currentColor;font-size:15px;font-weight:bold}
     .lab{fill:currentColor;font-size:15px}
     .air{fill:currentColor;fill-opacity:.05;stroke:none}
@@ -15,7 +14,6 @@
     .o2{fill:var(--fig-alt,#7E9AB8);fill-opacity:.55;stroke:currentColor;stroke-width:1.1}
     .co2{fill:currentColor;fill-opacity:.8}
   </style>
-  <text class="hd" x="200" y="24" text-anchor="middle">肺胞がガス交換する仕組み</text>
 
   <!-- 毛細血管（U字） -->
   <path class="band" d="M85 104 V250 A115 115 0 0 0 315 250 V104"/>
@@ -55,8 +53,8 @@
   <text class="lab" x="150" y="240" text-anchor="middle">酸素が</text>
   <text class="lab" x="150" y="260" text-anchor="middle">毛細血管へ</text>
   <path class="gar" d="M150 272 V 346"/><path class="ah" d="M150 358 L 143 345 L 157 345 Z"/>
-  <text class="lab" x="250" y="282" text-anchor="middle">二酸化炭素が</text>
-  <text class="lab" x="250" y="302" text-anchor="middle">肺胞へ</text>
+  <text class="lab" x="246" y="282" text-anchor="middle">二酸化炭素が</text>
+  <text class="lab" x="246" y="302" text-anchor="middle">肺胞へ</text>
   <path class="gar" d="M250 360 V 324"/><path class="ah" d="M250 312 L 243 325 L 257 325 Z"/>
 
   <!-- 凡例 -->

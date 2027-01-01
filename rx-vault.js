@@ -129,8 +129,12 @@ function rxVaultTask(R,cid,extra){
 /* 课程加载后调用（不阻塞首页）：先建任务（等封套期间的撤销也能使它作废）→取封套→校验参数→本机有同代次・同盐的钥匙则免口令解开 */
 async function rxVaultInit(){
   const R=App.rx; if(!R) return;
+  R.vault={state:'none'}; R.vaultWait=true; // まだ確かめていない：首页の過去問の欄は空けておく（清单 217 ②：「届いたら使えます」が出てから「パスワードが必要です」に替わっていた）
+  const late=setTimeout(function(){ R.vaultWait=false; if(App.rx===R && document.querySelector('#view .rx-home')) rxVaultRefresh(R); },3000); // 遅い網で 3 秒たっても分からない：「まだ届いていません」の姿で先に描き、押せば知らせる（ずっと空のまま、押しても何も起きなかった：清单 276）。分かったら下で本当の姿に
+  try{ await rxVaultLook(R); } finally { clearTimeout(late); R.vaultWait=false; rxVaultRefresh(R); }
+}
+async function rxVaultLook(R){
   const cid=App.course.id;
-  R.vault={state:'none'};
   let env=null, bad=null;
   try{
     const r=await fetch(App.course.dir+'/quiz.enc.json',{cache:'no-store'});
@@ -151,10 +155,10 @@ async function rxVaultInit(){
       if(plain && task.alive()) rxVaultUnlocked(R,plain,snap.gen);
     }
   }catch(e){ /* 钥匙对不上新封套（换了口令）・库不可用＝保持锁定 */ }
-  rxVaultRefresh(R);
 }
 function rxVaultRefresh(R){ // 真題層の状態が決まったら、いま見ている画面を描き直す：首页（入口の文言）と回ページ（「演習」の 🔒 過去問）。深链で回ページに直達→封套が後から届く順でも入口が欠けない（S8 V-03）
   if(App.rx!==R) return;
+  if(rxStill()) return; // 変わった所だけ（清单 243）
   if(currentView===renderHome) renderHome();
   else if(document.querySelector('#view .rx-lecture[data-lec]') && typeof rerenderCurrent==='function') rerenderCurrent(); // 位置を保って描き直す
 }
@@ -204,7 +208,7 @@ function rxUnlockDialog(){
   const open=function(){ return inp.isConnected && !inp.closest('.closing'); }; // 对话框关了＝任务作废
   const run=async function(){
     const pass=inp.value.replace(/[０-９]/g,function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }); inp.value=''; // 全角数字は半角へ。口令は入力欄にも残さない
-    if(!pass) return;
+    if(!pass){ inp.focus(); return; } // 何も入れずに押した：入力欄へ（清单 274）
     const task=rxVaultTask(R,cid,open), env=R.vault.env;
     go.disabled=true; msg.textContent=t('rxUnlocking');
     try{

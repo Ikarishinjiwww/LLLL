@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 424" role="img" aria-labelledby="t d" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
   <title id="t">脳を包む膜と、頭の中の出血の場所</title>
-  <desc id="d">頭の断面の一部を拡大した模式図で、上が外側である。脳は外側から順に、頭蓋骨・硬膜・くも膜・くも膜下腔・軟膜に包まれている。中枢神経である脳と脊髄は、髄液に浮かんだ状態にある。斜線の部分は、血がたまったところを表す。頭蓋骨と硬膜の間に血がたまるのが硬膜外血腫で、硬膜とくも膜の間にたまるのが硬膜下血腫（急性・慢性とも）である。脳の中の出血は脳出血とよび、脳の周りのくも膜下腔の出血はくも膜下出血とよぶ。</desc>
+  <desc id="d">頭の断面の一部を拡大した模式図で、上が外側である。脳は外側から順に、頭蓋骨・硬膜・くも膜・くも膜下腔（くも膜と軟膜のあいだのすき間）・軟膜に包まれている。くも膜下腔には、髄液が流れている。斜線の部分は、血がたまったところを表す。①は、頭蓋骨と硬膜の間に血がたまった硬膜外血腫で、血は硬膜を押しはがし、レンズのように厚くふくらんでいる。②は、硬膜とくも膜の間に血がたまった硬膜下血腫（急性・慢性とも）で、血は脳の表面に沿って薄く長く広がっている。③は、脳の周りのくも膜下腔に血が広がったくも膜下出血である。④は、脳の中に出血した脳出血である。</desc>
   <defs>
     <pattern id="hb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="5" height="5" fill="currentColor" fill-opacity=".18"/>
@@ -19,53 +19,52 @@
     .lead{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
     .lab{fill:currentColor;font-size:16px;font-weight:600}
     .it{fill:currentColor;font-size:15px}
-    .sm{fill:currentColor;font-size:14px}
+    .sm{fill:currentColor;font-size:14.7px}
   </style>
   <text class="sm" x="16" y="20">頭の断面の一部を拡大した模式図（上が外側）</text>
 
-  <!-- 層（x 112〜384） -->
-  <rect class="csf" x="112" y="101" width="272" height="50"/>
-  <path class="brain" d="M112 151 L330 151 C338 151 340 191 350 191 C360 191 362 151 370 151 L384 151 L384 268 L112 268 Z"/>
-  <path class="web" d="M118 102 L118 149 M210 102 L210 149 M262 112 L262 149"/>
-  <rect class="bone" x="112" y="48" width="272" height="36"/>
-  <path class="dura" d="M112 84 L124 84 Q162 120 200 84 L384 84 L384 96 L200 96 Q162 132 124 96 L112 96 Z"/>
-  <path class="arach" d="M112 98 L124 98 Q162 134 200 98 L214 98 Q259 121 304 98 L384 98 L384 101 L304 101 Q259 124 214 101 L200 101 Q162 137 124 101 L112 101 Z"/>
-  <path class="pia" d="M112 151 L330 151 C338 151 340 191 350 191 C360 191 362 151 370 151 L384 151"/>
+  <!-- 層（x 118〜388） -->
+  <rect class="csf" x="118" y="101" width="270" height="56"/>
+  <path class="brain" d="M118 157 L334 157 C342 157 344 197 354 197 C364 197 366 157 374 157 L388 157 L388 272 L118 272 Z"/>
+  <path class="web" d="M208 102 L208 156 M236 113 L236 156 M290 113 L290 156 M134 122 L134 156"/>
+  <rect class="bone" x="118" y="48" width="270" height="36"/>
+  <path class="dura" d="M118 84 L134 84 C143 104 152 116 165 116 C178 116 187 104 196 84 L388 84 L388 96 L205 96 C195 116 182 128 165 128 C148 128 135 116 125 96 L118 96 Z"/>
+  <path class="arach" d="M118 98 L125 98 C135 118 148 130 165 130 C182 130 195 118 205 98 L212 98 C226 109 240 110 263 110 C286 110 300 109 314 98 L388 98 L388 101 L315 101 C301 112 287 113 263 113 C239 113 225 112 211 101 L207 101 C196 121 183 133 165 133 C147 133 134 121 123 101 L118 101 Z"/>
+  <path class="pia" d="M118 157 L334 157 C342 157 344 197 354 197 C364 197 366 157 374 157 L388 157"/>
 
   <!-- 出血（斜線） -->
-  <path class="blood" fill="url(#hb)" d="M124 84 Q162 120 200 84 Z"/>
-  <path class="blood" fill="url(#hb)" d="M214 97 Q259 119 304 97 Z"/>
-  <path class="blood" fill="url(#hb)" d="M320 102 L384 102 L384 150 L370 150 C362 150 360 189 350 189 C340 189 338 150 330 150 L318 150 C310 136 324 118 320 102 Z"/>
-  <path class="blood" fill="url(#hb)" d="M168 206 C176 196 202 198 212 208 C220 218 214 232 198 234 C182 236 162 228 164 218 C165 213 166 209 168 206 Z"/>
+  <path class="blood" fill="url(#hb)" d="M134 84 C143 104 152 116 165 116 C178 116 187 104 196 84 Z"/>
+  <path class="blood" fill="url(#hb)" d="M213 97 C227 108 240 109 263 109 C286 109 299 108 313 97 Z"/>
+  <path class="blood" fill="url(#hb)" d="M326 102 L388 102 L388 156 L374 156 C366 156 364 195 354 195 C344 195 342 156 334 156 L324 156 C316 142 330 122 326 102 Z"/>
+  <path class="blood" fill="url(#hb)" d="M172 210 C180 200 206 202 216 212 C224 222 218 236 202 238 C186 240 166 232 168 222 C169 217 170 213 172 210 Z"/>
 
   <!-- 番号 -->
-  <text class="lab" x="162" y="40" text-anchor="middle">①</text>
-  <text class="lab" x="259" y="40" text-anchor="middle">②</text>
-  <text class="lab" x="352" y="40" text-anchor="middle">③</text>
-  <path class="lead" d="M162 44 L162 92 M259 44 L259 101 M352 44 L352 126"/>
-  <text class="lab" x="226" y="226">④</text>
+  <text class="lab" x="165" y="40" text-anchor="middle">①</text>
+  <text class="lab" x="263" y="40" text-anchor="middle">②</text>
+  <text class="lab" x="356" y="40" text-anchor="middle">③</text>
+  <path class="lead" d="M165 44 L165 100 M263 44 L263 103 M356 44 L356 128"/>
+  <text class="lab" x="230" y="230">④</text>
 
   <!-- 層の名前 -->
   <text class="it" x="16" y="71">頭蓋骨</text>
-  <path class="lead" d="M64 66 L112 66"/>
+  <path class="lead" d="M64 66 L118 66"/>
   <text class="it" x="16" y="95">硬膜</text>
-  <path class="lead" d="M50 90 L112 90"/>
+  <path class="lead" d="M50 90 L118 90"/>
   <text class="it" x="16" y="118">くも膜</text>
-  <path class="lead" d="M64 113 L112 100"/>
-  <text class="sm" x="16" y="140">くも膜下腔</text>
-  <text class="sm" x="16" y="158">（髄液）</text>
-  <path class="lead" d="M90 135 L112 128"/>
-  <text class="it" x="16" y="186">軟膜</text>
-  <path class="lead" d="M50 181 L112 152"/>
-  <text class="it" x="16" y="228">脳</text>
-  <path class="lead" d="M36 223 L112 223"/>
+  <path class="lead" d="M64 113 L118 99"/>
+  <text class="sm" x="16" y="142">くも膜下腔</text>
+  <text class="sm" x="16" y="160">（髄液）</text>
+  <path class="lead" d="M94 137 L118 132"/>
+  <text class="it" x="16" y="188">軟膜</text>
+  <path class="lead" d="M50 183 L118 158"/>
+  <text class="it" x="16" y="232">脳</text>
+  <path class="lead" d="M36 227 L118 227"/>
 
   <!-- 凡例 -->
-  <text class="sm" x="16" y="292">斜線：血がたまったところ</text>
-  <text class="it" x="16" y="318">① 硬膜外血腫：頭蓋骨と硬膜の間</text>
-  <text class="it" x="16" y="342">② 硬膜下血腫：硬膜とくも膜の間</text>
-  <text class="sm" x="40" y="361">（急性・慢性とも）</text>
-  <text class="it" x="16" y="386">③ くも膜下出血：くも膜下腔（脳の周り）</text>
-  <text class="it" x="16" y="410">④ 脳出血：脳の中</text>
-  <text class="sm" x="16" y="440">中枢神経である脳と脊髄は、髄液に浮かんだ状態にある。</text>
+  <text class="sm" x="16" y="296">斜線：血がたまったところ</text>
+  <text class="it" x="16" y="322">① 硬膜外血腫：頭蓋骨と硬膜の間</text>
+  <text class="it" x="16" y="346">② 硬膜下血腫：硬膜とくも膜の間</text>
+  <text class="sm" x="40" y="365">（急性・慢性とも）</text>
+  <text class="it" x="16" y="390">③ くも膜下出血：くも膜下腔（脳の周り）</text>
+  <text class="it" x="16" y="414">④ 脳出血：脳の中</text>
 </svg>
